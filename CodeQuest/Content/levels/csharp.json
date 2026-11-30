@@ -1,0 +1,120 @@
+{
+  "language": "csharp",
+  "levels": [
+    {
+      "id": 1,
+      "title": "First Output",
+      "description": "Make the computer talk. Learn to print and to read what the user types.",
+      "xpReward": 50,
+      "problems": [
+        {
+          "id": "cs-1-1",
+          "title": "Hello, Coder!",
+          "description": "Print exactly the text Hello, Coder! on the screen. Nothing more, nothing less.",
+          "starterCode": "Console.WriteLine(\"Say hello to the world!\");\n",
+          "xpReward": 20,
+          "testCases": [
+            { "input": "", "expectedOutput": "Hello, Coder!\n" }
+          ],
+          "hints": [
+            "Console.WriteLine prints a line to the console.",
+            "Text goes inside double quotes."
+          ]
+        },
+        {
+          "id": "cs-1-2",
+          "title": "Personal Echo",
+          "description": "Read one line containing a name from the input and greet that person: print Hello, <name>! (replace <name> with the name that was read).",
+          "starterCode": "string name = Console.ReadLine() ?? string.Empty;\n// Greet the person here\n",
+          "xpReward": 25,
+          "testCases": [
+            { "input": "Ada\n", "expectedOutput": "Hello, Ada!\n" },
+            { "input": "Bjarne\n", "expectedOutput": "Hello, Bjarne!\n" }
+          ],
+          "hints": [
+            "Console.ReadLine() reads a whole line of text.",
+            "String interpolation: $\"Hello, {name}!\"."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Numbers & Math",
+      "description": "Read numbers and do arithmetic with them.",
+      "xpReward": 100,
+      "problems": [
+        {
+          "id": "cs-2-1",
+          "title": "Sum of Two Numbers",
+          "description": "Read two whole numbers separated by a space on one line, then print their sum.",
+          "starterCode": "string[] parts = (Console.ReadLine() ?? \"\").Split(' ');\nint a = int.Parse(parts[0]);\nint b = int.Parse(parts[1]);\n// Print the sum here\n",
+          "xpReward": 30,
+          "testCases": [
+            { "input": "12 7\n", "expectedOutput": "19\n" },
+            { "input": "100 25\n", "expectedOutput": "125\n" },
+            { "input": "-5 5\n", "expectedOutput": "0\n" }
+          ],
+          "hints": [
+            "int.Parse converts text into an integer.",
+            "Split(' ') turns a line into pieces."
+          ]
+        },
+        {
+          "id": "cs-2-2",
+          "title": "Double It",
+          "description": "Read one integer and print twice its value.",
+          "starterCode": "int n = int.Parse(Console.ReadLine() ?? \"0\");\n// Print double n here\n",
+          "xpReward": 30,
+          "testCases": [
+            { "input": "41\n", "expectedOutput": "82\n" },
+            { "input": "0\n", "expectedOutput": "0\n" }
+          ],
+          "hints": [
+            "Multiplication uses the * operator."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Decisions & Loops",
+      "description": "Compare values and repeat work: the building blocks of real programs.",
+      "xpReward": 150,
+      "problems": [
+        {
+          "id": "cs-3-1",
+          "title": "Largest of Three",
+          "description": "Read three whole numbers on one line and print the biggest one.",
+          "starterCode": "string[] parts = (Console.ReadLine() ?? \"\").Split(' ');\nint a = int.Parse(parts[0]);\nint b = int.Parse(parts[1]);\nint c = int.Parse(parts[2]);\n// Print the largest here\n",
+          "xpReward": 40,
+          "testCases": [
+            { "input": "4 12 7\n", "expectedOutput": "12\n" },
+            { "input": "-1 -5 -3\n", "expectedOutput": "-1\n" },
+            { "input": "9 9 1\n", "expectedOutput": "9\n" }
+          ],
+          "hints": [
+            "Math.Max compares two numbers.",
+            "Nest Max calls: Math.Max(a, Math.Max(b, c))."
+          ]
+        },
+        {
+          "id": "cs-3-2",
+          "title": "Even or Odd",
+          "description": "Read an integer and print Even when it is even, or Odd when it is odd.",
+          "starterCode": "int n = int.Parse(Console.ReadLine() ?? \"0\");\n// Print Even or Odd here\n",
+          "xpReward": 40,
+          "testCases": [
+            { "input": "8\n", "expectedOutput": "Even\n" },
+            { "input": "13\n", "expectedOutput": "Odd\n" },
+            { "input": "0\n", "expectedOutput": "Even\n" }
+          ],
+          "hints": [
+            "The % operator gives the remainder of a division.",
+            "An even number has a remainder of 0 when divided by 2."
+          ]
+        }
+      ]
+    }
+  ]
+}

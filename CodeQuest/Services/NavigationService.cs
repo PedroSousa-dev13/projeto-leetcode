@@ -1,0 +1,58 @@
+using System.Windows;
+using System.Windows.Controls;
+using CodeQuest.ViewModels;
+using CodeQuest.Views;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace CodeQuest.Services;
+
+public class NavigationService(IServiceProvider services) : INavigationService
+{
+    private Frame? _frame;
+
+    public event EventHandler? Navigated;
+
+    public void Initialize(Frame frame) => _frame = frame;
+
+    public void NavigateTo(AppPage page, object? parameter = null)
+    {
+        if (_frame is null)
+            throw new InvalidOperationException("NavigationService.Initialize must be called first.");
+
+        FrameworkElement view = page switch
+        {
+            AppPage.Home => services.GetRequiredService<HomeView>(),
+            AppPage.Levels => services.GetRequiredService<LevelsView>(),
+            AppPage.Problem => services.GetRequiredService<ProblemView>(),
+            _ => throw new ArgumentOutOfRangeException(nameof(page))
+        };
+
+        object viewModel = page switch
+        {
+            AppPage.Home => services.GetRequiredService<HomeViewModel>(),
+            AppPage.Levels => CreateLevelsViewModel(parameter),
+            AppPage.Problem => CreateProblemViewModel(parameter),
+            _ => throw new ArgumentOutOfRangeException(nameof(page))
+        };
+
+        view.DataContext = viewModel;
+        _frame.Content = view;
+        Navigated?.Invoke(this, EventArgs.Empty);
+    }
+
+    private LevelsViewModel CreateLevelsViewModel(object? parameter)
+    {
+        var vm = services.GetRequiredService<LevelsViewModel>();
+        if (parameter is LevelsNavParam p)
+            vm.Load(p.Language);
+        return vm;
+    }
+
+    private ProblemViewModel CreateProblemViewModel(object? parameter)
+    {
+        var vm = services.GetRequiredService<ProblemViewModel>();
+        if (parameter is ProblemNavParam p)
+            vm.Load(p.Language, p.Problem);
+        return vm;
+    }
+}

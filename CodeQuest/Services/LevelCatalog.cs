@@ -1,0 +1,101 @@
+using System.IO;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using CodeQuest.Models;
+
+namespace CodeQuest.Services;
+
+/// <summary>
+/// Loads the bundled level/problem definitions from Content/levels/{language}.json.
+/// All content is local, so the app works fully offline.
+/// </summary>
+public class LevelCatalog : ILevelCatalog
+{
+    private static readonly JsonSerializerOptions JsonOptions = new()
+    {
+        PropertyNameCaseInsensitive = true,
+        Converters = { new JsonStringEnumConverter() }
+    };
+
+    private readonly Lazy<IReadOnlyDictionary<CodingLanguage, LanguageCatalog>> _catalogs;
+
+    public LevelCatalog()
+    {
+        _catalogs = new Lazy<IReadOnlyDictionary<CodingLanguage, LanguageCatalog>>(LoadAll);
+    }
+
+    public IReadOnlyList<LanguageCatalog> GetAll() =>
+        Enum.GetValues<CodingLanguage>()
+            .Select(Get)
+            .ToList();
+
+    public LanguageCatalog Get(CodingLanguage language) =>
+        _catalogs.Value.TryGetValue(language, out var catalog)
+            ? catalog
+            : throw new InvalidOperationException($"No level content found for {language}.");
+
+    private IReadOnlyDictionary<CodingLanguage, LanguageCatalog> LoadAll()
+    {
+        var result = new Dictionary<CodingLanguage, LanguageCatalog>();
+        var dir = Path.Combine(AppContext.BaseDirectory, "Content", "levels");
+
+        foreach (var language in Enum.GetValues<CodingLanguage>())
+        {
+            var path = Path.Combine(dir, $"{language.Slug()}.json");
+            if (!File.Exists(path))
+                continue;
+
+            var dto = JsonSerializer.Deserialize<CatalogDto>(File.ReadAllText(path), JsonOptions)
+                      ?? throw new InvalidOperationException($"Could not parse {path}.");
+
+            result[language] = new LanguageCatalog(
+                language,
+                dto.Levels.Select(l => new Level(
+                    l.Id,
+                    l.Title,
+                    l.Description,
+                    l.XpReward,
+                    l.Problems.Select(p => new Problem(
+                        p.Id,
+                        p.Title,
+                        p.Description,
+                        p.StarterCode,
+                        p.XpReward,
+                        p.TestCases.Select(t => new TestCase(t.Input, t.ExpectedOutput)).ToList(),
+                        p.Hints.ToList())).ToList())).ToList());
+        }
+
+        return result;
+    }
+
+    private sealed class CatalogDto
+    {
+        public List<LevelDto> Levels { get; set; } = [];
+    }
+
+    private sealed class LevelDto
+    {
+        public int Id { get; set; }
+        public string Title { get; set; } = "";
+        public string Description { get; set; } = "";
+        public int XpReward { get; set; }
+        public List<ProblemDto> Problems { get; set; } = [];
+    }
+
+    private sealed class ProblemDto
+    {
+        public string Id { get; set; } = "";
+        public string Title { get; set; } = "";
+        public string Description { get; set; } = "";
+        public string StarterCode { get; set; } = "";
+        public int XpReward { get; set; }
+        public List<TestCaseDto> TestCases { get; set; } = [];
+        public List<string> Hints { get; set; } = [];
+    }
+
+    private sealed class TestCaseDto
+    {
+        public string Input { get; set; } = "";
+        public string ExpectedOutput { get; set; } = "";
+    }
+}

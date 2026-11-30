@@ -1,0 +1,43 @@
+<Window x:Class="CodeQuest.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="CodeQuest — Learn to Code by Playing"
+        Height="760" Width="1120" MinHeight="520" MinWidth="860"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BgBrush}">
+    <DockPanel>
+        <!-- Header / HUD -->
+        <Border DockPanel.Dock="Top" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,0,1" Padding="18,12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel x:Name="HeaderLogo" Grid.Column="0" Orientation="Horizontal" Cursor="Hand" MouseLeftButtonUp="HeaderLogo_OnMouseLeftButtonUp">
+                    <TextBlock Text="⚔️ CodeQuest" FontSize="18" FontWeight="Bold" Foreground="{StaticResource TextBrush}" VerticalAlignment="Center" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <StackPanel Margin="12,0" VerticalAlignment="Center">
+                        <TextBlock Text="Level" Style="{StaticResource MutedText}" HorizontalAlignment="Right" Margin="0,0,0,2" />
+                        <TextBlock Text="{Binding PlayerLevel}" FontSize="18" FontWeight="Bold" Foreground="{StaticResource AccentBrush}" HorizontalAlignment="Right" />
+                    </StackPanel>
+                    <StackPanel Margin="12,0" Width="180" VerticalAlignment="Center">
+                        <TextBlock Style="{StaticResource MutedText}" HorizontalAlignment="Right" Margin="0,0,0,2"
+                                   Text="{Binding XpProgressText}" />
+                        <ProgressBar Height="8" Maximum="{Binding XpSpan}" Value="{Binding XpIntoLevel}" Background="{StaticResource BgBrush}" BorderBrush="{StaticResource LineBrush}" Foreground="{StaticResource AccentBrush}" />
+                    </StackPanel>
+                    <StackPanel Margin="12,0" VerticalAlignment="Center">
+                        <TextBlock Text="🔥 Streak" Style="{StaticResource MutedText}" HorizontalAlignment="Right" Margin="0,0,0,2" />
+                        <TextBlock Text="{Binding CurrentStreak}" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" HorizontalAlignment="Right" />
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Content -->
+        <Frame x:Name="MainFrame" NavigationUIVisibility="Hidden" Background="{StaticResource BgBrush}" />
+    </DockPanel>
+</Window>

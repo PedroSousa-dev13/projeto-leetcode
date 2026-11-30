@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
+using CodeQuest.Models;
 using CodeQuest.ViewModels;
 using CodeQuest.Views;
 using Microsoft.Extensions.DependencyInjection;
@@ -24,6 +25,7 @@ public class NavigationService(IServiceProvider services) : INavigationService
             AppPage.Home => services.GetRequiredService<HomeView>(),
             AppPage.Levels => services.GetRequiredService<LevelsView>(),
             AppPage.Problem => services.GetRequiredService<ProblemView>(),
+            AppPage.Theory => services.GetRequiredService<TheoryView>(),
             _ => throw new ArgumentOutOfRangeException(nameof(page))
         };
 
@@ -32,6 +34,7 @@ public class NavigationService(IServiceProvider services) : INavigationService
             AppPage.Home => services.GetRequiredService<HomeViewModel>(),
             AppPage.Levels => CreateLevelsViewModel(parameter),
             AppPage.Problem => CreateProblemViewModel(parameter),
+            AppPage.Theory => CreateTheoryViewModel(parameter),
             _ => throw new ArgumentOutOfRangeException(nameof(page))
         };
 
@@ -53,6 +56,14 @@ public class NavigationService(IServiceProvider services) : INavigationService
         var vm = services.GetRequiredService<ProblemViewModel>();
         if (parameter is ProblemNavParam p)
             vm.Load(p.Language, p.Problem);
+        return vm;
+    }
+
+    private TheoryViewModel CreateTheoryViewModel(object? parameter)
+    {
+        var vm = services.GetRequiredService<TheoryViewModel>();
+        if (parameter is TheoryNavParam p)
+            vm.Load(p.Language, p.LevelTitle, p.Questions);
         return vm;
     }
 }

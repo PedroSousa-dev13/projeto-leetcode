@@ -30,12 +30,14 @@ public partial class App : Application
                 services.AddTransient<HomeViewModel>();
                 services.AddTransient<LevelsViewModel>();
                 services.AddTransient<ProblemViewModel>();
+                services.AddTransient<TheoryViewModel>();
 
                 // Views
                 services.AddSingleton<MainWindow>();
                 services.AddTransient<HomeView>();
                 services.AddTransient<LevelsView>();
                 services.AddTransient<ProblemView>();
+                services.AddTransient<TheoryView>();
             })
             .Build();
     }
@@ -66,7 +68,18 @@ public partial class App : Application
             var cs = await runner.RunAsync(Models.CodingLanguage.CSharp, "Console.WriteLine(\"Hello, Coder!\");", csProblem.TestCases);
             report.AppendLine($"csharp-correct: status={cs.Status} allPassed={cs.AllPassed} (expect Passed)");
 
-            // 4. Every runtime is probed at least once.
+            // 4. Theory pipeline: first answer earns XP, a repeat earns none.
+            var theoryCatalog = _host.Services.GetRequiredService<ILevelCatalog>();
+            var pyCatalog = theoryCatalog.Get(Models.CodingLanguage.Python);
+            report.AppendLine($"python catalog: {pyCatalog.Levels.Sum(l => l.Problems.Count)} problems, {pyCatalog.Levels.Sum(l => l.TheoryQuestions.Count)} theory questions");
+            var theoryQuestion = pyCatalog.Levels[0].TheoryQuestions[0];
+            var store = _host.Services.GetRequiredService<IProgressStore>();
+            int earned = store.RecordTheorySolve(theoryQuestion.Id, theoryQuestion.XpReward, DateOnly.FromDateTime(DateTime.Today));
+            int repeat = store.RecordTheorySolve(theoryQuestion.Id, theoryQuestion.XpReward, DateOnly.FromDateTime(DateTime.Today));
+            report.AppendLine($"theory answer: earned={earned} (expect {theoryQuestion.XpReward}), repeat={repeat} (expect 0)");
+            report.AppendLine($"progress now: totalXp={store.Get().TotalXp}, level={store.Get().PlayerLevel}, streak={store.Get().CurrentStreak}");
+
+            // 5. Every runtime is probed at least once.
             foreach (var lang in Enum.GetValues<Models.CodingLanguage>())
             {
                 var probe = await runner.RunAsync(lang, "// probe", [new Models.TestCase("", "")]);

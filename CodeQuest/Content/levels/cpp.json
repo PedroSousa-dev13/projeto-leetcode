@@ -1,120 +1,246 @@
-{
-  "language": "cpp",
-  "levels": [
-    {
-      "id": 1,
-      "title": "First Output",
-      "description": "Make the computer talk. Learn to print and to read what the user types.",
-      "xpReward": 50,
-      "problems": [
-        {
-          "id": "cpp-1-1",
-          "title": "Hello, Coder!",
-          "description": "Print exactly the text Hello, Coder! on the screen. Nothing more, nothing less.",
-          "starterCode": "#include <iostream>\n\nint main() {\n    // Print your greeting here\n    return 0;\n}\n",
-          "xpReward": 20,
-          "testCases": [
-            { "input": "", "expectedOutput": "Hello, Coder!\n" }
-          ],
-          "hints": [
-            "std::cout prints to the console.",
-            "Use std::endl or \"\\n\" to end the line."
-          ]
-        },
-        {
-          "id": "cpp-1-2",
-          "title": "Personal Echo",
-          "description": "Read one line containing a name from the input and greet that person: print Hello, <name>! (replace <name> with the name that was read).",
-          "starterCode": "#include <iostream>\n#include <string>\n\nint main() {\n    // Read the name and greet the person here\n    return 0;\n}\n",
-          "xpReward": 25,
-          "testCases": [
-            { "input": "Ada\n", "expectedOutput": "Hello, Ada!\n" },
-            { "input": "Bjarne\n", "expectedOutput": "Hello, Bjarne!\n" }
-          ],
-          "hints": [
-            "std::getline reads a whole line into a std::string.",
-            "Strings are joined with <<: std::cout << \"Hello, \" << name << \"!\"."
-          ]
-        }
-      ]
-    },
-    {
-      "id": 2,
-      "title": "Numbers & Math",
-      "description": "Read numbers and do arithmetic with them.",
-      "xpReward": 100,
-      "problems": [
-        {
-          "id": "cpp-2-1",
-          "title": "Sum of Two Numbers",
-          "description": "Read two whole numbers separated by a space on one line, then print their sum.",
-          "starterCode": "#include <iostream>\n\nint main() {\n    int a, b;\n    // Read a and b, then print the sum\n    return 0;\n}\n",
-          "xpReward": 30,
-          "testCases": [
-            { "input": "12 7\n", "expectedOutput": "19\n" },
-            { "input": "100 25\n", "expectedOutput": "125\n" },
-            { "input": "-5 5\n", "expectedOutput": "0\n" }
-          ],
-          "hints": [
-            "std::cin reads numbers separated by spaces.",
-            "You can add two ints with +."
-          ]
-        },
-        {
-          "id": "cpp-2-2",
-          "title": "Double It",
-          "description": "Read one integer and print twice its value.",
-          "starterCode": "#include <iostream>\n\nint main() {\n    int n;\n    // Read n, then print double n\n    return 0;\n}\n",
-          "xpReward": 30,
-          "testCases": [
-            { "input": "41\n", "expectedOutput": "82\n" },
-            { "input": "0\n", "expectedOutput": "0\n" }
-          ],
-          "hints": [
-            "Multiplication uses the * operator."
-          ]
-        }
-      ]
-    },
-    {
-      "id": 3,
-      "title": "Decisions & Loops",
-      "description": "Compare values and repeat work: the building blocks of real programs.",
-      "xpReward": 150,
-      "problems": [
-        {
-          "id": "cpp-3-1",
-          "title": "Largest of Three",
-          "description": "Read three whole numbers on one line and print the biggest one.",
-          "starterCode": "#include <iostream>\n\nint main() {\n    int a, b, c;\n    // Read a, b and c, then print the largest\n    return 0;\n}\n",
-          "xpReward": 40,
-          "testCases": [
-            { "input": "4 12 7\n", "expectedOutput": "12\n" },
-            { "input": "-1 -5 -3\n", "expectedOutput": "-1\n" },
-            { "input": "9 9 1\n", "expectedOutput": "9\n" }
-          ],
-          "hints": [
-            "std::max compares two numbers (needs <algorithm>).",
-            "Nest max calls: std::max(a, std::max(b, c))."
-          ]
-        },
-        {
-          "id": "cpp-3-2",
-          "title": "Even or Odd",
-          "description": "Read an integer and print Even when it is even, or Odd when it is odd.",
-          "starterCode": "#include <iostream>\n\nint main() {\n    int n;\n    // Read n, then print Even or Odd\n    return 0;\n}\n",
-          "xpReward": 40,
-          "testCases": [
-            { "input": "8\n", "expectedOutput": "Even\n" },
-            { "input": "13\n", "expectedOutput": "Odd\n" },
-            { "input": "0\n", "expectedOutput": "Even\n" }
-          ],
-          "hints": [
-            "The % operator gives the remainder of a division.",
-            "An even number has a remainder of 0 when divided by 2."
-          ]
-        }
-      ]
-    }
-  ]
+﻿{
+    "language":  "cpp",
+    "levels":  [
+                   {
+                       "id":  1,
+                       "title":  "First Output",
+                       "description":  "Make the computer talk. Learn to print and to read what the user types.",
+                       "xpReward":  50,
+                       "problems":  [
+                                        {
+                                            "id":  "cpp-1-1",
+                                            "title":  "Hello, Coder!",
+                                            "description":  "Print exactly the text Hello, Coder! on the screen. Nothing more, nothing less.",
+                                            "starterCode":  "#include \u003ciostream\u003e\n\nint main() {\n    // Print your greeting here\n    return 0;\n}\n",
+                                            "xpReward":  20,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "",
+                                                                  "expectedOutput":  "Hello, Coder!\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "std::cout prints to the console.",
+                                                          "Use std::endl or \"\\n\" to end the line."
+                                                      ]
+                                        },
+                                        {
+                                            "id":  "cpp-1-2",
+                                            "title":  "Personal Echo",
+                                            "description":  "Read one line containing a name from the input and greet that person: print Hello, \u003cname\u003e! (replace \u003cname\u003e with the name that was read).",
+                                            "starterCode":  "#include \u003ciostream\u003e\n#include \u003cstring\u003e\n\nint main() {\n    // Read the name and greet the person here\n    return 0;\n}\n",
+                                            "xpReward":  25,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "Ada\n",
+                                                                  "expectedOutput":  "Hello, Ada!\n"
+                                                              },
+                                                              {
+                                                                  "input":  "Bjarne\n",
+                                                                  "expectedOutput":  "Hello, Bjarne!\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "std::getline reads a whole line into a std::string.",
+                                                          "Strings are joined with \u003c\u003c: std::cout \u003c\u003c \"Hello, \" \u003c\u003c name \u003c\u003c \"!\"."
+                                                      ]
+                                        }
+                                    ],
+                       "theory":  [
+                                      {
+                                          "id":  "cpp-1-t1",
+                                          "prompt":  "Which object sends data to the console in C++?",
+                                          "choices":  [
+                                                          "std::cout",
+                                                          "std::cin",
+                                                          "printf2()",
+                                                          "print()"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "std::cout is the output stream: data flows out with \u003c\u003c. std::cin is its opposite and reads data in with \u003e\u003e.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "cpp-1-t2",
+                                          "prompt":  "How do you read a whole line into a std::string?",
+                                          "choices":  [
+                                                          "std::getline(std::cin, s)",
+                                                          "std::cin \u003e\u003e s",
+                                                          "gets(s)",
+                                                          "read(s)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "operator \u003e\u003e stops reading at the first space, so std::getline(std::cin, s) is the safe way to read a whole line including spaces.",
+                                          "xpReward":  15
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  2,
+                       "title":  "Numbers \u0026 Math",
+                       "description":  "Read numbers and do arithmetic with them.",
+                       "xpReward":  100,
+                       "problems":  [
+                                        {
+                                            "id":  "cpp-2-1",
+                                            "title":  "Sum of Two Numbers",
+                                            "description":  "Read two whole numbers separated by a space on one line, then print their sum.",
+                                            "starterCode":  "#include \u003ciostream\u003e\n\nint main() {\n    int a, b;\n    // Read a and b, then print the sum\n    return 0;\n}\n",
+                                            "xpReward":  30,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "12 7\n",
+                                                                  "expectedOutput":  "19\n"
+                                                              },
+                                                              {
+                                                                  "input":  "100 25\n",
+                                                                  "expectedOutput":  "125\n"
+                                                              },
+                                                              {
+                                                                  "input":  "-5 5\n",
+                                                                  "expectedOutput":  "0\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "std::cin reads numbers separated by spaces.",
+                                                          "You can add two ints with +."
+                                                      ]
+                                        },
+                                        {
+                                            "id":  "cpp-2-2",
+                                            "title":  "Double It",
+                                            "description":  "Read one integer and print twice its value.",
+                                            "starterCode":  "#include \u003ciostream\u003e\n\nint main() {\n    int n;\n    // Read n, then print double n\n    return 0;\n}\n",
+                                            "xpReward":  30,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "41\n",
+                                                                  "expectedOutput":  "82\n"
+                                                              },
+                                                              {
+                                                                  "input":  "0\n",
+                                                                  "expectedOutput":  "0\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "Multiplication uses the * operator."
+                                                      ]
+                                        }
+                                    ],
+                       "theory":  [
+                                      {
+                                          "id":  "cpp-2-t1",
+                                          "prompt":  "Which operator gives the remainder of an integer division?",
+                                          "choices":  [
+                                                          "%",
+                                                          "/",
+                                                          "**",
+                                                          "^"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "% returns the remainder: 10 % 3 = 1. ** and ^ are not power/remainder operators in C++ (^ is bitwise XOR).",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "cpp-2-t2",
+                                          "prompt":  "Which type should you use for a whole number?",
+                                          "choices":  [
+                                                          "double",
+                                                          "int",
+                                                          "char",
+                                                          "bool"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "int stores whole numbers like 42 or -7. double holds decimals, char a single character and bool true/false.",
+                                          "xpReward":  15
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  3,
+                       "title":  "Decisions \u0026 Loops",
+                       "description":  "Compare values and repeat work: the building blocks of real programs.",
+                       "xpReward":  150,
+                       "problems":  [
+                                        {
+                                            "id":  "cpp-3-1",
+                                            "title":  "Largest of Three",
+                                            "description":  "Read three whole numbers on one line and print the biggest one.",
+                                            "starterCode":  "#include \u003ciostream\u003e\n\nint main() {\n    int a, b, c;\n    // Read a, b and c, then print the largest\n    return 0;\n}\n",
+                                            "xpReward":  40,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "4 12 7\n",
+                                                                  "expectedOutput":  "12\n"
+                                                              },
+                                                              {
+                                                                  "input":  "-1 -5 -3\n",
+                                                                  "expectedOutput":  "-1\n"
+                                                              },
+                                                              {
+                                                                  "input":  "9 9 1\n",
+                                                                  "expectedOutput":  "9\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "std::max compares two numbers (needs \u003calgorithm\u003e).",
+                                                          "Nest max calls: std::max(a, std::max(b, c))."
+                                                      ]
+                                        },
+                                        {
+                                            "id":  "cpp-3-2",
+                                            "title":  "Even or Odd",
+                                            "description":  "Read an integer and print Even when it is even, or Odd when it is odd.",
+                                            "starterCode":  "#include \u003ciostream\u003e\n\nint main() {\n    int n;\n    // Read n, then print Even or Odd\n    return 0;\n}\n",
+                                            "xpReward":  40,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "8\n",
+                                                                  "expectedOutput":  "Even\n"
+                                                              },
+                                                              {
+                                                                  "input":  "13\n",
+                                                                  "expectedOutput":  "Odd\n"
+                                                              },
+                                                              {
+                                                                  "input":  "0\n",
+                                                                  "expectedOutput":  "Even\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "The % operator gives the remainder of a division.",
+                                                          "An even number has a remainder of 0 when divided by 2."
+                                                      ]
+                                        }
+                                    ],
+                       "theory":  [
+                                      {
+                                          "id":  "cpp-3-t1",
+                                          "prompt":  "Which statement runs a block of code only when a condition is true?",
+                                          "choices":  [
+                                                          "if",
+                                                          "else",
+                                                          "endif",
+                                                          "when"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "if checks a condition and runs the block only when it is true. else belongs to if, and endif/when are not C++ keywords.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "cpp-3-t2",
+                                          "prompt":  "Which operator compares two values for equality?",
+                                          "choices":  [
+                                                          "=",
+                                                          "==",
+                                                          "===",
+                                                          "=\u003e"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "== asks \u0027are these equal?\u0027, while = alone assigns a value. === and =\u003e do not exist in C++.",
+                                          "xpReward":  15
+                                      }
+                                  ]
+                   }
+               ]
 }

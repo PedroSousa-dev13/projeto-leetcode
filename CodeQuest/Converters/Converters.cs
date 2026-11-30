@@ -22,6 +22,15 @@ public class BoolToVisibilityConverter : IValueConverter
         value is Visibility v && v == Visibility.Visible;
 }
 
+public class InverseBoolToVisibilityConverter : IValueConverter
+{
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture) =>
+        value is bool b && b ? Visibility.Collapsed : Visibility.Visible;
+
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) =>
+        value is Visibility v && v == Visibility.Visible;
+}
+
 public class NewlineToSpaceConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture) =>

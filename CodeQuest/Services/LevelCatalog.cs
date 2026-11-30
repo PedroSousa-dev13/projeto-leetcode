@@ -62,7 +62,14 @@ public class LevelCatalog : ILevelCatalog
                         p.StarterCode,
                         p.XpReward,
                         p.TestCases.Select(t => new TestCase(t.Input, t.ExpectedOutput)).ToList(),
-                        p.Hints.ToList())).ToList())).ToList());
+                        p.Hints.ToList())).ToList(),
+                    l.Theory.Select(q => new TheoryQuestion(
+                        q.Id,
+                        q.Prompt,
+                        q.Choices.ToList(),
+                        q.CorrectIndex,
+                        q.Explanation,
+                        q.XpReward)).ToList())).ToList());
         }
 
         return result;
@@ -80,6 +87,17 @@ public class LevelCatalog : ILevelCatalog
         public string Description { get; set; } = "";
         public int XpReward { get; set; }
         public List<ProblemDto> Problems { get; set; } = [];
+        public List<TheoryDto> Theory { get; set; } = [];
+    }
+
+    private sealed class TheoryDto
+    {
+        public string Id { get; set; } = "";
+        public string Prompt { get; set; } = "";
+        public List<string> Choices { get; set; } = [];
+        public int CorrectIndex { get; set; }
+        public string Explanation { get; set; } = "";
+        public int XpReward { get; set; }
     }
 
     private sealed class ProblemDto

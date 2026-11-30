@@ -2,6 +2,15 @@ namespace CodeQuest.Models;
 
 public record TestCase(string Input, string ExpectedOutput);
 
+/// <summary>A single-answer theory question (multiple choice, or true/false as a 2-option choice).</summary>
+public record TheoryQuestion(
+    string Id,
+    string Prompt,
+    IReadOnlyList<string> Choices,
+    int CorrectIndex,
+    string Explanation,
+    int XpReward);
+
 public record Problem(
     string Id,
     string Title,
@@ -16,7 +25,8 @@ public record Level(
     string Title,
     string Description,
     int XpReward,
-    IReadOnlyList<Problem> Problems);
+    IReadOnlyList<Problem> Problems,
+    IReadOnlyList<TheoryQuestion> TheoryQuestions);
 
 public record LanguageCatalog(
     CodingLanguage Language,

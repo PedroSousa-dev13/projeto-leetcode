@@ -5,9 +5,10 @@ public record UserProgress(
     int PlayerLevel,
     int CurrentStreak,
     DateOnly? LastActivityDate,
-    IReadOnlySet<string> SolvedProblemIds)
+    IReadOnlySet<string> SolvedProblemIds,
+    IReadOnlySet<string> SolvedTheoryIds)
 {
-    public static UserProgress Empty => new(0, 1, 0, null, new HashSet<string>());
+    public static UserProgress Empty => new(0, 1, 0, null, new HashSet<string>(), new HashSet<string>());
 
     /// <summary>Player level grows with total XP: level = floor(sqrt(xp / 50)) + 1.</summary>
     public static int LevelForXp(int totalXp) => (int)Math.Floor(Math.Sqrt(Math.Max(0, totalXp) / 50.0)) + 1;

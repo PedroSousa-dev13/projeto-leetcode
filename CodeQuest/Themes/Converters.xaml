@@ -3,5 +3,6 @@
                     xmlns:conv="clr-namespace:CodeQuest.Converters">
     <conv:InverseBoolConverter x:Key="NotConverter" />
     <conv:BoolToVisibilityConverter x:Key="BoolToVisibility" />
+    <conv:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibility" />
     <conv:NewlineToSpaceConverter x:Key="NewlineToSpaceConverter" />
 </ResourceDictionary>

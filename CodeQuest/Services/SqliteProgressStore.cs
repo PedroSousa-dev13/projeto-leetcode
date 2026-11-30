@@ -29,6 +29,62 @@ public class SqliteProgressStore : IProgressStore
                 CREATE TABLE IF NOT EXISTS solved (problem_id TEXT PRIMARY KEY, solved_at TEXT NOT NULL, xp INTEGER NOT NULL);
                 """;
             cmd.ExecuteNonQuery();
+
+            // theory_solved reuses the column name problem_id to hold the theory question id
+            CreateTheorySolvedTable(conn, """
+                CREATE TABLE IF NOT EXISTS theory_solved (problem_id TEXT PRIMARY KEY, solved_at TEXT NOT NULL, xp INTEGER NOT NULL);
+                """);
+        }
+    }
+
+    /// <summary>
+    /// Creates theory_solved, migrating an older variant that used a question_id column.
+    /// </summary>
+    private static void CreateTheorySolvedTable(SqliteConnection conn, string createSql)
+    {
+        var columns = new List<string>();
+        using (var info = conn.CreateCommand())
+        {
+            info.CommandText = "PRAGMA table_info(theory_solved);";
+            using var reader = info.ExecuteReader();
+            while (reader.Read())
+                columns.Add(reader.GetString(1));
+        }
+
+        if (columns.Count == 0)
+        {
+            using var create = conn.CreateCommand();
+            create.CommandText = createSql;
+            create.ExecuteNonQuery();
+            return;
+        }
+
+        if (columns.Contains("problem_id"))
+            return; // already current
+
+        // Old layout: rename, recreate, copy, drop.
+        using (var rename = conn.CreateCommand())
+        {
+            rename.CommandText = "ALTER TABLE theory_solved RENAME TO theory_solved_old;";
+            rename.ExecuteNonQuery();
+        }
+
+        using (var createNew = conn.CreateCommand())
+        {
+            createNew.CommandText = createSql;
+            createNew.ExecuteNonQuery();
+        }
+
+        using (var copy = conn.CreateCommand())
+        {
+            copy.CommandText = "INSERT INTO theory_solved (problem_id, solved_at, xp) SELECT question_id, solved_at, xp FROM theory_solved_old;";
+            copy.ExecuteNonQuery();
+        }
+
+        using (var drop = conn.CreateCommand())
+        {
+            drop.CommandText = "DROP TABLE theory_solved_old;";
+            drop.ExecuteNonQuery();
         }
     }
 
@@ -46,7 +102,7 @@ public class SqliteProgressStore : IProgressStore
         lock (_dbLock)
         {
             using var conn = Open(_dbPath);
-            return Exists(conn, problemId);
+            return Exists(conn, "solved", problemId);
         }
     }
 
@@ -57,37 +113,73 @@ public class SqliteProgressStore : IProgressStore
             using var conn = Open(_dbPath);
             using var tx = conn.BeginTransaction();
 
-            if (Exists(conn, problemId, tx))
+            if (Exists(conn, "solved", problemId, tx))
                 return 0; // already solved: no double XP
 
-            using (var insert = conn.CreateCommand())
-            {
-                insert.Transaction = tx;
-                insert.CommandText = "INSERT INTO solved (problem_id, solved_at, xp) VALUES ($id, $at, $xp)";
-                insert.Parameters.AddWithValue("$id", problemId);
-                insert.Parameters.AddWithValue("$at", today.ToString("O", CultureInfo.InvariantCulture));
-                insert.Parameters.AddWithValue("$xp", xpReward);
-                insert.ExecuteNonQuery();
-            }
-
-            var progress = ReadProgress(conn, tx);
-
-            var streak = 1;
-            if (progress.LastActivityDate.HasValue)
-            {
-                if (progress.LastActivityDate.Value == today)
-                    streak = progress.CurrentStreak; // fresh, nothing new today yet
-                else if (progress.LastActivityDate.Value == today.AddDays(-1))
-                    streak = progress.CurrentStreak + 1; // consecutive day
-            }
-
-            SetSetting(conn, tx, "totalXp", (progress.TotalXp + xpReward).ToString(CultureInfo.InvariantCulture));
-            SetSetting(conn, tx, "currentStreak", streak.ToString(CultureInfo.InvariantCulture));
-            SetSetting(conn, tx, "lastActivityDate", today.ToString("O", CultureInfo.InvariantCulture));
+            InsertSolve(conn, tx, "solved", problemId, xpReward, today);
+            AwardXp(conn, tx, xpReward, today);
 
             tx.Commit();
             return xpReward;
         }
+    }
+
+    public bool IsTheorySolved(string questionId)
+    {
+        lock (_dbLock)
+        {
+            using var conn = Open(_dbPath);
+            return Exists(conn, "theory_solved", questionId);
+        }
+    }
+
+    public int RecordTheorySolve(string questionId, int xpReward, DateOnly today)
+    {
+        lock (_dbLock)
+        {
+            using var conn = Open(_dbPath);
+            using var tx = conn.BeginTransaction();
+
+            if (Exists(conn, "theory_solved", questionId, tx))
+                return 0; // already answered: no double XP
+
+            InsertSolve(conn, tx, "theory_solved", questionId, xpReward, today);
+            AwardXp(conn, tx, xpReward, today);
+
+            tx.Commit();
+            return xpReward;
+        }
+    }
+
+    private static void InsertSolve(SqliteConnection conn, SqliteTransaction tx, string table, string id, int xpReward, DateOnly today)
+    {
+        using var insert = conn.CreateCommand();
+        insert.Transaction = tx;
+        insert.CommandText = $"INSERT INTO {table} (problem_id, solved_at, xp) VALUES ($id, $at, $xp)";
+        // theory_solved reuses the same column name (problem_id = question id)
+        insert.Parameters.AddWithValue("$id", id);
+        insert.Parameters.AddWithValue("$at", today.ToString("O", CultureInfo.InvariantCulture));
+        insert.Parameters.AddWithValue("$xp", xpReward);
+        insert.ExecuteNonQuery();
+    }
+
+    /// <summary>Adds XP and advances/keeps/drops the daily streak. Call inside a transaction.</summary>
+    private static void AwardXp(SqliteConnection conn, SqliteTransaction tx, int xpReward, DateOnly today)
+    {
+        var progress = ReadProgress(conn, tx);
+
+        var streak = 1;
+        if (progress.LastActivityDate.HasValue)
+        {
+            if (progress.LastActivityDate.Value == today)
+                streak = progress.CurrentStreak; // already active today
+            else if (progress.LastActivityDate.Value == today.AddDays(-1))
+                streak = progress.CurrentStreak + 1; // consecutive day
+        }
+
+        SetSetting(conn, tx, "totalXp", (progress.TotalXp + xpReward).ToString(CultureInfo.InvariantCulture));
+        SetSetting(conn, tx, "currentStreak", streak.ToString(CultureInfo.InvariantCulture));
+        SetSetting(conn, tx, "lastActivityDate", today.ToString("O", CultureInfo.InvariantCulture));
     }
 
     private static UserProgress ReadProgress(SqliteConnection conn, SqliteTransaction? tx = null)
@@ -97,6 +189,7 @@ public class SqliteProgressStore : IProgressStore
         DateOnly? last = GetSettingDate(conn, tx, "lastActivityDate");
 
         var solved = new HashSet<string>();
+        var theory = new HashSet<string>();
         using (var cmd = conn.CreateCommand())
         {
             if (tx is not null) cmd.Transaction = tx;
@@ -106,15 +199,24 @@ public class SqliteProgressStore : IProgressStore
                 solved.Add(reader.GetString(0));
         }
 
-        return new UserProgress(totalXp, UserProgress.LevelForXp(totalXp), streak, last, solved);
+        using (var cmd = conn.CreateCommand())
+        {
+            if (tx is not null) cmd.Transaction = tx;
+            cmd.CommandText = "SELECT problem_id FROM theory_solved";
+            using var reader = cmd.ExecuteReader();
+            while (reader.Read())
+                theory.Add(reader.GetString(0));
+        }
+
+        return new UserProgress(totalXp, UserProgress.LevelForXp(totalXp), streak, last, solved, theory);
     }
 
-    private static bool Exists(SqliteConnection conn, string problemId, SqliteTransaction? tx = null)
+    private static bool Exists(SqliteConnection conn, string table, string id, SqliteTransaction? tx = null)
     {
         using var cmd = conn.CreateCommand();
         if (tx is not null) cmd.Transaction = tx;
-        cmd.CommandText = "SELECT COUNT(1) FROM solved WHERE problem_id = $id";
-        cmd.Parameters.AddWithValue("$id", problemId);
+        cmd.CommandText = $"SELECT COUNT(1) FROM {table} WHERE problem_id = $id";
+        cmd.Parameters.AddWithValue("$id", id);
         return cmd.ExecuteScalar() is long count && count > 0;
     }
 
@@ -156,3 +258,4 @@ public class SqliteProgressStore : IProgressStore
         return conn;
     }
 }
+

@@ -7,12 +7,15 @@ public enum AppPage
 {
     Home,
     Levels,
-    Problem
+    Problem,
+    Theory
 }
 
 public record LevelsNavParam(CodingLanguage Language);
 
 public record ProblemNavParam(CodingLanguage Language, Problem Problem);
+
+public record TheoryNavParam(CodingLanguage Language, string LevelTitle, IReadOnlyList<TheoryQuestion> Questions);
 
 public interface INavigationService
 {

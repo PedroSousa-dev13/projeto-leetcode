@@ -9,14 +9,17 @@ problems earns XP, levels up your profile, and builds a daily streak.
 
 ## Features (scaffold)
 
-- **4 languages** with 3 levels × 2 problems each (24 problems total), all original.
+- **4 languages** with 3 levels each (6 coding problems + 6 theory questions per language), all original.
 - **Real local execution**: Python via `python`, Java via `javac`/`java`, C# via a temp
   `dotnet` project, C++ via `g++`. Missing toolchains are detected and reported.
 - **Stdin/stdout judging**: feed input to the program, compare output with the expected result
   (trailing whitespace/line-ending differences are normalized).
+- **Theory quizzes**: each level adds multiple-choice questions (with explanations) about the
+  concepts taught in that module — replayed anytime, but XP is awarded once per question.
 - **XP / player levels / daily streaks**, all persisted in a local SQLite database
   (`%AppData%\CodeQuest\progress.db`).
-- **Level progression**: a level unlocks when every problem in the previous level is solved.
+- **Level progression**: a level unlocks when every problem is solved **and** every theory
+  question in the previous level is answered.
 - WPF on .NET 8 (`net8.0-windows`), MVVM with CommunityToolkit.Mvvm, DI via the generic host.
 
 ## Architecture
@@ -61,8 +64,9 @@ Writes a report to `%TEMP%\codequest-selftest.txt`.
 - Execution sandbox hardening (Job Objects with memory/CPU caps).
 - Exporter: optional JSON import/export of progress.
 
-## Adding problems
+## Adding content
 
 Add entries to `Content/levels/<slug>.json`. Each problem needs an `id`, `title`,
 `description`, `starterCode`, `xpReward`, `testCases` (`input` / `expectedOutput`),
-and optional `hints` — no code changes required.
+and optional `hints`. Theory questions need an `id`, `prompt`, `choices`,
+`correctIndex` (0-based), `explanation` and `xpReward` — no code changes required.

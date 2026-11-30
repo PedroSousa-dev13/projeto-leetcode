@@ -6,7 +6,7 @@ using CodeQuest.Services;
 
 namespace CodeQuest.ViewModels;
 
-public record LanguageCard(CodingLanguage Language, string Name, string AccentColor, bool Available, string StatusText, int SolvedCount, int TotalProblems);
+public record LanguageCard(CodingLanguage Language, string Name, string AccentColor, bool Available, string StatusText, int SolvedCount, int TotalProblems, int SolvedTheoryCount, int TotalTheoryCount);
 
 public partial class HomeViewModel : ObservableObject
 {
@@ -16,20 +16,25 @@ public partial class HomeViewModel : ObservableObject
     {
         _navigation = navigation;
 
-        var solved = progress.Get().SolvedProblemIds;
+        var solvedCode = progress.Get().SolvedProblemIds;
+        var solvedTheory = progress.Get().SolvedTheoryIds;
         var cards = catalog.GetAll().Select(catalog =>
         {
             var problems = catalog.Levels.SelectMany(l => l.Problems).ToList();
-            var solvedCount = problems.Count(p => solved.Contains(p.Id));
+            var theory = catalog.Levels.SelectMany(l => l.TheoryQuestions).ToList();
+            var solvedCount = problems.Count(p => solvedCode.Contains(p.Id));
+            var solvedTheoryCount = theory.Count(q => solvedTheory.Contains(q.Id));
             var available = runtime.IsAvailable(catalog.Language);
             return new LanguageCard(
                 catalog.Language,
                 catalog.Language.DisplayName(),
                 catalog.Language.AccentColor(),
                 available,
-                available ? $"{solvedCount}/{problems.Count} solved" : "Runtime missing",
+                available ? $"{solvedCount}/{problems.Count} code · {solvedTheoryCount}/{theory.Count} theory" : "Runtime missing",
                 solvedCount,
-                problems.Count);
+                problems.Count,
+                solvedTheoryCount,
+                theory.Count);
         });
 
         Languages = new ObservableCollection<LanguageCard>(cards);

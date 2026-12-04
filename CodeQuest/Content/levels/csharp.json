@@ -22,7 +22,8 @@
                                             "hints":  [
                                                           "Use your language\u0027s print/output statement.",
                                                           "Text goes inside quotes."
-                                                      ]
+                                                      ],
+                                            "referenceSolution":  "Console.WriteLine(\"Hello, Coder!\");"
                                         },
                                         {
                                             "id":  "cs-1-2",
@@ -43,7 +44,8 @@
                                             "hints":  [
                                                           "Read a whole line, then build the greeting string.",
                                                           "Concatenate or interpolate your strings."
-                                                      ]
+                                                      ],
+                                            "referenceSolution":  "var name = Console.ReadLine();\nConsole.WriteLine(\"Hello, \" + name + \"!\");"
                                         },
                                         {
                                             "id":  "cs-1-3",
@@ -59,7 +61,8 @@
                                                           ],
                                             "hints":  [
                                                           "One print statement per line."
-                                                      ]
+                                                      ],
+                                            "referenceSolution":  "Console.WriteLine(\"Hello!\");\nConsole.WriteLine(\"How are you?\");"
                                         },
                                         {
                                             "id":  "cs-1-4",
@@ -79,7 +82,8 @@
                                                           ],
                                             "hints":  [
                                                           "Read the word once, then use it twice."
-                                                      ]
+                                                      ],
+                                            "referenceSolution":  "var word = Console.ReadLine();\nConsole.WriteLine(word);\nConsole.WriteLine(word);"
                                         }
                                     ],
                        "theory":  [
@@ -504,7 +508,8 @@
                                             "hints":  [
                                                           "split() turns one line into pieces.",
                                                           "int(...) converts text into a whole number."
-                                                      ]
+                                                      ],
+                                            "referenceSolution":  "var parts = Console.ReadLine().Split();\nint a = int.Parse(parts[0]);\nint b = int.Parse(parts[1]);\nConsole.WriteLine(a + b);"
                                         },
                                         {
                                             "id":  "cs-2-2",
@@ -524,7 +529,8 @@
                                                           ],
                                             "hints":  [
                                                           "Multiplication uses the * operator."
-                                                      ]
+                                                      ],
+                                            "referenceSolution":  "int n = int.Parse(Console.ReadLine());\nConsole.WriteLine(n * 2);"
                                         },
                                         {
                                             "id":  "cs-2-3",
@@ -549,7 +555,8 @@
                                             "hints":  [
                                                           "n * n is the square of n.",
                                                           "A negative times a negative is positive."
-                                                      ]
+                                                      ],
+                                            "referenceSolution":  "int n = int.Parse(Console.ReadLine());\nConsole.WriteLine(n * n);"
                                         },
                                         {
                                             "id":  "cs-2-4",
@@ -573,7 +580,8 @@
                                                           ],
                                             "hints":  [
                                                           "Subtraction uses the - operator, and the order matters."
-                                                      ]
+                                                      ],
+                                            "referenceSolution":  "var parts = Console.ReadLine().Split();\nConsole.WriteLine(int.Parse(parts[0]) - int.Parse(parts[1]));"
                                         }
                                     ],
                        "theory":  [
@@ -998,7 +1006,8 @@
                                             "hints":  [
                                                           "The % operator gives the remainder of a division.",
                                                           "An even number has a remainder of 0 when divided by 2."
-                                                      ]
+                                                      ],
+                                            "referenceSolution":  "int n = int.Parse(Console.ReadLine());\nConsole.WriteLine(n % 2 == 0 ? \"Even\" : \"Odd\");"
                                         },
                                         {
                                             "id":  "cs-3-2",
@@ -1022,7 +1031,8 @@
                                                           ],
                                             "hints":  [
                                                           "A built-in or if/else comparisons both work."
-                                                      ]
+                                                      ],
+                                            "referenceSolution":  "var p = Console.ReadLine().Split().Select(int.Parse).ToArray();\nConsole.WriteLine(Math.Max(p[0], Math.Max(p[1], p[2])));"
                                         },
                                         {
                                             "id":  "cs-3-3",
@@ -1046,7 +1056,8 @@
                                                           ],
                                             "hints":  [
                                                           "You need three branches, not two."
-                                                      ]
+                                                      ],
+                                            "referenceSolution":  "int n = int.Parse(Console.ReadLine());\nConsole.WriteLine(n \u003e 0 ? \"Positive\" : n \u003c 0 ? \"Negative\" : \"Zero\");"
                                         },
                                         {
                                             "id":  "cs-3-4",
@@ -1070,7 +1081,8 @@
                                                           ],
                                             "hints":  [
                                                           "60 passes, 59 does not: check \u003e= 60, not \u003e 60."
-                                                      ]
+                                                      ],
+                                            "referenceSolution":  "int s = int.Parse(Console.ReadLine());\nConsole.WriteLine(s \u003e= 60 ? \"Pass\" : \"Fail\");"
                                         }
                                     ],
                        "theory":  [
@@ -1495,7 +1507,8 @@
                                             "hints":  [
                                                           "A loop repeats an action; a for loop counts.",
                                                           "Start at 1 and stop after n."
-                                                      ]
+                                                      ],
+                                            "referenceSolution":  "int n = int.Parse(Console.ReadLine());\nfor (int i = 1; i \u003c= n; i++) Console.WriteLine(i);"
                                         },
                                         {
                                             "id":  "cs-4-2",
@@ -1519,7 +1532,8 @@
                                                           ],
                                             "hints":  [
                                                           "Keep a running total while the loop runs."
-                                                      ]
+                                                      ],
+                                            "referenceSolution":  "int n = int.Parse(Console.ReadLine());\nint total = 0;\nfor (int i = 1; i \u003c= n; i++) total += i;\nConsole.WriteLine(total);"
                                         },
                                         {
                                             "id":  "cs-4-3",
@@ -1540,7 +1554,8 @@
                                             "hints":  [
                                                           "The loop runs five times, for k = 1 to 5.",
                                                           "Build each line by joining the pieces."
-                                                      ]
+                                                      ],
+                                            "referenceSolution":  "int n = int.Parse(Console.ReadLine());\nfor (int i = 1; i \u003c= 5; i++) Console.WriteLine($\"{n} x {i} = {n * i}\");"
                                         }
                                     ],
                        "theory":  [
@@ -1964,7 +1979,8 @@
                                                           ],
                                             "hints":  [
                                                           "Every language has a way to ask a string for its length."
-                                                      ]
+                                                      ],
+                                            "referenceSolution":  "Console.WriteLine(Console.ReadLine().Length);"
                                         },
                                         {
                                             "id":  "cs-5-2",
@@ -1984,7 +2000,8 @@
                                                           ],
                                             "hints":  [
                                                           "There is a built-in way to change case in every language."
-                                                      ]
+                                                      ],
+                                            "referenceSolution":  "Console.WriteLine(Console.ReadLine().ToUpper());"
                                         },
                                         {
                                             "id":  "cs-5-3",
@@ -2005,7 +2022,8 @@
                                             "hints":  [
                                                           "Positions in a string start at zero.",
                                                           "Index 0 is the first character."
-                                                      ]
+                                                      ],
+                                            "referenceSolution":  "Console.WriteLine(Console.ReadLine()[0]);"
                                         }
                                     ],
                        "theory":  [
@@ -2429,7 +2447,8 @@
                                                           ],
                                             "hints":  [
                                                           "Read until the input ends, keeping a running total."
-                                                      ]
+                                                      ],
+                                            "referenceSolution":  "Console.WriteLine(Console.ReadLine().Split().Select(int.Parse).Sum());"
                                         },
                                         {
                                             "id":  "cs-6-2",
@@ -2449,7 +2468,8 @@
                                                           ],
                                             "hints":  [
                                                           "Keep the biggest number seen so far as you go."
-                                                      ]
+                                                      ],
+                                            "referenceSolution":  "Console.WriteLine(Console.ReadLine().Split().Select(int.Parse).Max());"
                                         },
                                         {
                                             "id":  "cs-6-3",
@@ -2474,7 +2494,8 @@
                                             "hints":  [
                                                           "Count only the numbers that pass the test.",
                                                           "Greater than 10, not 10 itself."
-                                                      ]
+                                                      ],
+                                            "referenceSolution":  "Console.WriteLine(Console.ReadLine().Split().Select(int.Parse).Count(x =\u003e x \u003e 10));"
                                         }
                                     ],
                        "theory":  [

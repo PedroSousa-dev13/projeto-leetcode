@@ -211,6 +211,46 @@ if (e.Args.Contains("--verify"))
             return;
         }
 
+        // Progress backup from the command line:
+        //   CodeQuest --export-progress <file.json>
+        //   CodeQuest --import-progress <file.json>
+        var exportIndex = Array.IndexOf(e.Args, "--export-progress");
+        var importIndex = Array.IndexOf(e.Args, "--import-progress");
+        if (exportIndex >= 0 || importIndex >= 0)
+        {
+            bool exporting = exportIndex >= 0;
+            int index = exporting ? exportIndex : importIndex;
+            if (index + 1 >= e.Args.Length)
+            {
+                Console.Error.WriteLine("Missing file path after the progress option.");
+                Shutdown(2);
+                return;
+            }
+
+            var path = e.Args[index + 1];
+            var store = _host.Services.GetRequiredService<IProgressStore>();
+            try
+            {
+                if (exporting)
+                {
+                    File.WriteAllText(path, store.ExportProgressJson());
+                    Console.WriteLine($"Progress exported to {path}");
+                }
+                else
+                {
+                    var result = store.ImportProgressJson(File.ReadAllText(path));
+                    Console.WriteLine($"Progress imported: {result.SolvedCount} solves, {result.TheoryCount} theory answers, {result.ModulePassCount} module results.");
+                }
+                Shutdown(0);
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine($"Progress {(exporting ? "export" : "import")} failed: {ex.Message}");
+                Shutdown(1);
+            }
+            return;
+        }
+
         var mainWindow = _host.Services.GetRequiredService<MainWindow>();
         mainWindow.Show();
         base.OnStartup(e);

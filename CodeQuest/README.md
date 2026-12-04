@@ -94,7 +94,8 @@ Writes a report to `%TEMP%\codequest-selftest.txt`.
 - Badges/achievements, statistics, per-language mastery.
 - ~~Execution sandbox hardening (Job Objects with memory/CPU caps)~~ **done**: runs are jailed in a
   Windows Job Object (512 MB per process, 1 GB per tree, 30 s CPU, max 32 processes, kill-on-close).
-- Exporter: optional JSON import/export of progress.
+- ~~Exporter~~ **done**: JSON export/import of progress — buttons on the Home page, or
+  `CodeQuest --export-progress <file.json>` / `CodeQuest --import-progress <file.json>`.
 
 ## Adding content
 

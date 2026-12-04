@@ -11,10 +11,14 @@ public record LanguageCard(CodingLanguage Language, string Name, string AccentCo
 public partial class HomeViewModel : ObservableObject
 {
     private readonly INavigationService _navigation;
+    private readonly IProgressStore _progress;
+
+    [ObservableProperty] private string _transferStatus = "";
 
     public HomeViewModel(INavigationService navigation, ILevelCatalog catalog, IProgressStore progress, IRuntimeDetector runtime)
     {
         _navigation = navigation;
+        _progress = progress;
 
         var solvedCode = progress.Get().SolvedProblemIds;
         var solvedTheory = progress.Get().SolvedTheoryIds;
@@ -45,4 +49,49 @@ public partial class HomeViewModel : ObservableObject
     [RelayCommand]
     private void PlayLanguage(CodingLanguage language) =>
         _navigation.NavigateTo(AppPage.Levels, new LevelsNavParam(language));
+
+    [RelayCommand]
+    private void ExportProgress()
+    {
+        var dialog = new Microsoft.Win32.SaveFileDialog
+        {
+            Title = "Export progress",
+            FileName = $"codequest-progress-{DateTime.Now:yyyyMMdd}.json",
+            Filter = "JSON (*.json)|*.json|All files (*.*)|*.*"
+        };
+        if (dialog.ShowDialog() != true) return;
+
+        try
+        {
+            System.IO.File.WriteAllText(dialog.FileName, _progress.ExportProgressJson());
+            TransferStatus = $"Progress exported to {System.IO.Path.GetFileName(dialog.FileName)}.";
+        }
+        catch (Exception ex)
+        {
+            TransferStatus = $"Export failed: {ex.Message}";
+        }
+    }
+
+    [RelayCommand]
+    private void ImportProgress()
+    {
+        var dialog = new Microsoft.Win32.OpenFileDialog
+        {
+            Title = "Import progress",
+            Filter = "JSON (*.json)|*.json|All files (*.*)|*.*"
+        };
+        if (dialog.ShowDialog() != true) return;
+
+        try
+        {
+            var result = _progress.ImportProgressJson(System.IO.File.ReadAllText(dialog.FileName));
+            TransferStatus = $"Imported {result.SolvedCount} solves, {result.TheoryCount} theory answers and {result.ModulePassCount} module results.";
+            // re-navigate so the HUD and the language cards show the restored progress
+            _navigation.NavigateTo(AppPage.Home);
+        }
+        catch (Exception ex)
+        {
+            TransferStatus = $"Import failed: {ex.Message}";
+        }
+    }
 }

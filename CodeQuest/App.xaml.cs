@@ -158,6 +158,8 @@ if (e.Args.Contains("--verify"))
                             throw new InvalidOperationException($"bad theory question {q.Id}");
                         if (string.IsNullOrWhiteSpace(q.Explanation))
                             throw new InvalidOperationException($"empty explanation {q.Id}");
+                        if (System.Text.RegularExpressions.Regex.IsMatch(q.Explanation.Trim(), @"^-?\d+(\.\d+)?$"))
+                            throw new InvalidOperationException($"explanation for {q.Id} is a bare value, not an explanation: '{q.Explanation}'");
 
                         foreach (var choice in q.Choices)
                         {

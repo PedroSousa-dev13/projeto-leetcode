@@ -123,6 +123,22 @@ public class LocalCodeRunnerTests
     }
 
     [Fact]
+    public async Task Memory_hog_is_contained_instead_of_eating_the_machine()
+    {
+        // The sandbox caps the process at 512 MB, so a 2 GB allocation must fail
+        // fast inside the child (MemoryError / killed) rather than time out.
+        var runner = new LocalCodeRunner(new RuntimeDetector());
+        var result = await runner.RunAsync(
+            CodingLanguage.Python,
+            "x = bytearray(2_000_000_000)\nprint('allocated', len(x))",
+            [Case("", "never")]);
+
+        Assert.NotEqual(RunStatus.Passed, result.Status);
+        Assert.NotEqual(RunStatus.Timeout, result.Status);
+        Assert.Equal(RunStatus.RuntimeError, result.Status);
+    }
+
+    [Fact]
     public async Task Trailing_whitespace_and_line_endings_are_normalised()
     {
         var runner = new LocalCodeRunner(new RuntimeDetector());

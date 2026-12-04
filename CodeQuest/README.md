@@ -92,7 +92,8 @@ Writes a report to `%TEMP%\codequest-selftest.txt`.
 - Monaco editor embedded (WebView2) with syntax highlighting & IntelliSense-like autocomplete.
 - More problems per language (input-driven classification of exercises).
 - Badges/achievements, statistics, per-language mastery.
-- Execution sandbox hardening (Job Objects with memory/CPU caps).
+- ~~Execution sandbox hardening (Job Objects with memory/CPU caps)~~ **done**: runs are jailed in a
+  Windows Job Object (512 MB per process, 1 GB per tree, 30 s CPU, max 32 processes, kill-on-close).
 - Exporter: optional JSON import/export of progress.
 
 ## Adding content

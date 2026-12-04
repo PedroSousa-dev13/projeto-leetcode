@@ -1,0 +1,136 @@
+using System.Diagnostics;
+using CodeQuest.Models;
+using CodeQuest.Services;
+using Xunit;
+
+namespace CodeQuest.Tests;
+
+/// <summary>
+/// Judge tests. Python and .NET are available on the development machine; the
+/// RuntimeMissing test fakes a stripped PATH so it works everywhere.
+/// </summary>
+public class LocalCodeRunnerTests
+{
+    private static TestCase Case(string input, string expected) => new(input, expected);
+
+    [Fact]
+    public async Task Correct_solution_passes_all_tests()
+    {
+        var runner = new LocalCodeRunner(new RuntimeDetector());
+        var result = await runner.RunAsync(
+            CodingLanguage.Python,
+            "print(\"Hello, Coder!\")",
+            [Case("", "Hello, Coder!"), Case("", "Hello, Coder!\n")]);
+
+        Assert.Equal(RunStatus.Passed, result.Status);
+        Assert.True(result.AllPassed);
+        Assert.Equal(2, result.Results.Count);
+    }
+
+    [Fact]
+    public async Task Wrong_output_fails_the_affected_test()
+    {
+        var runner = new LocalCodeRunner(new RuntimeDetector());
+        var result = await runner.RunAsync(
+            CodingLanguage.Python,
+            "print(\"Bye\")",
+            [Case("", "Hello, Coder!")]);
+
+        Assert.Equal(RunStatus.Failed, result.Status);
+        Assert.False(result.AllPassed);
+        Assert.False(result.Results[0].Passed);
+    }
+
+    [Fact]
+    public async Task Reading_stdin_is_fed_to_the_program()
+    {
+        var runner = new LocalCodeRunner(new RuntimeDetector());
+        var result = await runner.RunAsync(
+            CodingLanguage.Python,
+            "name = input()\nprint(\"Hi \" + name)",
+            [Case("Ada", "Hi Ada"), Case("Grace", "Hi Grace")]);
+
+        Assert.Equal(RunStatus.Passed, result.Status);
+    }
+
+    [Fact]
+    public async Task Crashing_program_reports_a_runtime_error()
+    {
+        var runner = new LocalCodeRunner(new RuntimeDetector());
+        var result = await runner.RunAsync(
+            CodingLanguage.Python,
+            "print(1 / 0)",
+            [Case("", "1")]);
+
+        Assert.Equal(RunStatus.RuntimeError, result.Status);
+    }
+
+    [Fact]
+    public async Task Infinite_loop_times_out()
+    {
+        var runner = new LocalCodeRunner(new RuntimeDetector());
+        var result = await runner.RunAsync(
+            CodingLanguage.Python,
+            "while True:\n    pass",
+            [Case("", "never")]);
+
+        Assert.Equal(RunStatus.Timeout, result.Status);
+    }
+
+    [Fact]
+    public async Task Broken_csharp_reports_a_compile_error()
+    {
+        var runner = new LocalCodeRunner(new RuntimeDetector());
+        var result = await runner.RunAsync(
+            CodingLanguage.CSharp,
+            "this is not C# code",
+            [Case("", "whatever")]);
+
+        Assert.Equal(RunStatus.CompileError, result.Status);
+    }
+
+    [Fact]
+    public async Task Problem_without_test_cases_never_passes()
+    {
+        var runner = new LocalCodeRunner(new RuntimeDetector());
+        var result = await runner.RunAsync(CodingLanguage.Python, "print(1)", []);
+
+        Assert.Equal(RunStatus.Failed, result.Status);
+        Assert.False(result.AllPassed);
+    }
+
+    [Fact]
+    public async Task Missing_runtime_is_reported_not_crashed()
+    {
+        // A stripped PATH means no toolchain is found: every language must
+        // answer RuntimeMissing with an install hint instead of throwing.
+        var previous = Environment.GetEnvironmentVariable("PATH");
+        Environment.SetEnvironmentVariable("PATH", Path.Combine(Path.GetTempPath(), "codequest-empty-path"));
+        try
+        {
+            var runner = new LocalCodeRunner(new RuntimeDetector());
+            foreach (var language in Enum.GetValues<CodingLanguage>())
+            {
+                var result = await runner.RunAsync(language, "ignored", [Case("", "x")]);
+                Assert.Equal(RunStatus.RuntimeMissing, result.Status);
+                Assert.False(string.IsNullOrWhiteSpace(result.ErrorOutput));
+            }
+        }
+        finally
+        {
+            Environment.SetEnvironmentVariable("PATH", previous);
+        }
+    }
+
+    [Fact]
+    public async Task Trailing_whitespace_and_line_endings_are_normalised()
+    {
+        var runner = new LocalCodeRunner(new RuntimeDetector());
+        var result = await runner.RunAsync(
+            CodingLanguage.Python,
+            "print(\"hello\")",
+            [Case("", "hello   \r\n\r\n")]);
+
+        Assert.Equal(RunStatus.Passed, result.Status);
+    }
+}

@@ -236,7 +236,7 @@
                                                           "."
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "An error",
+                                          "explanation":  "String concatenation joins the texts end to end: Hello, Anna!.",
                                           "xpReward":  15
                                       },
                                       {
@@ -249,7 +249,7 @@
                                                           "."
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "An error",
+                                          "explanation":  "String concatenation joins the texts end to end: Hello, Bruno!.",
                                           "xpReward":  15
                                       },
                                       {
@@ -262,7 +262,7 @@
                                                           "4"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "An error",
+                                          "explanation":  "It evaluates 2 + 3, which is 5, and cout writes 5.",
                                           "xpReward":  15
                                       },
                                       {
@@ -275,7 +275,7 @@
                                                           "6"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "An error",
+                                          "explanation":  "It evaluates 10 - 4, which is 6, and cout writes 6.",
                                           "xpReward":  15
                                       },
                                       {
@@ -288,7 +288,7 @@
                                                           "41"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "An error",
+                                          "explanation":  "It evaluates 6 * 7, which is 42, and cout writes 42.",
                                           "xpReward":  15
                                       },
                                       {
@@ -314,7 +314,7 @@
                                                           "1"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "1",
+                                          "explanation":  "With two int operands the division truncates towards zero: 5 / 2 stores only the whole part.",
                                           "xpReward":  15
                                       },
                                       {
@@ -327,7 +327,7 @@
                                                           "2"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "1",
+                                          "explanation":  "With two int operands the division truncates towards zero: 9 / 4 stores only the whole part.",
                                           "xpReward":  15
                                       },
                                       {
@@ -379,7 +379,7 @@
                                                           "5!"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "An error",
+                                          "explanation":  "cout prints the pieces in order: first the number, then the text.",
                                           "xpReward":  15
                                       },
                                       {
@@ -392,7 +392,7 @@
                                                           "22"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "An error",
+                                          "explanation":  "cout prints the pieces in order: the text, then each number.",
                                           "xpReward":  15
                                       },
                                       {
@@ -613,7 +613,7 @@
                                                           "3"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "10",
+                                          "explanation":  "Evaluating 13 % 5 gives 3. % returns the remainder after division: 13 divided by 5 leaves 3.",
                                           "xpReward":  15
                                       },
                                       {
@@ -626,7 +626,7 @@
                                                           "3"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "16",
+                                          "explanation":  "Evaluating 17 % 2 gives 1. % returns the remainder after division: 17 divided by 2 leaves 1.",
                                           "xpReward":  15
                                       },
                                       {
@@ -639,7 +639,7 @@
                                                           "4"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "18",
+                                          "explanation":  "Evaluating 20 % 3 gives 2. % returns the remainder after division: 20 divided by 3 leaves 2.",
                                           "xpReward":  15
                                       },
                                       {
@@ -652,7 +652,7 @@
                                                           "3"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "8",
+                                          "explanation":  "Evaluating 9 % 2 gives 1. % returns the remainder after division: 9 divided by 2 leaves 1.",
                                           "xpReward":  15
                                       },
                                       {
@@ -665,7 +665,7 @@
                                                           "3"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "1",
+                                          "explanation":  "With two int operands the division truncates towards zero: 7 / 2 stores only the whole part.",
                                           "xpReward":  15
                                       },
                                       {
@@ -678,7 +678,7 @@
                                                           "1"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "1",
+                                          "explanation":  "With two int operands the division truncates towards zero: 9 / 4 stores only the whole part.",
                                           "xpReward":  15
                                       },
                                       {
@@ -691,7 +691,7 @@
                                                           "2"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "1",
+                                          "explanation":  "With two int operands the division truncates towards zero: 10 / 3 stores only the whole part.",
                                           "xpReward":  15
                                       },
                                       {
@@ -730,7 +730,7 @@
                                                           "2"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "4",
+                                          "explanation":  "With int operands, C++ integer division truncates: the fractional part is dropped.",
                                           "xpReward":  15
                                       },
                                       {
@@ -743,7 +743,7 @@
                                                           "1"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "4",
+                                          "explanation":  "Evaluating 10 % 4 gives 2. % returns the remainder after division: 10 divided by 4 leaves 2.",
                                           "xpReward":  15
                                       },
                                       {
@@ -756,7 +756,7 @@
                                                           "-2"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "-4",
+                                          "explanation":  "Evaluating -7 % 3 gives -1. % returns the remainder after division: -7 divided by 3 leaves -1.",
                                           "xpReward":  15
                                       },
                                       {
@@ -782,7 +782,7 @@
                                                           "13"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "24",
+                                          "explanation":  "Evaluating 2 + 3 * 4 gives 14. evaluating 2 + 3 * 4 gives 14.",
                                           "xpReward":  15
                                       },
                                       {
@@ -795,7 +795,7 @@
                                                           "19"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "24",
+                                          "explanation":  "Evaluating (2 + 3) * 4 gives 14. evaluating (2 + 3) * 4 gives 14.",
                                           "xpReward":  15
                                       },
                                       {
@@ -808,7 +808,7 @@
                                                           "6"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "0",
+                                          "explanation":  "std::abs returns the absolute value: the distance from zero.",
                                           "xpReward":  15
                                       },
                                       {
@@ -821,7 +821,7 @@
                                                           "8"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "5",
+                                          "explanation":  "+= adds the right side to x in place, so x becomes 8.",
                                           "xpReward":  15
                                       },
                                       {
@@ -834,7 +834,7 @@
                                                           "11"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "10",
+                                          "explanation":  "+= adds the right side to x in place, so x becomes 12.",
                                           "xpReward":  15
                                       },
                                       {
@@ -860,7 +860,7 @@
                                                           "0,5"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "2",
+                                          "explanation":  "Dividing gives 1.5.",
                                           "xpReward":  15
                                       },
                                       {
@@ -873,7 +873,7 @@
                                                           "7.5"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "10",
+                                          "explanation":  "Adding the two numbers gives 7.5.",
                                           "xpReward":  15
                                       },
                                       {
@@ -899,7 +899,7 @@
                                                           "-1"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "12",
+                                          "explanation":  "The f suffix makes the literal a float, so the whole expression is floating point.",
                                           "xpReward":  15
                                       },
                                       {
@@ -912,7 +912,7 @@
                                                           "3"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "2",
+                                          "explanation":  "int is 32 bits on modern systems, and 32 bits = 4 bytes.",
                                           "xpReward":  15
                                       },
                                       {
@@ -925,7 +925,7 @@
                                                           "3"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "4",
+                                          "explanation":  "% binds tighter than +: first the remainder, then the addition.",
                                           "xpReward":  15
                                       },
                                       {
@@ -938,7 +938,7 @@
                                                           "5"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "3.9",
+                                          "explanation":  "It declares an integer variable x and stores the whole number value.",
                                           "xpReward":  15
                                       },
                                       {
@@ -951,7 +951,7 @@
                                                           "4"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "21",
+                                          "explanation":  "Evaluating 23 % 3 gives 2. % returns the remainder after division: 23 divided by 3 leaves 2.",
                                           "xpReward":  15
                                       },
                                       {
@@ -964,7 +964,7 @@
                                                           "4"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "28",
+                                          "explanation":  "Evaluating 30 % 4 gives 2. % returns the remainder after division: 30 divided by 4 leaves 2.",
                                           "xpReward":  15
                                       }
                                   ]
@@ -1227,7 +1227,7 @@
                                                           "=\u003e"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "===",
+                                          "explanation":  "== compares two values for equality and gives a bool; = only assigns.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1253,7 +1253,7 @@
                                                           "=="
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "An error",
+                                          "explanation":  "The ternary returns the first text when the condition is true, else the second.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1266,7 +1266,7 @@
                                                           "c"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "An error",
+                                          "explanation":  "The ternary returns the first text when the condition is true, else the second.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1409,7 +1409,7 @@
                                                           "It depends on the values"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "An error",
+                                          "explanation":  "Both sides are the same character value, so == compares equal: true.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1554,7 +1554,7 @@
                                                           "7"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "6",
+                                          "explanation":  "The index starts at 0 and increments by one until the condition fails: 5 iterations.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1567,7 +1567,7 @@
                                                           "7"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "6",
+                                          "explanation":  "The index starts at 1 and increments by one until the condition fails: 5 iterations.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1580,7 +1580,7 @@
                                                           "5"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "6",
+                                          "explanation":  "Count the iterations: the index starts at the initial value, advances by the step, and stops when the condition fails.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1619,7 +1619,7 @@
                                                           "for (int i = 0; i \u003c 5; i++) { }"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "Throws",
+                                          "explanation":  "continue skips the rest of this iteration and jumps to the next one.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1632,7 +1632,7 @@
                                                           "9"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "3",
+                                          "explanation":  "Each iteration prints one line; count them (nested loops multiply).",
                                           "xpReward":  15
                                       },
                                       {
@@ -1645,7 +1645,7 @@
                                                           "2"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "3",
+                                          "explanation":  "The loop writes each value of i in turn, so the output is the numbers from 1 to 3.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1658,7 +1658,7 @@
                                                           "2"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "5",
+                                          "explanation":  "The loop writes each value of i in turn, so the output is the numbers from 1 to 5.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1671,7 +1671,7 @@
                                                           "14"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "16",
+                                          "explanation":  "total adds every i from 1 to 5, which is the sum 15: 15.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1684,7 +1684,7 @@
                                                           "55"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "56",
+                                          "explanation":  "total adds every i from 1 to 10, which is the sum 55: 55.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1723,7 +1723,7 @@
                                                           "7"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "6",
+                                          "explanation":  "After the loop the index has already passed the failing condition.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1749,7 +1749,7 @@
                                                           "23"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "1",
+                                          "explanation":  "product starts at 1 and is multiplied by each i from 1 to 4, giving 24.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1801,7 +1801,7 @@
                                                           "5"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "4",
+                                          "explanation":  "The loop increments count until the condition count \u003c 3 fails, so the final value is 3.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1814,7 +1814,7 @@
                                                           "7"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "5",
+                                          "explanation":  "The loop increments count until the condition count \u003c 5 fails, so the final value is 5.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1827,7 +1827,7 @@
                                                           "3"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "7",
+                                          "explanation":  "The loop increments count until the condition count \u003c 4 fails, so the final value is 4.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1840,7 +1840,7 @@
                                                           "3"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "4",
+                                          "explanation":  "The index goes 0, 2, ... and stops when the condition fails: that is 3 iterations.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1853,7 +1853,7 @@
                                                           "4"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "3",
+                                          "explanation":  "The index goes 0, 3, ... and stops when the condition fails: that is 2 iterations.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1866,7 +1866,7 @@
                                                           "4"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "3",
+                                          "explanation":  "The index goes 0, 5, ... and stops when the condition fails: that is 2 iterations.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1879,7 +1879,7 @@
                                                           "4"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "4",
+                                          "explanation":  "The loop tests every i from 1 to 4; the condition is true 2 time(s), so count goes from 0 to 2.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1892,7 +1892,7 @@
                                                           "3"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "6",
+                                          "explanation":  "The loop tests every i from 1 to 6; the condition is true 3 time(s), so count goes from 0 to 3.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1905,7 +1905,7 @@
                                                           "1 2 2 4 3 7"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "An error",
+                                          "explanation":  "The outer loop picks i and the inner loop runs every j for it, writing i * j each time; traced out that gives 1 2 2 4 3 6.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1918,7 +1918,7 @@
                                                           "8"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "4",
+                                          "explanation":  "The loop keeps adding 2 to i until the condition fails; the first failing value is 6.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2019,7 +2019,7 @@
                                                           "1"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "An error",
+                                          "explanation":  "Strings are zero-indexed, so index 0 of \"python\" is its character number 1 (p).",
                                           "xpReward":  15
                                       },
                                       {
@@ -2032,7 +2032,7 @@
                                                           "1"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "An error",
+                                          "explanation":  "Strings are zero-indexed, so index 1 of \"Cpp\" is its character number 2 (p).",
                                           "xpReward":  15
                                       },
                                       {
@@ -2045,7 +2045,7 @@
                                                           "a"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "An error",
+                                          "explanation":  "Strings are zero-indexed, so index 3 of \"java\" is its character number 4 (a).",
                                           "xpReward":  15
                                       },
                                       {
@@ -2058,7 +2058,7 @@
                                                           "8"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "7",
+                                          "explanation":  "size() counts the characters in the string.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2071,7 +2071,7 @@
                                                           "6"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "5",
+                                          "explanation":  "size() counts the characters in the string.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2084,7 +2084,7 @@
                                                           "7"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "6",
+                                          "explanation":  "size() counts the characters in the string.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2097,7 +2097,7 @@
                                                           "o"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "An error",
+                                          "explanation":  "The last character sits at index length-1 (or index -1).",
                                           "xpReward":  15
                                       },
                                       {
@@ -2149,7 +2149,7 @@
                                                           "\u0027yth\u0027"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "An error",
+                                          "explanation":  "substr(pos, len) takes len characters starting at index pos.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2162,7 +2162,7 @@
                                                           "\u0027ab\u0027"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "An error",
+                                          "explanation":  "substr(pos, len) takes len characters starting at index pos.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2201,7 +2201,7 @@
                                                           "0"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "-1",
+                                          "explanation":  "Strings are zero-indexed: the first character sits at position 0.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2240,7 +2240,7 @@
                                                           "1"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "3",
+                                          "explanation":  "find returns the zero-based position of the first match, or npos when absent.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2279,7 +2279,7 @@
                                                           "\u0027lo\u0027"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "An error",
+                                          "explanation":  "A single start index means the substring runs from that index to the end of the text: \u0027ello\u0027.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2292,7 +2292,7 @@
                                                           "\u0027ld\u0027"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "An error",
+                                          "explanation":  "A single start index means the substring runs from that index to the end of the text: \u0027orld\u0027.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2305,7 +2305,7 @@
                                                           "\u0027hello!\u0027"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "An error",
+                                          "explanation":  "The two strings are joined end to end: \u0027hello!\u0027.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2318,7 +2318,7 @@
                                                           "3"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "2",
+                                          "explanation":  "find returns the zero-based position of the first match, or npos when absent.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2331,7 +2331,7 @@
                                                           "It depends on the values"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "An error",
+                                          "explanation":  "Two identical char values are equal, so == gives true.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2344,7 +2344,7 @@
                                                           "\u0027he\u0027"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "An error",
+                                          "explanation":  "Strings are zero-indexed, so index 4 of \"hello\" is its character number 5 (\u0027o\u0027).",
                                           "xpReward":  15
                                       },
                                       {
@@ -2370,7 +2370,7 @@
                                                           "7"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "4",
+                                          "explanation":  "It counts the characters in \"hello\", which has 5 characters.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2396,7 +2396,7 @@
                                                           "\u003cstring\u003e"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "An error",
+                                          "explanation":  "find returns the zero-based position of the first match, or npos when absent.",
                                           "xpReward":  15
                                       }
                                   ]
@@ -2488,7 +2488,7 @@
                                                           "9"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "0",
+                                          "explanation":  "Read the slot at that zero-based index.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2501,7 +2501,7 @@
                                                           "19"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "0",
+                                          "explanation":  "Read the slot at that zero-based index.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2514,7 +2514,7 @@
                                                           "30"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "0",
+                                          "explanation":  "Read the slot at that zero-based index.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2527,7 +2527,7 @@
                                                           "4"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "0",
+                                          "explanation":  "The last index is always size-1 (the first index is 0).",
                                           "xpReward":  15
                                       },
                                       {
@@ -2540,7 +2540,7 @@
                                                           "2"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "-1",
+                                          "explanation":  "Collections and arrays are zero-indexed: the first position is 0.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2579,7 +2579,7 @@
                                                           "26"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "0",
+                                          "explanation":  "Adding all 0 values gives 0.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2592,7 +2592,7 @@
                                                           "11"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "4",
+                                          "explanation":  "Comparing all the values, the maximum is 0.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2605,7 +2605,7 @@
                                                           "19"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "0",
+                                          "explanation":  "Adding all 0 values gives 0.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2618,7 +2618,7 @@
                                                           "9"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "2",
+                                          "explanation":  "Comparing all the values, the maximum is 0.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2657,7 +2657,7 @@
                                                           "4"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "3",
+                                          "explanation":  "Index 1 (zero-based) holds 2, which is what gets printed.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2735,7 +2735,7 @@
                                                           "4"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "3",
+                                          "explanation":  "Count the values below zero: there are 0.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2748,7 +2748,7 @@
                                                           "4"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "3",
+                                          "explanation":  "Count the values below zero: there are 0.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2761,7 +2761,7 @@
                                                           "11"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "0",
+                                          "explanation":  "Adding only the even values () gives 0.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2774,7 +2774,7 @@
                                                           "0"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "0",
+                                          "explanation":  "Adding only the even values () gives 0.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2787,7 +2787,7 @@
                                                           "8"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "An error",
+                                          "explanation":  "The assignment replaces only that slot, and the following cout reads it back: 9.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2813,7 +2813,7 @@
                                                           "2"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "2",
+                                          "explanation":  "Arrays are zero-indexed, so index 0 holds the 1(ordinal-suffix) value: 0.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2839,7 +2839,7 @@
                                                           "2"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "2",
+                                          "explanation":  "Index 2 (zero-based) holds 3, which is what gets printed.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2852,7 +2852,7 @@
                                                           "11"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "11",
+                                          "explanation":  "Indexes start at 0 and end at length-1, so the last valid index is the length minus one.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2865,7 +2865,7 @@
                                                           "5"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "4",
+                                          "explanation":  "push_back appends the element to the end of the vector.",
                                           "xpReward":  15
                                       }
                                   ]

@@ -100,12 +100,12 @@
                                           "id":  "java-1-t2",
                                           "prompt":  "What must every Java application have?",
                                           "choices":  [
-                                                          "A main method",
                                                           "An import statement",
                                                           "A Scanner",
+                                                          "A main method",
                                                           "A package declaration"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  2,
                                           "explanation":  "public static void main(String[] args) is the entry point: execution starts there. Imports, scanners and packages are useful but optional.",
                                           "xpReward":  15
                                       },
@@ -113,12 +113,12 @@
                                           "id":  "java-1-t3",
                                           "prompt":  "Which statement prints text followed by a new line in Java?",
                                           "choices":  [
-                                                          "System.out.println(\"hi\")",
                                                           "print(\"hi\")",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "A main method",
+                                                          "A package declaration",
+                                                          "System.out.println(\"hi\")"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  3,
                                           "explanation":  "echo \"hi\"",
                                           "xpReward":  15
                                       },
@@ -126,12 +126,12 @@
                                           "id":  "java-1-t4",
                                           "prompt":  "What does System.out.print(\"hi\") do differently from println?",
                                           "choices":  [
-                                                          "It adds two new lines",
                                                           "It does not add a new line",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "It adds two new lines",
+                                                          "A main method",
+                                                          "A package declaration"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "It throws an error",
                                           "xpReward":  15
                                       },
@@ -139,12 +139,12 @@
                                           "id":  "java-1-t5",
                                           "prompt":  "Which character ends a simple statement in Java?",
                                           "choices":  [
-                                                          ";",
                                                           ".",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          ";",
+                                                          "#",
+                                                          "//"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  ",",
                                           "xpReward":  15
                                       },
@@ -153,11 +153,11 @@
                                           "prompt":  "Which of these starts a single-line comment in Java?",
                                           "choices":  [
                                                           "#",
+                                                          ";",
                                                           "//",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "104"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "--",
                                           "xpReward":  15
                                       },
@@ -165,12 +165,12 @@
                                           "id":  "java-1-t7",
                                           "prompt":  "What is the entry point of every Java application?",
                                           "choices":  [
-                                                          "public static void main(String[] args)",
                                                           "public static void print()",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "Compiles .java files into bytecode",
+                                                          ".",
+                                                          "public static void main(String[] args)"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  3,
                                           "explanation":  "static void run()",
                                           "xpReward":  15
                                       },
@@ -178,12 +178,12 @@
                                           "id":  "java-1-t8",
                                           "prompt":  "What does the javac tool do?",
                                           "choices":  [
-                                                          "Runs the program",
                                                           "Compiles .java files into bytecode",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "Runs the program",
+                                                          "public static void main(String[] args)",
+                                                          "."
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "Formats the code",
                                           "xpReward":  15
                                       },
@@ -191,12 +191,12 @@
                                           "id":  "java-1-t9",
                                           "prompt":  "What does this print?\nString name = \"Anna\";\nSystem.out.println(\"Hello, \" + name);",
                                           "choices":  [
-                                                          "Hello, Anna",
                                                           "Hello,  + name",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "Hello, Anna",
+                                                          "2total",
+                                                          "A main method"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "An error",
                                           "xpReward":  15
                                       },
@@ -205,11 +205,11 @@
                                           "prompt":  "What does this print?\nString name = \"Bob\";\nSystem.out.println(\"Hi \" + name);",
                                           "choices":  [
                                                           "Hi  + name",
+                                                          "104",
                                                           "Hi Bob",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "2.25"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "An error",
                                           "xpReward":  15
                                       },
@@ -217,12 +217,12 @@
                                           "id":  "java-1-t11",
                                           "prompt":  "What does this print?\nint x = 5;\nSystem.out.println(\"x = \" + x);",
                                           "choices":  [
-                                                          "x = 5",
                                                           "5",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "//",
+                                                          "104",
+                                                          "x = 5"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  3,
                                           "explanation":  "x =",
                                           "xpReward":  15
                                       },
@@ -230,12 +230,12 @@
                                           "id":  "java-1-t12",
                                           "prompt":  "What does this print?\nint x = 7;\nSystem.out.println(\"x = \" + x);",
                                           "choices":  [
-                                                          "7",
                                                           "x = 7",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "7",
+                                                          "//",
+                                                          "104"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "x =",
                                           "xpReward":  15
                                       },
@@ -243,12 +243,12 @@
                                           "id":  "java-1-t13",
                                           "prompt":  "What does this print?\nint x = 2;\nSystem.out.println(\"x = \" + x);",
                                           "choices":  [
-                                                          "x = 2",
                                                           "2",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "x = 2",
+                                                          "//",
+                                                          "104"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "x =",
                                           "xpReward":  15
                                       },
@@ -257,11 +257,11 @@
                                           "prompt":  "What does System.out.println(2 + 3) print?",
                                           "choices":  [
                                                           "23",
+                                                          "6",
                                                           "5",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "4"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "An error",
                                           "xpReward":  15
                                       },
@@ -269,12 +269,12 @@
                                           "id":  "java-1-t15",
                                           "prompt":  "What does System.out.println(10 - 4) print?",
                                           "choices":  [
-                                                          "6",
                                                           "104",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "7",
+                                                          "5",
+                                                          "6"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  3,
                                           "explanation":  "An error",
                                           "xpReward":  15
                                       },
@@ -282,12 +282,12 @@
                                           "id":  "java-1-t16",
                                           "prompt":  "What does System.out.println(6 * 7) print?",
                                           "choices":  [
-                                                          "67",
                                                           "42",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "67",
+                                                          "43",
+                                                          "41"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "An error",
                                           "xpReward":  15
                                       },
@@ -295,12 +295,12 @@
                                           "id":  "java-1-t17",
                                           "prompt":  "What is the value of \"hi\" + 5 in Java?",
                                           "choices":  [
-                                                          "\u0027hi5\u0027",
                                                           "13",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "\u0027hi5\u0027",
+                                                          "\u0027hi\u0027",
+                                                          "\u0027h\u0027"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "\u00275hi\u0027",
                                           "xpReward":  15
                                       },
@@ -308,12 +308,12 @@
                                           "id":  "java-1-t18",
                                           "prompt":  "What must a public class in a file named Main.java be called?",
                                           "choices":  [
-                                                          "none of these (1)",
+                                                          "//",
+                                                          "104",
                                                           "Main",
-                                                          "none of these (2)",
-                                                          "none of these (3)"
+                                                          "13"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "Program",
                                           "xpReward":  15
                                       },
@@ -321,12 +321,12 @@
                                           "id":  "java-1-t19",
                                           "prompt":  "Which import do you need to use Scanner?",
                                           "choices":  [
-                                                          "java.util.Scanner",
                                                           "java.lang.Scanner",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "A main method",
+                                                          "A package declaration",
+                                                          "java.util.Scanner"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  3,
                                           "explanation":  "java.io.Scanner",
                                           "xpReward":  15
                                       },
@@ -334,12 +334,12 @@
                                           "id":  "java-1-t20",
                                           "prompt":  "What does sc.nextInt() read?",
                                           "choices":  [
-                                                          "A whole line of text",
                                                           "The next integer",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "A whole line of text",
+                                                          "A main method",
+                                                          "A package declaration"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "A single character",
                                           "xpReward":  15
                                       },
@@ -347,12 +347,12 @@
                                           "id":  "java-1-t21",
                                           "prompt":  "What does this print?\nint total = 5 / 2;\nSystem.out.println(total);",
                                           "choices":  [
-                                                          "2",
                                                           "2.5",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "2",
+                                                          "3",
+                                                          "1"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "1",
                                           "xpReward":  15
                                       },
@@ -361,11 +361,11 @@
                                           "prompt":  "What does this print?\nint total = 9 / 4;\nSystem.out.println(total);",
                                           "choices":  [
                                                           "2.25",
+                                                          "3",
                                                           "2",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "1"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "1",
                                           "xpReward":  15
                                       },
@@ -373,12 +373,12 @@
                                           "id":  "java-1-t23",
                                           "prompt":  "What does this print?\nint total = 7 / 2;\nSystem.out.println(total);",
                                           "choices":  [
-                                                          "3",
                                                           "3.5",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "4",
+                                                          "2",
+                                                          "3"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  3,
                                           "explanation":  "1",
                                           "xpReward":  15
                                       },
@@ -386,12 +386,12 @@
                                           "id":  "java-1-t24",
                                           "prompt":  "What is the value of \"cat\".charAt(0)?",
                                           "choices":  [
-                                                          "\u0027a\u0027",
                                                           "\u0027c\u0027",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "\u0027a\u0027",
+                                                          "\u0027cat\u0027",
+                                                          "\u0027ca\u0027"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "An error",
                                           "xpReward":  15
                                       },
@@ -399,12 +399,12 @@
                                           "id":  "java-1-t25",
                                           "prompt":  "What is the value of \"cat\".length()?",
                                           "choices":  [
-                                                          "3",
                                                           "4",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "3",
+                                                          "2",
+                                                          "5"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "2",
                                           "xpReward":  15
                                       },
@@ -413,11 +413,11 @@
                                           "prompt":  "What does the escape sequence \"\" do inside a Java string?",
                                           "choices":  [
                                                           "Starts a comment",
+                                                          "A main method",
                                                           "Ends the string",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "A package declaration"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "Prints a backslash",
                                           "xpReward":  15
                                       },
@@ -425,12 +425,12 @@
                                           "id":  "java-1-t27",
                                           "prompt":  "Which of these is a valid variable name in Java?",
                                           "choices":  [
-                                                          "total2",
                                                           "2total",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "104",
+                                                          "2.25",
+                                                          "total2"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  3,
                                           "explanation":  "class",
                                           "xpReward":  15
                                       },
@@ -438,12 +438,12 @@
                                           "id":  "java-1-t28",
                                           "prompt":  "What does this print?\nint x = 7;\nSystem.out.println(\"x = \" + 40);",
                                           "choices":  [
-                                                          "40",
                                                           "x = 40",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "40",
+                                                          "104",
+                                                          "2.25"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "x =",
                                           "xpReward":  15
                                       },
@@ -451,12 +451,12 @@
                                           "id":  "java-1-t29",
                                           "prompt":  "What does this print?\nint x = 2;\nSystem.out.println(\"x = \" + 99);",
                                           "choices":  [
-                                                          "x = 99",
                                                           "99",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "x = 99",
+                                                          "104",
+                                                          "2.25"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "x =",
                                           "xpReward":  15
                                       },
@@ -465,11 +465,11 @@
                                           "prompt":  "What does this print?\nint x = 13;\nSystem.out.println(\"x = \" + 6);",
                                           "choices":  [
                                                           "6",
+                                                          "//",
                                                           "x = 6",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "104"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "x =",
                                           "xpReward":  15
                                       }
@@ -581,12 +581,12 @@
                                           "id":  "java-2-t1",
                                           "prompt":  "Which operator returns the remainder of a division?",
                                           "choices":  [
-                                                          "%",
                                                           "/",
+                                                          "%",
                                                           "*",
                                                           "^"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "% returns what is left over: 10 % 3 = 1. / divides, * multiplies and ^ is bitwise XOR - not a power operator.",
                                           "xpReward":  15
                                       },
@@ -595,35 +595,35 @@
                                           "prompt":  "What does int a = 5 / 2; produce?",
                                           "choices":  [
                                                           "2.5",
-                                                          "2",
                                                           "3",
+                                                          "2",
                                                           "0"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "Division between two ints is integer division: the decimal part is dropped, so 5 / 2 = 2. Use 5.0 / 2 for 2.5.",
                                           "xpReward":  15
                                       },
                                       {
                                           "id":  "java-2-t3",
-                                          "prompt":  "What is the value of 13 % ",
+                                          "prompt":  "What is the value of 13 % 5?",
                                           "choices":  [
                                                           "4",
-                                                          "3",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "2",
+                                                          "5",
+                                                          "3"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  3,
                                           "explanation":  "10",
                                           "xpReward":  15
                                       },
                                       {
                                           "id":  "java-2-t4",
-                                          "prompt":  "What is the value of 17 % ",
+                                          "prompt":  "What is the value of 17 % 2?",
                                           "choices":  [
                                                           "1",
                                                           "2",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "0",
+                                                          "3"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "16",
@@ -631,12 +631,12 @@
                                       },
                                       {
                                           "id":  "java-2-t5",
-                                          "prompt":  "What is the value of 20 % ",
+                                          "prompt":  "What is the value of 20 % 3?",
                                           "choices":  [
                                                           "3",
                                                           "2",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "1",
+                                                          "4"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "18",
@@ -644,14 +644,14 @@
                                       },
                                       {
                                           "id":  "java-2-t6",
-                                          "prompt":  "What is the value of 9 % ",
+                                          "prompt":  "What is the value of 9 % 2?",
                                           "choices":  [
-                                                          "1",
                                                           "2",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "0",
+                                                          "1",
+                                                          "3"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  2,
                                           "explanation":  "8",
                                           "xpReward":  15
                                       },
@@ -660,11 +660,11 @@
                                           "prompt":  "What does this print?\nint x = 7 / 2;",
                                           "choices":  [
                                                           "3.5",
-                                                          "3",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "4",
+                                                          "2",
+                                                          "3"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  3,
                                           "explanation":  "1",
                                           "xpReward":  15
                                       },
@@ -674,8 +674,8 @@
                                           "choices":  [
                                                           "2",
                                                           "2.25",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "3",
+                                                          "1"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "1",
@@ -687,8 +687,8 @@
                                           "choices":  [
                                                           "3.33333333333333",
                                                           "3",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "4",
+                                                          "2"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "1",
@@ -698,12 +698,12 @@
                                           "id":  "java-2-t10",
                                           "prompt":  "What is the type of 3.0 / 2?",
                                           "choices":  [
-                                                          "double",
                                                           "int",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "(int) 3.9",
+                                                          "double",
+                                                          "2.25"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  2,
                                           "explanation":  "float",
                                           "xpReward":  15
                                       },
@@ -712,11 +712,11 @@
                                           "prompt":  "How do you convert the double 3.9 into an int?",
                                           "choices":  [
                                                           "Math.round(3.9)",
-                                                          "(int) 3.9",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "2.25",
+                                                          "2147483647",
+                                                          "(int) 3.9"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  3,
                                           "explanation":  "Integer.getValue(3.9)",
                                           "xpReward":  15
                                       },
@@ -726,8 +726,8 @@
                                           "choices":  [
                                                           "9",
                                                           "3",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "10",
+                                                          "8"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "An error",
@@ -739,8 +739,8 @@
                                           "choices":  [
                                                           "-7",
                                                           "7",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "8",
+                                                          "6"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "0",
@@ -748,53 +748,53 @@
                                       },
                                       {
                                           "id":  "java-2-t14",
-                                          "prompt":  "What does x += 3 give when x = ",
+                                          "prompt":  "What does x += 3 give when x = 5?",
                                           "choices":  [
-                                                          "8",
                                                           "3",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "9",
+                                                          "8",
+                                                          "7"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  2,
                                           "explanation":  "5",
                                           "xpReward":  15
                                       },
                                       {
                                           "id":  "java-2-t15",
-                                          "prompt":  "What does x += 2 give when x = ",
+                                          "prompt":  "What does x += 2 give when x = 10?",
                                           "choices":  [
                                                           "2",
-                                                          "12",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "13",
+                                                          "11",
+                                                          "12"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  3,
                                           "explanation":  "10",
                                           "xpReward":  15
                                       },
                                       {
                                           "id":  "java-2-t16",
-                                          "prompt":  "What is the value of 2 + 3 + ",
+                                          "prompt":  "What is the value of 2 + 3 + 4?",
                                           "choices":  [
-                                                          "none of these (1)",
                                                           "9",
-                                                          "none of these (2)",
-                                                          "none of these (3)"
+                                                          "10",
+                                                          "8",
+                                                          "11"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "0",
                                           "xpReward":  15
                                       },
                                       {
                                           "id":  "java-2-t17",
-                                          "prompt":  "What is the value of 10 + 2 - ",
+                                          "prompt":  "What is the value of 10 + 2 - 3?",
                                           "choices":  [
-                                                          "9",
                                                           "15",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "9",
+                                                          "10",
+                                                          "8"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "0",
                                           "xpReward":  15
                                       },
@@ -803,11 +803,11 @@
                                           "prompt":  "What is the value of 2 + 3 * 4?",
                                           "choices":  [
                                                           "20",
+                                                          "15",
                                                           "14",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "13"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "24",
                                           "xpReward":  15
                                       },
@@ -815,12 +815,12 @@
                                           "id":  "java-2-t19",
                                           "prompt":  "What is the value of (2 + 3) * 4?",
                                           "choices":  [
-                                                          "20",
                                                           "14",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "21",
+                                                          "19",
+                                                          "20"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  3,
                                           "explanation":  "24",
                                           "xpReward":  15
                                       },
@@ -828,12 +828,12 @@
                                           "id":  "java-2-t20",
                                           "prompt":  "What is the value of 10 % 4?",
                                           "choices":  [
-                                                          "0",
                                                           "2",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "0",
+                                                          "3",
+                                                          "1"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "4",
                                           "xpReward":  15
                                       },
@@ -841,12 +841,12 @@
                                           "id":  "java-2-t21",
                                           "prompt":  "What does Integer.parseInt(\"42\") return?",
                                           "choices":  [
-                                                          "42",
                                                           "\u002742\u0027",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "42",
+                                                          "43",
+                                                          "41"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "42.0",
                                           "xpReward":  15
                                       },
@@ -855,11 +855,11 @@
                                           "prompt":  "What is the result of -7 % 3 in Java?",
                                           "choices":  [
                                                           "2",
+                                                          "0",
                                                           "-1",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "-2"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "-4",
                                           "xpReward":  15
                                       },
@@ -867,12 +867,12 @@
                                           "id":  "java-2-t23",
                                           "prompt":  "Which type stores whole numbers like 42?",
                                           "choices":  [
-                                                          "int",
                                                           "double",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "--",
+                                                          "%",
+                                                          "int"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  3,
                                           "explanation":  "char",
                                           "xpReward":  15
                                       },
@@ -880,12 +880,12 @@
                                           "id":  "java-2-t24",
                                           "prompt":  "What is the value of 7 / 2 in Java?",
                                           "choices":  [
-                                                          "3.5",
                                                           "3",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "3.5",
+                                                          "4",
+                                                          "2"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "4",
                                           "xpReward":  15
                                       },
@@ -893,12 +893,12 @@
                                           "id":  "java-2-t25",
                                           "prompt":  "Which operator adds 1 to a variable?",
                                           "choices":  [
-                                                          "++",
                                                           "--",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "++",
+                                                          "%",
+                                                          "*"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "+=",
                                           "xpReward":  15
                                       },
@@ -907,11 +907,11 @@
                                           "prompt":  "What does x++ evaluate to if x = 5?",
                                           "choices":  [
                                                           "6",
+                                                          "4",
                                                           "5",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "7"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "4",
                                           "xpReward":  15
                                       },
@@ -919,12 +919,12 @@
                                           "id":  "java-2-t27",
                                           "prompt":  "What is 5 + 2.5?",
                                           "choices":  [
-                                                          "7.5",
                                                           "7",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "8,5",
+                                                          "6,5",
+                                                          "7.5"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  3,
                                           "explanation":  "10",
                                           "xpReward":  15
                                       },
@@ -932,12 +932,12 @@
                                           "id":  "java-2-t28",
                                           "prompt":  "What is the default value of an uninitialized int field?",
                                           "choices":  [
-                                                          "null",
                                                           "0",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "null",
+                                                          "1",
+                                                          "-1"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "1",
                                           "xpReward":  15
                                       },
@@ -945,25 +945,25 @@
                                           "id":  "java-2-t29",
                                           "prompt":  "What is the maximum value of a Java int?",
                                           "choices":  [
-                                                          "2147483647",
                                                           "32767",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "2147483647",
+                                                          "2147483648",
+                                                          "2147483646"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "9223372036854775807",
                                           "xpReward":  15
                                       },
                                       {
                                           "id":  "java-2-t30",
-                                          "prompt":  "What is the value of 23 % ",
+                                          "prompt":  "What is the value of 23 % 3?",
                                           "choices":  [
-                                                          "2",
                                                           "3",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "1",
+                                                          "2",
+                                                          "4"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  2,
                                           "explanation":  "21",
                                           "xpReward":  15
                                       }
@@ -1078,12 +1078,12 @@
                                           "id":  "java-3-t1",
                                           "prompt":  "Which method compares two numbers and returns the larger one?",
                                           "choices":  [
-                                                          "Math.max()",
                                                           "Math.big()",
+                                                          "Math.max()",
                                                           "Integer.larger()",
                                                           "Math.compareMax()"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "Math.max(a, b) returns the bigger of the two values. Java\u0027s Math class has no big() or compareMax().",
                                           "xpReward":  15
                                       },
@@ -1092,11 +1092,11 @@
                                           "prompt":  "Which keyword starts a two-way decision?",
                                           "choices":  [
                                                           "for",
-                                                          "if",
                                                           "while",
+                                                          "if",
                                                           "switch"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "if (with an optional else) runs code only when a condition is true. while and for repeat code, and switch picks among many options.",
                                           "xpReward":  15
                                       },
@@ -1105,11 +1105,11 @@
                                           "prompt":  "With int a = 5, b = 3, what is a \u003e b?",
                                           "choices":  [
                                                           "False",
-                                                          "True",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "It throws an exception",
+                                                          "It depends on the values",
+                                                          "True"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  3,
                                           "explanation":  "It doesn\u0027t compile",
                                           "xpReward":  15
                                       },
@@ -1119,8 +1119,8 @@
                                           "choices":  [
                                                           "False",
                                                           "True",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "It throws an exception",
+                                                          "It depends on the values"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "It doesn\u0027t compile",
@@ -1132,8 +1132,8 @@
                                           "choices":  [
                                                           "False",
                                                           "True",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "It throws an exception",
+                                                          "It depends on the values"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "It doesn\u0027t compile",
@@ -1143,36 +1143,36 @@
                                           "id":  "java-3-t6",
                                           "prompt":  "With int a = 3, b = 5, what is a \u003c= b?",
                                           "choices":  [
-                                                          "True",
                                                           "False",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "It throws an exception",
+                                                          "True",
+                                                          "It depends on the values"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  2,
                                           "explanation":  "It doesn\u0027t compile",
                                           "xpReward":  15
                                       },
                                       {
                                           "id":  "java-3-t7",
-                                          "prompt":  "What does this print?\nint n = 8;\nif (n % 2 == 0) {\n    System.out.println(\"Even\");\n} else {\n    System.out.println(\"Odd\");\n}",
+                                          "prompt":  "What does this print?\nint n = 8;\nif (n % 2 == 0) {\n System.out.println(\"Even\");\n} else {\n System.out.println(\"Odd\");\n}",
                                           "choices":  [
                                                           "Odd",
-                                                          "Even",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "==",
+                                                          "Adds one",
+                                                          "Even"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  3,
                                           "explanation":  "Nothing",
                                           "xpReward":  15
                                       },
                                       {
                                           "id":  "java-3-t8",
-                                          "prompt":  "What does this print?\nint n = 13;\nif (n % 2 == 0) {\n    System.out.println(\"Even\");\n} else {\n    System.out.println(\"Odd\");\n}",
+                                          "prompt":  "What does this print?\nint n = 13;\nif (n % 2 == 0) {\n System.out.println(\"Even\");\n} else {\n System.out.println(\"Odd\");\n}",
                                           "choices":  [
                                                           "Odd",
                                                           "Even",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "=",
+                                                          "=="
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "Nothing",
@@ -1180,12 +1180,12 @@
                                       },
                                       {
                                           "id":  "java-3-t9",
-                                          "prompt":  "What does this print?\nint n = 0;\nif (n % 2 == 0) {\n    System.out.println(\"Even\");\n} else {\n    System.out.println(\"Odd\");\n}",
+                                          "prompt":  "What does this print?\nint n = 0;\nif (n % 2 == 0) {\n System.out.println(\"Even\");\n} else {\n System.out.println(\"Odd\");\n}",
                                           "choices":  [
                                                           "Odd",
                                                           "Even",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "==",
+                                                          "Adds one"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "Nothing",
@@ -1193,27 +1193,27 @@
                                       },
                                       {
                                           "id":  "java-3-t10",
-                                          "prompt":  "With score = 75, what does the program print?\nif (score \u003e= 60) {\n    System.out.println(\"Pass\");\n} else {\n    System.out.println(\"Fail\");\n}",
+                                          "prompt":  "With score = 75, what does the program print?\nif (score \u003e= 60) {\n System.out.println(\"Pass\");\n} else {\n System.out.println(\"Fail\");\n}",
                                           "choices":  [
-                                                          "Pass",
                                                           "Fail",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "==",
+                                                          "Pass",
+                                                          "Adds one"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  2,
                                           "explanation":  "Error",
                                           "xpReward":  15
                                       },
                                       {
                                           "id":  "java-3-t11",
-                                          "prompt":  "With score = 59, what does the program print?\nif (score \u003e= 60) {\n    System.out.println(\"Pass\");\n} else {\n    System.out.println(\"Fail\");\n}",
+                                          "prompt":  "With score = 59, what does the program print?\nif (score \u003e= 60) {\n System.out.println(\"Pass\");\n} else {\n System.out.println(\"Fail\");\n}",
                                           "choices":  [
                                                           "Pass",
-                                                          "Fail",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "==",
+                                                          "Adds one",
+                                                          "Fail"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  3,
                                           "explanation":  "Error",
                                           "xpReward":  15
                                       },
@@ -1223,8 +1223,8 @@
                                           "choices":  [
                                                           "==",
                                                           "=",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "a",
+                                                          "B"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "===",
@@ -1236,8 +1236,8 @@
                                           "choices":  [
                                                           "It always runs",
                                                           "A compile error",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "Adds one",
+                                                          "Integer.larger()"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "It never runs",
@@ -1247,12 +1247,12 @@
                                           "id":  "java-3-t14",
                                           "prompt":  "With int b = 5, what does b \u003e 3 ? a : c return?",
                                           "choices":  [
-                                                          "a",
                                                           "c",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "=",
+                                                          "a",
+                                                          "=="
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  2,
                                           "explanation":  "An error",
                                           "xpReward":  15
                                       },
@@ -1261,11 +1261,11 @@
                                           "prompt":  "With int b = 2, what does b \u003e 3 ? a : c return?",
                                           "choices":  [
                                                           "a",
-                                                          "c",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "=",
+                                                          "==",
+                                                          "c"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  3,
                                           "explanation":  "An error",
                                           "xpReward":  15
                                       },
@@ -1275,8 +1275,8 @@
                                           "choices":  [
                                                           "True",
                                                           "False",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "It throws an exception",
+                                                          "It depends on the values"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "It doesn\u0027t compile",
@@ -1286,10 +1286,10 @@
                                           "id":  "java-3-t17",
                                           "prompt":  "With a = 0 and b = 3, what is a \u0026\u0026 b?",
                                           "choices":  [
-                                                          "none of these (1)",
+                                                          "It throws an exception",
                                                           "False",
-                                                          "none of these (2)",
-                                                          "none of these (3)"
+                                                          "It depends on the values",
+                                                          "It does not compile"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "It doesn\u0027t compile",
@@ -1299,12 +1299,12 @@
                                           "id":  "java-3-t18",
                                           "prompt":  "With a = 5 and b = 0, what is a || b?",
                                           "choices":  [
-                                                          "True",
                                                           "False",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "It throws an exception",
+                                                          "True",
+                                                          "It depends on the values"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  2,
                                           "explanation":  "It doesn\u0027t compile",
                                           "xpReward":  15
                                       },
@@ -1312,12 +1312,12 @@
                                           "id":  "java-3-t19",
                                           "prompt":  "With a = 0 and b = 0, what is a || b?",
                                           "choices":  [
-                                                          "none of these (1)",
-                                                          "False",
-                                                          "none of these (2)",
-                                                          "none of these (3)"
+                                                          "It throws an exception",
+                                                          "It depends on the values",
+                                                          "It does not compile",
+                                                          "False"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  3,
                                           "explanation":  "It doesn\u0027t compile",
                                           "xpReward":  15
                                       },
@@ -1327,8 +1327,8 @@
                                           "choices":  [
                                                           "Reverses a boolean",
                                                           "Adds one",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "A compile error",
+                                                          "Integer.larger()"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "Compares two values",
@@ -1340,8 +1340,8 @@
                                           "choices":  [
                                                           "then",
                                                           "else",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "==",
+                                                          "Adds one"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "otherwise",
@@ -1351,12 +1351,12 @@
                                           "id":  "java-3-t22",
                                           "prompt":  "How do you compare the contents of two Java strings?",
                                           "choices":  [
-                                                          "s1.equals(s2)",
                                                           "s1 == s2",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "A compile error",
+                                                          "s1.equals(s2)",
+                                                          "Adds one"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  2,
                                           "explanation":  "s1 = s2",
                                           "xpReward":  15
                                       },
@@ -1365,11 +1365,11 @@
                                           "prompt":  "What is the value of \u0027a\u0027 == \u0027a\u0027?",
                                           "choices":  [
                                                           "false",
-                                                          "true",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "It throws an exception",
+                                                          "It depends on the values",
+                                                          "true"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  3,
                                           "explanation":  "An error",
                                           "xpReward":  15
                                       },
@@ -1379,8 +1379,8 @@
                                           "choices":  [
                                                           "break",
                                                           "stop",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "==",
+                                                          "Adds one"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "exit",
@@ -1392,8 +1392,8 @@
                                           "choices":  [
                                                           "Both sides are always evaluated",
                                                           "If the first value is false, the second is not evaluated",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          ".",
+                                                          "Compiles .java files into bytecode"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "It returns numbers",
@@ -1403,12 +1403,12 @@
                                           "id":  "java-3-t26",
                                           "prompt":  "With boolean flag = false, what is !flag?",
                                           "choices":  [
-                                                          "true",
                                                           "false",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "It throws an exception",
+                                                          "true",
+                                                          "It depends on the values"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  2,
                                           "explanation":  "An error",
                                           "xpReward":  15
                                       },
@@ -1417,11 +1417,11 @@
                                           "prompt":  "With a = 5, b = 3, what is a != 0 \u0026\u0026 b != 0?",
                                           "choices":  [
                                                           "False",
-                                                          "True",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "It throws an exception",
+                                                          "It depends on the values",
+                                                          "True"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  3,
                                           "explanation":  "It doesn\u0027t compile",
                                           "xpReward":  15
                                       },
@@ -1431,8 +1431,8 @@
                                           "choices":  [
                                                           "False",
                                                           "True",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "It throws an exception",
+                                                          "It depends on the values"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "It doesn\u0027t compile",
@@ -1444,8 +1444,8 @@
                                           "choices":  [
                                                           "False",
                                                           "True",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "It throws an exception",
+                                                          "It depends on the values"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "It doesn\u0027t compile",
@@ -1455,12 +1455,12 @@
                                           "id":  "java-3-t30",
                                           "prompt":  "With score = 95, what does this print?\nif (score \u003e= 90) System.out.println(\"A\");\nelse if (score \u003e= 80) System.out.println(\"B\");\nelse if (score \u003e= 70) System.out.println(\"C\");\nelse System.out.println(\"F\");",
                                           "choices":  [
-                                                          "A",
                                                           "B",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "=",
+                                                          "A",
+                                                          "=="
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  2,
                                           "explanation":  "Error",
                                           "xpReward":  15
                                       }
@@ -1550,8 +1550,8 @@
                                           "choices":  [
                                                           "4",
                                                           "5",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "6",
+                                                          "7"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "6",
@@ -1561,12 +1561,12 @@
                                           "id":  "java-4-t2",
                                           "prompt":  "How many times does this for loop run?\nfor (i = 1; i \u003c= 5; i++) { }",
                                           "choices":  [
-                                                          "5",
                                                           "4",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "6",
+                                                          "5",
+                                                          "7"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  2,
                                           "explanation":  "6",
                                           "xpReward":  15
                                       },
@@ -1575,11 +1575,11 @@
                                           "prompt":  "How many times does this for loop run?\nfor (i = 0; i \u003c 10; i += 2) { }",
                                           "choices":  [
                                                           "4",
-                                                          "5",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "6",
+                                                          "7",
+                                                          "5"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  3,
                                           "explanation":  "6",
                                           "xpReward":  15
                                       },
@@ -1589,8 +1589,8 @@
                                           "choices":  [
                                                           "for (;;) { }",
                                                           "for (int i = 0; i \u003c 5; i++) { }",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "1 2 2 4 3 6",
+                                                          "1 2 3 4 2 4 6 8"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "for (int i = 0; i \u003e= 5; i++) { }",
@@ -1602,8 +1602,8 @@
                                           "choices":  [
                                                           "Skips one iteration",
                                                           "Leaves the loop immediately",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "for (int i = 0; i \u003c 10; i++)",
+                                                          "for (int i = 0; i \u003c 5; i++) { }"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "Restarts the loop",
@@ -1613,55 +1613,51 @@
                                           "id":  "java-4-t6",
                                           "prompt":  "What does continue do inside a loop?",
                                           "choices":  [
-                                                          "Jumps to the next iteration",
                                                           "Ends the loop",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "for (int i = 0; i \u003c 10; i++)",
+                                                          "Jumps to the next iteration",
+                                                          "for (int i = 0; i \u003c 5; i++) { }"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  2,
                                           "explanation":  "Throws an error",
                                           "xpReward":  15
                                       },
                                       {
                                           "id":  "java-4-t7",
-                                          "prompt":  "How many times does this print?\nfor (int i = 0; i \u003c 3; i++)\n    for (int j = 0; j \u003c 3; j++)\n        System.out.print(\"*\");",
+                                          "prompt":  "How many times does this print?\nfor (int i = 0; i \u003c 3; i++)\n for (int j = 0; j \u003c 3; j++)\n System.out.print(\"*\");",
                                           "choices":  [
                                                           "6",
-                                                          "9",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
-                                                      ],
-                                          "correctIndex":  1,
-                                          "explanation":  "3",
-                                          "xpReward":  15
-                                      },
-                                      {
-                                          "id":  "java-4-t8",
-                                          "prompt":  "What does this print?\nfor (int i = 1; i \u003c= 3; i++) {\n    System.out.println(i);\n}",
-                                          "choices":  [
-                                                          "0",
-                                                          "1",
-                                                          "2",
-                                                          "1 2 3",
-                                                          "3"
+                                                          "10",
+                                                          "8",
+                                                          "9"
                                                       ],
                                           "correctIndex":  3,
                                           "explanation":  "3",
                                           "xpReward":  15
                                       },
                                       {
-                                          "id":  "java-4-t9",
-                                          "prompt":  "What does this print?\nfor (int i = 1; i \u003c= 5; i++) {\n    System.out.println(i);\n}",
+                                          "id":  "java-4-t8",
+                                          "prompt":  "What does this print?\nfor (int i = 1; i \u003c= 3; i++) {\n System.out.println(i);\n}",
                                           "choices":  [
-                                                          "1 2 3 4 5",
+                                                          "1 2 3",
                                                           "0",
                                                           "1",
-                                                          "2",
-                                                          "3",
-                                                          "4",
-                                                          "5"
+                                                          "2"
                                                       ],
                                           "correctIndex":  0,
+                                          "explanation":  "3",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-4-t9",
+                                          "prompt":  "What does this print?\nfor (int i = 1; i \u003c= 5; i++) {\n System.out.println(i);\n}",
+                                          "choices":  [
+                                                          "0",
+                                                          "1 2 3 4 5",
+                                                          "1",
+                                                          "2"
+                                                      ],
+                                          "correctIndex":  1,
                                           "explanation":  "5",
                                           "xpReward":  15
                                       },
@@ -1669,12 +1665,12 @@
                                           "id":  "java-4-t10",
                                           "prompt":  "What does this print?\nint total = 0;\nfor (int i = 1; i \u003c= 5; i++) total += i;\nSystem.out.println(total);",
                                           "choices":  [
-                                                          "15",
                                                           "10",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "16",
+                                                          "15",
+                                                          "14"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  2,
                                           "explanation":  "16",
                                           "xpReward":  15
                                       },
@@ -1683,11 +1679,11 @@
                                           "prompt":  "What does this print?\nint total = 0;\nfor (int i = 1; i \u003c= 10; i++) total += i;\nSystem.out.println(total);",
                                           "choices":  [
                                                           "45",
-                                                          "55",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "56",
+                                                          "54",
+                                                          "55"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  3,
                                           "explanation":  "56",
                                           "xpReward":  15
                                       },
@@ -1697,8 +1693,8 @@
                                           "choices":  [
                                                           "do-while",
                                                           "while",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "1 2 2 4 3 6",
+                                                          "1 2 3"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "for",
@@ -1710,8 +1706,8 @@
                                           "choices":  [
                                                           "Never",
                                                           "Once",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "1 2 3",
+                                                          "10"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "Twice",
@@ -1719,14 +1715,14 @@
                                       },
                                       {
                                           "id":  "java-4-t14",
-                                          "prompt":  "What is the final value of i after: for (int i = 0; i \u003c 5; i++) { }",
+                                          "prompt":  "What is the final value of i after: for (int i = 0; i \u003c 5; i++) { }?",
                                           "choices":  [
-                                                          "5",
                                                           "4",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "6",
+                                                          "5",
+                                                          "7"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  2,
                                           "explanation":  "6",
                                           "xpReward":  15
                                       },
@@ -1735,11 +1731,11 @@
                                           "prompt":  "What does a for-each loop need?",
                                           "choices":  [
                                                           "A counter",
-                                                          "An array or collection",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "1 2 2 4 3 6",
+                                                          "1 2 3 4 2 4 6 8",
+                                                          "An array or collection"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  3,
                                           "explanation":  "A break statement",
                                           "xpReward":  15
                                       },
@@ -1749,8 +1745,8 @@
                                           "choices":  [
                                                           "24",
                                                           "10",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "25",
+                                                          "23"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "1",
@@ -1762,8 +1758,8 @@
                                           "choices":  [
                                                           "for (int i = 0; i \u003c a.length; i--) total += a[i];",
                                                           "for (int x : a) total += x;",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "for (int i = 0; i \u003c 10; i++)",
+                                                          "for (int i = 0; i \u003c 5; i++) { }"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "for (int x : a) total += a[x];",
@@ -1773,12 +1769,12 @@
                                           "id":  "java-4-t18",
                                           "prompt":  "What is the classic loop error with i \u003c= a.length?",
                                           "choices":  [
-                                                          "It goes out of bounds",
                                                           "It skips the last item",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "1 2 2 4 3 6",
+                                                          "It goes out of bounds",
+                                                          "1 2 3 4 2 4 6 8"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  2,
                                           "explanation":  "Nothing, it\u0027s correct",
                                           "xpReward":  15
                                       },
@@ -1787,22 +1783,22 @@
                                           "prompt":  "What does i++ do?",
                                           "choices":  [
                                                           "Subtracts one from i",
-                                                          "Adds one to i",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "1 2 2 4 3 6",
+                                                          "1 2 3 4 2 4 6 8",
+                                                          "Adds one to i"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  3,
                                           "explanation":  "Multiplies i by two",
                                           "xpReward":  15
                                       },
                                       {
                                           "id":  "java-4-t20",
-                                          "prompt":  "What does this print?\nint count = 3;\nwhile (count \u003c 3) {\n    count++;\n}\nSystem.out.println(count);",
+                                          "prompt":  "What does this print?\nint count = 3;\nwhile (count \u003c 3) {\n count++;\n}\nSystem.out.println(count);",
                                           "choices":  [
                                                           "3",
-                                                          "none of these (1)",
-                                                          "none of these (2)",
-                                                          "none of these (3)"
+                                                          "4",
+                                                          "2",
+                                                          "5"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "4",
@@ -1810,12 +1806,12 @@
                                       },
                                       {
                                           "id":  "java-4-t21",
-                                          "prompt":  "What does this print?\nint count = 4;\nwhile (count \u003c 5) {\n    count++;\n}\nSystem.out.println(count);",
+                                          "prompt":  "What does this print?\nint count = 4;\nwhile (count \u003c 5) {\n count++;\n}\nSystem.out.println(count);",
                                           "choices":  [
                                                           "4",
                                                           "5",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "6",
+                                                          "7"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "5",
@@ -1823,14 +1819,14 @@
                                       },
                                       {
                                           "id":  "java-4-t22",
-                                          "prompt":  "What does this print?\nint count = 6;\nwhile (count \u003c 4) {\n    count++;\n}\nSystem.out.println(count);",
+                                          "prompt":  "What does this print?\nint count = 6;\nwhile (count \u003c 4) {\n count++;\n}\nSystem.out.println(count);",
                                           "choices":  [
-                                                          "4",
                                                           "6",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "5",
+                                                          "4",
+                                                          "3"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  2,
                                           "explanation":  "7",
                                           "xpReward":  15
                                       },
@@ -1839,11 +1835,11 @@
                                           "prompt":  "How many iterations does this run?\nfor (int i = 0; i \u003c 5; i += 2) { }",
                                           "choices":  [
                                                           "2",
-                                                          "3",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "4",
+                                                          "5",
+                                                          "3"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  3,
                                           "explanation":  "4",
                                           "xpReward":  15
                                       },
@@ -1853,8 +1849,8 @@
                                           "choices":  [
                                                           "2",
                                                           "1",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "3",
+                                                          "4"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "3",
@@ -1866,8 +1862,8 @@
                                           "choices":  [
                                                           "1",
                                                           "2",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "3",
+                                                          "4"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "3",
@@ -1875,38 +1871,38 @@
                                       },
                                       {
                                           "id":  "java-4-t26",
-                                          "prompt":  "What does this print?\nint count = 0;\nfor (int i = 1; i \u003c= 4; i++) {\n    if (i % 2 == 0) count++;\n}\nSystem.out.println(count);",
+                                          "prompt":  "What does this print?\nint count = 0;\nfor (int i = 1; i \u003c= 4; i++) {\n if (i % 2 == 0) count++;\n}\nSystem.out.println(count);",
                                           "choices":  [
-                                                          "2",
                                                           "3",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "1",
+                                                          "2",
+                                                          "4"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  2,
                                           "explanation":  "4",
                                           "xpReward":  15
                                       },
                                       {
                                           "id":  "java-4-t27",
-                                          "prompt":  "What does this print?\nint count = 0;\nfor (int i = 1; i \u003c= 6; i++) {\n    if (i % 2 == 0) count++;\n}\nSystem.out.println(count);",
+                                          "prompt":  "What does this print?\nint count = 0;\nfor (int i = 1; i \u003c= 6; i++) {\n if (i % 2 == 0) count++;\n}\nSystem.out.println(count);",
                                           "choices":  [
                                                           "4",
-                                                          "3",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "2",
+                                                          "5",
+                                                          "3"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  3,
                                           "explanation":  "6",
                                           "xpReward":  15
                                       },
                                       {
                                           "id":  "java-4-t28",
-                                          "prompt":  "What does this print?\nfor (int i = 1; i \u003c= 3; i++)\n    for (int j = 1; j \u003c= 2; j++)\n        System.out.print(i * j + \" \");",
+                                          "prompt":  "What does this print?\nfor (int i = 1; i \u003c= 3; i++)\n for (int j = 1; j \u003c= 2; j++)\n System.out.print(i * j + \" \");",
                                           "choices":  [
-                                                          "1 2 2 4 3 6 ",
+                                                          "1 2 2 4 3 6",
                                                           "1 2 3 4 2 4 6 8",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "2 2 2 4 3 6",
+                                                          "1 2 2 4 3 7"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "An error",
@@ -1914,12 +1910,12 @@
                                       },
                                       {
                                           "id":  "java-4-t29",
-                                          "prompt":  "What does this print?\nint i = 0;\nwhile (i \u003c 6) {\n    i += 2;\n}\nSystem.out.println(i);",
+                                          "prompt":  "What does this print?\nint i = 0;\nwhile (i \u003c 6) {\n i += 2;\n}\nSystem.out.println(i);",
                                           "choices":  [
                                                           "5",
                                                           "6",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "7",
+                                                          "8"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "4",
@@ -1929,12 +1925,12 @@
                                           "id":  "java-4-t30",
                                           "prompt":  "How do you repeat work exactly 10 times?",
                                           "choices":  [
-                                                          "for (int i = 0; i \u003c 10; i++)",
                                                           "for (int i = 1; i \u003c 10; i++)",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "for (int i = 0; i \u003c 5; i++) { }",
+                                                          "for (int i = 0; i \u003c 10; i++)",
+                                                          "for (int i = 0; i \u003c a.length; i--) total += a[i];"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  2,
                                           "explanation":  "for (int i = 0; i \u003c= 10; i++)",
                                           "xpReward":  15
                                       }
@@ -2019,8 +2015,8 @@
                                           "choices":  [
                                                           "n",
                                                           "p",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "0",
+                                                          "1"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "An error",
@@ -2030,12 +2026,12 @@
                                           "id":  "java-5-t2",
                                           "prompt":  "What is \"Cpp\".charAt(1)?",
                                           "choices":  [
-                                                          "p",
                                                           "C",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "0",
+                                                          "p",
+                                                          "1"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  2,
                                           "explanation":  "An error",
                                           "xpReward":  15
                                       },
@@ -2044,11 +2040,11 @@
                                           "prompt":  "What is \"java\".charAt(3)?",
                                           "choices":  [
                                                           "v",
-                                                          "a",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "0",
+                                                          "1",
+                                                          "a"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  3,
                                           "explanation":  "An error",
                                           "xpReward":  15
                                       },
@@ -2058,8 +2054,8 @@
                                           "choices":  [
                                                           "6",
                                                           "5",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "7",
+                                                          "8"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "7",
@@ -2071,8 +2067,8 @@
                                           "choices":  [
                                                           "3",
                                                           "4",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "5",
+                                                          "6"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "5",
@@ -2082,25 +2078,25 @@
                                           "id":  "java-5-t6",
                                           "prompt":  "What is \"hello\".length()?",
                                           "choices":  [
-                                                          "5",
                                                           "4",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "6",
+                                                          "5",
+                                                          "7"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  2,
                                           "explanation":  "6",
                                           "xpReward":  15
                                       },
                                       {
                                           "id":  "java-5-t7",
-                                          "prompt":  "What is the last character of \"hello\"? Use charAt.",
+                                          "prompt":  "Using charAt, what is the last character of \"hello\"?",
                                           "choices":  [
-                                                          "h",
-                                                          "o",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "\u0027h\u0027",
+                                                          "\u0027l\u0027",
+                                                          "\u0027e\u0027",
+                                                          "\u0027o\u0027"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  3,
                                           "explanation":  "An error",
                                           "xpReward":  15
                                       },
@@ -2109,12 +2105,12 @@
                                           "prompt":  "What does \"hello\".toUpperCase() return?",
                                           "choices":  [
                                                           "\u0027HELLO\u0027",
-                                                          "none of these (1)",
-                                                          "none of these (2)",
-                                                          "none of these (3)"
+                                                          "\u0027hello\u0027",
+                                                          "\u0027Hello\u0027",
+                                                          "\u0027hELLO\u0027"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "An error",
+                                          "explanation":  "toUpperCase() returns a new string with every letter in upper case; the original is unchanged (strings are immutable).",
                                           "xpReward":  15
                                       },
                                       {
@@ -2123,8 +2119,8 @@
                                           "choices":  [
                                                           "\u0027cat dog\u0027",
                                                           "\u0027catdog\u0027",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "\u0027cat\u0027",
+                                                          "\u0027ca\u0027"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "An error",
@@ -2134,12 +2130,12 @@
                                           "id":  "java-5-t10",
                                           "prompt":  "Are Java strings mutable?",
                                           "choices":  [
-                                                          "No, they are immutable",
                                                           "Yes, with charAt",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "An empty string",
+                                                          "No, they are immutable",
+                                                          "It returns \u0027c\u0027"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  2,
                                           "explanation":  "Yes, with brackets",
                                           "xpReward":  15
                                       },
@@ -2148,11 +2144,11 @@
                                           "prompt":  "What is \"python\".substring(1, 4)?",
                                           "choices":  [
                                                           "\u0027ython\u0027",
-                                                          "\u0027yth\u0027",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "\u0027python\u0027",
+                                                          "\u0027py\u0027",
+                                                          "\u0027yth\u0027"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  3,
                                           "explanation":  "An error",
                                           "xpReward":  15
                                       },
@@ -2162,8 +2158,8 @@
                                           "choices":  [
                                                           "\u0027cd\u0027",
                                                           "\u0027cdef\u0027",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "\u0027abcdef\u0027",
+                                                          "\u0027ab\u0027"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "An error",
@@ -2175,8 +2171,8 @@
                                           "choices":  [
                                                           "2",
                                                           "3",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "4",
+                                                          "5"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "1",
@@ -2186,25 +2182,25 @@
                                           "id":  "java-5-t14",
                                           "prompt":  "How many pieces does \"a b c\".split(\" \") return?",
                                           "choices":  [
-                                                          "3",
                                                           "2",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "4",
+                                                          "3",
+                                                          "5"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  2,
                                           "explanation":  "1",
                                           "xpReward":  15
                                       },
                                       {
                                           "id":  "java-5-t15",
-                                          "prompt":  "What does \"  hi  \".trim() return?",
+                                          "prompt":  "What does \" hi \".trim() return?",
                                           "choices":  [
                                                           "\u0027  hi  \u0027",
-                                                          "\u0027hi\u0027",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "\u0027 hi \u0027",
+                                                          "\u0027 h\u0027",
+                                                          "\u0027hi\u0027"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  3,
                                           "explanation":  "\u0027 hi \u0027",
                                           "xpReward":  15
                                       },
@@ -2214,8 +2210,8 @@
                                           "choices":  [
                                                           "0",
                                                           "1",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "-1",
+                                                          "2"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "-1",
@@ -2227,8 +2223,8 @@
                                           "choices":  [
                                                           "0",
                                                           "1",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "2",
+                                                          "3"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "2",
@@ -2238,12 +2234,12 @@
                                           "id":  "java-5-t18",
                                           "prompt":  "What happens with \"abc\".charAt(3)?",
                                           "choices":  [
-                                                          "StringIndexOutOfBoundsException",
                                                           "It returns \u0027c\u0027",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "Repeated concatenation with +",
+                                                          "StringIndexOutOfBoundsException",
+                                                          "."
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  2,
                                           "explanation":  "It returns an empty string",
                                           "xpReward":  15
                                       },
@@ -2252,11 +2248,11 @@
                                           "prompt":  "How do you build a string piece by piece efficiently?",
                                           "choices":  [
                                                           "Repeated concatenation with +",
-                                                          "StringBuilder",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "\u0027  hi  \u0027",
+                                                          "An empty string",
+                                                          "StringBuilder"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  3,
                                           "explanation":  "StringBuffer is the only way",
                                           "xpReward":  15
                                       },
@@ -2266,8 +2262,8 @@
                                           "choices":  [
                                                           "\u0027hello51\u0027",
                                                           "\u0027hello6\u0027",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "\u0027hello\u0027",
+                                                          "\u0027he\u0027"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "\u00276hello\u0027",
@@ -2279,8 +2275,8 @@
                                           "choices":  [
                                                           "\u0027hello\u0027",
                                                           "\u0027ello\u0027",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "\u0027he\u0027",
+                                                          "\u0027lo\u0027"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "An error",
@@ -2290,12 +2286,12 @@
                                           "id":  "java-5-t22",
                                           "prompt":  "What is \"world\".substring(1)?",
                                           "choices":  [
-                                                          "\u0027orld\u0027",
                                                           "\u0027world\u0027",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "\u0027wo\u0027",
+                                                          "\u0027orld\u0027",
+                                                          "\u0027ld\u0027"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  2,
                                           "explanation":  "An error",
                                           "xpReward":  15
                                       },
@@ -2304,11 +2300,11 @@
                                           "prompt":  "What does \"hello\".concat(\"!\") return?",
                                           "choices":  [
                                                           "\u0027hello\u0027",
-                                                          "\u0027hello!\u0027",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "\u0027he\u0027",
+                                                          "\u0027lo\u0027",
+                                                          "\u0027hello!\u0027"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  3,
                                           "explanation":  "An error",
                                           "xpReward":  15
                                       },
@@ -2318,8 +2314,8 @@
                                           "choices":  [
                                                           "3",
                                                           "4",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "2",
+                                                          "5"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "2",
@@ -2331,8 +2327,8 @@
                                           "choices":  [
                                                           "true",
                                                           "false",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "It throws an exception",
+                                                          "It depends on the values"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "An error",
@@ -2342,12 +2338,12 @@
                                           "id":  "java-5-t26",
                                           "prompt":  "What does \"Hello\".equalsIgnoreCase(\"hello\") return?",
                                           "choices":  [
-                                                          "true",
                                                           "false",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "It throws an exception",
+                                                          "true",
+                                                          "It depends on the values"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  2,
                                           "explanation":  "An error",
                                           "xpReward":  15
                                       },
@@ -2355,13 +2351,13 @@
                                           "id":  "java-5-t27",
                                           "prompt":  "What does \"hello\".replace(\"l\", \"L\") return?",
                                           "choices":  [
-                                                          "none of these (1)",
-                                                          "\u0027heLLo\u0027",
-                                                          "none of these (2)",
-                                                          "none of these (3)"
+                                                          "\u0027hello\u0027",
+                                                          "\u0027he\u0027",
+                                                          "\u0027heLLL\u0027",
+                                                          "\u0027heLLo\u0027"
                                                       ],
-                                          "correctIndex":  1,
-                                          "explanation":  "An error",
+                                          "correctIndex":  3,
+                                          "explanation":  "replace swaps every occurrence of the first argument with the second, leaving the rest of the text untouched.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2370,8 +2366,8 @@
                                           "choices":  [
                                                           "\u0027o\u0027",
                                                           "\u0027h\u0027",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "\u0027hello\u0027",
+                                                          "\u0027he\u0027"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "An error",
@@ -2383,8 +2379,8 @@
                                           "choices":  [
                                                           "An error",
                                                           "An empty string",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "\u0027  hi  \u0027",
+                                                          "\u0027cat dog\u0027"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "It returns \u0027hello\u0027",
@@ -2394,12 +2390,12 @@
                                           "id":  "java-5-t30",
                                           "prompt":  "How do you build text efficiently in a loop?",
                                           "choices":  [
-                                                          "StringBuilder",
                                                           "String with + every time",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "\u0027  hi  \u0027",
+                                                          "StringBuilder",
+                                                          "An empty string"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  2,
                                           "explanation":  "char array",
                                           "xpReward":  15
                                       }
@@ -2486,12 +2482,12 @@
                                           "id":  "java-6-t1",
                                           "prompt":  "With int[] a = {10, 20, 30}, what is a[0]?",
                                           "choices":  [
-                                                          "10",
                                                           "30",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "10",
+                                                          "11",
+                                                          "9"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "0",
                                           "xpReward":  15
                                       },
@@ -2500,11 +2496,11 @@
                                           "prompt":  "With int[] a = {10, 20, 30}, what is a[1]?",
                                           "choices":  [
                                                           "10",
+                                                          "21",
                                                           "20",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "19"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "0",
                                           "xpReward":  15
                                       },
@@ -2512,12 +2508,12 @@
                                           "id":  "java-6-t3",
                                           "prompt":  "With int[] a = {10, 20, 30}, what is a[2]?",
                                           "choices":  [
-                                                          "30",
                                                           "20",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "31",
+                                                          "29",
+                                                          "30"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  3,
                                           "explanation":  "0",
                                           "xpReward":  15
                                       },
@@ -2525,12 +2521,12 @@
                                           "id":  "java-6-t4",
                                           "prompt":  "With int[] a = {1, 2, 3}, what is a.length?",
                                           "choices":  [
-                                                          "4",
                                                           "3",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "4",
+                                                          "2",
+                                                          "5"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "2",
                                           "xpReward":  15
                                       },
@@ -2538,12 +2534,12 @@
                                           "id":  "java-6-t5",
                                           "prompt":  "What is the index of the first item of a Java array?",
                                           "choices":  [
-                                                          "0",
                                                           "1",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "0",
+                                                          "-1",
+                                                          "2"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "-1",
                                           "xpReward":  15
                                       },
@@ -2552,11 +2548,11 @@
                                           "prompt":  "What does new int[5] fill the array with?",
                                           "choices":  [
                                                           "null",
+                                                          "1",
                                                           "0",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "-1"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "Random numbers",
                                           "xpReward":  15
                                       },
@@ -2564,12 +2560,12 @@
                                           "id":  "java-6-t7",
                                           "prompt":  "What happens when you read a[5] of a 5-element array?",
                                           "choices":  [
-                                                          "ArrayIndexOutOfBoundsException",
                                                           "It returns 0",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "for (int i = 1; i \u003c a.length; i++)",
+                                                          "for (int i = 1; i \u003c a.length; i++) total += a[i];",
+                                                          "ArrayIndexOutOfBoundsException"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  3,
                                           "explanation":  "It wraps around",
                                           "xpReward":  15
                                       },
@@ -2577,12 +2573,12 @@
                                           "id":  "java-6-t8",
                                           "prompt":  "With int[] a = {4, 8, 12}, what is the sum of the elements?",
                                           "choices":  [
-                                                          "25",
                                                           "24",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "25",
+                                                          "23",
+                                                          "26"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "0",
                                           "xpReward":  15
                                       },
@@ -2590,12 +2586,12 @@
                                           "id":  "java-6-t9",
                                           "prompt":  "With int[] a = {4, 8, 12}, which element is the largest?",
                                           "choices":  [
-                                                          "12",
                                                           "4",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "12",
+                                                          "13",
+                                                          "11"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "4",
                                           "xpReward":  15
                                       },
@@ -2604,11 +2600,11 @@
                                           "prompt":  "With int[] a = {2, 5, 9, 1}, what is the sum of the elements?",
                                           "choices":  [
                                                           "18",
+                                                          "16",
                                                           "17",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "19"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "0",
                                           "xpReward":  15
                                       },
@@ -2616,12 +2612,12 @@
                                           "id":  "java-6-t11",
                                           "prompt":  "With int[] a = {2, 5, 9, 1}, which element is the largest?",
                                           "choices":  [
-                                                          "9",
                                                           "1",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "10",
+                                                          "8",
+                                                          "9"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  3,
                                           "explanation":  "2",
                                           "xpReward":  15
                                       },
@@ -2629,12 +2625,12 @@
                                           "id":  "java-6-t12",
                                           "prompt":  "Which loop visits every element of an array?",
                                           "choices":  [
-                                                          "for (int i = 1; i \u003c a.length; i++)",
                                                           "for (int x : a)",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "for (int i = 1; i \u003c a.length; i++)",
+                                                          "a.add(9);",
+                                                          "a[0] = 9;"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "while (a)",
                                           "xpReward":  15
                                       },
@@ -2642,12 +2638,12 @@
                                           "id":  "java-6-t13",
                                           "prompt":  "How do you change a[0] to 9?",
                                           "choices":  [
-                                                          "a[0] = 9;",
                                                           "a.add(9);",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "a[0] = 9;",
+                                                          "Each index",
+                                                          "for (int x : a)"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "a[1] = 9;",
                                           "xpReward":  15
                                       },
@@ -2656,11 +2652,11 @@
                                           "prompt":  "What does this print?\nint[] a = {1, 2, 3};\nSystem.out.println(a[1]);",
                                           "choices":  [
                                                           "1",
+                                                          "3",
                                                           "2",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "4"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "3",
                                           "xpReward":  15
                                       },
@@ -2668,12 +2664,12 @@
                                           "id":  "java-6-t15",
                                           "prompt":  "What is wrong with int[] a = new int[3]; a[3] = 1;?",
                                           "choices":  [
-                                                          "Index out of bounds",
                                                           "Nothing",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "a.add(9);",
+                                                          "a[0] = 9;",
+                                                          "Index out of bounds"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  3,
                                           "explanation":  "It creates a 4-element array",
                                           "xpReward":  15
                                       },
@@ -2681,12 +2677,12 @@
                                           "id":  "java-6-t16",
                                           "prompt":  "How do you create an array with the values 1, 2 and 3?",
                                           "choices":  [
-                                                          "int[] a = [1, 2, 3];",
                                                           "int[] a = {1, 2, 3};",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "int[] a = [1, 2, 3];",
+                                                          "Each element in turn",
+                                                          "Each index"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "int a = {1, 2, 3};",
                                           "xpReward":  15
                                       },
@@ -2694,12 +2690,12 @@
                                           "id":  "java-6-t17",
                                           "prompt":  "What does a.length return for arrays?",
                                           "choices":  [
-                                                          "The number of elements",
                                                           "The last index",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "The number of elements",
+                                                          "Each element in turn",
+                                                          "for (int x : a)"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "The size in bytes",
                                           "xpReward":  15
                                       },
@@ -2708,11 +2704,11 @@
                                           "prompt":  "How do you print every element of int[] a = {1, 2}?",
                                           "choices":  [
                                                           "for (int i = 1; i \u003c= a.length; i++) System.out.println(a[i]);",
+                                                          "ArrayIndexOutOfBoundsException",
                                                           "for (int x : a) System.out.println(x);",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "for (int i = 1; i \u003c a.length; i++)"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "System.out.println(a);",
                                           "xpReward":  15
                                       },
@@ -2720,12 +2716,12 @@
                                           "id":  "java-6-t19",
                                           "prompt":  "With int[] a = {-5, 3, -2}, how many elements are negative?",
                                           "choices":  [
-                                                          "2",
                                                           "3",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "1",
+                                                          "4",
+                                                          "2"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  3,
                                           "explanation":  "3",
                                           "xpReward":  15
                                       },
@@ -2733,12 +2729,12 @@
                                           "id":  "java-6-t20",
                                           "prompt":  "With int[] a = {0, -1, -7}, how many elements are negative?",
                                           "choices":  [
-                                                          "3",
                                                           "2",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "3",
+                                                          "1",
+                                                          "4"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "3",
                                           "xpReward":  15
                                       },
@@ -2746,12 +2742,12 @@
                                           "id":  "java-6-t21",
                                           "prompt":  "With int[] a = {2, 4, 6}, what is the sum of the even elements?",
                                           "choices":  [
-                                                          "12",
                                                           "14",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "12",
+                                                          "13",
+                                                          "11"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "0",
                                           "xpReward":  15
                                       },
@@ -2760,11 +2756,11 @@
                                           "prompt":  "With int[] a = {1, 3, 5, 7}, what is the sum of the even elements?",
                                           "choices":  [
                                                           "2",
+                                                          "1",
                                                           "0",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "-1"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "0",
                                           "xpReward":  15
                                       },
@@ -2772,12 +2768,12 @@
                                           "id":  "java-6-t23",
                                           "prompt":  "What does this print?\nint[] a = {1, 2, 3};\nint[] b = a;\nb[0] = 9;\nSystem.out.println(a[0]);",
                                           "choices":  [
-                                                          "9",
                                                           "1",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "10",
+                                                          "8",
+                                                          "9"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  3,
                                           "explanation":  "An error",
                                           "xpReward":  15
                                       },
@@ -2785,12 +2781,12 @@
                                           "id":  "java-6-t24",
                                           "prompt":  "What does this print?\nint[] a = new int[3];\nSystem.out.println(a[1]);",
                                           "choices":  [
-                                                          "1",
                                                           "0",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "1",
+                                                          "-1",
+                                                          "2"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "An error",
                                           "xpReward":  15
                                       },
@@ -2798,12 +2794,12 @@
                                           "id":  "java-6-t25",
                                           "prompt":  "How do you sum every element of int[] a = {1, 2, 3}?",
                                           "choices":  [
-                                                          "int total = 0; for (int x : a) total += x;",
                                                           "for (int i = 1; i \u003c a.length; i++) total += a[i];",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "int total = 0; for (int x : a) total += x;",
+                                                          "ArrayIndexOutOfBoundsException",
+                                                          "for (int i = 1; i \u003c a.length; i++)"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "for (int x : a) total += a[x];",
                                           "xpReward":  15
                                       },
@@ -2812,11 +2808,11 @@
                                           "prompt":  "What is a[0] after int[] a = {3, 1, 2};?",
                                           "choices":  [
                                                           "1",
+                                                          "4",
                                                           "3",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "2"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "2",
                                           "xpReward":  15
                                       },
@@ -2824,12 +2820,12 @@
                                           "id":  "java-6-t27",
                                           "prompt":  "What does Arrays.sort do?",
                                           "choices":  [
-                                                          "Sorts the array in place",
                                                           "Returns a new sorted array",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "Each element in turn",
+                                                          "for (int x : a)",
+                                                          "Sorts the array in place"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  3,
                                           "explanation":  "Reverses it",
                                           "xpReward":  15
                                       },
@@ -2837,12 +2833,12 @@
                                           "id":  "java-6-t28",
                                           "prompt":  "What does this print?\nint[] a = {1, 2, 3};\nSystem.out.println(a.length + 1);",
                                           "choices":  [
-                                                          "3",
                                                           "4",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "3",
+                                                          "5",
+                                                          "6"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "An error",
                                           "xpReward":  15
                                       },
@@ -2850,12 +2846,12 @@
                                           "id":  "java-6-t29",
                                           "prompt":  "Which is the largest valid index of a 10-element array?",
                                           "choices":  [
-                                                          "9",
                                                           "10",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "9",
+                                                          "8",
+                                                          "11"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "11",
                                           "xpReward":  15
                                       },
@@ -2864,11 +2860,11 @@
                                           "prompt":  "What does a for-each loop over an array give you?",
                                           "choices":  [
                                                           "Each index",
+                                                          "for (int x : a)",
                                                           "Each element in turn",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "Index out of bounds"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "The array itself",
                                           "xpReward":  15
                                       }

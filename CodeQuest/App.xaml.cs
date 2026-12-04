@@ -148,20 +148,45 @@ if (e.Args.Contains("--verify"))
                 foreach (var level in cat.Levels)
                 {
                     var seen = new HashSet<string>();
+                    var positionUse = new Dictionary<int, int> { [0] = 0, [1] = 0, [2] = 0, [3] = 0 };
                     foreach (var q in level.TheoryQuestions)
                     {
                         if (!seen.Add(q.Prompt)) throw new InvalidOperationException($"duplicate theory prompt {lang}:{level.Id}: {q.Prompt}");
-                        if (q.Choices.Count < 2 || q.CorrectIndex < 0 || q.CorrectIndex >= q.Choices.Count)
+                        if (q.Choices.Count != 4)
+                            throw new InvalidOperationException($"theory question {q.Id} must have exactly 4 choices, has {q.Choices.Count}");
+                        if (q.CorrectIndex < 0 || q.CorrectIndex >= q.Choices.Count)
                             throw new InvalidOperationException($"bad theory question {q.Id}");
                         if (string.IsNullOrWhiteSpace(q.Explanation))
                             throw new InvalidOperationException($"empty explanation {q.Id}");
+
+                        foreach (var choice in q.Choices)
+                        {
+                            var text = choice.Trim().ToLowerInvariant();
+                            if (text.Length == 0)
+                                throw new InvalidOperationException($"empty choice in {q.Id}");
+                            if (text.Contains("none of") || text.Contains("all of") || text.Contains("neither of"))
+                                throw new InvalidOperationException($"filler choice '{choice}' in {q.Id}");
+                        }
+                        var distinct = q.Choices.Distinct(StringComparer.Ordinal).Count();
+                        if (distinct != q.Choices.Count)
+                            throw new InvalidOperationException($"duplicate choices in {q.Id}");
+
+                        var prompt = q.Prompt.TrimEnd();
+                        if (prompt.EndsWith("%") || prompt.EndsWith("//") || prompt.EndsWith("**")
+                            || prompt.EndsWith("=") || prompt.EndsWith("+") || prompt.EndsWith("-")
+                            || prompt.EndsWith("*") || prompt.EndsWith("/"))
+                            throw new InvalidOperationException($"truncated prompt in {q.Id}: '{q.Prompt}'");
+
+                        if (q.CorrectIndex >= 0 && q.CorrectIndex < 4) positionUse[q.CorrectIndex]++;
                     }
                     if (level.TheoryQuestions.Count != 30)
                         throw new InvalidOperationException($"{lang} level {level.Id} has {level.TheoryQuestions.Count} theory questions, expected 30");
+                    if (positionUse.Values.Any(v => v == 0))
+                        throw new InvalidOperationException($"{lang} level {level.Id} never uses all four answer positions");
                 }
                 problems += cat.Levels.Sum(l => l.Problems.Count);
             }
-            report.AppendLine("theory integrity: OK (30 per module, 4 languages, all answers valid)");
+            report.AppendLine("theory integrity: OK (30 per module, 4 real choices, no fillers, all positions used)");
 
             // 6. Pass rule: 80% passes and unlocks; below 80% fails.
             var pyLevel = theoryCatalog.Get(Models.CodingLanguage.Python).Levels[0];

@@ -87,12 +87,12 @@
                                           "id":  "cpp-1-t1",
                                           "prompt":  "Which object sends data to the console in C++?",
                                           "choices":  [
-                                                          "std::cout",
                                                           "std::cin",
+                                                          "std::cout",
                                                           "printf2()",
                                                           "print()"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "std::cout is the output stream: data flows out with \u003c\u003c. std::cin is its opposite and reads data in with \u003e\u003e.",
                                           "xpReward":  15
                                       },
@@ -100,12 +100,12 @@
                                           "id":  "cpp-1-t2",
                                           "prompt":  "How do you read a whole line into a std::string?",
                                           "choices":  [
-                                                          "std::getline(std::cin, s)",
                                                           "std::cin \u003e\u003e s",
                                                           "gets(s)",
+                                                          "std::getline(std::cin, s)",
                                                           "read(s)"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  2,
                                           "explanation":  "operator \u003e\u003e stops reading at the first space, so std::getline(std::cin, s) is the safe way to read a whole line including spaces.",
                                           "xpReward":  15
                                       },
@@ -114,11 +114,11 @@
                                           "prompt":  "Which stream writes to the console in C++?",
                                           "choices":  [
                                                           "std::cin",
-                                                          "std::cout",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "\u003ciostream\u003e",
+                                                          "\u003cstring\u003e",
+                                                          "std::cout"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  3,
                                           "explanation":  "std::cerr \u003c\u003c terminator",
                                           "xpReward":  15
                                       },
@@ -128,8 +128,8 @@
                                           "choices":  [
                                                           "Ends the line",
                                                           "Reads a line",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "\u003ciostream\u003e",
+                                                          "\u003cstring\u003e"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "Clears the screen",
@@ -141,8 +141,8 @@
                                           "choices":  [
                                                           "There is none",
                                                           "\u0027a\u0027 is a char, \"a\" is a string",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "It does not work on literals",
+                                                          "You are using a name from the standard namespace"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "Both are strings",
@@ -152,12 +152,12 @@
                                           "id":  "cpp-1-t6",
                                           "prompt":  "Which character ends a simple statement in C++?",
                                           "choices":  [
-                                                          ";",
                                                           ".",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "#",
+                                                          ";",
+                                                          "//"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  2,
                                           "explanation":  ",",
                                           "xpReward":  15
                                       },
@@ -166,11 +166,11 @@
                                           "prompt":  "Which of these starts a single-line comment in C++?",
                                           "choices":  [
                                                           "#",
-                                                          "//",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          ";",
+                                                          "104",
+                                                          "//"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  3,
                                           "explanation":  "--",
                                           "xpReward":  15
                                       },
@@ -180,8 +180,8 @@
                                           "choices":  [
                                                           "\u003ciostream\u003e",
                                                           "\u003cstring\u003e",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "2total",
+                                                          "A pointer"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "\u003ccmath\u003e",
@@ -193,8 +193,8 @@
                                           "choices":  [
                                                           "void",
                                                           "int",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "#",
+                                                          "//"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "bool",
@@ -204,12 +204,12 @@
                                           "id":  "cpp-1-t10",
                                           "prompt":  "What does std:: mean?",
                                           "choices":  [
-                                                          "You are using a name from the standard namespace",
                                                           "A pointer",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "\u0027a\u0027 is a char, \"a\" is a string",
+                                                          "You are using a name from the standard namespace",
+                                                          "It does not work on literals"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  2,
                                           "explanation":  "A constant",
                                           "xpReward":  15
                                       },
@@ -218,11 +218,11 @@
                                           "prompt":  "Which operator reads input into a variable?",
                                           "choices":  [
                                                           "std::cout \u003c\u003c x",
-                                                          "std::cin \u003e\u003e x",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "\u003ciostream\u003e",
+                                                          "\u003cstring\u003e",
+                                                          "std::cin \u003e\u003e x"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  3,
                                           "explanation":  "read(x)",
                                           "xpReward":  15
                                       },
@@ -230,12 +230,12 @@
                                           "id":  "cpp-1-t12",
                                           "prompt":  "What does this print?\nstd::string name = \"Anna\";\nstd::cout \u003c\u003c \"Hello, \" \u003c\u003c name \u003c\u003c \"!\";",
                                           "choices":  [
-                                                          "Hello, name!",
                                                           "Hello, Anna!",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "Hello, name!",
+                                                          "Hello, Bruno!",
+                                                          "."
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "An error",
                                           "xpReward":  15
                                       },
@@ -243,12 +243,12 @@
                                           "id":  "cpp-1-t13",
                                           "prompt":  "What does this print?\nstd::string name = \"Bruno\";\nstd::cout \u003c\u003c \"Hello, \" \u003c\u003c name \u003c\u003c \"!\";",
                                           "choices":  [
-                                                          "Hello, Bruno!",
                                                           "Hello, name!",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "Hello, Bruno!",
+                                                          "Hello, Anna!",
+                                                          "."
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "An error",
                                           "xpReward":  15
                                       },
@@ -257,11 +257,11 @@
                                           "prompt":  "What does std::cout \u003c\u003c 2 + 3 print?",
                                           "choices":  [
                                                           "23",
+                                                          "6",
                                                           "5",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "4"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "An error",
                                           "xpReward":  15
                                       },
@@ -269,12 +269,12 @@
                                           "id":  "cpp-1-t15",
                                           "prompt":  "What does std::cout \u003c\u003c 10 - 4 print?",
                                           "choices":  [
-                                                          "6",
                                                           "104",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "7",
+                                                          "5",
+                                                          "6"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  3,
                                           "explanation":  "An error",
                                           "xpReward":  15
                                       },
@@ -282,12 +282,12 @@
                                           "id":  "cpp-1-t16",
                                           "prompt":  "What does std::cout \u003c\u003c 6 * 7 print?",
                                           "choices":  [
-                                                          "67",
                                                           "42",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "67",
+                                                          "43",
+                                                          "41"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "An error",
                                           "xpReward":  15
                                       },
@@ -295,12 +295,12 @@
                                           "id":  "cpp-1-t17",
                                           "prompt":  "What does std::cout \u003c\u003c \"x = \" \u003c\u003c 3 print?",
                                           "choices":  [
-                                                          "x = 3",
                                                           "3",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "x = 3",
+                                                          "//",
+                                                          "\u003ciostream\u003e"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "x =",
                                           "xpReward":  15
                                       },
@@ -309,11 +309,11 @@
                                           "prompt":  "What does this print?\nint x = 5 / 2;\nstd::cout \u003c\u003c x;",
                                           "choices":  [
                                                           "2.5",
+                                                          "3",
                                                           "2",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "1"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "1",
                                           "xpReward":  15
                                       },
@@ -321,12 +321,12 @@
                                           "id":  "cpp-1-t19",
                                           "prompt":  "What does this print?\nint x = 9 / 4;\nstd::cout \u003c\u003c x;",
                                           "choices":  [
-                                                          "2",
                                                           "2.25",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "3",
+                                                          "1",
+                                                          "2"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  3,
                                           "explanation":  "1",
                                           "xpReward":  15
                                       },
@@ -334,12 +334,12 @@
                                           "id":  "cpp-1-t20",
                                           "prompt":  "Which variable name is valid in C++?",
                                           "choices":  [
-                                                          "2total",
                                                           "total2",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "2total",
+                                                          "\u003ciostream\u003e",
+                                                          "\u003cstring\u003e"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "class",
                                           "xpReward":  15
                                       },
@@ -347,12 +347,12 @@
                                           "id":  "cpp-1-t21",
                                           "prompt":  "What does this print?\nint x = 7;\nstd::cout \u003c\u003c \"x = \" \u003c\u003c 40;",
                                           "choices":  [
-                                                          "x = 40",
                                                           "40",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "x = 40",
+                                                          "\u003ciostream\u003e",
+                                                          "\u003cstring\u003e"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "x =",
                                           "xpReward":  15
                                       },
@@ -361,11 +361,11 @@
                                           "prompt":  "What does this print?\nint x = 2;\nstd::cout \u003c\u003c \"x = \" \u003c\u003c 99;",
                                           "choices":  [
                                                           "99",
+                                                          "\u003ciostream\u003e",
                                                           "x = 99",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "\u003cstring\u003e"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "x =",
                                           "xpReward":  15
                                       },
@@ -373,12 +373,12 @@
                                           "id":  "cpp-1-t23",
                                           "prompt":  "What does std::cout \u003c\u003c 2 + 3 \u003c\u003c \"!\" print?",
                                           "choices":  [
-                                                          "5!",
                                                           "23!",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          ".",
+                                                          "\u0027a\u0027 is a char, \"a\" is a string",
+                                                          "5!"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  3,
                                           "explanation":  "An error",
                                           "xpReward":  15
                                       },
@@ -386,12 +386,12 @@
                                           "id":  "cpp-1-t24",
                                           "prompt":  "What does std::cout \u003c\u003c \"\" \u003c\u003c 2 \u003c\u003c 3 print?",
                                           "choices":  [
-                                                          "5",
                                                           "23",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "5",
+                                                          "24",
+                                                          "22"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "An error",
                                           "xpReward":  15
                                       },
@@ -399,12 +399,12 @@
                                           "id":  "cpp-1-t25",
                                           "prompt":  "What does std::cout \u003c\u003c std::endl; with nothing before it do?",
                                           "choices":  [
-                                                          "Prints an empty line",
                                                           "Nothing",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "Prints an empty line",
+                                                          "\u003ciostream\u003e",
+                                                          "Ends the line"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "Ends the program",
                                           "xpReward":  15
                                       },
@@ -413,11 +413,11 @@
                                           "prompt":  "Which type holds the text \"42\"?",
                                           "choices":  [
                                                           "int",
+                                                          "\u003ciostream\u003e",
                                                           "std::string",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "\u003cstring\u003e"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "char",
                                           "xpReward":  15
                                       },
@@ -425,12 +425,12 @@
                                           "id":  "cpp-1-t27",
                                           "prompt":  "How do you declare an integer variable with the value 5?",
                                           "choices":  [
-                                                          "int x = 5;",
                                                           "x = 5;",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "\u003ciostream\u003e",
+                                                          "\u003cstring\u003e",
+                                                          "int x = 5;"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  3,
                                           "explanation":  "integer x = 5;",
                                           "xpReward":  15
                                       },
@@ -438,12 +438,12 @@
                                           "id":  "cpp-1-t28",
                                           "prompt":  "What does \"a\" + \"b\" mean for string literals?",
                                           "choices":  [
-                                                          "It gives \"ab\"",
                                                           "It does not work on literals",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "It gives \"ab\"",
+                                                          "\u0027a\u0027 is a char, \"a\" is a string",
+                                                          "You are using a name from the standard namespace"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "It gives \"a b\"",
                                           "xpReward":  15
                                       },
@@ -451,12 +451,12 @@
                                           "id":  "cpp-1-t29",
                                           "prompt":  "Which header declares std::string?",
                                           "choices":  [
-                                                          "\u003cstring\u003e",
                                                           "\u003ciostream\u003e",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "\u003cstring\u003e",
+                                                          "2.25",
+                                                          "2total"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "\u003ccstring\u003e",
                                           "xpReward":  15
                                       },
@@ -465,11 +465,11 @@
                                           "prompt":  "What is the correct signature of the entry point?",
                                           "choices":  [
                                                           "void main()",
+                                                          "\u003ciostream\u003e",
                                                           "int main()",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "\u003cstring\u003e"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "main()",
                                           "xpReward":  15
                                       }
@@ -581,12 +581,12 @@
                                           "id":  "cpp-2-t1",
                                           "prompt":  "Which operator gives the remainder of an integer division?",
                                           "choices":  [
-                                                          "%",
                                                           "/",
+                                                          "%",
                                                           "**",
                                                           "^"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "% returns the remainder: 10 % 3 = 1. ** and ^ are not power/remainder operators in C++ (^ is bitwise XOR).",
                                           "xpReward":  15
                                       },
@@ -595,63 +595,63 @@
                                           "prompt":  "Which type should you use for a whole number?",
                                           "choices":  [
                                                           "double",
-                                                          "int",
                                                           "char",
+                                                          "int",
                                                           "bool"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "int stores whole numbers like 42 or -7. double holds decimals, char a single character and bool true/false.",
                                           "xpReward":  15
                                       },
                                       {
                                           "id":  "cpp-2-t3",
-                                          "prompt":  "What is the value of 13 % ",
+                                          "prompt":  "What is the value of 13 % 5?",
                                           "choices":  [
-                                                          "3",
                                                           "4",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "2",
+                                                          "5",
+                                                          "3"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  3,
                                           "explanation":  "10",
                                           "xpReward":  15
                                       },
                                       {
                                           "id":  "cpp-2-t4",
-                                          "prompt":  "What is the value of 17 % ",
+                                          "prompt":  "What is the value of 17 % 2?",
                                           "choices":  [
-                                                          "2",
                                                           "1",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "2",
+                                                          "0",
+                                                          "3"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "16",
                                           "xpReward":  15
                                       },
                                       {
                                           "id":  "cpp-2-t5",
-                                          "prompt":  "What is the value of 20 % ",
+                                          "prompt":  "What is the value of 20 % 3?",
                                           "choices":  [
-                                                          "2",
                                                           "3",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "2",
+                                                          "1",
+                                                          "4"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "18",
                                           "xpReward":  15
                                       },
                                       {
                                           "id":  "cpp-2-t6",
-                                          "prompt":  "What is the value of 9 % ",
+                                          "prompt":  "What is the value of 9 % 2?",
                                           "choices":  [
                                                           "2",
+                                                          "0",
                                                           "1",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "3"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "8",
                                           "xpReward":  15
                                       },
@@ -659,12 +659,12 @@
                                           "id":  "cpp-2-t7",
                                           "prompt":  "What does this print?\nint x = 7 / 2;",
                                           "choices":  [
-                                                          "3",
                                                           "3.5",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "4",
+                                                          "2",
+                                                          "3"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  3,
                                           "explanation":  "1",
                                           "xpReward":  15
                                       },
@@ -672,12 +672,12 @@
                                           "id":  "cpp-2-t8",
                                           "prompt":  "What does this print?\nint x = 9 / 4;",
                                           "choices":  [
-                                                          "2.25",
                                                           "2",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "2.25",
+                                                          "3",
+                                                          "1"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "1",
                                           "xpReward":  15
                                       },
@@ -685,12 +685,12 @@
                                           "id":  "cpp-2-t9",
                                           "prompt":  "What does this print?\nint x = 10 / 3;",
                                           "choices":  [
-                                                          "3",
                                                           "3.33333333333333",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "3",
+                                                          "4",
+                                                          "2"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "1",
                                           "xpReward":  15
                                       },
@@ -699,11 +699,11 @@
                                           "prompt":  "What is the type of 3 / 2.0?",
                                           "choices":  [
                                                           "int",
+                                                          "1.5",
                                                           "double",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "2.25"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "float",
                                           "xpReward":  15
                                       },
@@ -711,12 +711,12 @@
                                           "id":  "cpp-2-t11",
                                           "prompt":  "How do you convert a double to an int in C++?",
                                           "choices":  [
-                                                          "static_cast\u003cint\u003e(x)",
                                                           "(int)x is wrong",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "3.33333333333333",
+                                                          "Subtracts one",
+                                                          "static_cast\u003cint\u003e(x)"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  3,
                                           "explanation":  "int.to(x)",
                                           "xpReward":  15
                                       },
@@ -724,12 +724,12 @@
                                           "id":  "cpp-2-t12",
                                           "prompt":  "What does 7 / 2 evaluate to with int operands?",
                                           "choices":  [
-                                                          "3.5",
                                                           "3",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "3.5",
+                                                          "4",
+                                                          "2"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "4",
                                           "xpReward":  15
                                       },
@@ -737,12 +737,12 @@
                                           "id":  "cpp-2-t13",
                                           "prompt":  "What is the value of 10 % 4?",
                                           "choices":  [
-                                                          "2",
                                                           "0",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "2",
+                                                          "3",
+                                                          "1"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "4",
                                           "xpReward":  15
                                       },
@@ -751,11 +751,11 @@
                                           "prompt":  "What is the value of -7 % 3 in C++?",
                                           "choices":  [
                                                           "2",
+                                                          "0",
                                                           "-1",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "-2"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "-4",
                                           "xpReward":  15
                                       },
@@ -763,12 +763,12 @@
                                           "id":  "cpp-2-t15",
                                           "prompt":  "Which operator gives the remainder?",
                                           "choices":  [
-                                                          "%",
                                                           "/",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "**",
+                                                          "^",
+                                                          "%"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  3,
                                           "explanation":  "\\\\",
                                           "xpReward":  15
                                       },
@@ -776,12 +776,12 @@
                                           "id":  "cpp-2-t16",
                                           "prompt":  "What is the value of 2 + 3 * 4?",
                                           "choices":  [
-                                                          "20",
                                                           "14",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "20",
+                                                          "15",
+                                                          "13"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "24",
                                           "xpReward":  15
                                       },
@@ -789,12 +789,12 @@
                                           "id":  "cpp-2-t17",
                                           "prompt":  "What is the value of (2 + 3) * 4?",
                                           "choices":  [
-                                                          "20",
                                                           "14",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "20",
+                                                          "21",
+                                                          "19"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "24",
                                           "xpReward":  15
                                       },
@@ -803,11 +803,11 @@
                                           "prompt":  "What does std::abs(-7) return?",
                                           "choices":  [
                                                           "-7",
+                                                          "8",
                                                           "7",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "6"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "0",
                                           "xpReward":  15
                                       },
@@ -815,12 +815,12 @@
                                           "id":  "cpp-2-t19",
                                           "prompt":  "After x = 5; x += 3, what is x?",
                                           "choices":  [
-                                                          "8",
                                                           "3",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "9",
+                                                          "7",
+                                                          "8"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  3,
                                           "explanation":  "5",
                                           "xpReward":  15
                                       },
@@ -828,12 +828,12 @@
                                           "id":  "cpp-2-t20",
                                           "prompt":  "After x = 10; x += 2, what is x?",
                                           "choices":  [
-                                                          "2",
                                                           "12",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "2",
+                                                          "13",
+                                                          "11"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "10",
                                           "xpReward":  15
                                       },
@@ -841,12 +841,12 @@
                                           "id":  "cpp-2-t21",
                                           "prompt":  "What does ++ do?",
                                           "choices":  [
-                                                          "Adds one",
                                                           "Subtracts one",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "Adds one",
+                                                          "(int)x is wrong",
+                                                          "2.25"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "Doubles",
                                           "xpReward":  15
                                       },
@@ -855,11 +855,11 @@
                                           "prompt":  "What is 3.0 / 2?",
                                           "choices":  [
                                                           "1",
+                                                          "2,5",
                                                           "1.5",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "0,5"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "2",
                                           "xpReward":  15
                                       },
@@ -867,12 +867,12 @@
                                           "id":  "cpp-2-t23",
                                           "prompt":  "What is 5 + 2.5?",
                                           "choices":  [
-                                                          "7.5",
                                                           "7",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "8,5",
+                                                          "6,5",
+                                                          "7.5"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  3,
                                           "explanation":  "10",
                                           "xpReward":  15
                                       },
@@ -880,12 +880,12 @@
                                           "id":  "cpp-2-t24",
                                           "prompt":  "Which type stores whole numbers like 42?",
                                           "choices":  [
-                                                          "double",
                                                           "int",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "double",
+                                                          "%",
+                                                          "**"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "char",
                                           "xpReward":  15
                                       },
@@ -893,12 +893,12 @@
                                           "id":  "cpp-2-t25",
                                           "prompt":  "What does 1.0f + 2 produce?",
                                           "choices":  [
-                                                          "3.0f",
                                                           "3",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "3.0f",
+                                                          "**",
+                                                          "-1"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "12",
                                           "xpReward":  15
                                       },
@@ -907,11 +907,11 @@
                                           "prompt":  "What is sizeof(int) on most modern systems?",
                                           "choices":  [
                                                           "8",
+                                                          "5",
                                                           "4",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "3"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "2",
                                           "xpReward":  15
                                       },
@@ -919,12 +919,12 @@
                                           "id":  "cpp-2-t27",
                                           "prompt":  "What is the result of 7 % 3 + 1?",
                                           "choices":  [
-                                                          "3",
                                                           "1",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "4",
+                                                          "2",
+                                                          "3"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  3,
                                           "explanation":  "4",
                                           "xpReward":  15
                                       },
@@ -932,38 +932,38 @@
                                           "id":  "cpp-2-t28",
                                           "prompt":  "What does int x = 3.9; store?",
                                           "choices":  [
-                                                          "4",
                                                           "3",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "4",
+                                                          "2",
+                                                          "5"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "3.9",
                                           "xpReward":  15
                                       },
                                       {
                                           "id":  "cpp-2-t29",
-                                          "prompt":  "What is the value of 23 % ",
+                                          "prompt":  "What is the value of 23 % 3?",
                                           "choices":  [
-                                                          "2",
                                                           "3",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "2",
+                                                          "1",
+                                                          "4"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "21",
                                           "xpReward":  15
                                       },
                                       {
                                           "id":  "cpp-2-t30",
-                                          "prompt":  "What is the value of 30 % ",
+                                          "prompt":  "What is the value of 30 % 4?",
                                           "choices":  [
                                                           "3",
+                                                          "1",
                                                           "2",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "4"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "28",
                                           "xpReward":  15
                                       }
@@ -1078,12 +1078,12 @@
                                           "id":  "cpp-3-t1",
                                           "prompt":  "Which statement runs a block of code only when a condition is true?",
                                           "choices":  [
-                                                          "if",
                                                           "else",
+                                                          "if",
                                                           "endif",
                                                           "when"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "if checks a condition and runs the block only when it is true. else belongs to if, and endif/when are not C++ keywords.",
                                           "xpReward":  15
                                       },
@@ -1092,11 +1092,11 @@
                                           "prompt":  "Which operator compares two values for equality?",
                                           "choices":  [
                                                           "=",
-                                                          "==",
                                                           "===",
+                                                          "==",
                                                           "=\u003e"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "== asks \u0027are these equal?\u0027, while = alone assigns a value. === and =\u003e do not exist in C++.",
                                           "xpReward":  15
                                       },
@@ -1104,12 +1104,12 @@
                                           "id":  "cpp-3-t3",
                                           "prompt":  "With int a = 5, b = 3, what is a \u003e b?",
                                           "choices":  [
-                                                          "True",
                                                           "False",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "It is undefined behaviour",
+                                                          "It depends on the values",
+                                                          "True"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  3,
                                           "explanation":  "It doesn\u0027t compile",
                                           "xpReward":  15
                                       },
@@ -1117,12 +1117,12 @@
                                           "id":  "cpp-3-t4",
                                           "prompt":  "With int a = 5, b = 3, what is a \u003c b?",
                                           "choices":  [
-                                                          "True",
                                                           "False",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "True",
+                                                          "It is undefined behaviour",
+                                                          "It depends on the values"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "It doesn\u0027t compile",
                                           "xpReward":  15
                                       },
@@ -1130,12 +1130,12 @@
                                           "id":  "cpp-3-t5",
                                           "prompt":  "With int a = 5, b = 5, what is a \u003e= b?",
                                           "choices":  [
-                                                          "True",
                                                           "False",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "True",
+                                                          "It is undefined behaviour",
+                                                          "It depends on the values"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "It doesn\u0027t compile",
                                           "xpReward":  15
                                       },
@@ -1144,11 +1144,11 @@
                                           "prompt":  "With int a = 3, b = 5, what is a \u003c= b?",
                                           "choices":  [
                                                           "False",
+                                                          "It is undefined behaviour",
                                                           "True",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "It depends on the values"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "It doesn\u0027t compile",
                                           "xpReward":  15
                                       },
@@ -1156,12 +1156,12 @@
                                           "id":  "cpp-3-t7",
                                           "prompt":  "What does this print?\nint n = 8;\nif (n % 2 == 0) std::cout \u003c\u003c \"Even\";\nelse std::cout \u003c\u003c \"Odd\";",
                                           "choices":  [
-                                                          "Even",
                                                           "Odd",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "==",
+                                                          "===",
+                                                          "Even"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  3,
                                           "explanation":  "Nothing",
                                           "xpReward":  15
                                       },
@@ -1169,12 +1169,12 @@
                                           "id":  "cpp-3-t8",
                                           "prompt":  "What does this print?\nint n = 13;\nif (n % 2 == 0) std::cout \u003c\u003c \"Even\";\nelse std::cout \u003c\u003c \"Odd\";",
                                           "choices":  [
-                                                          "Even",
                                                           "Odd",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "Even",
+                                                          "=",
+                                                          "=="
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "Nothing",
                                           "xpReward":  15
                                       },
@@ -1182,12 +1182,12 @@
                                           "id":  "cpp-3-t9",
                                           "prompt":  "What does this print?\nint n = 0;\nif (n % 2 == 0) std::cout \u003c\u003c \"Even\";\nelse std::cout \u003c\u003c \"Odd\";",
                                           "choices":  [
-                                                          "Even",
                                                           "Odd",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "Even",
+                                                          "==",
+                                                          "==="
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "Nothing",
                                           "xpReward":  15
                                       },
@@ -1196,11 +1196,11 @@
                                           "prompt":  "With score = 75, what does this print?\nif (score \u003e= 60) std::cout \u003c\u003c \"Pass\";\nelse std::cout \u003c\u003c \"Fail\";",
                                           "choices":  [
                                                           "Fail",
+                                                          "==",
                                                           "Pass",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "==="
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "Error",
                                           "xpReward":  15
                                       },
@@ -1208,12 +1208,12 @@
                                           "id":  "cpp-3-t11",
                                           "prompt":  "With score = 59, what does this print?\nif (score \u003e= 60) std::cout \u003c\u003c \"Pass\";\nelse std::cout \u003c\u003c \"Fail\";",
                                           "choices":  [
-                                                          "Fail",
                                                           "Pass",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "==",
+                                                          "===",
+                                                          "Fail"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  3,
                                           "explanation":  "Error",
                                           "xpReward":  15
                                       },
@@ -1221,12 +1221,12 @@
                                           "id":  "cpp-3-t12",
                                           "prompt":  "Which operator compares values for equality in C++?",
                                           "choices":  [
-                                                          "=",
                                                           "==",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "=",
+                                                          "===",
+                                                          "=\u003e"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "===",
                                           "xpReward":  15
                                       },
@@ -1234,12 +1234,12 @@
                                           "id":  "cpp-3-t13",
                                           "prompt":  "What happens if you write if (x = 5) in C++?",
                                           "choices":  [
-                                                          "It compiles but is usually a bug",
                                                           "A compile error",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "It compiles but is usually a bug",
+                                                          "If the first value is false, the second is not evaluated",
+                                                          "Rounding errors can make equal values differ in the last bits"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "It never runs",
                                           "xpReward":  15
                                       },
@@ -1248,11 +1248,11 @@
                                           "prompt":  "With int b = 5, what does b \u003e 3 ? \"a\" : \"c\" evaluate to?",
                                           "choices":  [
                                                           "c",
+                                                          "=",
                                                           "a",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "=="
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "An error",
                                           "xpReward":  15
                                       },
@@ -1260,12 +1260,12 @@
                                           "id":  "cpp-3-t15",
                                           "prompt":  "With int b = 2, what does b \u003e 3 ? \"a\" : \"c\" evaluate to?",
                                           "choices":  [
-                                                          "c",
                                                           "a",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "=",
+                                                          "==",
+                                                          "c"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  3,
                                           "explanation":  "An error",
                                           "xpReward":  15
                                       },
@@ -1273,12 +1273,12 @@
                                           "id":  "cpp-3-t16",
                                           "prompt":  "With a = 5, b = 3, what is a \u0026\u0026 b?",
                                           "choices":  [
-                                                          "False",
                                                           "True",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "False",
+                                                          "It is undefined behaviour",
+                                                          "It depends on the values"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "It doesn\u0027t compile",
                                           "xpReward":  15
                                       },
@@ -1286,12 +1286,12 @@
                                           "id":  "cpp-3-t17",
                                           "prompt":  "With a = 0, b = 3, what is a \u0026\u0026 b?",
                                           "choices":  [
+                                                          "It is undefined behaviour",
                                                           "False",
-                                                          "none of these (1)",
-                                                          "none of these (2)",
-                                                          "none of these (3)"
+                                                          "It depends on the values",
+                                                          "It does not compile"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "It doesn\u0027t compile",
                                           "xpReward":  15
                                       },
@@ -1300,11 +1300,11 @@
                                           "prompt":  "With a = 5, b = 0, what is a || b?",
                                           "choices":  [
                                                           "False",
+                                                          "It is undefined behaviour",
                                                           "True",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "It depends on the values"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "It doesn\u0027t compile",
                                           "xpReward":  15
                                       },
@@ -1312,12 +1312,12 @@
                                           "id":  "cpp-3-t19",
                                           "prompt":  "With a = 0, b = 0, what is a || b?",
                                           "choices":  [
-                                                          "False",
-                                                          "none of these (1)",
-                                                          "none of these (2)",
-                                                          "none of these (3)"
+                                                          "It is undefined behaviour",
+                                                          "It depends on the values",
+                                                          "It does not compile",
+                                                          "False"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  3,
                                           "explanation":  "It doesn\u0027t compile",
                                           "xpReward":  15
                                       },
@@ -1325,12 +1325,12 @@
                                           "id":  "cpp-3-t20",
                                           "prompt":  "What does the ! operator do?",
                                           "choices":  [
-                                                          "Adds one",
                                                           "Inverts a bool",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "Adds one",
+                                                          "A compile error",
+                                                          "Both sides always run"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "Compares values",
                                           "xpReward":  15
                                       },
@@ -1338,12 +1338,12 @@
                                           "id":  "cpp-3-t21",
                                           "prompt":  "Which keyword adds an alternative when the if condition is false?",
                                           "choices":  [
-                                                          "else",
                                                           "then",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "else",
+                                                          "==",
+                                                          "==="
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "otherwise",
                                           "xpReward":  15
                                       },
@@ -1352,11 +1352,11 @@
                                           "prompt":  "What does break do in a switch?",
                                           "choices":  [
                                                           "Ends the program",
+                                                          "A compile error",
                                                           "Leaves the switch",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "Adds one"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "Restarts the switch",
                                           "xpReward":  15
                                       },
@@ -1364,12 +1364,12 @@
                                           "id":  "cpp-3-t23",
                                           "prompt":  "What does \u0026\u0026 short-circuit mean?",
                                           "choices":  [
-                                                          "If the first value is false, the second is not evaluated",
                                                           "Both sides always run",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "It compiles but is usually a bug",
+                                                          "Rounding errors can make equal values differ in the last bits",
+                                                          "If the first value is false, the second is not evaluated"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  3,
                                           "explanation":  "It returns numbers",
                                           "xpReward":  15
                                       },
@@ -1377,12 +1377,12 @@
                                           "id":  "cpp-3-t24",
                                           "prompt":  "Why is comparing doubles with == risky?",
                                           "choices":  [
-                                                          "It is not allowed",
                                                           "Rounding errors can make equal values differ in the last bits",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "It is not allowed",
+                                                          "If the first value is false, the second is not evaluated",
+                                                          "It compiles but is usually a bug"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "It always works perfectly",
                                           "xpReward":  15
                                       },
@@ -1390,12 +1390,12 @@
                                           "id":  "cpp-3-t25",
                                           "prompt":  "Can you compare two std::string values with ==?",
                                           "choices":  [
-                                                          "Yes, it compares the contents",
                                                           "No, it compares addresses",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "Yes, it compares the contents",
+                                                          "If the first value is false, the second is not evaluated",
+                                                          "It compiles but is usually a bug"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "Only with strcmp",
                                           "xpReward":  15
                                       },
@@ -1404,11 +1404,11 @@
                                           "prompt":  "What is the value of \u0027a\u0027 == \u0027a\u0027?",
                                           "choices":  [
                                                           "false",
+                                                          "It is undefined behaviour",
                                                           "true",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "It depends on the values"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "An error",
                                           "xpReward":  15
                                       },
@@ -1416,12 +1416,12 @@
                                           "id":  "cpp-3-t27",
                                           "prompt":  "With a = 5, b = 3, what is a != 0 \u0026\u0026 b != 0?",
                                           "choices":  [
-                                                          "True",
                                                           "False",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "It is undefined behaviour",
+                                                          "It depends on the values",
+                                                          "True"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  3,
                                           "explanation":  "It doesn\u0027t compile",
                                           "xpReward":  15
                                       },
@@ -1429,12 +1429,12 @@
                                           "id":  "cpp-3-t28",
                                           "prompt":  "With a = 0, b = 3, what is a != 0 \u0026\u0026 b != 0?",
                                           "choices":  [
-                                                          "True",
                                                           "False",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "True",
+                                                          "It is undefined behaviour",
+                                                          "It depends on the values"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "It doesn\u0027t compile",
                                           "xpReward":  15
                                       },
@@ -1442,12 +1442,12 @@
                                           "id":  "cpp-3-t29",
                                           "prompt":  "With a = 5, b = 0, what is a != 0 || b != 0?",
                                           "choices":  [
-                                                          "True",
                                                           "False",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "True",
+                                                          "It is undefined behaviour",
+                                                          "It depends on the values"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "It doesn\u0027t compile",
                                           "xpReward":  15
                                       },
@@ -1456,11 +1456,11 @@
                                           "prompt":  "With score = 95, what does this print?\nif (score \u003e= 90) std::cout \u003c\u003c \"A\";\nelse if (score \u003e= 80) std::cout \u003c\u003c \"B\";\nelse if (score \u003e= 70) std::cout \u003c\u003c \"C\";\nelse std::cout \u003c\u003c \"F\";",
                                           "choices":  [
                                                           "B",
+                                                          "=",
                                                           "A",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "=="
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "Error",
                                           "xpReward":  15
                                       }
@@ -1548,12 +1548,12 @@
                                           "id":  "cpp-4-t1",
                                           "prompt":  "How many times does this loop run?\nfor (i = 0; i \u003c 5; i++) { }",
                                           "choices":  [
-                                                          "5",
                                                           "4",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "5",
+                                                          "6",
+                                                          "7"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "6",
                                           "xpReward":  15
                                       },
@@ -1562,11 +1562,11 @@
                                           "prompt":  "How many times does this loop run?\nfor (i = 1; i \u003c= 5; i++) { }",
                                           "choices":  [
                                                           "4",
+                                                          "6",
                                                           "5",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "7"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "6",
                                           "xpReward":  15
                                       },
@@ -1574,12 +1574,12 @@
                                           "id":  "cpp-4-t3",
                                           "prompt":  "How many times does this loop run?\nfor (i = 0; i \u003c 10; i += 2) { }",
                                           "choices":  [
-                                                          "5",
                                                           "4",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "6",
+                                                          "7",
+                                                          "5"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  3,
                                           "explanation":  "6",
                                           "xpReward":  15
                                       },
@@ -1587,12 +1587,12 @@
                                           "id":  "cpp-4-t4",
                                           "prompt":  "Which for loop never ends?",
                                           "choices":  [
-                                                          "for (int i = 0; i \u003c 5; i++) { }",
                                                           "for (;;) { }",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "for (int i = 0; i \u003c 5; i++) { }",
+                                                          "1 2 2 4 3 6",
+                                                          "1 2 3 4 2 4 6 8"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "for (int i = 1; i \u003c= 1; i++) { }",
                                           "xpReward":  15
                                       },
@@ -1600,12 +1600,12 @@
                                           "id":  "cpp-4-t5",
                                           "prompt":  "What does break do inside a loop?",
                                           "choices":  [
-                                                          "Leaves the loop immediately",
                                                           "Skips one iteration",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "Leaves the loop immediately",
+                                                          "for (int i = 0; i \u003c 10; i++)",
+                                                          "for (int i = 0; i \u003c 5; i++) { }"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "Restarts the loop",
                                           "xpReward":  15
                                       },
@@ -1614,54 +1614,50 @@
                                           "prompt":  "What does continue do inside a loop?",
                                           "choices":  [
                                                           "Ends the loop",
+                                                          "for (int i = 0; i \u003c 10; i++)",
                                                           "Jumps to the next iteration",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "for (int i = 0; i \u003c 5; i++) { }"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "Throws",
                                           "xpReward":  15
                                       },
                                       {
                                           "id":  "cpp-4-t7",
-                                          "prompt":  "How many lines does this print?\nfor (int i = 0; i \u003c 3; i++)\n    for (int j = 0; j \u003c 3; j++)\n        std::cout \u003c\u003c \"*\" \u003c\u003c std::endl;",
+                                          "prompt":  "How many lines does this print?\nfor (int i = 0; i \u003c 3; i++)\n for (int j = 0; j \u003c 3; j++)\n std::cout \u003c\u003c \"*\" \u003c\u003c std::endl;",
                                           "choices":  [
-                                                          "9",
                                                           "6",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "10",
+                                                          "8",
+                                                          "9"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "3",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "cpp-4-t8",
+                                          "prompt":  "What does this print?\nfor (int i = 1; i \u003c= 3; i++)\n std::cout \u003c\u003c i \u003c\u003c std::endl;",
+                                          "choices":  [
+                                                          "1 2 3",
+                                                          "0",
+                                                          "1",
+                                                          "2"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "3",
                                           "xpReward":  15
                                       },
                                       {
-                                          "id":  "cpp-4-t8",
-                                          "prompt":  "What does this print?\nfor (int i = 1; i \u003c= 3; i++)\n    std::cout \u003c\u003c i \u003c\u003c std::endl;",
+                                          "id":  "cpp-4-t9",
+                                          "prompt":  "What does this print?\nfor (int i = 1; i \u003c= 5; i++)\n std::cout \u003c\u003c i \u003c\u003c std::endl;",
                                           "choices":  [
                                                           "0",
-                                                          "1 2 3",
+                                                          "1 2 3 4 5",
                                                           "1",
-                                                          "2",
-                                                          "3"
+                                                          "2"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "3",
-                                          "xpReward":  15
-                                      },
-                                      {
-                                          "id":  "cpp-4-t9",
-                                          "prompt":  "What does this print?\nfor (int i = 1; i \u003c= 5; i++)\n    std::cout \u003c\u003c i \u003c\u003c std::endl;",
-                                          "choices":  [
-                                                          "0",
-                                                          "1",
-                                                          "2",
-                                                          "1 2 3 4 5",
-                                                          "3",
-                                                          "4",
-                                                          "5"
-                                                      ],
-                                          "correctIndex":  3,
                                           "explanation":  "5",
                                           "xpReward":  15
                                       },
@@ -1670,11 +1666,11 @@
                                           "prompt":  "What does this print?\nint total = 0;\nfor (int i = 1; i \u003c= 5; i++) total += i;\nstd::cout \u003c\u003c total;",
                                           "choices":  [
                                                           "10",
+                                                          "16",
                                                           "15",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "14"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "16",
                                           "xpReward":  15
                                       },
@@ -1682,12 +1678,12 @@
                                           "id":  "cpp-4-t11",
                                           "prompt":  "What does this print?\nint total = 0;\nfor (int i = 1; i \u003c= 10; i++) total += i;\nstd::cout \u003c\u003c total;",
                                           "choices":  [
-                                                          "55",
                                                           "45",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "56",
+                                                          "54",
+                                                          "55"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  3,
                                           "explanation":  "56",
                                           "xpReward":  15
                                       },
@@ -1695,12 +1691,12 @@
                                           "id":  "cpp-4-t12",
                                           "prompt":  "Which loop checks its condition after running the body?",
                                           "choices":  [
-                                                          "while",
                                                           "do-while",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "while",
+                                                          "1 2 2 4 3 6",
+                                                          "1 2 3"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "for",
                                           "xpReward":  15
                                       },
@@ -1708,25 +1704,25 @@
                                           "id":  "cpp-4-t13",
                                           "prompt":  "How many times does a do-while with a false condition run its body?",
                                           "choices":  [
-                                                          "Once",
                                                           "Never",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "Once",
+                                                          "1 2 3",
+                                                          "10"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "Twice",
                                           "xpReward":  15
                                       },
                                       {
                                           "id":  "cpp-4-t14",
-                                          "prompt":  "What is the final value of i after: for (int i = 0; i \u003c 5; i++) { }",
+                                          "prompt":  "What is the final value of i after: for (int i = 0; i \u003c 5; i++) { }?",
                                           "choices":  [
                                                           "4",
+                                                          "6",
                                                           "5",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "7"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "6",
                                           "xpReward":  15
                                       },
@@ -1734,12 +1730,12 @@
                                           "id":  "cpp-4-t15",
                                           "prompt":  "Which loop walks every element of an array without an index?",
                                           "choices":  [
-                                                          "range-based for: for (int x : a)",
                                                           "for (int i = 0; i \u003c a.size(); i--)",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "for (int i = 0; i \u003c 10; i++)",
+                                                          "for (int i = 0; i \u003c 5; i++) { }",
+                                                          "range-based for: for (int x : a)"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  3,
                                           "explanation":  "while (a)",
                                           "xpReward":  15
                                       },
@@ -1747,12 +1743,12 @@
                                           "id":  "cpp-4-t16",
                                           "prompt":  "What does this print?\nint product = 1;\nfor (int i = 1; i \u003c= 4; i++) product *= i;\nstd::cout \u003c\u003c product;",
                                           "choices":  [
-                                                          "10",
                                                           "24",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "10",
+                                                          "25",
+                                                          "23"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "1",
                                           "xpReward":  15
                                       },
@@ -1760,12 +1756,12 @@
                                           "id":  "cpp-4-t17",
                                           "prompt":  "What is wrong with for (size_t i = 0; i \u003e= 0; i++)?",
                                           "choices":  [
-                                                          "It never ends",
                                                           "Nothing",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "It never ends",
+                                                          "1 2 2 4 3 6",
+                                                          "1 2 3 4 2 4 6 8"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "It is skipped",
                                           "xpReward":  15
                                       },
@@ -1774,11 +1770,11 @@
                                           "prompt":  "What does i++ do?",
                                           "choices":  [
                                                           "Subtracts one",
+                                                          "1 2 2 4 3 6",
                                                           "Adds one to i",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "1 2 3 4 2 4 6 8"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "Doubles i",
                                           "xpReward":  15
                                       },
@@ -1786,51 +1782,51 @@
                                           "id":  "cpp-4-t19",
                                           "prompt":  "How do you skip the rest of an iteration?",
                                           "choices":  [
-                                                          "continue",
                                                           "break",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "1 2 2 4 3 6",
+                                                          "1 2 3",
+                                                          "continue"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  3,
                                           "explanation":  "return",
                                           "xpReward":  15
                                       },
                                       {
                                           "id":  "cpp-4-t20",
-                                          "prompt":  "What does this print?\nint count = 3;\nwhile (count \u003c 3)\n{\n    count++;\n}\nstd::cout \u003c\u003c count;",
+                                          "prompt":  "What does this print?\nint count = 3;\nwhile (count \u003c 3)\n{\n count++;\n}\nstd::cout \u003c\u003c count;",
                                           "choices":  [
-                                                          "none of these (1)",
                                                           "3",
-                                                          "none of these (2)",
-                                                          "none of these (3)"
+                                                          "4",
+                                                          "2",
+                                                          "5"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "4",
                                           "xpReward":  15
                                       },
                                       {
                                           "id":  "cpp-4-t21",
-                                          "prompt":  "What does this print?\nint count = 4;\nwhile (count \u003c 5)\n{\n    count++;\n}\nstd::cout \u003c\u003c count;",
+                                          "prompt":  "What does this print?\nint count = 4;\nwhile (count \u003c 5)\n{\n count++;\n}\nstd::cout \u003c\u003c count;",
                                           "choices":  [
-                                                          "5",
                                                           "4",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "5",
+                                                          "6",
+                                                          "7"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "5",
                                           "xpReward":  15
                                       },
                                       {
                                           "id":  "cpp-4-t22",
-                                          "prompt":  "What does this print?\nint count = 6;\nwhile (count \u003c 4)\n{\n    count++;\n}\nstd::cout \u003c\u003c count;",
+                                          "prompt":  "What does this print?\nint count = 6;\nwhile (count \u003c 4)\n{\n count++;\n}\nstd::cout \u003c\u003c count;",
                                           "choices":  [
                                                           "6",
+                                                          "5",
                                                           "4",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "3"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "7",
                                           "xpReward":  15
                                       },
@@ -1838,12 +1834,12 @@
                                           "id":  "cpp-4-t23",
                                           "prompt":  "How many iterations does this run?\nfor (int i = 0; i \u003c 5; i += 2) { }",
                                           "choices":  [
-                                                          "3",
                                                           "2",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "4",
+                                                          "5",
+                                                          "3"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  3,
                                           "explanation":  "4",
                                           "xpReward":  15
                                       },
@@ -1851,12 +1847,12 @@
                                           "id":  "cpp-4-t24",
                                           "prompt":  "How many iterations does this run?\nfor (int i = 0; i \u003c 6; i += 3) { }",
                                           "choices":  [
-                                                          "1",
                                                           "2",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "1",
+                                                          "3",
+                                                          "4"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "3",
                                           "xpReward":  15
                                       },
@@ -1864,64 +1860,64 @@
                                           "id":  "cpp-4-t25",
                                           "prompt":  "How many iterations does this run?\nfor (int i = 0; i \u003c 10; i += 5) { }",
                                           "choices":  [
-                                                          "2",
                                                           "1",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "2",
+                                                          "3",
+                                                          "4"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "3",
                                           "xpReward":  15
                                       },
                                       {
                                           "id":  "cpp-4-t26",
-                                          "prompt":  "What does this print?\nint count = 0;\nfor (int i = 1; i \u003c= 4; i++)\n{\n    if (i % 2 == 0) count++;\n}\nstd::cout \u003c\u003c count;",
+                                          "prompt":  "What does this print?\nint count = 0;\nfor (int i = 1; i \u003c= 4; i++)\n{\n if (i % 2 == 0) count++;\n}\nstd::cout \u003c\u003c count;",
                                           "choices":  [
                                                           "3",
+                                                          "1",
                                                           "2",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "4"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "4",
                                           "xpReward":  15
                                       },
                                       {
                                           "id":  "cpp-4-t27",
-                                          "prompt":  "What does this print?\nint count = 0;\nfor (int i = 1; i \u003c= 6; i++)\n{\n    if (i % 2 == 0) count++;\n}\nstd::cout \u003c\u003c count;",
+                                          "prompt":  "What does this print?\nint count = 0;\nfor (int i = 1; i \u003c= 6; i++)\n{\n if (i % 2 == 0) count++;\n}\nstd::cout \u003c\u003c count;",
                                           "choices":  [
-                                                          "3",
                                                           "4",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "2",
+                                                          "5",
+                                                          "3"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  3,
                                           "explanation":  "6",
                                           "xpReward":  15
                                       },
                                       {
                                           "id":  "cpp-4-t28",
-                                          "prompt":  "What does this print?\nfor (int i = 1; i \u003c= 3; i++)\n    for (int j = 1; j \u003c= 2; j++)\n        std::cout \u003c\u003c i * j \u003c\u003c \" \";",
+                                          "prompt":  "What does this print?\nfor (int i = 1; i \u003c= 3; i++)\n for (int j = 1; j \u003c= 2; j++)\n std::cout \u003c\u003c i * j \u003c\u003c \" \";",
                                           "choices":  [
+                                                          "1 2 2 4 3 6",
                                                           "1 2 3 4 2 4 6 8",
-                                                          "1 2 2 4 3 6 ",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "2 2 2 4 3 6",
+                                                          "1 2 2 4 3 7"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "An error",
                                           "xpReward":  15
                                       },
                                       {
                                           "id":  "cpp-4-t29",
-                                          "prompt":  "What does this print?\nint i = 0;\nwhile (i \u003c 6)\n{\n    i += 2;\n}\nstd::cout \u003c\u003c i;",
+                                          "prompt":  "What does this print?\nint i = 0;\nwhile (i \u003c 6)\n{\n i += 2;\n}\nstd::cout \u003c\u003c i;",
                                           "choices":  [
-                                                          "6",
                                                           "5",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "6",
+                                                          "7",
+                                                          "8"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "4",
                                           "xpReward":  15
                                       },
@@ -1930,11 +1926,11 @@
                                           "prompt":  "How do you repeat work exactly 10 times?",
                                           "choices":  [
                                                           "for (int i = 1; i \u003c 10; i++)",
+                                                          "for (int i = 0; i \u003c 5; i++) { }",
                                                           "for (int i = 0; i \u003c 10; i++)",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "for (int i = 0; i \u003c a.size(); i--)"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "for (int i = 0; i \u003c= 10; i++)",
                                           "xpReward":  15
                                       }
@@ -2017,12 +2013,12 @@
                                           "id":  "cpp-5-t1",
                                           "prompt":  "What is \"python\"[0]?",
                                           "choices":  [
-                                                          "p",
                                                           "n",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "p",
+                                                          "0",
+                                                          "1"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "An error",
                                           "xpReward":  15
                                       },
@@ -2031,11 +2027,11 @@
                                           "prompt":  "What is \"Cpp\"[1]?",
                                           "choices":  [
                                                           "C",
+                                                          "0",
                                                           "p",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "1"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "An error",
                                           "xpReward":  15
                                       },
@@ -2043,12 +2039,12 @@
                                           "id":  "cpp-5-t3",
                                           "prompt":  "What is \"java\"[3]?",
                                           "choices":  [
-                                                          "a",
                                                           "v",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "0",
+                                                          "1",
+                                                          "a"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  3,
                                           "explanation":  "An error",
                                           "xpReward":  15
                                       },
@@ -2056,12 +2052,12 @@
                                           "id":  "cpp-5-t4",
                                           "prompt":  "What is the size of std::string(\"python\")?",
                                           "choices":  [
-                                                          "5",
                                                           "6",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "5",
+                                                          "7",
+                                                          "8"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "7",
                                           "xpReward":  15
                                       },
@@ -2069,12 +2065,12 @@
                                           "id":  "cpp-5-t5",
                                           "prompt":  "What is the size of std::string(\"code\")?",
                                           "choices":  [
-                                                          "4",
                                                           "3",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "4",
+                                                          "5",
+                                                          "6"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "5",
                                           "xpReward":  15
                                       },
@@ -2083,11 +2079,11 @@
                                           "prompt":  "What is the size of std::string(\"hello\")?",
                                           "choices":  [
                                                           "4",
+                                                          "6",
                                                           "5",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "7"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "6",
                                           "xpReward":  15
                                       },
@@ -2095,12 +2091,12 @@
                                           "id":  "cpp-5-t7",
                                           "prompt":  "What is the last character of \"hello\"?",
                                           "choices":  [
-                                                          "o",
                                                           "h",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "0",
+                                                          "1",
+                                                          "o"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  3,
                                           "explanation":  "An error",
                                           "xpReward":  15
                                       },
@@ -2108,25 +2104,25 @@
                                           "id":  "cpp-5-t8",
                                           "prompt":  "How do you print a std::string in upper case?",
                                           "choices":  [
-                                                          "Call toUpper()",
                                                           "Loop with toupper and print the result",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "Call toUpper()",
+                                                          "for (char c : s) std::cout \u003c\u003c c;",
+                                                          "for (int i = 1; i \u003c= s.size(); i++) std::cout \u003c\u003c s[i];"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "Call upper()",
                                           "xpReward":  15
                                       },
                                       {
                                           "id":  "cpp-5-t9",
-                                          "prompt":  "What does std::string a = \"cat\" + \"dog\";\n give?",
+                                          "prompt":  "What does std::string a = \"cat\" + \"dog\"; give?",
                                           "choices":  [
-                                                          "a is \"catdog\"",
                                                           "An error",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "a is \"catdog\"",
+                                                          "\u003ciostream\u003e",
+                                                          "\u003cstring\u003e"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "a is \"cat dog\"",
                                           "xpReward":  15
                                       },
@@ -2135,11 +2131,11 @@
                                           "prompt":  "Are std::string objects mutable?",
                                           "choices":  [
                                                           "No, they are immutable",
+                                                          "a is \"catdog\"",
                                                           "Yes, they can be modified",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "An empty string"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "Only via char*",
                                           "xpReward":  15
                                       },
@@ -2147,12 +2143,12 @@
                                           "id":  "cpp-5-t11",
                                           "prompt":  "What is \"python\".substr(1, 4)?",
                                           "choices":  [
-                                                          "\u0027yth\u0027",
                                                           "\u0027ython\u0027",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "\u0027python\u0027",
+                                                          "\u0027py\u0027",
+                                                          "\u0027yth\u0027"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  3,
                                           "explanation":  "An error",
                                           "xpReward":  15
                                       },
@@ -2160,12 +2156,12 @@
                                           "id":  "cpp-5-t12",
                                           "prompt":  "What is \"abcdef\".substr(2, 4)?",
                                           "choices":  [
-                                                          "\u0027cdef\u0027",
                                                           "\u0027cd\u0027",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "\u0027cdef\u0027",
+                                                          "\u0027abcdef\u0027",
+                                                          "\u0027ab\u0027"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "An error",
                                           "xpReward":  15
                                       },
@@ -2173,12 +2169,12 @@
                                           "id":  "cpp-5-t13",
                                           "prompt":  "Which header declares std::string?",
                                           "choices":  [
-                                                          "\u003cstring\u003e",
                                                           "\u003ciostream\u003e",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "\u003cstring\u003e",
+                                                          "a is \"catdog\"",
+                                                          "An empty string"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "\u003ccstring\u003e",
                                           "xpReward":  15
                                       },
@@ -2187,11 +2183,11 @@
                                           "prompt":  "What does std::cin \u003e\u003e s do when the input is \"hello world\"?",
                                           "choices":  [
                                                           "Reads the whole line",
+                                                          "\u003ciostream\u003e",
                                                           "Reads only \"hello\"",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "a is \"catdog\""
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "Reads nothing",
                                           "xpReward":  15
                                       },
@@ -2199,12 +2195,12 @@
                                           "id":  "cpp-5-t15",
                                           "prompt":  "What is the index of the first character of a C++ string?",
                                           "choices":  [
-                                                          "0",
                                                           "1",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "-1",
+                                                          "2",
+                                                          "0"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  3,
                                           "explanation":  "-1",
                                           "xpReward":  15
                                       },
@@ -2212,12 +2208,12 @@
                                           "id":  "cpp-5-t16",
                                           "prompt":  "What happens with \"abc\"[3]?",
                                           "choices":  [
-                                                          "It returns \u0027c\u0027",
                                                           "Undefined behaviour",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "It returns \u0027c\u0027",
+                                                          "\u003ciostream\u003e",
+                                                          "a is \"catdog\""
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "It returns an empty string",
                                           "xpReward":  15
                                       },
@@ -2225,12 +2221,12 @@
                                           "id":  "cpp-5-t17",
                                           "prompt":  "How do you loop over std::string s printing each character?",
                                           "choices":  [
-                                                          "for (char c : s) std::cout \u003c\u003c c;",
                                                           "for (int i = 1; i \u003c= s.size(); i++) std::cout \u003c\u003c s[i];",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "for (char c : s) std::cout \u003c\u003c c;",
+                                                          "Loop with toupper and print the result",
+                                                          "Trim the spaces at both ends"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "while (s)",
                                           "xpReward":  15
                                       },
@@ -2239,11 +2235,11 @@
                                           "prompt":  "What does \"hello\".find(\"l\") return?",
                                           "choices":  [
                                                           "0",
+                                                          "3",
                                                           "2",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "1"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "3",
                                           "xpReward":  15
                                       },
@@ -2251,12 +2247,12 @@
                                           "id":  "cpp-5-t19",
                                           "prompt":  "What does \"hello\" + 5 do?",
                                           "choices":  [
-                                                          "It does not compile",
                                                           "It appends 5",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "\u003ciostream\u003e",
+                                                          "a is \"catdog\"",
+                                                          "It does not compile"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  3,
                                           "explanation":  "It returns \"hello5\"",
                                           "xpReward":  15
                                       },
@@ -2264,12 +2260,12 @@
                                           "id":  "cpp-5-t20",
                                           "prompt":  "Which converts a character to upper case?",
                                           "choices":  [
-                                                          "upper(c)",
                                                           "toupper(c)",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "upper(c)",
+                                                          "\u003ciostream\u003e",
+                                                          "\u003cstring\u003e"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "toUpper(c)",
                                           "xpReward":  15
                                       },
@@ -2277,12 +2273,12 @@
                                           "id":  "cpp-5-t21",
                                           "prompt":  "What is \"hello\".substr(1)?",
                                           "choices":  [
-                                                          "\u0027ello\u0027",
                                                           "\u0027hello\u0027",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "\u0027ello\u0027",
+                                                          "\u0027he\u0027",
+                                                          "\u0027lo\u0027"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "An error",
                                           "xpReward":  15
                                       },
@@ -2291,24 +2287,24 @@
                                           "prompt":  "What is \"world\".substr(1)?",
                                           "choices":  [
                                                           "\u0027world\u0027",
+                                                          "\u0027wo\u0027",
                                                           "\u0027orld\u0027",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "\u0027ld\u0027"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "An error",
                                           "xpReward":  15
                                       },
                                       {
                                           "id":  "cpp-5-t23",
-                                          "prompt":  "What does std::string(\"hello\") + \"!\"\n give?",
+                                          "prompt":  "What does std::string(\"hello\") + \"!\" give?",
                                           "choices":  [
-                                                          "\u0027hello!\u0027",
                                                           "\u0027hello\u0027",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "\u0027he\u0027",
+                                                          "\u0027lo\u0027",
+                                                          "\u0027hello!\u0027"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  3,
                                           "explanation":  "An error",
                                           "xpReward":  15
                                       },
@@ -2316,12 +2312,12 @@
                                           "id":  "cpp-5-t24",
                                           "prompt":  "What does \"a,b,c\".find(\",\") return?",
                                           "choices":  [
-                                                          "0",
                                                           "1",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "0",
+                                                          "2",
+                                                          "3"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "2",
                                           "xpReward":  15
                                       },
@@ -2329,12 +2325,12 @@
                                           "id":  "cpp-5-t25",
                                           "prompt":  "What does \"Hello\" == \"hello\" evaluate to?",
                                           "choices":  [
-                                                          "false",
                                                           "true",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "false",
+                                                          "It is undefined behaviour",
+                                                          "It depends on the values"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "An error",
                                           "xpReward":  15
                                       },
@@ -2343,11 +2339,11 @@
                                           "prompt":  "What does \"hello\"[4] give?",
                                           "choices":  [
                                                           "\u0027h\u0027",
+                                                          "\u0027hello\u0027",
                                                           "\u0027o\u0027",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "\u0027he\u0027"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "An error",
                                           "xpReward":  15
                                       },
@@ -2355,12 +2351,12 @@
                                           "id":  "cpp-5-t27",
                                           "prompt":  "What does \"hello\".substr(5) give?",
                                           "choices":  [
-                                                          "An empty string",
                                                           "An error",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "\u003ciostream\u003e",
+                                                          "\u003cstring\u003e",
+                                                          "An empty string"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  3,
                                           "explanation":  "\u0027hello\u0027",
                                           "xpReward":  15
                                       },
@@ -2368,12 +2364,12 @@
                                           "id":  "cpp-5-t28",
                                           "prompt":  "What is \"hello\".size()?",
                                           "choices":  [
-                                                          "6",
                                                           "5",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "6",
+                                                          "4",
+                                                          "7"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  0,
                                           "explanation":  "4",
                                           "xpReward":  15
                                       },
@@ -2381,12 +2377,12 @@
                                           "id":  "cpp-5-t29",
                                           "prompt":  "What does \" hello \" need to become \"hello\"?",
                                           "choices":  [
-                                                          "Trim the spaces at both ends",
                                                           "Call upper()",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "Trim the spaces at both ends",
+                                                          "for (char c : s) std::cout \u003c\u003c c;",
+                                                          "for (int i = 1; i \u003c= s.size(); i++) std::cout \u003c\u003c s[i];"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  1,
                                           "explanation":  "Call replace(\" \", \"\")",
                                           "xpReward":  15
                                       },
@@ -2395,11 +2391,11 @@
                                           "prompt":  "What does \"hello\".find(\"z\") return?",
                                           "choices":  [
                                                           "0",
+                                                          "\u003ciostream\u003e",
                                                           "std::string::npos",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "\u003cstring\u003e"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  2,
                                           "explanation":  "An error",
                                           "xpReward":  15
                                       }
@@ -2488,8 +2484,8 @@
                                           "choices":  [
                                                           "30",
                                                           "10",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "11",
+                                                          "9"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "0",
@@ -2499,12 +2495,12 @@
                                           "id":  "cpp-6-t2",
                                           "prompt":  "With int a[] = {10, 20, 30}, what is a[1]?",
                                           "choices":  [
-                                                          "20",
                                                           "10",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "21",
+                                                          "20",
+                                                          "19"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  2,
                                           "explanation":  "0",
                                           "xpReward":  15
                                       },
@@ -2513,11 +2509,11 @@
                                           "prompt":  "With int a[] = {10, 20, 30}, what is a[2]?",
                                           "choices":  [
                                                           "20",
-                                                          "30",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "31",
+                                                          "29",
+                                                          "30"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  3,
                                           "explanation":  "0",
                                           "xpReward":  15
                                       },
@@ -2527,8 +2523,8 @@
                                           "choices":  [
                                                           "2",
                                                           "3",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "1",
+                                                          "4"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "0",
@@ -2540,8 +2536,8 @@
                                           "choices":  [
                                                           "1",
                                                           "0",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "-1",
+                                                          "2"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "-1",
@@ -2551,12 +2547,12 @@
                                           "id":  "cpp-6-t6",
                                           "prompt":  "What do uninitialised local int arrays contain?",
                                           "choices":  [
-                                                          "Whatever was in memory (garbage)",
                                                           "0",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "Adds 4 to the end of the vector",
+                                                          "Whatever was in memory (garbage)",
+                                                          "for (int i = 0; i \u003e= a.size(); i--)"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  2,
                                           "explanation":  "null",
                                           "xpReward":  15
                                       },
@@ -2565,11 +2561,11 @@
                                           "prompt":  "What happens when you read a[5] of a 5-element array?",
                                           "choices":  [
                                                           "It returns 0",
-                                                          "Undefined behaviour",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "a.add(9);",
+                                                          "a[0] = 9;",
+                                                          "Undefined behaviour"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  3,
                                           "explanation":  "It wraps around",
                                           "xpReward":  15
                                       },
@@ -2579,8 +2575,8 @@
                                           "choices":  [
                                                           "24",
                                                           "25",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "23",
+                                                          "26"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "0",
@@ -2592,8 +2588,8 @@
                                           "choices":  [
                                                           "4",
                                                           "12",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "13",
+                                                          "11"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "4",
@@ -2603,12 +2599,12 @@
                                           "id":  "cpp-6-t10",
                                           "prompt":  "With int a[] = {2, 5, 9, 1}, what is the sum of the elements?",
                                           "choices":  [
-                                                          "17",
                                                           "18",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "16",
+                                                          "17",
+                                                          "19"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  2,
                                           "explanation":  "0",
                                           "xpReward":  15
                                       },
@@ -2617,11 +2613,11 @@
                                           "prompt":  "With int a[] = {2, 5, 9, 1}, which element is the largest?",
                                           "choices":  [
                                                           "1",
-                                                          "9",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "10",
+                                                          "8",
+                                                          "9"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  3,
                                           "explanation":  "2",
                                           "xpReward":  15
                                       },
@@ -2631,8 +2627,8 @@
                                           "choices":  [
                                                           "for (int x : a)",
                                                           "for (int i = 0; i \u003e= a.size(); i--)",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "a.add(9);",
+                                                          "a[0] = 9;"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "while (a)",
@@ -2644,8 +2640,8 @@
                                           "choices":  [
                                                           "a.add(9);",
                                                           "a[0] = 9;",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "for (int x : a)",
+                                                          "int a[5];"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "a[1] = 9;",
@@ -2655,12 +2651,12 @@
                                           "id":  "cpp-6-t14",
                                           "prompt":  "What does this print?\nint a[] = {1, 2, 3};\nstd::cout \u003c\u003c a[1];",
                                           "choices":  [
-                                                          "2",
                                                           "1",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "3",
+                                                          "2",
+                                                          "4"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  2,
                                           "explanation":  "3",
                                           "xpReward":  15
                                       },
@@ -2669,11 +2665,11 @@
                                           "prompt":  "How do you declare an array of 5 integers?",
                                           "choices":  [
                                                           "int a = new int[5];",
-                                                          "int a[5];",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "a.add(9);",
+                                                          "a[0] = 9;",
+                                                          "int a[5];"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  3,
                                           "explanation":  "int[] a;",
                                           "xpReward":  15
                                       },
@@ -2683,8 +2679,8 @@
                                           "choices":  [
                                                           "Adds 4 to the end of the vector",
                                                           "Nothing",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "for (int i = 0; i \u003e= a.size(); i--)",
+                                                          "for (int i = 1; i \u003c 2; i++) total += a[i];"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "Overwrites the first element",
@@ -2696,8 +2692,8 @@
                                           "choices":  [
                                                           "v.length",
                                                           "v.size()",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "a.add(9);",
+                                                          "a[0] = 9;"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "sizeof(v)",
@@ -2707,12 +2703,12 @@
                                           "id":  "cpp-6-t18",
                                           "prompt":  "How do you sum every element of int a[] = {1, 2} with a loop?",
                                           "choices":  [
-                                                          "int total = 0; for (int x : a) total += x;",
                                                           "for (int i = 1; i \u003c 2; i++) total += a[i];",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "Adds 4 to the end of the vector",
+                                                          "int total = 0; for (int x : a) total += x;",
+                                                          "for (int i = 0; i \u003e= a.size(); i--)"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  2,
                                           "explanation":  "for (int x : a) total += a[x];",
                                           "xpReward":  15
                                       },
@@ -2721,11 +2717,11 @@
                                           "prompt":  "Why prefer std::vector over a C-style array?",
                                           "choices":  [
                                                           "It is faster to type",
-                                                          "It can grow and knows its size",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "Adds 4 to the end of the vector",
+                                                          "for (int i = 0; i \u003e= a.size(); i--)",
+                                                          "It can grow and knows its size"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  3,
                                           "explanation":  "It cannot be indexed",
                                           "xpReward":  15
                                       },
@@ -2735,8 +2731,8 @@
                                           "choices":  [
                                                           "2",
                                                           "3",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "1",
+                                                          "4"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "3",
@@ -2748,8 +2744,8 @@
                                           "choices":  [
                                                           "3",
                                                           "2",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "1",
+                                                          "4"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "3",
@@ -2759,12 +2755,12 @@
                                           "id":  "cpp-6-t22",
                                           "prompt":  "With int a[] = {2, 4, 6}, what is the sum of the even elements?",
                                           "choices":  [
-                                                          "12",
                                                           "14",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "13",
+                                                          "12",
+                                                          "11"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  2,
                                           "explanation":  "0",
                                           "xpReward":  15
                                       },
@@ -2773,11 +2769,11 @@
                                           "prompt":  "With int a[] = {1, 3, 5, 7}, what is the sum of the even elements?",
                                           "choices":  [
                                                           "2",
-                                                          "0",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "1",
+                                                          "-1",
+                                                          "0"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  3,
                                           "explanation":  "0",
                                           "xpReward":  15
                                       },
@@ -2787,8 +2783,8 @@
                                           "choices":  [
                                                           "9",
                                                           "1",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "10",
+                                                          "8"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "An error",
@@ -2800,8 +2796,8 @@
                                           "choices":  [
                                                           "for (int i = 1; i \u003c 3; i++) total += a[i];",
                                                           "int total = 0; for (int x : a) total += x;",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "Adds 4 to the end of the vector",
+                                                          "for (int i = 0; i \u003e= a.size(); i--)"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "for (int x : a) total += a[x];",
@@ -2811,12 +2807,12 @@
                                           "id":  "cpp-6-t26",
                                           "prompt":  "What is a[0] after int a[] = {3, 1, 2};?",
                                           "choices":  [
-                                                          "3",
                                                           "1",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "4",
+                                                          "3",
+                                                          "2"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  2,
                                           "explanation":  "2",
                                           "xpReward":  15
                                       },
@@ -2825,11 +2821,11 @@
                                           "prompt":  "What does sizeof(a) / sizeof(a[0]) give for an array?",
                                           "choices":  [
                                                           "The size in bytes",
-                                                          "The number of elements",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "for (int x : a)",
+                                                          "int a = new int[5];",
+                                                          "The number of elements"
                                                       ],
-                                          "correctIndex":  1,
+                                          "correctIndex":  3,
                                           "explanation":  "The last index",
                                           "xpReward":  15
                                       },
@@ -2839,8 +2835,8 @@
                                           "choices":  [
                                                           "3",
                                                           "1",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "4",
+                                                          "2"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "2",
@@ -2852,8 +2848,8 @@
                                           "choices":  [
                                                           "10",
                                                           "9",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "8",
+                                                          "11"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "11",
@@ -2863,12 +2859,12 @@
                                           "id":  "cpp-6-t30",
                                           "prompt":  "What does this print?\nstd::vector\u003cint\u003e v = {1, 2};\nv.push_back(3);\nstd::cout \u003c\u003c v.size();",
                                           "choices":  [
-                                                          "3",
                                                           "2",
-                                                          "none of these (1)",
-                                                          "none of these (2)"
+                                                          "4",
+                                                          "3",
+                                                          "5"
                                                       ],
-                                          "correctIndex":  0,
+                                          "correctIndex":  2,
                                           "explanation":  "4",
                                           "xpReward":  15
                                       }

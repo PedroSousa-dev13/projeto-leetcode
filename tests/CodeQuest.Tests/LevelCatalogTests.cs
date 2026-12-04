@@ -1,0 +1,119 @@
+using CodeQuest.Models;
+using CodeQuest.Services;
+using Xunit;
+
+namespace CodeQuest.Tests;
+
+/// <summary>
+/// Content integrity: the bundled JSON must load and respect the rules the
+/// selftest enforces (4 real choices, no fillers, unique prompts, ...).
+/// </summary>
+public class LevelCatalogTests
+{
+    private static readonly string[] FillerMarkers = ["none of", "all of", "neither of"];
+
+    private static bool IsFiller(string choice) =>
+        FillerMarkers.Any(marker => choice.Trim().ToLowerInvariant().Contains(marker));
+
+    [Fact]
+    public void All_four_languages_load_with_full_content()
+    {
+        var catalog = new LevelCatalog();
+        var all = catalog.GetAll();
+
+        Assert.Equal(4, all.Count);
+        foreach (var language in Enum.GetValues<CodingLanguage>())
+        {
+            var content = catalog.Get(language);
+            Assert.Equal(6, content.Levels.Count);
+            Assert.Equal(21, content.Levels.Sum(l => l.Problems.Count));
+            Assert.Equal(180, content.Levels.Sum(l => l.TheoryQuestions.Count));
+        }
+    }
+
+    [Fact]
+    public void Every_question_has_four_distinct_real_choices()
+    {
+        var catalog = new LevelCatalog();
+
+        foreach (var language in Enum.GetValues<CodingLanguage>())
+        {
+            foreach (var level in catalog.Get(language).Levels)
+            {
+                foreach (var question in level.TheoryQuestions)
+                {
+                    Assert.Equal(4, question.Choices.Count);
+                    Assert.DoesNotContain(question.Choices, c => string.IsNullOrWhiteSpace(c) || IsFiller(c));
+                    Assert.Equal(4, question.Choices.Distinct(StringComparer.Ordinal).Count());
+                    Assert.InRange(question.CorrectIndex, 0, 3);
+                    Assert.False(string.IsNullOrWhiteSpace(question.Explanation));
+                    Assert.DoesNotMatch(@"^-?\d+(\.\d+)?$", question.Explanation.Trim());
+                }
+            }
+        }
+    }
+
+    [Fact]
+    public void Every_module_uses_all_four_answer_positions()
+    {
+        var catalog = new LevelCatalog();
+
+        foreach (var language in Enum.GetValues<CodingLanguage>())
+        {
+            foreach (var level in catalog.Get(language).Levels)
+            {
+                var positions = level.TheoryQuestions.Select(q => q.CorrectIndex).Distinct().Count();
+                Assert.Equal(4, positions);
+            }
+        }
+    }
+
+    [Fact]
+    public void Prompts_are_unique_within_a_level_and_end_with_a_question()
+    {
+        var catalog = new LevelCatalog();
+
+        foreach (var language in Enum.GetValues<CodingLanguage>())
+        {
+            foreach (var level in catalog.Get(language).Levels)
+            {
+                var prompts = level.TheoryQuestions.Select(q => q.Prompt).ToList();
+                Assert.Equal(prompts.Count, prompts.Distinct(StringComparer.Ordinal).Count());
+                foreach (var prompt in prompts)
+                {
+                    // multi-line prompts may carry the '?' on the first line (code
+                    // questions) or on the last line (escape-sequence questions)
+                    var lines = prompt.Trim().Split('\n').Select(l => l.Trim());
+                    Assert.Contains(lines, l => l.EndsWith("?"));
+                    Assert.DoesNotMatch(@"(?:%|\*\*|//|[-+*/]|=)\s*$", prompt.Trim());
+                }
+            }
+        }
+    }
+
+    [Fact]
+    public void Every_problem_has_test_cases_and_rewards_xp()
+    {
+        var catalog = new LevelCatalog();
+
+        foreach (var language in Enum.GetValues<CodingLanguage>())
+        {
+            foreach (var level in catalog.Get(language).Levels)
+            {
+                foreach (var problem in level.Problems)
+                {
+                    Assert.NotEmpty(problem.TestCases);
+                    Assert.True(problem.XpReward > 0, $"{problem.Id} has no XP reward");
+                    Assert.False(string.IsNullOrWhiteSpace(problem.StarterCode));
+                }
+            }
+        }
+    }
+
+    [Fact]
+    public void Unknown_language_throws_instead_of_returning_null()
+    {
+        var catalog = new LevelCatalog();
+        Assert.Throws<InvalidOperationException>(() => catalog.Get((CodingLanguage)999));
+    }
+}

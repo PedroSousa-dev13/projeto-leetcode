@@ -91,7 +91,8 @@ Writes a report to `%TEMP%\codequest-selftest.txt`.
 
 - Monaco editor embedded (WebView2) with syntax highlighting & IntelliSense-like autocomplete.
 - More problems per language (input-driven classification of exercises).
-- Badges/achievements, statistics, per-language mastery.
+- ~~Badges/achievements, statistics, per-language mastery~~ **done**: 14 derived badges and a
+  statistics panel (problems, theory, modules) on the Home page.
 - ~~Execution sandbox hardening (Job Objects with memory/CPU caps)~~ **done**: runs are jailed in a
   Windows Job Object (512 MB per process, 1 GB per tree, 30 s CPU, max 32 processes, kill-on-close).
 - ~~Exporter~~ **done**: JSON export/import of progress — buttons on the Home page, or

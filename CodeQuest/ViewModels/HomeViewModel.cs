@@ -14,15 +14,26 @@ public partial class HomeViewModel : ObservableObject
     private readonly IProgressStore _progress;
 
     [ObservableProperty] private string _transferStatus = "";
+    [ObservableProperty] private ProgressStatistics _statistics = new(0, 1, 0, 0, 0, 0, 0, 0, 0);
+
+    public ObservableCollection<Achievement> Achievements { get; } = [];
+
+    public string AchievementsText => $"{Achievements.Count(a => a.Earned)}/{Achievements.Count} badges earned";
 
     public HomeViewModel(INavigationService navigation, ILevelCatalog catalog, IProgressStore progress, IRuntimeDetector runtime)
     {
         _navigation = navigation;
         _progress = progress;
 
-        var solvedCode = progress.Get().SolvedProblemIds;
-        var solvedTheory = progress.Get().SolvedTheoryIds;
-        var cards = catalog.GetAll().Select(catalog =>
+        var snapshot = progress.Get();
+        var allCatalogs = catalog.GetAll();
+
+        Statistics = AchievementCatalog.Summarize(snapshot, allCatalogs);
+        Achievements = new ObservableCollection<Achievement>(AchievementCatalog.Evaluate(snapshot, allCatalogs));
+
+        var solvedCode = snapshot.SolvedProblemIds;
+        var solvedTheory = snapshot.SolvedTheoryIds;
+        var cards = allCatalogs.Select(catalog =>
         {
             var problems = catalog.Levels.SelectMany(l => l.Problems).ToList();
             var theory = catalog.Levels.SelectMany(l => l.TheoryQuestions).ToList();

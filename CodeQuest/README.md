@@ -42,9 +42,16 @@ dotnet run -- --selftest   # judge behavior, theory content integrity, pass rule
 dotnet run -- --verify     # runs every problem's reference solution against its tests
 ```
 
-`--verify` executes the reference solution for each problem that has an available runtime on
-this machine (Python and C#) and reports any mismatch. Results land in
+`--verify` executes the reference solution bundled with each problem in
+`Content/levels/*.json` (`referenceSolution`) against its own test cases. Problems whose
+language runtime is not installed are reported as *skipped*, not failed. Results land in
 `%TEMP%\codequest-verify-result.txt`.
+
+Unit tests (no window; includes running every reference solution):
+
+```powershell
+dotnet test
+```
 
 ## Architecture
 

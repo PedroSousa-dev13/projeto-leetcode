@@ -22,7 +22,8 @@
                                             "hints":  [
                                                           "Use your language\u0027s print/output statement.",
                                                           "Text goes inside quotes."
-                                                      ]
+                                                      ],
+                                            "referenceSolution":  "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Hello, Coder!\");\n    }\n}"
                                         },
                                         {
                                             "id":  "java-1-2",
@@ -43,7 +44,8 @@
                                             "hints":  [
                                                           "Read a whole line, then build the greeting string.",
                                                           "Concatenate or interpolate your strings."
-                                                      ]
+                                                      ],
+                                            "referenceSolution":  "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String name = sc.nextLine();\n        System.out.println(\"Hello, \" + name + \"!\");\n    }\n}"
                                         },
                                         {
                                             "id":  "java-1-3",
@@ -59,7 +61,8 @@
                                                           ],
                                             "hints":  [
                                                           "One print statement per line."
-                                                      ]
+                                                      ],
+                                            "referenceSolution":  "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Hello!\");\n        System.out.println(\"How are you?\");\n    }\n}"
                                         },
                                         {
                                             "id":  "java-1-4",
@@ -79,7 +82,8 @@
                                                           ],
                                             "hints":  [
                                                           "Read the word once, then use it twice."
-                                                      ]
+                                                      ],
+                                            "referenceSolution":  "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String word = sc.nextLine();\n        System.out.println(word);\n        System.out.println(word);\n    }\n}"
                                         }
                                     ],
                        "theory":  [
@@ -504,7 +508,8 @@
                                             "hints":  [
                                                           "split() turns one line into pieces.",
                                                           "int(...) converts text into a whole number."
-                                                      ]
+                                                      ],
+                                            "referenceSolution":  "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String[] p = sc.nextLine().split(\" \");\n        int a = Integer.parseInt(p[0]);\n        int b = Integer.parseInt(p[1]);\n        System.out.println(a + b);\n    }\n}"
                                         },
                                         {
                                             "id":  "java-2-2",
@@ -524,7 +529,8 @@
                                                           ],
                                             "hints":  [
                                                           "Multiplication uses the * operator."
-                                                      ]
+                                                      ],
+                                            "referenceSolution":  "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        int n = Integer.parseInt(new Scanner(System.in).nextLine());\n        System.out.println(n * 2);\n    }\n}"
                                         },
                                         {
                                             "id":  "java-2-3",
@@ -549,7 +555,8 @@
                                             "hints":  [
                                                           "n * n is the square of n.",
                                                           "A negative times a negative is positive."
-                                                      ]
+                                                      ],
+                                            "referenceSolution":  "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        int n = Integer.parseInt(new Scanner(System.in).nextLine());\n        System.out.println(n * n);\n    }\n}"
                                         },
                                         {
                                             "id":  "java-2-4",
@@ -573,7 +580,8 @@
                                                           ],
                                             "hints":  [
                                                           "Subtraction uses the - operator, and the order matters."
-                                                      ]
+                                                      ],
+                                            "referenceSolution":  "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String[] p = sc.nextLine().split(\" \");\n        System.out.println(Integer.parseInt(p[0]) - Integer.parseInt(p[1]));\n    }\n}"
                                         }
                                     ],
                        "theory":  [
@@ -998,7 +1006,8 @@
                                             "hints":  [
                                                           "The % operator gives the remainder of a division.",
                                                           "An even number has a remainder of 0 when divided by 2."
-                                                      ]
+                                                      ],
+                                            "referenceSolution":  "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        int n = Integer.parseInt(new Scanner(System.in).nextLine());\n        System.out.println(n % 2 == 0 ? \"Even\" : \"Odd\");\n    }\n}"
                                         },
                                         {
                                             "id":  "java-3-2",
@@ -1022,7 +1031,8 @@
                                                           ],
                                             "hints":  [
                                                           "A built-in or if/else comparisons both work."
-                                                      ]
+                                                      ],
+                                            "referenceSolution":  "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String[] p = sc.nextLine().split(\" \");\n        int a = Integer.parseInt(p[0]);\n        int b = Integer.parseInt(p[1]);\n        int c = Integer.parseInt(p[2]);\n        System.out.println(Math.max(a, Math.max(b, c)));\n    }\n}"
                                         },
                                         {
                                             "id":  "java-3-3",
@@ -1046,7 +1056,8 @@
                                                           ],
                                             "hints":  [
                                                           "You need three branches, not two."
-                                                      ]
+                                                      ],
+                                            "referenceSolution":  "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        int n = Integer.parseInt(new Scanner(System.in).nextLine());\n        System.out.println(n \u003e 0 ? \"Positive\" : n \u003c 0 ? \"Negative\" : \"Zero\");\n    }\n}"
                                         },
                                         {
                                             "id":  "java-3-4",
@@ -1070,7 +1081,8 @@
                                                           ],
                                             "hints":  [
                                                           "60 passes, 59 does not: check \u003e= 60, not \u003e 60."
-                                                      ]
+                                                      ],
+                                            "referenceSolution":  "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        int s = Integer.parseInt(new Scanner(System.in).nextLine());\n        System.out.println(s \u003e= 60 ? \"Pass\" : \"Fail\");\n    }\n}"
                                         }
                                     ],
                        "theory":  [
@@ -1495,7 +1507,8 @@
                                             "hints":  [
                                                           "A loop repeats an action; a for loop counts.",
                                                           "Start at 1 and stop after n."
-                                                      ]
+                                                      ],
+                                            "referenceSolution":  "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        int n = Integer.parseInt(new Scanner(System.in).nextLine());\n        for (int i = 1; i \u003c= n; i++) System.out.println(i);\n    }\n}"
                                         },
                                         {
                                             "id":  "java-4-2",
@@ -1519,7 +1532,8 @@
                                                           ],
                                             "hints":  [
                                                           "Keep a running total while the loop runs."
-                                                      ]
+                                                      ],
+                                            "referenceSolution":  "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        int n = Integer.parseInt(new Scanner(System.in).nextLine());\n        int total = 0;\n        for (int i = 1; i \u003c= n; i++) total += i;\n        System.out.println(total);\n    }\n}"
                                         },
                                         {
                                             "id":  "java-4-3",
@@ -1540,7 +1554,8 @@
                                             "hints":  [
                                                           "The loop runs five times, for k = 1 to 5.",
                                                           "Build each line by joining the pieces."
-                                                      ]
+                                                      ],
+                                            "referenceSolution":  "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        int n = Integer.parseInt(new Scanner(System.in).nextLine());\n        for (int i = 1; i \u003c= 5; i++) System.out.println(n + \" x \" + i + \" = \" + (n * i));\n    }\n}"
                                         }
                                     ],
                        "theory":  [
@@ -1964,7 +1979,8 @@
                                                           ],
                                             "hints":  [
                                                           "Every language has a way to ask a string for its length."
-                                                      ]
+                                                      ],
+                                            "referenceSolution":  "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println(new Scanner(System.in).nextLine().length());\n    }\n}"
                                         },
                                         {
                                             "id":  "java-5-2",
@@ -1984,7 +2000,8 @@
                                                           ],
                                             "hints":  [
                                                           "There is a built-in way to change case in every language."
-                                                      ]
+                                                      ],
+                                            "referenceSolution":  "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println(new Scanner(System.in).nextLine().toUpperCase());\n    }\n}"
                                         },
                                         {
                                             "id":  "java-5-3",
@@ -2005,7 +2022,8 @@
                                             "hints":  [
                                                           "Positions in a string start at zero.",
                                                           "Index 0 is the first character."
-                                                      ]
+                                                      ],
+                                            "referenceSolution":  "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println(new Scanner(System.in).nextLine().charAt(0));\n    }\n}"
                                         }
                                     ],
                        "theory":  [
@@ -2429,7 +2447,8 @@
                                                           ],
                                             "hints":  [
                                                           "Read until the input ends, keeping a running total."
-                                                      ]
+                                                      ],
+                                            "referenceSolution":  "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String[] p = sc.nextLine().split(\" \");\n        int total = 0;\n        for (String s : p) total += Integer.parseInt(s);\n        System.out.println(total);\n    }\n}"
                                         },
                                         {
                                             "id":  "java-6-2",
@@ -2449,7 +2468,8 @@
                                                           ],
                                             "hints":  [
                                                           "Keep the biggest number seen so far as you go."
-                                                      ]
+                                                      ],
+                                            "referenceSolution":  "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String[] p = sc.nextLine().split(\" \");\n        int best = Integer.parseInt(p[0]);\n        for (String s : p) best = Math.max(best, Integer.parseInt(s));\n        System.out.println(best);\n    }\n}"
                                         },
                                         {
                                             "id":  "java-6-3",
@@ -2474,7 +2494,8 @@
                                             "hints":  [
                                                           "Count only the numbers that pass the test.",
                                                           "Greater than 10, not 10 itself."
-                                                      ]
+                                                      ],
+                                            "referenceSolution":  "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String[] p = sc.nextLine().split(\" \");\n        int count = 0;\n        for (String s : p) if (Integer.parseInt(s) \u003e 10) count++;\n        System.out.println(count);\n    }\n}"
                                         }
                                     ],
                        "theory":  [

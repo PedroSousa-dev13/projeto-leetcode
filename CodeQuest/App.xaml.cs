@@ -57,49 +57,50 @@ public partial class App : Application
             Environment.SetEnvironmentVariable("CODEQUEST_DATA_DIR", selftestData);
         }
 
-        // Full content verification: "CodeQuest --verify" runs each problem's reference
-// solution against its own test cases (Python + C# on this machine).
+        // Full content verification: "CodeQuest --verify" runs every problem's bundled
+// reference solution against its own test cases, straight from the catalog.
 if (e.Args.Contains("--verify"))
         {
             var runner = _host.Services.GetRequiredService<ICodeRunner>();
-            var verifyPath = Path.Combine(Path.GetTempPath(), "codequest-verify.json");
+            var catalog = _host.Services.GetRequiredService<ILevelCatalog>();
             var report = new System.Text.StringBuilder();
-            int pass = 0, fail = 0;
+            int pass = 0, fail = 0, skipped = 0, noReference = 0;
 
-            if (!File.Exists(verifyPath))
+            foreach (var lang in Enum.GetValues<Models.CodingLanguage>())
             {
-                report.AppendLine("verify file missing");
-            }
-            else
-            {
-                using var doc = JsonDocument.Parse(File.ReadAllText(verifyPath));
-                foreach (var langGroup in doc.RootElement.GetProperty("problems").EnumerateArray())
+                foreach (var level in catalog.Get(lang).Levels)
                 {
-                    var slug = langGroup.GetProperty("language").GetString()!;
-                    if (!Enum.TryParse<Models.CodingLanguage>(slug, ignoreCase: true, out var language))
-                        continue;
-
-                    foreach (var item in langGroup.GetProperty("items").EnumerateArray())
+                    foreach (var problem in level.Problems)
                     {
-                        var id = item.GetProperty("id").GetString()!;
-                        var code = item.GetProperty("code").GetString()!;
-                        var tests = item.GetProperty("expected").EnumerateArray()
-                            .Select(t => new Models.TestCase(
-                                t.GetProperty("input").GetString() ?? "",
-                                t.GetProperty("expectedOutput").GetString() ?? ""))
-                            .ToList();
+                        if (string.IsNullOrWhiteSpace(problem.ReferenceSolution))
+                        {
+                            noReference++;
+                            report.AppendLine($"SKIP {problem.Id} [{lang.Slug()}] no reference solution bundled");
+                            continue;
+                        }
 
-                        var result = await runner.RunAsync(language, code, tests);
-                        bool ok = result.AllPassed;
-                        pass += ok ? 1 : 0;
-                        fail += ok ? 0 : 1;
-                        if (!ok)
-                            report.AppendLine($"FAIL {id} [{slug}] status={result.Status} :: {result.ErrorOutput}");
+                        var result = await runner.RunAsync(lang, problem.ReferenceSolution, problem.TestCases);
+                        if (result.Status == Models.RunStatus.RuntimeMissing)
+                        {
+                            skipped++;
+                            report.AppendLine($"SKIP {problem.Id} [{lang.Slug()}] runtime not installed");
+                            continue;
+                        }
+
+                        if (result.AllPassed)
+                        {
+                            pass++;
+                        }
+                        else
+                        {
+                            fail++;
+                            report.AppendLine($"FAIL {problem.Id} [{lang.Slug()}] status={result.Status} :: {result.ErrorOutput}");
+                        }
                     }
                 }
             }
 
-            report.Insert(0, $"VERIFY pass={pass} fail={fail}{Environment.NewLine}");
+            report.Insert(0, $"VERIFY pass={pass} fail={fail} skipped(no runtime)={skipped} no-reference={noReference}{Environment.NewLine}");
             File.WriteAllText(Path.Combine(Path.GetTempPath(), "codequest-verify-result.txt"), report.ToString());
             Shutdown(0);
             return;

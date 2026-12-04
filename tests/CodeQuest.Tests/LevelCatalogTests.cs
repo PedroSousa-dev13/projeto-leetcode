@@ -111,6 +111,25 @@ public class LevelCatalogTests
     }
 
     [Fact]
+    public void Every_problem_ships_a_reference_solution()
+    {
+        var catalog = new LevelCatalog();
+
+        foreach (var language in Enum.GetValues<CodingLanguage>())
+        {
+            foreach (var level in catalog.Get(language).Levels)
+            {
+                foreach (var problem in level.Problems)
+                {
+                    Assert.False(
+                        string.IsNullOrWhiteSpace(problem.ReferenceSolution),
+                        $"{problem.Id} has no reference solution for --verify");
+                }
+            }
+        }
+    }
+
+    [Fact]
     public void Unknown_language_throws_instead_of_returning_null()
     {
         var catalog = new LevelCatalog();

@@ -62,7 +62,8 @@ public class LevelCatalog : ILevelCatalog
                         p.StarterCode,
                         p.XpReward,
                         p.TestCases.Select(t => new TestCase(t.Input, t.ExpectedOutput)).ToList(),
-                        p.Hints.ToList())).ToList(),
+                        p.Hints.ToList(),
+                        p.ReferenceSolution)).ToList(),
                     l.Theory.Select(q => new TheoryQuestion(
                         q.Id,
                         q.Prompt,
@@ -109,6 +110,7 @@ public class LevelCatalog : ILevelCatalog
         public int XpReward { get; set; }
         public List<TestCaseDto> TestCases { get; set; } = [];
         public List<string> Hints { get; set; } = [];
+        public string? ReferenceSolution { get; set; }
     }
 
     private sealed class TestCaseDto

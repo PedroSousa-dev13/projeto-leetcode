@@ -18,7 +18,8 @@ public record Problem(
     string StarterCode,
     int XpReward,
     IReadOnlyList<TestCase> TestCases,
-    IReadOnlyList<string> Hints);
+    IReadOnlyList<string> Hints,
+    string? ReferenceSolution = null);
 
 public record Level(
     int Id,

@@ -15,7 +15,12 @@ public record LevelsNavParam(CodingLanguage Language);
 
 public record ProblemNavParam(CodingLanguage Language, Problem Problem);
 
-public record TheoryNavParam(CodingLanguage Language, string LevelTitle, IReadOnlyList<TheoryQuestion> Questions);
+public record TheoryNavParam(
+    CodingLanguage Language,
+    int LevelId,
+    string LevelTitle,
+    int CompletionBonus,
+    IReadOnlyList<TheoryQuestion> Questions);
 
 public interface INavigationService
 {

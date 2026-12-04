@@ -1,0 +1,137 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Quiz palette: deep indigo + gold accents -->
+    <SolidColorBrush x:Key="ThBg" Color="#12172B" />
+    <SolidColorBrush x:Key="ThCard" Color="#1B2440" />
+    <SolidColorBrush x:Key="ThCardAlt" Color="#222C4E" />
+    <SolidColorBrush x:Key="ThLine" Color="#2E3A63" />
+    <SolidColorBrush x:Key="ThText" Color="#EEF1FA" />
+    <SolidColorBrush x:Key="ThMuted" Color="#9AA6CC" />
+    <SolidColorBrush x:Key="ThGold" Color="#F5C542" />
+    <SolidColorBrush x:Key="ThGoldHover" Color="#FFD766" />
+    <SolidColorBrush x:Key="ThPass" Color="#5AD1A0" />
+    <SolidColorBrush x:Key="ThFail" Color="#FB7185" />
+
+    <Style x:Key="ThPage" TargetType="UserControl">
+        <Setter Property="Background" Value="{StaticResource ThBg}" />
+    </Style>
+
+    <Style x:Key="ThCardStyle" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource ThCard}" />
+        <Setter Property="BorderBrush" Value="{StaticResource ThLine}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="14" />
+        <Setter Property="Padding" Value="24" />
+    </Style>
+
+    <Style x:Key="ThBreadcrumb" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource ThCardAlt}" />
+        <Setter Property="CornerRadius" Value="20" />
+        <Setter Property="Padding" Value="14,6" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="ThTextStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Foreground" Value="{StaticResource ThText}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <Style x:Key="ThMutedStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Foreground" Value="{StaticResource ThMuted}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <Style x:Key="ThBanner" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource ThCardAlt}" />
+        <Setter Property="BorderBrush" Value="{StaticResource ThGold}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="Padding" Value="14,10" />
+    </Style>
+
+    <Style x:Key="ThGoldButton" TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource ThGold}" />
+        <Setter Property="Foreground" Value="#241C05" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Padding" Value="22,10" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="10" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource ThGoldHover}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="border" Property="Opacity" Value="0.5" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="ThTileButton" TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource ThCardAlt}" />
+        <Setter Property="Foreground" Value="{StaticResource ThText}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Padding" Value="16,14" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="10" Padding="{TemplateBinding Padding}"
+                            BorderBrush="{StaticResource ThLine}" BorderThickness="1">
+                        <ContentPresenter VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource ThGold}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="border" Property="Opacity" Value="0.55" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="ThFlat" TargetType="Button">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{StaticResource ThMuted}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Padding" Value="10,5" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Foreground" Value="{StaticResource ThText}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Answer tiles rendered as a ListBox with big tap areas -->
+    <Style x:Key="ThAnswerList" TargetType="ListBox">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+    </Style>
+</ResourceDictionary>

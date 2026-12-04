@@ -9,18 +9,42 @@ problems earns XP, levels up your profile, and builds a daily streak.
 
 ## Features (scaffold)
 
-- **4 languages** with 3 levels each (6 coding problems + 6 theory questions per language), all original.
+- **4 languages × 6 levels**: First Output, Numbers & Math, Decisions, Loops, Strings,
+  Lists & Arrays — **21 coding problems + 30 theory questions per level** (84 problems and
+  720 theory questions per language; 720 total questions).
 - **Real local execution**: Python via `python`, Java via `javac`/`java`, C# via a temp
   `dotnet` project, C++ via `g++`. Missing toolchains are detected and reported.
 - **Stdin/stdout judging**: feed input to the program, compare output with the expected result
   (trailing whitespace/line-ending differences are normalized).
-- **Theory quizzes**: each level adds multiple-choice questions (with explanations) about the
-  concepts taught in that module — replayed anytime, but XP is awarded once per question.
+- **Theory quizzes**: 30 questions per module, answered as a full quiz session. You need
+  **80% correct (24/30) to pass**; passing unlocks the next level and awards the module bonus XP.
+  Every question shows an explanation after answering, and XP is awarded once per question.
+- **Two distinct page designs**: the coding page is a dark IDE (file tab, editor, terminal-like
+  output console), the theory page is an indigo/gold flashcard quiz with progress and PASS/FAIL
+  summary.
 - **XP / player levels / daily streaks**, all persisted in a local SQLite database
   (`%AppData%\CodeQuest\progress.db`).
-- **Level progression**: a level unlocks when every problem is solved **and** every theory
-  question in the previous level is answered.
+- **Level progression**: a level unlocks when every problem is solved **and** the module quiz
+  is passed at 80%.
 - WPF on .NET 8 (`net8.0-windows`), MVVM with CommunityToolkit.Mvvm, DI via the generic host.
+
+## Run
+
+```powershell
+cd CodeQuest
+dotnet run
+```
+
+Headless smoke tests (no window):
+
+```powershell
+dotnet run -- --selftest   # judge behavior, theory content integrity, pass rule
+dotnet run -- --verify     # runs every problem's reference solution against its tests
+```
+
+`--verify` executes the reference solution for each problem that has an available runtime on
+this machine (Python and C#) and reports any mismatch. Results land in
+`%TEMP%\codequest-verify-result.txt`.
 
 ## Architecture
 

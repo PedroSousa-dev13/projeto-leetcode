@@ -18,6 +18,7 @@ public partial class TheoryViewModel : ObservableObject
     }
 
     [ObservableProperty] private CodingLanguage _language;
+    [ObservableProperty] private int _levelId;
     [ObservableProperty] private string _title = "";
     [ObservableProperty] private ObservableCollection<TheoryQuestion> _questions = [];
 
@@ -26,11 +27,27 @@ public partial class TheoryViewModel : ObservableObject
     [ObservableProperty] private bool _feedbackVisible;
     [ObservableProperty] private bool _wasCorrect;
     [ObservableProperty] private string _explanation = "";
-    [ObservableProperty] private int _correctCount;
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ProgressText))]
+    private int _correctCount;
     [ObservableProperty] private int _sessionXp;
     [ObservableProperty] private bool _finished;
 
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ResultEmoji))]
+    [NotifyPropertyChangedFor(nameof(ResultHeadline))]
+    private bool _modulePassed;
+
+    [ObservableProperty] private int _completionXp;
+    [ObservableProperty] private int _bestCorrect;
+
     private readonly HashSet<string> _alreadySolved = [];
+    private int _completionBonus;
+
+    /// <summary>Correct answers needed to pass (80%).</summary>
+    public int NeededCorrect => (int)Math.Ceiling(Questions.Count * UserProgress.TheoryPassThreshold);
+
+    public string PassRuleText => $"Answer at least {NeededCorrect} of {Questions.Count} correctly ({UserProgress.TheoryPassThreshold:P0}) to pass this module.";
 
     public TheoryQuestion? Current =>
         CurrentIndex >= 0 && CurrentIndex < Questions.Count ? Questions[CurrentIndex] : null;
@@ -41,15 +58,25 @@ public partial class TheoryViewModel : ObservableObject
 
     public string ProgressText => Questions.Count == 0
         ? "No questions in this module yet."
-        : $"Question {CurrentIndex + 1} of {Questions.Count}";
+        : $"Question {CurrentIndex + 1} of {Questions.Count} · {CorrectCount} correct so far";
 
     public bool IsLastQuestion => Questions.Count > 0 && CurrentIndex == Questions.Count - 1;
 
-    public string ResultText => $"{CorrectCount} of {Questions.Count} correct";
+    public string ResultText => $"You answered {CorrectCount} of {Questions.Count} correctly ({CorrectCount * 100.0 / Math.Max(1, Questions.Count):F0}%)";
 
-    public string SessionXpText => SessionXp > 0 ? $"+{SessionXp} XP" : "No new XP (already answered before)";
+    public string SessionXpText => SessionXp > 0 ? $"+{SessionXp} XP from correct answers" : "No new XP (already answered before)";
+
+    public string CompletionText => CompletionXp > 0
+        ? $"Module passed! +{CompletionXp} XP bonus. The next level is now unlocked."
+        : "Module already passed before, so no bonus XP this time.";
 
     public string NextLabel => IsLastQuestion ? "Finish →" : "Next →";
+
+    public string ResultEmoji => ModulePassed ? "🏆" : "💪";
+
+    public string ResultHeadline => ModulePassed ? "Module passed!" : "Not yet — give it another go";
+
+    public string BestText => BestCorrect > 0 ? $"Your best score here is {BestCorrect}/{Questions.Count}." : "";
 
     partial void OnCurrentIndexChanged(int value)
     {
@@ -57,17 +84,22 @@ public partial class TheoryViewModel : ObservableObject
         OnPropertyChanged(nameof(NextLabel));
     }
 
-    public void Load(CodingLanguage language, string levelTitle, IReadOnlyList<TheoryQuestion> questions)
+    public void Load(CodingLanguage language, int levelId, string levelTitle, int completionBonus, IReadOnlyList<TheoryQuestion> questions)
     {
         Language = language;
+        LevelId = levelId;
         Title = $"{levelTitle} — Theory";
         Questions = new ObservableCollection<TheoryQuestion>(questions);
+        _completionBonus = completionBonus;
         _alreadySolved.Clear();
         _alreadySolved.UnionWith(_progress.Get().SolvedTheoryIds);
 
         CorrectCount = 0;
         SessionXp = 0;
         Finished = false;
+        ModulePassed = false;
+        CompletionXp = 0;
+        BestCorrect = 0;
         CurrentIndex = 0;
         ResetQuestion();
     }
@@ -136,11 +168,30 @@ public partial class TheoryViewModel : ObservableObject
         {
             CurrentIndex++;
             ResetQuestion();
+            return;
         }
-        else
-        {
-            Finished = true;
-        }
+
+        // Quiz finished: record the session and apply the 80% pass rule.
+        var outcome = _progress.RecordTheorySession(
+            Language.Slug(), LevelId, CorrectCount, Questions.Count, _completionBonus,
+            DateOnly.FromDateTime(DateTime.Today));
+
+        ModulePassed = outcome.Passed;
+        CompletionXp = outcome.CompletionXp;
+        BestCorrect = outcome.BestCorrect;
+        Finished = true;
+
+        OnPropertyChanged(nameof(ResultText));
+        OnPropertyChanged(nameof(SessionXpText));
+        OnPropertyChanged(nameof(CompletionText));
+        OnPropertyChanged(nameof(BestText));
+    }
+
+    [RelayCommand]
+    private void SelectChoice(string choice)
+    {
+        if (!FeedbackVisible)
+            SelectedChoice = choice;
     }
 
     [RelayCommand]

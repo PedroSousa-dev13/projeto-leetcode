@@ -16,7 +16,10 @@ public class SqliteProgressStore : IProgressStore
 
     public SqliteProgressStore()
     {
-        var dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "CodeQuest");
+        var configuredDir = Environment.GetEnvironmentVariable("CODEQUEST_DATA_DIR");
+        var dir = string.IsNullOrWhiteSpace(configuredDir)
+            ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "CodeQuest")
+            : Path.GetFullPath(configuredDir);
         Directory.CreateDirectory(dir);
         _dbPath = Path.Combine(dir, "progress.db");
 
@@ -34,6 +37,20 @@ public class SqliteProgressStore : IProgressStore
             CreateTheorySolvedTable(conn, """
                 CREATE TABLE IF NOT EXISTS theory_solved (problem_id TEXT PRIMARY KEY, solved_at TEXT NOT NULL, xp INTEGER NOT NULL);
                 """);
+
+            using (var module = conn.CreateCommand())
+            {
+                module.CommandText = """
+                    CREATE TABLE IF NOT EXISTS module_pass (
+                        lang TEXT NOT NULL,
+                        level_id INTEGER NOT NULL,
+                        best_correct INTEGER NOT NULL DEFAULT 0,
+                        passed INTEGER NOT NULL DEFAULT 0,
+                        passed_at TEXT,
+                        PRIMARY KEY (lang, level_id));
+                    """;
+                module.ExecuteNonQuery();
+            }
         }
     }
 
@@ -151,6 +168,91 @@ public class SqliteProgressStore : IProgressStore
         }
     }
 
+    public bool IsModulePassed(string languageSlug, int levelId)
+    {
+        lock (_dbLock)
+        {
+            using var conn = Open(_dbPath);
+            using var cmd = conn.CreateCommand();
+            cmd.CommandText = "SELECT COUNT(1) FROM module_pass WHERE lang = $l AND level_id = $v AND passed = 1";
+            cmd.Parameters.AddWithValue("$l", languageSlug);
+            cmd.Parameters.AddWithValue("$v", levelId);
+            return cmd.ExecuteScalar() is long count && count > 0;
+        }
+    }
+
+    public TheorySessionOutcome RecordTheorySession(
+        string languageSlug, int levelId, int correctCount, int totalCount, int completionBonus, DateOnly today)
+    {
+        const double PassThreshold = 0.8;
+        bool passedNow = totalCount > 0 && correctCount >= totalCount * PassThreshold;
+
+        lock (_dbLock)
+        {
+            using var conn = Open(_dbPath);
+            using var tx = conn.BeginTransaction();
+
+            int best = GetModuleBest(conn, tx, languageSlug, levelId);
+            bool wasPassed = IsModulePassedIn(conn, tx, languageSlug, levelId);
+            if (correctCount > best)
+                best = correctCount;
+
+            UpsertModule(conn, tx, languageSlug, levelId, best,
+                wasPassed || passedNow,
+                (wasPassed || passedNow) ? today : (DateOnly?)null);
+
+            int completionXp = 0;
+            if (passedNow && !wasPassed && completionBonus > 0)
+            {
+                completionXp = completionBonus;
+                AwardXp(conn, tx, completionXp, today);
+            }
+
+            tx.Commit();
+            return new TheorySessionOutcome(passedNow, correctCount, totalCount, completionXp, best);
+        }
+    }
+
+    private static int GetModuleBest(SqliteConnection conn, SqliteTransaction tx, string languageSlug, int levelId)
+    {
+        using var cmd = conn.CreateCommand();
+        cmd.Transaction = tx;
+        cmd.CommandText = "SELECT best_correct FROM module_pass WHERE lang = $l AND level_id = $v";
+        cmd.Parameters.AddWithValue("$l", languageSlug);
+        cmd.Parameters.AddWithValue("$v", levelId);
+        return cmd.ExecuteScalar() is long value ? (int)value : 0;
+    }
+
+    private static bool IsModulePassedIn(SqliteConnection conn, SqliteTransaction tx, string languageSlug, int levelId)
+    {
+        using var cmd = conn.CreateCommand();
+        cmd.Transaction = tx;
+        cmd.CommandText = "SELECT passed FROM module_pass WHERE lang = $l AND level_id = $v";
+        cmd.Parameters.AddWithValue("$l", languageSlug);
+        cmd.Parameters.AddWithValue("$v", levelId);
+        return cmd.ExecuteScalar() is long value && value == 1;
+    }
+
+    private static void UpsertModule(SqliteConnection conn, SqliteTransaction tx, string languageSlug, int levelId, int best, bool passed, DateOnly? passedAt)
+    {
+        using var cmd = conn.CreateCommand();
+        cmd.Transaction = tx;
+        cmd.CommandText = """
+            INSERT INTO module_pass (lang, level_id, best_correct, passed, passed_at)
+            VALUES ($l, $v, $b, $p, $at)
+            ON CONFLICT(lang, level_id) DO UPDATE SET
+                best_correct = $b,
+                passed = $p,
+                passed_at = COALESCE($at, passed_at);
+            """;
+        cmd.Parameters.AddWithValue("$l", languageSlug);
+        cmd.Parameters.AddWithValue("$v", levelId);
+        cmd.Parameters.AddWithValue("$b", best);
+        cmd.Parameters.AddWithValue("$p", passed ? 1 : 0);
+        cmd.Parameters.AddWithValue("$at", passedAt?.ToString("O") ?? (object)DBNull.Value);
+        cmd.ExecuteNonQuery();
+    }
+
     private static void InsertSolve(SqliteConnection conn, SqliteTransaction tx, string table, string id, int xpReward, DateOnly today)
     {
         using var insert = conn.CreateCommand();
@@ -208,7 +310,17 @@ public class SqliteProgressStore : IProgressStore
                 theory.Add(reader.GetString(0));
         }
 
-        return new UserProgress(totalXp, UserProgress.LevelForXp(totalXp), streak, last, solved, theory);
+        var passedModules = new HashSet<string>();
+        using (var cmd = conn.CreateCommand())
+        {
+            if (tx is not null) cmd.Transaction = tx;
+            cmd.CommandText = "SELECT lang, level_id FROM module_pass WHERE passed = 1";
+            using var reader = cmd.ExecuteReader();
+            while (reader.Read())
+                passedModules.Add(UserProgress.ModuleKey(reader.GetString(0), reader.GetInt32(1)));
+        }
+
+        return new UserProgress(totalXp, UserProgress.LevelForXp(totalXp), streak, last, solved, theory, passedModules);
     }
 
     private static bool Exists(SqliteConnection conn, string table, string id, SqliteTransaction? tx = null)

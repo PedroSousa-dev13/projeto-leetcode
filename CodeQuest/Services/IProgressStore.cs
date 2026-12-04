@@ -21,4 +21,13 @@ public interface IProgressStore
     /// Returns the XP earned, or 0 when the question was already answered before.
     /// </summary>
     int RecordTheorySolve(string questionId, int xpReward, DateOnly today);
+
+    /// <summary>
+    /// Records the outcome of a full theory quiz for one module. A module is passed at 80% correct.
+    /// Passing for the first time awards the completion bonus. Always keeps the best score.
+    /// </summary>
+    TheorySessionOutcome RecordTheorySession(
+        string languageSlug, int levelId, int correctCount, int totalCount, int completionBonus, DateOnly today);
+
+    bool IsModulePassed(string languageSlug, int levelId);
 }

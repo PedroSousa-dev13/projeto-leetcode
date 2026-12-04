@@ -28,6 +28,7 @@ public partial class ProblemViewModel : ObservableObject
     public string Title => _problem.Title;
     public string Description => _problem.Description;
     public string XpText => $"{_problem.XpReward} XP";
+    public string EditorTabTitle => Language.FileName();
     public IReadOnlyList<string> Hints => _problem.Hints;
     public IReadOnlyList<TestCase> TestCases => _problem.TestCases;
 
@@ -89,7 +90,7 @@ public partial class ProblemViewModel : ObservableObject
                 _ => "Done."
             };
 
-            if (result.AllPassed && !AlreadySolved)
+            if (result.AllPassed)
             {
                 var earned = _progress.RecordSolve(_problem.Id, _problem.XpReward, DateOnly.FromDateTime(DateTime.Today));
                 if (earned > 0)

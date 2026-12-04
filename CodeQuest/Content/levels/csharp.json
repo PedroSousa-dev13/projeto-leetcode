@@ -1,4 +1,4 @@
-﻿{
+{
     "language":  "csharp",
     "levels":  [
                    {
@@ -11,7 +11,7 @@
                                             "id":  "cs-1-1",
                                             "title":  "Hello, Coder!",
                                             "description":  "Print exactly the text Hello, Coder! on the screen. Nothing more, nothing less.",
-                                            "starterCode":  "Console.WriteLine(\"Say hello to the world!\");\n",
+                                            "starterCode":  "Console.WriteLine(\"Say hello to the world!\");",
                                             "xpReward":  20,
                                             "testCases":  [
                                                               {
@@ -20,15 +20,15 @@
                                                               }
                                                           ],
                                             "hints":  [
-                                                          "Console.WriteLine prints a line to the console.",
-                                                          "Text goes inside double quotes."
+                                                          "Use your language\u0027s print/output statement.",
+                                                          "Text goes inside quotes."
                                                       ]
                                         },
                                         {
                                             "id":  "cs-1-2",
                                             "title":  "Personal Echo",
                                             "description":  "Read one line containing a name from the input and greet that person: print Hello, \u003cname\u003e! (replace \u003cname\u003e with the name that was read).",
-                                            "starterCode":  "string name = Console.ReadLine() ?? string.Empty;\n// Greet the person here\n",
+                                            "starterCode":  "string name = Console.ReadLine() ?? string.Empty;\n// Greet the person here",
                                             "xpReward":  25,
                                             "testCases":  [
                                                               {
@@ -41,14 +41,50 @@
                                                               }
                                                           ],
                                             "hints":  [
-                                                          "Console.ReadLine() reads a whole line of text.",
-                                                          "String interpolation: $\"Hello, {name}!\"."
+                                                          "Read a whole line, then build the greeting string.",
+                                                          "Concatenate or interpolate your strings."
+                                                      ]
+                                        },
+                                        {
+                                            "id":  "cs-1-3",
+                                            "title":  "Two Lines",
+                                            "description":  "Print exactly these two lines:\nHello!\nHow are you?",
+                                            "starterCode":  "// Print the two lines here",
+                                            "xpReward":  20,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "",
+                                                                  "expectedOutput":  "Hello!\nHow are you?\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "One print statement per line."
+                                                      ]
+                                        },
+                                        {
+                                            "id":  "cs-1-4",
+                                            "title":  "Repeat After Me",
+                                            "description":  "Read one word from the input and print it twice, each on its own line.",
+                                            "starterCode":  "string word = Console.ReadLine() ?? string.Empty;\n// Print the word twice",
+                                            "xpReward":  25,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "code\n",
+                                                                  "expectedOutput":  "code\ncode\n"
+                                                              },
+                                                              {
+                                                                  "input":  "abc\n",
+                                                                  "expectedOutput":  "abc\nabc\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "Read the word once, then use it twice."
                                                       ]
                                         }
                                     ],
                        "theory":  [
                                       {
-                                          "id":  "cs-1-t1",
+                                          "id":  "csharp-1-t1",
                                           "prompt":  "Which method prints text to the console in C#?",
                                           "choices":  [
                                                           "Console.WriteLine()",
@@ -61,7 +97,7 @@
                                           "xpReward":  15
                                       },
                                       {
-                                          "id":  "cs-1-t2",
+                                          "id":  "csharp-1-t2",
                                           "prompt":  "What does Console.ReadLine() give you?",
                                           "choices":  [
                                                           "A random number",
@@ -71,6 +107,370 @@
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "Console.ReadLine() waits for the user to type a line and returns it as a string (text).",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-1-t3",
+                                          "prompt":  "Which method prints text with a new line in C#?",
+                                          "choices":  [
+                                                          "Console.Print",
+                                                          "Console.WriteLine",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "print",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-1-t4",
+                                          "prompt":  "What does Console.Write(\"hi\") do differently from WriteLine?",
+                                          "choices":  [
+                                                          "It does not add a new line",
+                                                          "It adds two new lines",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "It throws",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-1-t5",
+                                          "prompt":  "What does Console.ReadLine() return?",
+                                          "choices":  [
+                                                          "Nothing",
+                                                          "The line the user typed",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "The first word only",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-1-t6",
+                                          "prompt":  "Which method converts text into an int?",
+                                          "choices":  [
+                                                          "int.Parse",
+                                                          "int.ToString",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "Convert.ToString",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-1-t7",
+                                          "prompt":  "Which operator joins strings in C#?",
+                                          "choices":  [
+                                                          "-",
+                                                          "+",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "*",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-1-t8",
+                                          "prompt":  "What does \"\"${2 + 1} items\"\" print?",
+                                          "choices":  [
+                                                          "3 items",
+                                                          "{2 + 1} items",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "2 + 1 items",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-1-t9",
+                                          "prompt":  "What does this print?\nstring name = \"Anna\";\nConsole.WriteLine(\"Hello, \" + name);",
+                                          "choices":  [
+                                                          "Hello, name",
+                                                          "Hello, Anna",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-1-t10",
+                                          "prompt":  "What does this print?\nstring name = \"Bruno\";\nConsole.WriteLine(\"Hello, \" + name);",
+                                          "choices":  [
+                                                          "Hello, Bruno",
+                                                          "Hello, name",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-1-t11",
+                                          "prompt":  "What does Console.WriteLine(2 + 3) print?",
+                                          "choices":  [
+                                                          "23",
+                                                          "5",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-1-t12",
+                                          "prompt":  "What does Console.WriteLine(10 - 4) print?",
+                                          "choices":  [
+                                                          "6",
+                                                          "104",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-1-t13",
+                                          "prompt":  "What does Console.WriteLine(6 * 7) print?",
+                                          "choices":  [
+                                                          "67",
+                                                          "42",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-1-t14",
+                                          "prompt":  "What is the value of \"hi\" + 5 in C#?",
+                                          "choices":  [
+                                                          "\u0027hi5\u0027",
+                                                          "13",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-1-t15",
+                                          "prompt":  "Do simple statements in C# need a semicolon?",
+                                          "choices":  [
+                                                          "No",
+                                                          "Yes",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Only in Main",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-1-t16",
+                                          "prompt":  "Which of these starts a single-line comment in C#?",
+                                          "choices":  [
+                                                          "//",
+                                                          "#",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "--",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-1-t17",
+                                          "prompt":  "Which usings give you Console and List?",
+                                          "choices":  [
+                                                          "using System.Drawing;",
+                                                          "using System;\nusing System.Collections.Generic;",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "using System.Net;",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-1-t18",
+                                          "prompt":  "What are top-level statements?",
+                                          "choices":  [
+                                                          "Code that runs without an explicit Main method",
+                                                          "Comments at the top of the file",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "Using directives",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-1-t19",
+                                          "prompt":  "What does this print?\nint x = 5 / 2;\nConsole.WriteLine(x);",
+                                          "choices":  [
+                                                          "2.5",
+                                                          "2",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "1",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-1-t20",
+                                          "prompt":  "What does this print?\nint x = 9 / 4;\nConsole.WriteLine(x);",
+                                          "choices":  [
+                                                          "2",
+                                                          "2.25",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "1",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-1-t21",
+                                          "prompt":  "What is the value of \"cat\"[0] in C#?",
+                                          "choices":  [
+                                                          "\u0027a\u0027",
+                                                          "\u0027c\u0027",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-1-t22",
+                                          "prompt":  "What is the value of \"cat\".Length?",
+                                          "choices":  [
+                                                          "3",
+                                                          "4",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "2",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-1-t23",
+                                          "prompt":  "Which variable name is valid in C#?",
+                                          "choices":  [
+                                                          "2total",
+                                                          "total2",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "class",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-1-t24",
+                                          "prompt":  "What does this print?\nint x = 7;\nConsole.WriteLine(\"x = \" + 40);",
+                                          "choices":  [
+                                                          "x = 40",
+                                                          "40",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "x =",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-1-t25",
+                                          "prompt":  "What does this print?\nint x = 2;\nConsole.WriteLine(\"x = \" + 99);",
+                                          "choices":  [
+                                                          "99",
+                                                          "x = 99",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "x =",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-1-t26",
+                                          "prompt":  "What does Console.WriteLine(2 + 3 + \"!\") print?",
+                                          "choices":  [
+                                                          "5!",
+                                                          "23!",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-1-t27",
+                                          "prompt":  "What does Console.WriteLine(\"\" + 2 + 3) print?",
+                                          "choices":  [
+                                                          "5",
+                                                          "23",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-1-t28",
+                                          "prompt":  "What does Console.WriteLine() with no arguments print?",
+                                          "choices":  [
+                                                          "An empty line",
+                                                          "Nothing",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "A space",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-1-t29",
+                                          "prompt":  "Which type holds the text \"42\"?",
+                                          "choices":  [
+                                                          "int",
+                                                          "string",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "char",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-1-t30",
+                                          "prompt":  "How do you declare an integer variable with the value 5?",
+                                          "choices":  [
+                                                          "int x = 5;",
+                                                          "x = 5;",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "integer x = 5;",
                                           "xpReward":  15
                                       }
                                   ]
@@ -85,7 +485,7 @@
                                             "id":  "cs-2-1",
                                             "title":  "Sum of Two Numbers",
                                             "description":  "Read two whole numbers separated by a space on one line, then print their sum.",
-                                            "starterCode":  "string[] parts = (Console.ReadLine() ?? \"\").Split(\u0027 \u0027);\nint a = int.Parse(parts[0]);\nint b = int.Parse(parts[1]);\n// Print the sum here\n",
+                                            "starterCode":  "string[] parts = (Console.ReadLine() ?? \"\").Split(\u0027\u0027 \u0027\u0027);\nint a = int.Parse(parts[0]);\nint b = int.Parse(parts[1]);\n// Print the sum here",
                                             "xpReward":  30,
                                             "testCases":  [
                                                               {
@@ -102,15 +502,15 @@
                                                               }
                                                           ],
                                             "hints":  [
-                                                          "int.Parse converts text into an integer.",
-                                                          "Split(\u0027 \u0027) turns a line into pieces."
+                                                          "split() turns one line into pieces.",
+                                                          "int(...) converts text into a whole number."
                                                       ]
                                         },
                                         {
                                             "id":  "cs-2-2",
                                             "title":  "Double It",
                                             "description":  "Read one integer and print twice its value.",
-                                            "starterCode":  "int n = int.Parse(Console.ReadLine() ?? \"0\");\n// Print double n here\n",
+                                            "starterCode":  "int n = int.Parse(Console.ReadLine() ?? \"0\");\n// Print double n here",
                                             "xpReward":  30,
                                             "testCases":  [
                                                               {
@@ -125,11 +525,60 @@
                                             "hints":  [
                                                           "Multiplication uses the * operator."
                                                       ]
+                                        },
+                                        {
+                                            "id":  "cs-2-3",
+                                            "title":  "Square It",
+                                            "description":  "Read one integer and print its square (the number times itself).",
+                                            "starterCode":  "int n = int.Parse(Console.ReadLine() ?? \"0\");\n// Print n squared here",
+                                            "xpReward":  30,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "6\n",
+                                                                  "expectedOutput":  "36\n"
+                                                              },
+                                                              {
+                                                                  "input":  "0\n",
+                                                                  "expectedOutput":  "0\n"
+                                                              },
+                                                              {
+                                                                  "input":  "-3\n",
+                                                                  "expectedOutput":  "9\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "n * n is the square of n.",
+                                                          "A negative times a negative is positive."
+                                                      ]
+                                        },
+                                        {
+                                            "id":  "cs-2-4",
+                                            "title":  "Take the Difference",
+                                            "description":  "Read two integers on one line and print the first minus the second.",
+                                            "starterCode":  "string[] parts = (Console.ReadLine() ?? \"\").Split(\u0027\u0027 \u0027\u0027);\nint a = int.Parse(parts[0]);\nint b = int.Parse(parts[1]);\n// Print a minus b here",
+                                            "xpReward":  30,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "10 3\n",
+                                                                  "expectedOutput":  "7\n"
+                                                              },
+                                                              {
+                                                                  "input":  "3 10\n",
+                                                                  "expectedOutput":  "-7\n"
+                                                              },
+                                                              {
+                                                                  "input":  "5 5\n",
+                                                                  "expectedOutput":  "0\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "Subtraction uses the - operator, and the order matters."
+                                                      ]
                                         }
                                     ],
                        "theory":  [
                                       {
-                                          "id":  "cs-2-t1",
+                                          "id":  "csharp-2-t1",
                                           "prompt":  "What is the value of the expression 10 % 3?",
                                           "choices":  [
                                                           "1",
@@ -142,7 +591,7 @@
                                           "xpReward":  15
                                       },
                                       {
-                                          "id":  "cs-2-t2",
+                                          "id":  "csharp-2-t2",
                                           "prompt":  "Which method converts text into an integer?",
                                           "choices":  [
                                                           "int.Parse()",
@@ -153,45 +602,384 @@
                                           "correctIndex":  0,
                                           "explanation":  "int.Parse() reads text like \"42\" and returns the number 42. int.ToString() does the opposite for numbers you already have.",
                                           "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-2-t3",
+                                          "prompt":  "What is the value of 13 % ",
+                                          "choices":  [
+                                                          "3",
+                                                          "4",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "10",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-2-t4",
+                                          "prompt":  "What is the value of 17 % ",
+                                          "choices":  [
+                                                          "2",
+                                                          "1",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "16",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-2-t5",
+                                          "prompt":  "What is the value of 20 % ",
+                                          "choices":  [
+                                                          "2",
+                                                          "3",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "18",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-2-t6",
+                                          "prompt":  "What is the value of 9 % ",
+                                          "choices":  [
+                                                          "2",
+                                                          "1",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "8",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-2-t7",
+                                          "prompt":  "What does this print?\nint x = 7 / 2;",
+                                          "choices":  [
+                                                          "3",
+                                                          "3.5",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "1",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-2-t8",
+                                          "prompt":  "What does this print?\nint x = 9 / 4;",
+                                          "choices":  [
+                                                          "2.25",
+                                                          "2",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "1",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-2-t9",
+                                          "prompt":  "What does this print?\nint x = 10 / 3;",
+                                          "choices":  [
+                                                          "3",
+                                                          "3.33333333333333",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "1",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-2-t10",
+                                          "prompt":  "What is the type of 3 / 2.0?",
+                                          "choices":  [
+                                                          "int",
+                                                          "double",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "decimal",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-2-t11",
+                                          "prompt":  "How do you convert a double to an int in C#?",
+                                          "choices":  [
+                                                          "(int) value",
+                                                          "int.To(value)",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "value.ToInteger()",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-2-t12",
+                                          "prompt":  "What does Math.Max(3, 9) return?",
+                                          "choices":  [
+                                                          "3",
+                                                          "9",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "12",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-2-t13",
+                                          "prompt":  "What does Math.Abs(-7) return?",
+                                          "choices":  [
+                                                          "7",
+                                                          "-7",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "0",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-2-t14",
+                                          "prompt":  "After x = 5; x += 3, what is x?",
+                                          "choices":  [
+                                                          "3",
+                                                          "8",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "5",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-2-t15",
+                                          "prompt":  "After x = 10; x += 2, what is x?",
+                                          "choices":  [
+                                                          "12",
+                                                          "2",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "10",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-2-t16",
+                                          "prompt":  "What is the value of 2 + 3 * 4?",
+                                          "choices":  [
+                                                          "20",
+                                                          "14",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "24",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-2-t17",
+                                          "prompt":  "What is the value of (2 + 3) * 4?",
+                                          "choices":  [
+                                                          "20",
+                                                          "14",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "24",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-2-t18",
+                                          "prompt":  "What is the value of 10 % 4?",
+                                          "choices":  [
+                                                          "0",
+                                                          "2",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "4",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-2-t19",
+                                          "prompt":  "What does int.Parse(\"42\") return?",
+                                          "choices":  [
+                                                          "42",
+                                                          "\u002742\u0027",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "42.0",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-2-t20",
+                                          "prompt":  "What is the result of -7 % 3 in C#?",
+                                          "choices":  [
+                                                          "2",
+                                                          "-1",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "-4",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-2-t21",
+                                          "prompt":  "Which type stores whole numbers like 42?",
+                                          "choices":  [
+                                                          "int",
+                                                          "double",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "string",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-2-t22",
+                                          "prompt":  "What is the value of 7 / 2?",
+                                          "choices":  [
+                                                          "3.5",
+                                                          "3",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "4",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-2-t23",
+                                          "prompt":  "What does ++ do?",
+                                          "choices":  [
+                                                          "Adds one",
+                                                          "Subtracts one",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "Multiplies by two",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-2-t24",
+                                          "prompt":  "What does int.MaxValue allow?",
+                                          "choices":  [
+                                                          "32767",
+                                                          "2147483647",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "9223372036854775807",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-2-t25",
+                                          "prompt":  "What is 5 + 2.5?",
+                                          "choices":  [
+                                                          "7.5",
+                                                          "7",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "10",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-2-t26",
+                                          "prompt":  "What is the default value of an int field?",
+                                          "choices":  [
+                                                          "null",
+                                                          "0",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "It must be assigned",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-2-t27",
+                                          "prompt":  "What does Convert.ToInt32(\"42\") return?",
+                                          "choices":  [
+                                                          "42",
+                                                          "\u002742\u0027",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "42.0",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-2-t28",
+                                          "prompt":  "What is the result of 3.0 / 2?",
+                                          "choices":  [
+                                                          "1",
+                                                          "1.5",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "2",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-2-t29",
+                                          "prompt":  "What is the value of 23 % ",
+                                          "choices":  [
+                                                          "2",
+                                                          "3",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "21",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-2-t30",
+                                          "prompt":  "What is the value of 30 % ",
+                                          "choices":  [
+                                                          "3",
+                                                          "2",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "28",
+                                          "xpReward":  15
                                       }
                                   ]
                    },
                    {
                        "id":  3,
-                       "title":  "Decisions \u0026 Loops",
-                       "description":  "Compare values and repeat work: the building blocks of real programs.",
+                       "title":  "Decisions",
+                       "description":  "Compare values and choose what to run: the backbone of real programs.",
                        "xpReward":  150,
                        "problems":  [
                                         {
                                             "id":  "cs-3-1",
-                                            "title":  "Largest of Three",
-                                            "description":  "Read three whole numbers on one line and print the biggest one.",
-                                            "starterCode":  "string[] parts = (Console.ReadLine() ?? \"\").Split(\u0027 \u0027);\nint a = int.Parse(parts[0]);\nint b = int.Parse(parts[1]);\nint c = int.Parse(parts[2]);\n// Print the largest here\n",
-                                            "xpReward":  40,
-                                            "testCases":  [
-                                                              {
-                                                                  "input":  "4 12 7\n",
-                                                                  "expectedOutput":  "12\n"
-                                                              },
-                                                              {
-                                                                  "input":  "-1 -5 -3\n",
-                                                                  "expectedOutput":  "-1\n"
-                                                              },
-                                                              {
-                                                                  "input":  "9 9 1\n",
-                                                                  "expectedOutput":  "9\n"
-                                                              }
-                                                          ],
-                                            "hints":  [
-                                                          "Math.Max compares two numbers.",
-                                                          "Nest Max calls: Math.Max(a, Math.Max(b, c))."
-                                                      ]
-                                        },
-                                        {
-                                            "id":  "cs-3-2",
                                             "title":  "Even or Odd",
                                             "description":  "Read an integer and print Even when it is even, or Odd when it is odd.",
-                                            "starterCode":  "int n = int.Parse(Console.ReadLine() ?? \"0\");\n// Print Even or Odd here\n",
+                                            "starterCode":  "int n = int.Parse(Console.ReadLine() ?? \"0\");\n// Print Even or Odd here",
                                             "xpReward":  40,
                                             "testCases":  [
                                                               {
@@ -211,11 +999,83 @@
                                                           "The % operator gives the remainder of a division.",
                                                           "An even number has a remainder of 0 when divided by 2."
                                                       ]
+                                        },
+                                        {
+                                            "id":  "cs-3-2",
+                                            "title":  "Largest of Three",
+                                            "description":  "Read three whole numbers on one line and print the biggest one.",
+                                            "starterCode":  "string[] parts = (Console.ReadLine() ?? \"\").Split(\u0027\u0027 \u0027\u0027);\nint a = int.Parse(parts[0]);\nint b = int.Parse(parts[1]);\nint c = int.Parse(parts[2]);\n// Print the largest here",
+                                            "xpReward":  40,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "4 12 7\n",
+                                                                  "expectedOutput":  "12\n"
+                                                              },
+                                                              {
+                                                                  "input":  "-1 -5 -3\n",
+                                                                  "expectedOutput":  "-1\n"
+                                                              },
+                                                              {
+                                                                  "input":  "9 9 1\n",
+                                                                  "expectedOutput":  "9\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "A built-in or if/else comparisons both work."
+                                                      ]
+                                        },
+                                        {
+                                            "id":  "cs-3-3",
+                                            "title":  "Positive, Negative or Zero",
+                                            "description":  "Read one integer and print Positive, Negative or Zero accordingly.",
+                                            "starterCode":  "int n = int.Parse(Console.ReadLine() ?? \"0\");\n// Print Positive, Negative or Zero here",
+                                            "xpReward":  40,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "5\n",
+                                                                  "expectedOutput":  "Positive\n"
+                                                              },
+                                                              {
+                                                                  "input":  "-3\n",
+                                                                  "expectedOutput":  "Negative\n"
+                                                              },
+                                                              {
+                                                                  "input":  "0\n",
+                                                                  "expectedOutput":  "Zero\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "You need three branches, not two."
+                                                      ]
+                                        },
+                                        {
+                                            "id":  "cs-3-4",
+                                            "title":  "Pass or Fail",
+                                            "description":  "Read a test score and print Pass when it is 60 or more, otherwise Fail.",
+                                            "starterCode":  "int score = int.Parse(Console.ReadLine() ?? \"0\");\n// Print Pass or Fail here",
+                                            "xpReward":  40,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "75\n",
+                                                                  "expectedOutput":  "Pass\n"
+                                                              },
+                                                              {
+                                                                  "input":  "59\n",
+                                                                  "expectedOutput":  "Fail\n"
+                                                              },
+                                                              {
+                                                                  "input":  "60\n",
+                                                                  "expectedOutput":  "Pass\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "60 passes, 59 does not: check \u003e= 60, not \u003e 60."
+                                                      ]
                                         }
                                     ],
                        "theory":  [
                                       {
-                                          "id":  "cs-3-t1",
+                                          "id":  "csharp-3-t1",
                                           "prompt":  "Which construct runs code only when a condition is true?",
                                           "choices":  [
                                                           "if / else",
@@ -228,7 +1088,7 @@
                                           "xpReward":  15
                                       },
                                       {
-                                          "id":  "cs-3-t2",
+                                          "id":  "csharp-3-t2",
                                           "prompt":  "Which type best stores a yes/no value?",
                                           "choices":  [
                                                           "string",
@@ -238,6 +1098,1778 @@
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "bool stores exactly two values: true and false. It is the natural type for yes/no decisions.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-3-t3",
+                                          "prompt":  "With int a = 5, b = 3, what is a \u003e b?",
+                                          "choices":  [
+                                                          "True",
+                                                          "False",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "It doesn\u0027t compile",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-3-t4",
+                                          "prompt":  "With int a = 5, b = 3, what is a \u003c b?",
+                                          "choices":  [
+                                                          "True",
+                                                          "False",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "It doesn\u0027t compile",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-3-t5",
+                                          "prompt":  "With int a = 5, b = 5, what is a \u003e= b?",
+                                          "choices":  [
+                                                          "True",
+                                                          "False",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "It doesn\u0027t compile",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-3-t6",
+                                          "prompt":  "With int a = 3, b = 5, what is a \u003c= b?",
+                                          "choices":  [
+                                                          "False",
+                                                          "True",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "It doesn\u0027t compile",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-3-t7",
+                                          "prompt":  "What does this print?\nint n = 8;\nif (n % 2 == 0) Console.WriteLine(\"Even\");\nelse Console.WriteLine(\"Odd\");",
+                                          "choices":  [
+                                                          "Even",
+                                                          "Odd",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "Nothing",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-3-t8",
+                                          "prompt":  "What does this print?\nint n = 13;\nif (n % 2 == 0) Console.WriteLine(\"Even\");\nelse Console.WriteLine(\"Odd\");",
+                                          "choices":  [
+                                                          "Even",
+                                                          "Odd",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Nothing",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-3-t9",
+                                          "prompt":  "What does this print?\nint n = 0;\nif (n % 2 == 0) Console.WriteLine(\"Even\");\nelse Console.WriteLine(\"Odd\");",
+                                          "choices":  [
+                                                          "Even",
+                                                          "Odd",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "Nothing",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-3-t10",
+                                          "prompt":  "With score = 75, what does this print?\nif (score \u003e= 60) Console.WriteLine(\"Pass\");\nelse Console.WriteLine(\"Fail\");",
+                                          "choices":  [
+                                                          "Fail",
+                                                          "Pass",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-3-t11",
+                                          "prompt":  "With score = 59, what does this print?\nif (score \u003e= 60) Console.WriteLine(\"Pass\");\nelse Console.WriteLine(\"Fail\");",
+                                          "choices":  [
+                                                          "Fail",
+                                                          "Pass",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "Error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-3-t12",
+                                          "prompt":  "Which operator compares values for equality in C#?",
+                                          "choices":  [
+                                                          "=",
+                                                          "==",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "===",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-3-t13",
+                                          "prompt":  "What does the ternary operator look like in C#?",
+                                          "choices":  [
+                                                          "cond ? a : b",
+                                                          "cond ? a : b : c",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "if cond then a",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-3-t14",
+                                          "prompt":  "With int b = 5, what does b \u003e 3 ? \"a\" : \"c\" return?",
+                                          "choices":  [
+                                                          "c",
+                                                          "a",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-3-t15",
+                                          "prompt":  "With int b = 2, what does b \u003e 3 ? \"a\" : \"c\" return?",
+                                          "choices":  [
+                                                          "c",
+                                                          "a",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-3-t16",
+                                          "prompt":  "With a = 5, b = 3, what is a \u0026\u0026 b?",
+                                          "choices":  [
+                                                          "False",
+                                                          "True",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "It doesn\u0027t compile",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-3-t17",
+                                          "prompt":  "With a = 0, b = 3, what is a \u0026\u0026 b?",
+                                          "choices":  [
+                                                          "False",
+                                                          "none of these (1)",
+                                                          "none of these (2)",
+                                                          "none of these (3)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "It doesn\u0027t compile",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-3-t18",
+                                          "prompt":  "With a = 5, b = 0, what is a || b?",
+                                          "choices":  [
+                                                          "False",
+                                                          "True",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "It doesn\u0027t compile",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-3-t19",
+                                          "prompt":  "With a = 0, b = 0, what is a || b?",
+                                          "choices":  [
+                                                          "False",
+                                                          "none of these (1)",
+                                                          "none of these (2)",
+                                                          "none of these (3)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "It doesn\u0027t compile",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-3-t20",
+                                          "prompt":  "What does ! do to a bool?",
+                                          "choices":  [
+                                                          "Adds one",
+                                                          "Inverts it",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Joins strings",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-3-t21",
+                                          "prompt":  "Which keyword runs code when the if condition is false?",
+                                          "choices":  [
+                                                          "else",
+                                                          "then",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "otherwise",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-3-t22",
+                                          "prompt":  "What is the is operator used for?",
+                                          "choices":  [
+                                                          "String joining",
+                                                          "Type checking",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Arithmetic",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-3-t23",
+                                          "prompt":  "Which statement leaves the first matching case in a switch?",
+                                          "choices":  [
+                                                          "break",
+                                                          "stop",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "exit",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-3-t24",
+                                          "prompt":  "What does \u0026\u0026 short-circuit mean?",
+                                          "choices":  [
+                                                          "Both sides always run",
+                                                          "If the first value is false, the second is not evaluated",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "It returns numbers",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-3-t25",
+                                          "prompt":  "How do you compare string contents in C#?",
+                                          "choices":  [
+                                                          "s1 == s2",
+                                                          "s1 = s2",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "s1.compare(s2)",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-3-t26",
+                                          "prompt":  "What is the value of \u0027a\u0027 == \u0027a\u0027?",
+                                          "choices":  [
+                                                          "false",
+                                                          "true",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-3-t27",
+                                          "prompt":  "With n = 3, what does this print?\nConsole.WriteLine(n % 2 == 0 ? \"Even\" : \"Odd\");",
+                                          "choices":  [
+                                                          "Odd",
+                                                          "Even",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "Nothing",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-3-t28",
+                                          "prompt":  "With n = 9, what does this print?\nConsole.WriteLine(n % 2 == 0 ? \"Even\" : \"Odd\");",
+                                          "choices":  [
+                                                          "Even",
+                                                          "Odd",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Nothing",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-3-t29",
+                                          "prompt":  "What is the value of 5 \u003e 3 \u0026\u0026 2 \u003e 4?",
+                                          "choices":  [
+                                                          "false",
+                                                          "true",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-3-t30",
+                                          "prompt":  "What is the value of 5 \u003e 3 || 2 \u003e 4?",
+                                          "choices":  [
+                                                          "false",
+                                                          "true",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  4,
+                       "title":  "Loops",
+                       "description":  "Repeat work automatically instead of copying lines.",
+                       "xpReward":  200,
+                       "problems":  [
+                                        {
+                                            "id":  "cs-4-1",
+                                            "title":  "Count Up",
+                                            "description":  "Read a number n and print the numbers from 1 to n, one per line.",
+                                            "starterCode":  "int n = int.Parse(Console.ReadLine() ?? \"0\");\n// Print 1 to n here",
+                                            "xpReward":  40,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "3\n",
+                                                                  "expectedOutput":  "1\n2\n3\n"
+                                                              },
+                                                              {
+                                                                  "input":  "1\n",
+                                                                  "expectedOutput":  "1\n"
+                                                              },
+                                                              {
+                                                                  "input":  "5\n",
+                                                                  "expectedOutput":  "1\n2\n3\n4\n5\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "A loop repeats an action; a for loop counts.",
+                                                          "Start at 1 and stop after n."
+                                                      ]
+                                        },
+                                        {
+                                            "id":  "cs-4-2",
+                                            "title":  "Sum to N",
+                                            "description":  "Read a number n and print the sum 1 + 2 + ... + n.",
+                                            "starterCode":  "int n = int.Parse(Console.ReadLine() ?? \"0\");\n// Print the sum of 1..n here",
+                                            "xpReward":  40,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "5\n",
+                                                                  "expectedOutput":  "15\n"
+                                                              },
+                                                              {
+                                                                  "input":  "1\n",
+                                                                  "expectedOutput":  "1\n"
+                                                              },
+                                                              {
+                                                                  "input":  "10\n",
+                                                                  "expectedOutput":  "55\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "Keep a running total while the loop runs."
+                                                      ]
+                                        },
+                                        {
+                                            "id":  "cs-4-3",
+                                            "title":  "Times Five",
+                                            "description":  "Read a number n and print its multiplication table from 1 to 5, one line each, in the form: n x k = result.",
+                                            "starterCode":  "int n = int.Parse(Console.ReadLine() ?? \"0\");\n// Print the times-five table here",
+                                            "xpReward":  45,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "3\n",
+                                                                  "expectedOutput":  "3 x 1 = 3\n3 x 2 = 6\n3 x 3 = 9\n3 x 4 = 12\n3 x 5 = 15\n"
+                                                              },
+                                                              {
+                                                                  "input":  "1\n",
+                                                                  "expectedOutput":  "1 x 1 = 1\n1 x 2 = 2\n1 x 3 = 3\n1 x 4 = 4\n1 x 5 = 5\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "The loop runs five times, for k = 1 to 5.",
+                                                          "Build each line by joining the pieces."
+                                                      ]
+                                        }
+                                    ],
+                       "theory":  [
+                                      {
+                                          "id":  "csharp-4-t1",
+                                          "prompt":  "How many times does this loop run?\nfor (i = 0; i \u003c 5; i++) { }",
+                                          "choices":  [
+                                                          "5",
+                                                          "4",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "6",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-4-t2",
+                                          "prompt":  "How many times does this loop run?\nfor (i = 1; i \u003c= 5; i++) { }",
+                                          "choices":  [
+                                                          "4",
+                                                          "5",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "6",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-4-t3",
+                                          "prompt":  "How many times does this loop run?\nfor (i = 0; i \u003c 10; i += 2) { }",
+                                          "choices":  [
+                                                          "5",
+                                                          "4",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "6",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-4-t4",
+                                          "prompt":  "Which loop never ends?",
+                                          "choices":  [
+                                                          "for (int i = 0; i \u003c 5; i++) { }",
+                                                          "for (;;) { }",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "while (false) { }",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-4-t5",
+                                          "prompt":  "What does break do inside a loop?",
+                                          "choices":  [
+                                                          "Leaves the loop immediately",
+                                                          "Skips one iteration",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "Restarts the loop",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-4-t6",
+                                          "prompt":  "What does continue do inside a loop?",
+                                          "choices":  [
+                                                          "Ends the loop",
+                                                          "Jumps to the next iteration",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Throws",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-4-t7",
+                                          "prompt":  "How many lines does this print?\nfor (int i = 0; i \u003c 3; i++)\n    for (int j = 0; j \u003c 3; j++)\n        Console.WriteLine(\"*\");",
+                                          "choices":  [
+                                                          "9",
+                                                          "6",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "3",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-4-t8",
+                                          "prompt":  "What does this print?\nfor (int i = 1; i \u003c= 3; i++)\n    Console.WriteLine(i);",
+                                          "choices":  [
+                                                          "0",
+                                                          "1",
+                                                          "2",
+                                                          "3",
+                                                          "1 2 3"
+                                                      ],
+                                          "correctIndex":  4,
+                                          "explanation":  "3",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-4-t9",
+                                          "prompt":  "What does this print?\nfor (int i = 1; i \u003c= 5; i++)\n    Console.WriteLine(i);",
+                                          "choices":  [
+                                                          "1 2 3 4 5",
+                                                          "0",
+                                                          "1",
+                                                          "2",
+                                                          "3",
+                                                          "4",
+                                                          "5"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "5",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-4-t10",
+                                          "prompt":  "What does this print?\nint total = 0;\nfor (int i = 1; i \u003c= 5; i++) total += i;\nConsole.WriteLine(total);",
+                                          "choices":  [
+                                                          "10",
+                                                          "15",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "16",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-4-t11",
+                                          "prompt":  "What does this print?\nint total = 0;\nfor (int i = 1; i \u003c= 10; i++) total += i;\nConsole.WriteLine(total);",
+                                          "choices":  [
+                                                          "55",
+                                                          "45",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "56",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-4-t12",
+                                          "prompt":  "Which loop checks its condition after running the body?",
+                                          "choices":  [
+                                                          "while",
+                                                          "do-while",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "for",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-4-t13",
+                                          "prompt":  "How many times does a do-while with a false condition run its body?",
+                                          "choices":  [
+                                                          "Once",
+                                                          "Never",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "Twice",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-4-t14",
+                                          "prompt":  "What is the final value of i after: for (int i = 0; i \u003c 5; i++) { }",
+                                          "choices":  [
+                                                          "4",
+                                                          "5",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "6",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-4-t15",
+                                          "prompt":  "Which loop walks every element of a list?",
+                                          "choices":  [
+                                                          "foreach",
+                                                          "for with a manual index",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "while (list)",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-4-t16",
+                                          "prompt":  "What does this print?\nint product = 1;\nfor (int i = 1; i \u003c= 4; i++) product *= i;\nConsole.WriteLine(product);",
+                                          "choices":  [
+                                                          "10",
+                                                          "24",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "1",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-4-t17",
+                                          "prompt":  "What is wrong with for (int i = 0; i \u003c= list.Count; i++)?",
+                                          "choices":  [
+                                                          "Index out of bounds",
+                                                          "Nothing",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "It skips items",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-4-t18",
+                                          "prompt":  "What does i++ do?",
+                                          "choices":  [
+                                                          "Subtracts one",
+                                                          "Adds one to i",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Doubles i",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-4-t19",
+                                          "prompt":  "What does this print?\nint count = 3;\nwhile (count \u003c 3)\n{\n    count++;\n}\nConsole.WriteLine(count);",
+                                          "choices":  [
+                                                          "3",
+                                                          "none of these (1)",
+                                                          "none of these (2)",
+                                                          "none of these (3)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "4",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-4-t20",
+                                          "prompt":  "What does this print?\nint count = 4;\nwhile (count \u003c 5)\n{\n    count++;\n}\nConsole.WriteLine(count);",
+                                          "choices":  [
+                                                          "4",
+                                                          "5",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "5",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-4-t21",
+                                          "prompt":  "What does this print?\nint count = 6;\nwhile (count \u003c 4)\n{\n    count++;\n}\nConsole.WriteLine(count);",
+                                          "choices":  [
+                                                          "4",
+                                                          "6",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "7",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-4-t22",
+                                          "prompt":  "How many iterations does this run?\nfor (int i = 0; i \u003c 5; i += 2) { }",
+                                          "choices":  [
+                                                          "2",
+                                                          "3",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "4",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-4-t23",
+                                          "prompt":  "How many iterations does this run?\nfor (int i = 0; i \u003c 6; i += 3) { }",
+                                          "choices":  [
+                                                          "2",
+                                                          "1",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "3",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-4-t24",
+                                          "prompt":  "How many iterations does this run?\nfor (int i = 0; i \u003c 10; i += 5) { }",
+                                          "choices":  [
+                                                          "1",
+                                                          "2",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "3",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-4-t25",
+                                          "prompt":  "What does this print?\nint count = 0;\nfor (int i = 1; i \u003c= 4; i++)\n{\n    if (i % 2 == 0) count++;\n}\nConsole.WriteLine(count);",
+                                          "choices":  [
+                                                          "2",
+                                                          "3",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "4",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-4-t26",
+                                          "prompt":  "What does this print?\nint count = 0;\nfor (int i = 1; i \u003c= 6; i++)\n{\n    if (i % 2 == 0) count++;\n}\nConsole.WriteLine(count);",
+                                          "choices":  [
+                                                          "4",
+                                                          "3",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "6",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-4-t27",
+                                          "prompt":  "What does this print?\nfor (int i = 1; i \u003c= 3; i++)\n    for (int j = 1; j \u003c= 2; j++)\n        Console.Write(i * j + \" \");",
+                                          "choices":  [
+                                                          "1 2 2 4 3 6 ",
+                                                          "1 2 3 4 2 4 6 8",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-4-t28",
+                                          "prompt":  "What does this print?\nint i = 0;\nwhile (i \u003c 6)\n{\n    i += 2;\n}\nConsole.WriteLine(i);",
+                                          "choices":  [
+                                                          "5",
+                                                          "6",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "4",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-4-t29",
+                                          "prompt":  "How do you repeat work exactly 10 times?",
+                                          "choices":  [
+                                                          "for (int i = 0; i \u003c 10; i++)",
+                                                          "for (int i = 1; i \u003c 10; i++)",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "for (int i = 0; i \u003c= 10; i++)",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-4-t30",
+                                          "prompt":  "What does this print?\nstring word = \"code\";\nfor (int i = 0; i \u003c 3; i++)\n    Console.Write(word[i]);",
+                                          "choices":  [
+                                                          "code",
+                                                          "cod",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "e",
+                                          "xpReward":  15
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  5,
+                       "title":  "Strings",
+                       "description":  "Work with text: length, case and characters.",
+                       "xpReward":  250,
+                       "problems":  [
+                                        {
+                                            "id":  "cs-5-1",
+                                            "title":  "Text Length",
+                                            "description":  "Read one word and print how many characters it has.",
+                                            "starterCode":  "string word = Console.ReadLine() ?? string.Empty;\n// Print the number of characters",
+                                            "xpReward":  40,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "hello\n",
+                                                                  "expectedOutput":  "5\n"
+                                                              },
+                                                              {
+                                                                  "input":  "a\n",
+                                                                  "expectedOutput":  "1\n"
+                                                              },
+                                                              {
+                                                                  "input":  "python\n",
+                                                                  "expectedOutput":  "6\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "Every language has a way to ask a string for its length."
+                                                      ]
+                                        },
+                                        {
+                                            "id":  "cs-5-2",
+                                            "title":  "Shout It",
+                                            "description":  "Read one word and print it in UPPER CASE.",
+                                            "starterCode":  "string word = Console.ReadLine() ?? string.Empty;\n// Print the word in UPPER CASE",
+                                            "xpReward":  40,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "hello\n",
+                                                                  "expectedOutput":  "HELLO\n"
+                                                              },
+                                                              {
+                                                                  "input":  "ab\n",
+                                                                  "expectedOutput":  "AB\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "There is a built-in way to change case in every language."
+                                                      ]
+                                        },
+                                        {
+                                            "id":  "cs-5-3",
+                                            "title":  "First Letter",
+                                            "description":  "Read one word and print only its first character.",
+                                            "starterCode":  "string word = Console.ReadLine() ?? string.Empty;\n// Print the first character",
+                                            "xpReward":  40,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "python\n",
+                                                                  "expectedOutput":  "p\n"
+                                                              },
+                                                              {
+                                                                  "input":  "Cpp\n",
+                                                                  "expectedOutput":  "C\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "Positions in a string start at zero.",
+                                                          "Index 0 is the first character."
+                                                      ]
+                                        }
+                                    ],
+                       "theory":  [
+                                      {
+                                          "id":  "csharp-5-t1",
+                                          "prompt":  "What is \"python\"[0]?",
+                                          "choices":  [
+                                                          "p",
+                                                          "n",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-5-t2",
+                                          "prompt":  "What is \"Cpp\"[1]?",
+                                          "choices":  [
+                                                          "C",
+                                                          "p",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-5-t3",
+                                          "prompt":  "What is \"java\"[3]?",
+                                          "choices":  [
+                                                          "a",
+                                                          "v",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-5-t4",
+                                          "prompt":  "What is \"python\".Length?",
+                                          "choices":  [
+                                                          "5",
+                                                          "6",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "7",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-5-t5",
+                                          "prompt":  "What is \"code\".Length?",
+                                          "choices":  [
+                                                          "4",
+                                                          "3",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "5",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-5-t6",
+                                          "prompt":  "What is \"hello\".Length?",
+                                          "choices":  [
+                                                          "4",
+                                                          "5",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "6",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-5-t7",
+                                          "prompt":  "What is the last character of \"hello\"?",
+                                          "choices":  [
+                                                          "o",
+                                                          "h",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-5-t8",
+                                          "prompt":  "What does \"hello\".ToUpper() return?",
+                                          "choices":  [
+                                                          "none of these (1)",
+                                                          "\u0027HELLO\u0027",
+                                                          "none of these (2)",
+                                                          "none of these (3)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-5-t9",
+                                          "prompt":  "What does \"cat\" + \"dog\" evaluate to?",
+                                          "choices":  [
+                                                          "\u0027catdog\u0027",
+                                                          "\u0027cat dog\u0027",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-5-t10",
+                                          "prompt":  "Are strings mutable in C#?",
+                                          "choices":  [
+                                                          "Yes, with brackets",
+                                                          "No, they are immutable",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Yes, with charAt",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-5-t11",
+                                          "prompt":  "What is \"python\".Substring(1, 4)?",
+                                          "choices":  [
+                                                          "\u0027yth\u0027",
+                                                          "\u0027ython\u0027",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-5-t12",
+                                          "prompt":  "What is \"abcdef\".Substring(2, 4)?",
+                                          "choices":  [
+                                                          "\u0027cdef\u0027",
+                                                          "\u0027cd\u0027",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-5-t13",
+                                          "prompt":  "How many pieces does \"a,b,c\".Split(\",\") return?",
+                                          "choices":  [
+                                                          "3",
+                                                          "2",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "1",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-5-t14",
+                                          "prompt":  "How many pieces does \"a b c\".Split(\" \") return?",
+                                          "choices":  [
+                                                          "2",
+                                                          "3",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "1",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-5-t15",
+                                          "prompt":  "What does \"  hi  \".Trim() return?",
+                                          "choices":  [
+                                                          "\u0027hi\u0027",
+                                                          "\u0027  hi  \u0027",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "\u0027 hi \u0027",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-5-t16",
+                                          "prompt":  "What is the index of the first character of a C# string?",
+                                          "choices":  [
+                                                          "1",
+                                                          "0",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "-1",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-5-t17",
+                                          "prompt":  "What does \"abc\".IndexOf(\"b\") return?",
+                                          "choices":  [
+                                                          "1",
+                                                          "0",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "2",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-5-t18",
+                                          "prompt":  "What happens with \"abc\"[3]?",
+                                          "choices":  [
+                                                          "It returns \u0027c\u0027",
+                                                          "ArgumentOutOfRangeException",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "It returns an empty string",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-5-t19",
+                                          "prompt":  "How do you build text piece by piece efficiently?",
+                                          "choices":  [
+                                                          "StringBuilder",
+                                                          "Repeated + concatenation",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "char array joins only",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-5-t20",
+                                          "prompt":  "What does \"$\" produce in an interpolated string?",
+                                          "choices":  [
+                                                          "An empty string",
+                                                          "An error",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "A literal dollar",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-5-t21",
+                                          "prompt":  "What is \"hello\".Substring(1)?",
+                                          "choices":  [
+                                                          "\u0027hello\u0027",
+                                                          "\u0027ello\u0027",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-5-t22",
+                                          "prompt":  "What is \"world\".Substring(1)?",
+                                          "choices":  [
+                                                          "\u0027orld\u0027",
+                                                          "\u0027world\u0027",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-5-t23",
+                                          "prompt":  "What does \"hello\" + \"!\" evaluate to?",
+                                          "choices":  [
+                                                          "\u0027hello\u0027",
+                                                          "\u0027hello!\u0027",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-5-t24",
+                                          "prompt":  "What does \"a,b,c\".Split(\",\").Length return?",
+                                          "choices":  [
+                                                          "3",
+                                                          "4",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "2",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-5-t25",
+                                          "prompt":  "What does \"Hello\" == \"hello\" return?",
+                                          "choices":  [
+                                                          "true",
+                                                          "false",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-5-t26",
+                                          "prompt":  "What does \"hello\".Replace(\"l\", \"L\") return?",
+                                          "choices":  [
+                                                          "\u0027heLLo\u0027",
+                                                          "none of these (1)",
+                                                          "none of these (2)",
+                                                          "none of these (3)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-5-t27",
+                                          "prompt":  "What is \"hello\"[4]?",
+                                          "choices":  [
+                                                          "\u0027h\u0027",
+                                                          "\u0027o\u0027",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-5-t28",
+                                          "prompt":  "What does \"hello\".IndexOf(\"z\") return?",
+                                          "choices":  [
+                                                          "-1",
+                                                          "0",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-5-t29",
+                                          "prompt":  "What does \" hello \".Trim() give?",
+                                          "choices":  [
+                                                          "\u0027 hello \u0027",
+                                                          "\u0027hello\u0027",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-5-t30",
+                                          "prompt":  "What does \"hello\".Substring(5) return?",
+                                          "choices":  [
+                                                          "An empty string",
+                                                          "An error",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "\u0027hello\u0027",
+                                          "xpReward":  15
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  6,
+                       "title":  "Lists \u0026 Arrays",
+                       "description":  "Handle a whole group of numbers at once.",
+                       "xpReward":  300,
+                       "problems":  [
+                                        {
+                                            "id":  "cs-6-1",
+                                            "title":  "Sum a Whole Line",
+                                            "description":  "Read a line with several numbers separated by spaces and print their sum.",
+                                            "starterCode":  "// Read a line of numbers and print their sum",
+                                            "xpReward":  50,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "10 20 30\n",
+                                                                  "expectedOutput":  "60\n"
+                                                              },
+                                                              {
+                                                                  "input":  "1 2 3 4 5\n",
+                                                                  "expectedOutput":  "15\n"
+                                                              },
+                                                              {
+                                                                  "input":  "-1 1\n",
+                                                                  "expectedOutput":  "0\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "Read until the input ends, keeping a running total."
+                                                      ]
+                                        },
+                                        {
+                                            "id":  "cs-6-2",
+                                            "title":  "Biggest of the Line",
+                                            "description":  "Read a line with several numbers separated by spaces and print the largest one.",
+                                            "starterCode":  "// Read a line of numbers and print the largest",
+                                            "xpReward":  50,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "10 20 30\n",
+                                                                  "expectedOutput":  "30\n"
+                                                              },
+                                                              {
+                                                                  "input":  "-5 -1 -9\n",
+                                                                  "expectedOutput":  "-1\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "Keep the biggest number seen so far as you go."
+                                                      ]
+                                        },
+                                        {
+                                            "id":  "cs-6-3",
+                                            "title":  "Count Above Ten",
+                                            "description":  "Read a line with several numbers separated by spaces and print how many of them are greater than 10.",
+                                            "starterCode":  "// Read a line of numbers and print how many are greater than 10",
+                                            "xpReward":  50,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "5 10 15 20\n",
+                                                                  "expectedOutput":  "2\n"
+                                                              },
+                                                              {
+                                                                  "input":  "1 2 3\n",
+                                                                  "expectedOutput":  "0\n"
+                                                              },
+                                                              {
+                                                                  "input":  "11 12\n",
+                                                                  "expectedOutput":  "2\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "Count only the numbers that pass the test.",
+                                                          "Greater than 10, not 10 itself."
+                                                      ]
+                                        }
+                                    ],
+                       "theory":  [
+                                      {
+                                          "id":  "csharp-6-t1",
+                                          "prompt":  "With int[] a = {10, 20, 30}, what is a[0]?",
+                                          "choices":  [
+                                                          "10",
+                                                          "30",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "0",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-6-t2",
+                                          "prompt":  "With int[] a = {10, 20, 30}, what is a[1]?",
+                                          "choices":  [
+                                                          "10",
+                                                          "20",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "0",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-6-t3",
+                                          "prompt":  "With int[] a = {10, 20, 30}, what is a[2]?",
+                                          "choices":  [
+                                                          "30",
+                                                          "20",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "0",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-6-t4",
+                                          "prompt":  "With int[] a = {1, 2, 3}, what is a.Length?",
+                                          "choices":  [
+                                                          "4",
+                                                          "3",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "2",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-6-t5",
+                                          "prompt":  "What is the index of the first item of a C# array?",
+                                          "choices":  [
+                                                          "0",
+                                                          "1",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "-1",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-6-t6",
+                                          "prompt":  "What does new int[5] fill the array with?",
+                                          "choices":  [
+                                                          "null",
+                                                          "0",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Random numbers",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-6-t7",
+                                          "prompt":  "What happens when you read a[5] of a 5-element array?",
+                                          "choices":  [
+                                                          "IndexOutOfRangeException",
+                                                          "It returns 0",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "It wraps around",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-6-t8",
+                                          "prompt":  "With int[] a = {4, 8, 12}, what is the sum of the elements?",
+                                          "choices":  [
+                                                          "25",
+                                                          "24",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "0",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-6-t9",
+                                          "prompt":  "With int[] a = {4, 8, 12}, which element is the largest?",
+                                          "choices":  [
+                                                          "12",
+                                                          "4",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "4",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-6-t10",
+                                          "prompt":  "With int[] a = {2, 5, 9, 1}, what is the sum of the elements?",
+                                          "choices":  [
+                                                          "18",
+                                                          "17",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "0",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-6-t11",
+                                          "prompt":  "With int[] a = {2, 5, 9, 1}, which element is the largest?",
+                                          "choices":  [
+                                                          "9",
+                                                          "1",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "2",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-6-t12",
+                                          "prompt":  "Which loop visits every element of an array?",
+                                          "choices":  [
+                                                          "for (int i = 1; i \u003c a.Length; i++)",
+                                                          "foreach (int x in a)",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "while (a)",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-6-t13",
+                                          "prompt":  "How do you change a[0] to 9?",
+                                          "choices":  [
+                                                          "a[0] = 9;",
+                                                          "a.Add(9);",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "a[1] = 9;",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-6-t14",
+                                          "prompt":  "What does this print?\nint[] a = {1, 2, 3};\nConsole.WriteLine(a[1]);",
+                                          "choices":  [
+                                                          "1",
+                                                          "2",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "3",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-6-t15",
+                                          "prompt":  "What is wrong with int[] a = new int[3]; a[3] = 1;?",
+                                          "choices":  [
+                                                          "Index out of bounds",
+                                                          "Nothing",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "It creates a 4-element array",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-6-t16",
+                                          "prompt":  "How do you create an array with the values 1, 2 and 3?",
+                                          "choices":  [
+                                                          "int[] a = [1, 2, 3];",
+                                                          "int[] a = {1, 2, 3};",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "int a = {1, 2, 3};",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-6-t17",
+                                          "prompt":  "How do you add an item to a List\u003cint\u003e?",
+                                          "choices":  [
+                                                          "list.Add(4)",
+                                                          "list[0] = 4",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "list.Push(4)",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-6-t18",
+                                          "prompt":  "Which property gives the number of items in a List\u003cT\u003e?",
+                                          "choices":  [
+                                                          "Length",
+                                                          "Count",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Size",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-6-t19",
+                                          "prompt":  "How do you print every element of int[] a = {1, 2}?",
+                                          "choices":  [
+                                                          "foreach (int x in a) Console.WriteLine(x);",
+                                                          "Console.WriteLine(a);",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "for (int i = 1; i \u003c a.Length; i++) Console.WriteLine(a[i]);",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-6-t20",
+                                          "prompt":  "With int[] a = {-5, 3, -2}, how many elements are negative?",
+                                          "choices":  [
+                                                          "3",
+                                                          "2",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "3",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-6-t21",
+                                          "prompt":  "With int[] a = {0, -1, -7}, how many elements are negative?",
+                                          "choices":  [
+                                                          "2",
+                                                          "3",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "3",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-6-t22",
+                                          "prompt":  "With int[] a = {2, 4, 6}, what is the sum of the even elements?",
+                                          "choices":  [
+                                                          "14",
+                                                          "12",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "0",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-6-t23",
+                                          "prompt":  "With int[] a = {1, 3, 5, 7}, what is the sum of the even elements?",
+                                          "choices":  [
+                                                          "0",
+                                                          "2",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "0",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-6-t24",
+                                          "prompt":  "What does this print?\nint[] a = {1, 2, 3};\nint[] b = a;\nb[0] = 9;\nConsole.WriteLine(a[0]);",
+                                          "choices":  [
+                                                          "1",
+                                                          "9",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-6-t25",
+                                          "prompt":  "What does this print?\nint[] a = new int[3];\nConsole.WriteLine(a[1]);",
+                                          "choices":  [
+                                                          "0",
+                                                          "1",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-6-t26",
+                                          "prompt":  "How do you sum every element of int[] a = {1, 2, 3}?",
+                                          "choices":  [
+                                                          "for (int i = 1; i \u003c a.Length; i++) total += a[i];",
+                                                          "int total = 0; foreach (int x in a) total += x;",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "foreach (int x in a) total += a[x];",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-6-t27",
+                                          "prompt":  "What is a[0] after int[] a = {3, 1, 2};?",
+                                          "choices":  [
+                                                          "3",
+                                                          "1",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "2",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-6-t28",
+                                          "prompt":  "What does Array.Sort do?",
+                                          "choices":  [
+                                                          "Returns a new sorted array",
+                                                          "Sorts the array in place",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Reverses it",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-6-t29",
+                                          "prompt":  "What does this print?\nint[] a = {1, 2, 3};\nConsole.WriteLine(a.Length + 1);",
+                                          "choices":  [
+                                                          "4",
+                                                          "3",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-6-t30",
+                                          "prompt":  "Which is the largest valid index of a 10-element array?",
+                                          "choices":  [
+                                                          "10",
+                                                          "9",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "11",
                                           "xpReward":  15
                                       }
                                   ]

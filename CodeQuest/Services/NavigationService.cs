@@ -63,7 +63,7 @@ public class NavigationService(IServiceProvider services) : INavigationService
     {
         var vm = services.GetRequiredService<TheoryViewModel>();
         if (parameter is TheoryNavParam p)
-            vm.Load(p.Language, p.LevelTitle, p.Questions);
+            vm.Load(p.Language, p.LevelId, p.LevelTitle, p.CompletionBonus, p.Questions);
         return vm;
     }
 }

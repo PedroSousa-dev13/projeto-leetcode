@@ -1,0 +1,123 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- IDE palette: dark slate + terminal green -->
+    <SolidColorBrush x:Key="CdBg" Color="#0F1115" />
+    <SolidColorBrush x:Key="CdPanel" Color="#15181F" />
+    <SolidColorBrush x:Key="CdPanelAlt" Color="#1A1F2B" />
+    <SolidColorBrush x:Key="CdLine" Color="#232935" />
+    <SolidColorBrush x:Key="CdText" Color="#D6DCE6" />
+    <SolidColorBrush x:Key="CdMuted" Color="#78839A" />
+    <SolidColorBrush x:Key="CdAccent" Color="#22D3EE" />
+    <SolidColorBrush x:Key="CdGold" Color="#F5C542" />
+    <SolidColorBrush x:Key="CdRun" Color="#4ADE80" />
+    <SolidColorBrush x:Key="CdRunHover" Color="#6EE7A0" />
+    <SolidColorBrush x:Key="CdPass" Color="#4ADE80" />
+    <SolidColorBrush x:Key="CdFail" Color="#FB7185" />
+
+    <Style x:Key="CdPage" TargetType="UserControl">
+        <Setter Property="Background" Value="{StaticResource CdBg}" />
+    </Style>
+
+    <Style x:Key="CdPanelStyle" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource CdPanel}" />
+        <Setter Property="BorderBrush" Value="{StaticResource CdLine}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="8" />
+    </Style>
+
+    <Style x:Key="CdLabel" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Cascadia Mono, Consolas" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="Foreground" Value="{StaticResource CdMuted}" />
+        <Setter Property="Margin" Value="0,0,0,8" />
+    </Style>
+
+    <Style x:Key="CdBody" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Foreground" Value="{StaticResource CdText}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <Style x:Key="CdMono" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Cascadia Mono, Consolas" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Foreground" Value="{StaticResource CdText}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <Style x:Key="CdChip" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource CdPanelAlt}" />
+        <Setter Property="CornerRadius" Value="5" />
+        <Setter Property="Padding" Value="8,3" />
+        <Setter Property="BorderBrush" Value="{StaticResource CdLine}" />
+        <Setter Property="BorderThickness" Value="1" />
+    </Style>
+
+    <Style x:Key="CdChipText" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Cascadia Mono, Consolas" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="Foreground" Value="{StaticResource CdMuted}" />
+    </Style>
+
+    <Style x:Key="CdRunButton" TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource CdRun}" />
+        <Setter Property="Foreground" Value="#0B1A10" />
+        <Setter Property="FontFamily" Value="Cascadia Mono, Consolas" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Padding" Value="18,8" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource CdRunHover}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="border" Property="Opacity" Value="0.5" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="CdFlatButton" TargetType="Button">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{StaticResource CdMuted}" />
+        <Setter Property="FontFamily" Value="Cascadia Mono, Consolas" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Padding" Value="10,5" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="5" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource CdPanelAlt}" />
+                            <Setter Property="Foreground" Value="{StaticResource CdAccent}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="CdEditorBox" TargetType="TextBox">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="#E6EDF3" />
+        <Setter Property="CaretBrush" Value="#22D3EE" />
+        <Setter Property="FontFamily" Value="Cascadia Mono, Consolas" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="6,4" />
+    </Style>
+</ResourceDictionary>

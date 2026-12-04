@@ -1,4 +1,5 @@
 using System.IO;
+using System.Text.Json;
 using CodeQuest.Models;
 using System.Windows;
 using CodeQuest.Services;
@@ -46,6 +47,64 @@ public partial class App : Application
     {
         await _host.StartAsync();
 
+        // Headless tests use a throwaway progress database so they never touch the
+        // player's real data and stay repeatable on re-runs.
+        if (e.Args.Contains("--selftest") || e.Args.Contains("--verify"))
+        {
+            var selftestData = Path.Combine(Path.GetTempPath(), "codequest-selftest-data");
+            if (Directory.Exists(selftestData))
+                Directory.Delete(selftestData, recursive: true);
+            Environment.SetEnvironmentVariable("CODEQUEST_DATA_DIR", selftestData);
+        }
+
+        // Full content verification: "CodeQuest --verify" runs each problem's reference
+// solution against its own test cases (Python + C# on this machine).
+if (e.Args.Contains("--verify"))
+        {
+            var runner = _host.Services.GetRequiredService<ICodeRunner>();
+            var verifyPath = Path.Combine(Path.GetTempPath(), "codequest-verify.json");
+            var report = new System.Text.StringBuilder();
+            int pass = 0, fail = 0;
+
+            if (!File.Exists(verifyPath))
+            {
+                report.AppendLine("verify file missing");
+            }
+            else
+            {
+                using var doc = JsonDocument.Parse(File.ReadAllText(verifyPath));
+                foreach (var langGroup in doc.RootElement.GetProperty("problems").EnumerateArray())
+                {
+                    var slug = langGroup.GetProperty("language").GetString()!;
+                    if (!Enum.TryParse<Models.CodingLanguage>(slug, ignoreCase: true, out var language))
+                        continue;
+
+                    foreach (var item in langGroup.GetProperty("items").EnumerateArray())
+                    {
+                        var id = item.GetProperty("id").GetString()!;
+                        var code = item.GetProperty("code").GetString()!;
+                        var tests = item.GetProperty("expected").EnumerateArray()
+                            .Select(t => new Models.TestCase(
+                                t.GetProperty("input").GetString() ?? "",
+                                t.GetProperty("expectedOutput").GetString() ?? ""))
+                            .ToList();
+
+                        var result = await runner.RunAsync(language, code, tests);
+                        bool ok = result.AllPassed;
+                        pass += ok ? 1 : 0;
+                        fail += ok ? 0 : 1;
+                        if (!ok)
+                            report.AppendLine($"FAIL {id} [{slug}] status={result.Status} :: {result.ErrorOutput}");
+                    }
+                }
+            }
+
+            report.Insert(0, $"VERIFY pass={pass} fail={fail}{Environment.NewLine}");
+            File.WriteAllText(Path.Combine(Path.GetTempPath(), "codequest-verify-result.txt"), report.ToString());
+            Shutdown(0);
+            return;
+        }
+
         // Headless smoke test: "CodeQuest --selftest" verifies the offline judge without opening a window.
         if (e.Args.Contains("--selftest"))
         {
@@ -74,12 +133,45 @@ public partial class App : Application
             report.AppendLine($"python catalog: {pyCatalog.Levels.Sum(l => l.Problems.Count)} problems, {pyCatalog.Levels.Sum(l => l.TheoryQuestions.Count)} theory questions");
             var theoryQuestion = pyCatalog.Levels[0].TheoryQuestions[0];
             var store = _host.Services.GetRequiredService<IProgressStore>();
+            var theoryStore = store;
             int earned = store.RecordTheorySolve(theoryQuestion.Id, theoryQuestion.XpReward, DateOnly.FromDateTime(DateTime.Today));
             int repeat = store.RecordTheorySolve(theoryQuestion.Id, theoryQuestion.XpReward, DateOnly.FromDateTime(DateTime.Today));
             report.AppendLine($"theory answer: earned={earned} (expect {theoryQuestion.XpReward}), repeat={repeat} (expect 0)");
             report.AppendLine($"progress now: totalXp={store.Get().TotalXp}, level={store.Get().PlayerLevel}, streak={store.Get().CurrentStreak}");
 
-            // 5. Every runtime is probed at least once.
+            // 5. Theory content integrity: 30 questions per module, valid answers, unique prompts.
+            var integrityCatalog = _host.Services.GetRequiredService<ILevelCatalog>();
+            var problems = 0;
+            foreach (var lang in Enum.GetValues<Models.CodingLanguage>())
+            {
+                var cat = integrityCatalog.Get(lang);
+                foreach (var level in cat.Levels)
+                {
+                    var seen = new HashSet<string>();
+                    foreach (var q in level.TheoryQuestions)
+                    {
+                        if (!seen.Add(q.Prompt)) throw new InvalidOperationException($"duplicate theory prompt {lang}:{level.Id}: {q.Prompt}");
+                        if (q.Choices.Count < 2 || q.CorrectIndex < 0 || q.CorrectIndex >= q.Choices.Count)
+                            throw new InvalidOperationException($"bad theory question {q.Id}");
+                        if (string.IsNullOrWhiteSpace(q.Explanation))
+                            throw new InvalidOperationException($"empty explanation {q.Id}");
+                    }
+                    if (level.TheoryQuestions.Count != 30)
+                        throw new InvalidOperationException($"{lang} level {level.Id} has {level.TheoryQuestions.Count} theory questions, expected 30");
+                }
+                problems += cat.Levels.Sum(l => l.Problems.Count);
+            }
+            report.AppendLine("theory integrity: OK (30 per module, 4 languages, all answers valid)");
+
+            // 6. Pass rule: 80% passes and unlocks; below 80% fails.
+            var pyLevel = theoryCatalog.Get(Models.CodingLanguage.Python).Levels[0];
+            var pass = theoryStore.RecordTheorySession("python", pyLevel.Id, 24, 30, pyLevel.XpReward, DateOnly.FromDateTime(DateTime.Today));
+            var below = theoryStore.RecordTheorySession("cpp", 4, 23, 30, 300, DateOnly.FromDateTime(DateTime.Today));
+            report.AppendLine($"pass rule: 24/30 passed={pass.Passed} (expect True) bonus={pass.CompletionXp} (expect {pyLevel.XpReward}) | 23/30 passed={below.Passed} (expect False)");
+            report.AppendLine($"module unlock check: python:1 passed={theoryStore.IsModulePassed("python", 1)} (expect True), cpp:4 passed={theoryStore.IsModulePassed("cpp", 4)} (expect False)");
+            report.AppendLine($"content totals: {problems} coding problems loaded");
+
+            // 7. Every runtime is probed at least once.
             foreach (var lang in Enum.GetValues<Models.CodingLanguage>())
             {
                 var probe = await runner.RunAsync(lang, "// probe", [new Models.TestCase("", "")]);

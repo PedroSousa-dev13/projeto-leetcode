@@ -1,4 +1,4 @@
-﻿{
+{
     "language":  "python",
     "levels":  [
                    {
@@ -11,7 +11,7 @@
                                             "id":  "py-1-1",
                                             "title":  "Hello, Coder!",
                                             "description":  "Print exactly the text Hello, Coder! on the screen. Nothing more, nothing less.",
-                                            "starterCode":  "print(\"Say hello to the world!\")\n",
+                                            "starterCode":  "print(\"Say hello to the world!\")",
                                             "xpReward":  20,
                                             "testCases":  [
                                                               {
@@ -20,15 +20,15 @@
                                                               }
                                                           ],
                                             "hints":  [
-                                                          "Use the print(...) function.",
-                                                          "Text in Python goes inside quotes."
+                                                          "Use your language\u0027s print/output statement.",
+                                                          "Text goes inside quotes."
                                                       ]
                                         },
                                         {
                                             "id":  "py-1-2",
                                             "title":  "Personal Echo",
                                             "description":  "Read one line containing a name from the input and greet that person: print Hello, \u003cname\u003e! (replace \u003cname\u003e with the name that was read).",
-                                            "starterCode":  "name = input()\n# Greet the person here\n",
+                                            "starterCode":  "name = input()\n# Greet the person here",
                                             "xpReward":  25,
                                             "testCases":  [
                                                               {
@@ -41,14 +41,50 @@
                                                               }
                                                           ],
                                             "hints":  [
-                                                          "input() returns the text the user typed.",
-                                                          "You can join text with commas inside print: print(\"Hello,\", name, \"!\")."
+                                                          "Read a whole line, then build the greeting string.",
+                                                          "Concatenate or interpolate your strings."
+                                                      ]
+                                        },
+                                        {
+                                            "id":  "py-1-3",
+                                            "title":  "Two Lines",
+                                            "description":  "Print exactly these two lines:\nHello!\nHow are you?",
+                                            "starterCode":  "# Print the two lines here",
+                                            "xpReward":  20,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "",
+                                                                  "expectedOutput":  "Hello!\nHow are you?\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "One print statement per line."
+                                                      ]
+                                        },
+                                        {
+                                            "id":  "py-1-4",
+                                            "title":  "Repeat After Me",
+                                            "description":  "Read one word from the input and print it twice, each on its own line.",
+                                            "starterCode":  "word = input()\n# Print the word twice, on two lines",
+                                            "xpReward":  25,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "code\n",
+                                                                  "expectedOutput":  "code\ncode\n"
+                                                              },
+                                                              {
+                                                                  "input":  "abc\n",
+                                                                  "expectedOutput":  "abc\nabc\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "Read the word once, then use it twice."
                                                       ]
                                         }
                                     ],
                        "theory":  [
                                       {
-                                          "id":  "py-1-t1",
+                                          "id":  "python-1-t1",
                                           "prompt":  "Which Python function writes text to the screen?",
                                           "choices":  [
                                                           "echo()",
@@ -61,7 +97,7 @@
                                           "xpReward":  15
                                       },
                                       {
-                                          "id":  "py-1-t2",
+                                          "id":  "python-1-t2",
                                           "prompt":  "What does input() do?",
                                           "choices":  [
                                                           "Sends data to the internet",
@@ -71,6 +107,370 @@
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "input() reads from standard input - the text the user typed - and returns it as a string (text).",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-1-t3",
+                                          "prompt":  "What does this program print?\nname = \"Anna\"\nprint(\"Hello, \" + name + \"!\")",
+                                          "choices":  [
+                                                          "Hello, name!",
+                                                          "Hello, Anna!",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Hello, Anna",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-1-t4",
+                                          "prompt":  "What does this program print?\nname = \"Bruno\"\nprint(\"Hello, \" + name + \"!\")",
+                                          "choices":  [
+                                                          "Hello, Bruno!",
+                                                          "Hello, name!",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "Hello, Bruno",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-1-t5",
+                                          "prompt":  "What does this program print?\nname = \"Carla\"\nprint(\"Hello, \" + name + \"!\")",
+                                          "choices":  [
+                                                          "Hello, name!",
+                                                          "Hello, Carla!",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Hello, Carla",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-1-t6",
+                                          "prompt":  "What does this program print?\nname = \"Diego\"\nprint(\"Hello, \" + name + \"!\")",
+                                          "choices":  [
+                                                          "Hello, Diego!",
+                                                          "Hello, name!",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "Hello, Diego",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-1-t7",
+                                          "prompt":  "What does this program print?\nname = \"Elena\"\nprint(\"Hello, \" + name + \"!\")",
+                                          "choices":  [
+                                                          "Hello, name!",
+                                                          "Hello, Elena!",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Hello, Elena",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-1-t8",
+                                          "prompt":  "What does print(2 + 3) print?",
+                                          "choices":  [
+                                                          "5",
+                                                          "23",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "6",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-1-t9",
+                                          "prompt":  "What does print(10 - 4) print?",
+                                          "choices":  [
+                                                          "104",
+                                                          "6",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "40",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-1-t10",
+                                          "prompt":  "What does print(6 * 7) print?",
+                                          "choices":  [
+                                                          "42",
+                                                          "67",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "42",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-1-t11",
+                                          "prompt":  "What does print(8 / 2) print?",
+                                          "choices":  [
+                                                          "82",
+                                                          "4",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "16",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-1-t12",
+                                          "prompt":  "What does print(2 * 0) print?",
+                                          "choices":  [
+                                                          "0",
+                                                          "20",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "0",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-1-t13",
+                                          "prompt":  "What does print(9 + 3) print?",
+                                          "choices":  [
+                                                          "93",
+                                                          "12",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "27",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-1-t14",
+                                          "prompt":  "What does print(5 * 5) print?",
+                                          "choices":  [
+                                                          "25",
+                                                          "55",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "25",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-1-t15",
+                                          "prompt":  "What happens when Python divides by zero, as in 7 / 0?",
+                                          "choices":  [
+                                                          "0",
+                                                          "ZeroDivisionError",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "1",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-1-t16",
+                                          "prompt":  "Which symbol starts a single-line comment in Python?",
+                                          "choices":  [
+                                                          "#",
+                                                          "//",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "/*",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-1-t17",
+                                          "prompt":  "In Python, what does the escape sequence \"\n\" mean?",
+                                          "choices":  [
+                                                          "a space",
+                                                          "a new line",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "the letter after it is skipped",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-1-t18",
+                                          "prompt":  "In Python, what does the escape sequence \"\t\" mean?",
+                                          "choices":  [
+                                                          "a tab",
+                                                          "a space",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "the letter after it is skipped",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-1-t19",
+                                          "prompt":  "In Python, what does the escape sequence \"\\\\\" mean?",
+                                          "choices":  [
+                                                          "a space",
+                                                          "a single backslash",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "the letter after it is skipped",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-1-t20",
+                                          "prompt":  "In Python, what does the escape sequence \"\"\" mean?",
+                                          "choices":  [
+                                                          "",
+                                                          "a space",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "the letter after it is skipped",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-1-t21",
+                                          "prompt":  "A user types 42 when your program calls input(). What have you stored in the variable?",
+                                          "choices":  [
+                                                          "An int",
+                                                          "Text (a str)",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "A float",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-1-t22",
+                                          "prompt":  "Which of these is NOT a valid variable name in Python?",
+                                          "choices":  [
+                                                          "2cool",
+                                                          "_hidden",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "my_var",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-1-t23",
+                                          "prompt":  "By default, what does print() put at the end of the text?",
+                                          "choices":  [
+                                                          "A new line",
+                                                          "A space",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "A tab",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-1-t24",
+                                          "prompt":  "What does len(\"hello\") return?",
+                                          "choices":  [
+                                                          "4",
+                                                          "5",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "6",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-1-t25",
+                                          "prompt":  "What does len(\"abc\") return?",
+                                          "choices":  [
+                                                          "3",
+                                                          "2",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "4",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-1-t26",
+                                          "prompt":  "What does len(\"\") return?",
+                                          "choices":  [
+                                                          "-1",
+                                                          "0",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "1",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-1-t27",
+                                          "prompt":  "What does len(\"python\") return?",
+                                          "choices":  [
+                                                          "6",
+                                                          "5",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "7",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-1-t28",
+                                          "prompt":  "Are single quotes and double quotes equivalent for Python strings?",
+                                          "choices":  [
+                                                          "No, only double quotes are allowed",
+                                                          "Yes, they mean exactly the same",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "No, single quotes are for single characters only",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-1-t29",
+                                          "prompt":  "What does print(f\"{2 + 1} items\") print?",
+                                          "choices":  [
+                                                          "3 items",
+                                                          "{2 + 1} items",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "2 + 1 items",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-1-t30",
+                                          "prompt":  "What happens when you run print(\"Age: \" + 21)?",
+                                          "choices":  [
+                                                          "It prints Age: 21",
+                                                          "A TypeError, because you cannot join text and a number",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "It prints Age: 21.0",
                                           "xpReward":  15
                                       }
                                   ]
@@ -85,7 +485,7 @@
                                             "id":  "py-2-1",
                                             "title":  "Sum of Two Numbers",
                                             "description":  "Read two whole numbers separated by a space on one line, then print their sum.",
-                                            "starterCode":  "values = input().split()\na = int(values[0])\nb = int(values[1])\n# Print the sum\n",
+                                            "starterCode":  "values = input().split()\na = int(values[0])\nb = int(values[1])\n# Print the sum",
                                             "xpReward":  30,
                                             "testCases":  [
                                                               {
@@ -102,7 +502,7 @@
                                                               }
                                                           ],
                                             "hints":  [
-                                                          "split() turns one line into a list of numbers as text.",
+                                                          "split() turns one line into pieces.",
                                                           "int(...) converts text into a whole number."
                                                       ]
                                         },
@@ -110,7 +510,7 @@
                                             "id":  "py-2-2",
                                             "title":  "Double It",
                                             "description":  "Read one integer and print twice its value.",
-                                            "starterCode":  "n = int(input())\n# Print double n\n",
+                                            "starterCode":  "n = int(input())\n# Print double n",
                                             "xpReward":  30,
                                             "testCases":  [
                                                               {
@@ -125,11 +525,60 @@
                                             "hints":  [
                                                           "Multiplication uses the * operator."
                                                       ]
+                                        },
+                                        {
+                                            "id":  "py-2-3",
+                                            "title":  "Square It",
+                                            "description":  "Read one integer and print its square (the number times itself).",
+                                            "starterCode":  "n = int(input())\n# Print n squared",
+                                            "xpReward":  30,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "6\n",
+                                                                  "expectedOutput":  "36\n"
+                                                              },
+                                                              {
+                                                                  "input":  "0\n",
+                                                                  "expectedOutput":  "0\n"
+                                                              },
+                                                              {
+                                                                  "input":  "-3\n",
+                                                                  "expectedOutput":  "9\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "n * n is the square of n.",
+                                                          "A negative times a negative is positive."
+                                                      ]
+                                        },
+                                        {
+                                            "id":  "py-2-4",
+                                            "title":  "Take the Difference",
+                                            "description":  "Read two integers on one line and print the first minus the second.",
+                                            "starterCode":  "values = input().split()\na = int(values[0])\nb = int(values[1])\n# Print a minus b",
+                                            "xpReward":  30,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "10 3\n",
+                                                                  "expectedOutput":  "7\n"
+                                                              },
+                                                              {
+                                                                  "input":  "3 10\n",
+                                                                  "expectedOutput":  "-7\n"
+                                                              },
+                                                              {
+                                                                  "input":  "5 5\n",
+                                                                  "expectedOutput":  "0\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "Subtraction uses the - operator, and the order matters."
+                                                      ]
                                         }
                                     ],
                        "theory":  [
                                       {
-                                          "id":  "py-2-t1",
+                                          "id":  "python-2-t1",
                                           "prompt":  "What is the result of the expression 7 % 3?",
                                           "choices":  [
                                                           "2",
@@ -142,7 +591,7 @@
                                           "xpReward":  15
                                       },
                                       {
-                                          "id":  "py-2-t2",
+                                          "id":  "python-2-t2",
                                           "prompt":  "Which line turns the text \u002742\u0027 into the number 42?",
                                           "choices":  [
                                                           "int(\u002742\u0027)",
@@ -153,45 +602,384 @@
                                           "correctIndex":  0,
                                           "explanation":  "int() converts text into a whole number. str() goes the other way, float() gives a decimal number, and number() does not exist.",
                                           "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-2-t3",
+                                          "prompt":  "What is the value of 13 % 5?",
+                                          "choices":  [
+                                                          "4",
+                                                          "3",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "5",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-2-t4",
+                                          "prompt":  "What is the value of 17 % ",
+                                          "choices":  [
+                                                          "1",
+                                                          "2",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "4",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-2-t5",
+                                          "prompt":  "What is the value of 20 % ",
+                                          "choices":  [
+                                                          "3",
+                                                          "2",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "6",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-2-t6",
+                                          "prompt":  "What is the value of 9 % ",
+                                          "choices":  [
+                                                          "1",
+                                                          "2",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "2",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-2-t7",
+                                          "prompt":  "What is the value of 15 % ",
+                                          "choices":  [
+                                                          "2",
+                                                          "1",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "7",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-2-t8",
+                                          "prompt":  "What is the value of -7 % ",
+                                          "choices":  [
+                                                          "-1",
+                                                          "0",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "3",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-2-t9",
+                                          "prompt":  "What is the value of 7 // ",
+                                          "choices":  [
+                                                          "3.5",
+                                                          "3",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "4",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-2-t10",
+                                          "prompt":  "What is the value of 9 // ",
+                                          "choices":  [
+                                                          "2",
+                                                          "2.25",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "3",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-2-t11",
+                                          "prompt":  "What is the value of 1 // ",
+                                          "choices":  [
+                                                          "0.5",
+                                                          "0",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "1",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-2-t12",
+                                          "prompt":  "What is the value of 10 // ",
+                                          "choices":  [
+                                                          "3",
+                                                          "3.33333333333333",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "4",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-2-t13",
+                                          "prompt":  "What is the value of 6 / ",
+                                          "choices":  [
+                                                          "none of these (1)",
+                                                          "3",
+                                                          "none of these (2)",
+                                                          "none of these (3)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "0",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-2-t14",
+                                          "prompt":  "What is the value of 7 / ",
+                                          "choices":  [
+                                                          "3.5",
+                                                          "3",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "1",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-2-t15",
+                                          "prompt":  "What is the value of 5 / ",
+                                          "choices":  [
+                                                          "2",
+                                                          "2.5",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "1",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-2-t16",
+                                          "prompt":  "What is the value of 2 ** ",
+                                          "choices":  [
+                                                          "32",
+                                                          "10",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "25",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-2-t17",
+                                          "prompt":  "What is the value of 3 ** ",
+                                          "choices":  [
+                                                          "6",
+                                                          "9",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "32",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-2-t18",
+                                          "prompt":  "What is the value of 10 ** ",
+                                          "choices":  [
+                                                          "1000",
+                                                          "30",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "103",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-2-t19",
+                                          "prompt":  "Which operator returns the remainder of a division?",
+                                          "choices":  [
+                                                          "*",
+                                                          "%",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "**",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-2-t20",
+                                          "prompt":  "Which operator performs integer (whole number) division?",
+                                          "choices":  [
+                                                          "//",
+                                                          "/",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "%",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-2-t21",
+                                          "prompt":  "What is the type of the result of 3 / 2?",
+                                          "choices":  [
+                                                          "int",
+                                                          "float",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "str",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-2-t22",
+                                          "prompt":  "What is the value of 2 + 3 + 4 ?",
+                                          "choices":  [
+                                                          "9",
+                                                          "none of these (1)",
+                                                          "none of these (2)",
+                                                          "none of these (3)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "14",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-2-t23",
+                                          "prompt":  "What is the value of 10 + 2 - 3 ?",
+                                          "choices":  [
+                                                          "9",
+                                                          "5",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "-10",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-2-t24",
+                                          "prompt":  "What is the value of 12 + 4 + 3 ?",
+                                          "choices":  [
+                                                          "19",
+                                                          "none of these (1)",
+                                                          "none of these (2)",
+                                                          "none of these (3)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "84",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-2-t25",
+                                          "prompt":  "What does int(\"42\") return?",
+                                          "choices":  [
+                                                          "\"42\"",
+                                                          "42",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "42.0",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-2-t26",
+                                          "prompt":  "What does float(\"3.5\") return?",
+                                          "choices":  [
+                                                          "3.5",
+                                                          "3",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "35",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-2-t27",
+                                          "prompt":  "What does int(3.9) return?",
+                                          "choices":  [
+                                                          "4",
+                                                          "3",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "3.9",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-2-t28",
+                                          "prompt":  "How do you check whether a number n is even?",
+                                          "choices":  [
+                                                          "n % 2 == 0",
+                                                          "n % 2 == 1",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "n / 2 == 0",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-2-t29",
+                                          "prompt":  "What does abs(-5) return?",
+                                          "choices":  [
+                                                          "-5",
+                                                          "5",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "0",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-2-t30",
+                                          "prompt":  "What does round(3.7) return?",
+                                          "choices":  [
+                                                          "4",
+                                                          "3",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "3.7",
+                                          "xpReward":  15
                                       }
                                   ]
                    },
                    {
                        "id":  3,
-                       "title":  "Decisions \u0026 Loops",
-                       "description":  "Compare values and repeat work: the building blocks of real programs.",
+                       "title":  "Decisions",
+                       "description":  "Compare values and choose what to run: the backbone of real programs.",
                        "xpReward":  150,
                        "problems":  [
                                         {
                                             "id":  "py-3-1",
-                                            "title":  "Largest of Three",
-                                            "description":  "Read three whole numbers on one line and print the biggest one.",
-                                            "starterCode":  "values = input().split()\na = int(values[0])\nb = int(values[1])\nc = int(values[2])\n# Print the largest\n",
-                                            "xpReward":  40,
-                                            "testCases":  [
-                                                              {
-                                                                  "input":  "4 12 7\n",
-                                                                  "expectedOutput":  "12\n"
-                                                              },
-                                                              {
-                                                                  "input":  "-1 -5 -3\n",
-                                                                  "expectedOutput":  "-1\n"
-                                                              },
-                                                              {
-                                                                  "input":  "9 9 1\n",
-                                                                  "expectedOutput":  "9\n"
-                                                              }
-                                                          ],
-                                            "hints":  [
-                                                          "max(...) returns the largest of its arguments.",
-                                                          "Or compare with if/elif/else."
-                                                      ]
-                                        },
-                                        {
-                                            "id":  "py-3-2",
                                             "title":  "Even or Odd",
                                             "description":  "Read an integer and print Even when it is even, or Odd when it is odd.",
-                                            "starterCode":  "n = int(input())\n# Print Even or Odd\n",
+                                            "starterCode":  "n = int(input())\n# Print Even or Odd",
                                             "xpReward":  40,
                                             "testCases":  [
                                                               {
@@ -211,11 +999,83 @@
                                                           "The % operator gives the remainder of a division.",
                                                           "An even number has a remainder of 0 when divided by 2."
                                                       ]
+                                        },
+                                        {
+                                            "id":  "py-3-2",
+                                            "title":  "Largest of Three",
+                                            "description":  "Read three whole numbers on one line and print the biggest one.",
+                                            "starterCode":  "values = input().split()\na = int(values[0])\nb = int(values[1])\nc = int(values[2])\n# Print the largest",
+                                            "xpReward":  40,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "4 12 7\n",
+                                                                  "expectedOutput":  "12\n"
+                                                              },
+                                                              {
+                                                                  "input":  "-1 -5 -3\n",
+                                                                  "expectedOutput":  "-1\n"
+                                                              },
+                                                              {
+                                                                  "input":  "9 9 1\n",
+                                                                  "expectedOutput":  "9\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "A built-in or if/else comparisons both work."
+                                                      ]
+                                        },
+                                        {
+                                            "id":  "py-3-3",
+                                            "title":  "Positive, Negative or Zero",
+                                            "description":  "Read one integer and print Positive, Negative or Zero accordingly.",
+                                            "starterCode":  "n = int(input())\n# Print Positive, Negative or Zero",
+                                            "xpReward":  40,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "5\n",
+                                                                  "expectedOutput":  "Positive\n"
+                                                              },
+                                                              {
+                                                                  "input":  "-3\n",
+                                                                  "expectedOutput":  "Negative\n"
+                                                              },
+                                                              {
+                                                                  "input":  "0\n",
+                                                                  "expectedOutput":  "Zero\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "You need three branches, not two."
+                                                      ]
+                                        },
+                                        {
+                                            "id":  "py-3-4",
+                                            "title":  "Pass or Fail",
+                                            "description":  "Read a test score and print Pass when it is 60 or more, otherwise Fail.",
+                                            "starterCode":  "score = int(input())\n# Print Pass or Fail",
+                                            "xpReward":  40,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "75\n",
+                                                                  "expectedOutput":  "Pass\n"
+                                                              },
+                                                              {
+                                                                  "input":  "59\n",
+                                                                  "expectedOutput":  "Fail\n"
+                                                              },
+                                                              {
+                                                                  "input":  "60\n",
+                                                                  "expectedOutput":  "Pass\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "60 passes, 59 does not: check \u003e= 60, not \u003e 60."
+                                                      ]
                                         }
                                     ],
                        "theory":  [
                                       {
-                                          "id":  "py-3-t1",
+                                          "id":  "python-3-t1",
                                           "prompt":  "An even number always satisfies which condition?",
                                           "choices":  [
                                                           "n % 2 == 1",
@@ -228,7 +1088,7 @@
                                           "xpReward":  15
                                       },
                                       {
-                                          "id":  "py-3-t2",
+                                          "id":  "python-3-t2",
                                           "prompt":  "Which built-in function returns the largest of its arguments?",
                                           "choices":  [
                                                           "max()",
@@ -238,6 +1098,1774 @@
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "max() returns the biggest value passed to it. There is no largest(), top() or biggest() built-in in Python.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-3-t3",
+                                          "prompt":  "With a = 5 and b = 3, what is the truth value of a \u003e b?",
+                                          "choices":  [
+                                                          "True",
+                                                          "False",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "It raises an error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-3-t4",
+                                          "prompt":  "With a = 5 and b = 3, what is the truth value of a \u003c b?",
+                                          "choices":  [
+                                                          "True",
+                                                          "False",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "It raises an error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-3-t5",
+                                          "prompt":  "With a = 5 and b = 5, what is the truth value of a \u003e= b?",
+                                          "choices":  [
+                                                          "True",
+                                                          "False",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "It raises an error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-3-t6",
+                                          "prompt":  "With a = 3 and b = 5, what is the truth value of a \u003c= b?",
+                                          "choices":  [
+                                                          "False",
+                                                          "True",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "It raises an error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-3-t7",
+                                          "prompt":  "Which operator compares two values for equality?",
+                                          "choices":  [
+                                                          "==",
+                                                          "=",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "===",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-3-t8",
+                                          "prompt":  "If n = 8, what does this print?\nn = 8\nif n % 2 == 0:\n    print(\"Even\")\nelse:\n    print(\"Odd\")",
+                                          "choices":  [
+                                                          "Odd",
+                                                          "Even",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Nothing",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-3-t9",
+                                          "prompt":  "If n = 13, what does this print?\nn = 13\nif n % 2 == 0:\n    print(\"Even\")\nelse:\n    print(\"Odd\")",
+                                          "choices":  [
+                                                          "Odd",
+                                                          "Even",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "Nothing",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-3-t10",
+                                          "prompt":  "If n = 0, what does this print?\nn = 0\nif n % 2 == 0:\n    print(\"Even\")\nelse:\n    print(\"Odd\")",
+                                          "choices":  [
+                                                          "Odd",
+                                                          "Even",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Nothing",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-3-t11",
+                                          "prompt":  "If n = 7, what does this print?\nn = 7\nif n % 2 == 0:\n    print(\"Even\")\nelse:\n    print(\"Odd\")",
+                                          "choices":  [
+                                                          "Odd",
+                                                          "Even",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "Nothing",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-3-t12",
+                                          "prompt":  "With score = 75, what does the program print?\nif score \u003e= 60:\n    print(\"Pass\")\nelse:\n    print(\"Fail\")",
+                                          "choices":  [
+                                                          "Fail",
+                                                          "Pass",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-3-t13",
+                                          "prompt":  "With score = 59, what does the program print?\nif score \u003e= 60:\n    print(\"Pass\")\nelse:\n    print(\"Fail\")",
+                                          "choices":  [
+                                                          "Fail",
+                                                          "Pass",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "Error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-3-t14",
+                                          "prompt":  "With score = 60, what does the program print?\nif score \u003e= 60:\n    print(\"Pass\")\nelse:\n    print(\"Fail\")",
+                                          "choices":  [
+                                                          "Fail",
+                                                          "Pass",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-3-t15",
+                                          "prompt":  "With b = 5, what does the expression a if b \u003e 3 else c evaluate to?",
+                                          "choices":  [
+                                                          "a",
+                                                          "c",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "It raises an error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-3-t16",
+                                          "prompt":  "With b = 2, what does the expression a if b \u003e 3 else c evaluate to?",
+                                          "choices":  [
+                                                          "a",
+                                                          "c",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "It raises an error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-3-t17",
+                                          "prompt":  "With b = 9, what does the expression x if x % 3 == 0 else y evaluate to?",
+                                          "choices":  [
+                                                          "x",
+                                                          "y",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "It raises an error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-3-t18",
+                                          "prompt":  "What is the result of 5 and 3?",
+                                          "choices":  [
+                                                          "False",
+                                                          "True",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "It raises an error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-3-t19",
+                                          "prompt":  "What is the result of 0 and 3?",
+                                          "choices":  [
+                                                          "False",
+                                                          "none of these (1)",
+                                                          "none of these (2)",
+                                                          "none of these (3)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "It raises an error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-3-t20",
+                                          "prompt":  "What is the result of 5 or 0?",
+                                          "choices":  [
+                                                          "False",
+                                                          "True",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "It raises an error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-3-t21",
+                                          "prompt":  "What is the result of 0 or 0?",
+                                          "choices":  [
+                                                          "False",
+                                                          "none of these (1)",
+                                                          "none of these (2)",
+                                                          "none of these (3)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "It raises an error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-3-t22",
+                                          "prompt":  "What is the result of 0 not ?",
+                                          "choices":  [
+                                                          "False",
+                                                          "True",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "It raises an error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-3-t23",
+                                          "prompt":  "With x = 5, what is the value of ",
+                                          "choices":  [
+                                                          "True",
+                                                          "False",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "It raises an error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-3-t24",
+                                          "prompt":  "With x = 50, what is the value of ",
+                                          "choices":  [
+                                                          "True",
+                                                          "False",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "It raises an error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-3-t25",
+                                          "prompt":  "With x = 0, what is the value of ",
+                                          "choices":  [
+                                                          "False",
+                                                          "True",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "It raises an error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-3-t26",
+                                          "prompt":  "What is the value of bool(0)?",
+                                          "choices":  [
+                                                          "True",
+                                                          "False",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "0",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-3-t27",
+                                          "prompt":  "What is the value of bool(\"hello\")?",
+                                          "choices":  [
+                                                          "True",
+                                                          "False",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "The text itself",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-3-t28",
+                                          "prompt":  "With x = 4, what does this print?\nx = 4\nif x \u003e= 5 and x \u003c= 10:\n    print(\"In range\")\nelse:\n    print(\"Out of range\")",
+                                          "choices":  [
+                                                          "In range",
+                                                          "Out of range",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Nothing",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-3-t29",
+                                          "prompt":  "With x = 6, what does this print?\nx = 6\nif x \u003e= 5 and x \u003c= 10:\n    print(\"In range\")\nelse:\n    print(\"Out of range\")",
+                                          "choices":  [
+                                                          "In range",
+                                                          "Out of range",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "Nothing",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-3-t30",
+                                          "prompt":  "With x = 11, what does this print?\nx = 11\nif x \u003e= 5 and x \u003c= 10:\n    print(\"In range\")\nelse:\n    print(\"Out of range\")",
+                                          "choices":  [
+                                                          "In range",
+                                                          "Out of range",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Nothing",
+                                          "xpReward":  15
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  4,
+                       "title":  "Loops",
+                       "description":  "Repeat work automatically instead of copying lines.",
+                       "xpReward":  200,
+                       "problems":  [
+                                        {
+                                            "id":  "py-4-1",
+                                            "title":  "Count Up",
+                                            "description":  "Read a number n and print the numbers from 1 to n, one per line.",
+                                            "starterCode":  "n = int(input())\n# Print 1 to n, one per line",
+                                            "xpReward":  40,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "3\n",
+                                                                  "expectedOutput":  "1\n2\n3\n"
+                                                              },
+                                                              {
+                                                                  "input":  "1\n",
+                                                                  "expectedOutput":  "1\n"
+                                                              },
+                                                              {
+                                                                  "input":  "5\n",
+                                                                  "expectedOutput":  "1\n2\n3\n4\n5\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "A loop repeats an action; a for loop counts.",
+                                                          "Start at 1 and stop after n."
+                                                      ]
+                                        },
+                                        {
+                                            "id":  "py-4-2",
+                                            "title":  "Sum to N",
+                                            "description":  "Read a number n and print the sum 1 + 2 + ... + n.",
+                                            "starterCode":  "n = int(input())\n# Print the sum of 1..n",
+                                            "xpReward":  40,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "5\n",
+                                                                  "expectedOutput":  "15\n"
+                                                              },
+                                                              {
+                                                                  "input":  "1\n",
+                                                                  "expectedOutput":  "1\n"
+                                                              },
+                                                              {
+                                                                  "input":  "10\n",
+                                                                  "expectedOutput":  "55\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "Keep a running total while the loop runs."
+                                                      ]
+                                        },
+                                        {
+                                            "id":  "py-4-3",
+                                            "title":  "Times Five",
+                                            "description":  "Read a number n and print its multiplication table from 1 to 5, one line each, in the form: n x k = result.",
+                                            "starterCode":  "n = int(input())\n# Print the times-five table here",
+                                            "xpReward":  45,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "3\n",
+                                                                  "expectedOutput":  "3 x 1 = 3\n3 x 2 = 6\n3 x 3 = 9\n3 x 4 = 12\n3 x 5 = 15\n"
+                                                              },
+                                                              {
+                                                                  "input":  "1\n",
+                                                                  "expectedOutput":  "1 x 1 = 1\n1 x 2 = 2\n1 x 3 = 3\n1 x 4 = 4\n1 x 5 = 5\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "The loop runs five times, for k = 1 to 5.",
+                                                          "Build each line by joining the pieces."
+                                                      ]
+                                        }
+                                    ],
+                       "theory":  [
+                                      {
+                                          "id":  "python-4-t1",
+                                          "prompt":  "How many numbers does range(5) produce?",
+                                          "choices":  [
+                                                          "4",
+                                                          "5",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "6",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-4-t2",
+                                          "prompt":  "How many numbers does range(1, 6) produce?",
+                                          "choices":  [
+                                                          "5",
+                                                          "4",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "6",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-4-t3",
+                                          "prompt":  "How many numbers does range(0, 10, 2) produce?",
+                                          "choices":  [
+                                                          "4",
+                                                          "5",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "6",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-4-t4",
+                                          "prompt":  "How many numbers does range(1, 10, 3) produce?",
+                                          "choices":  [
+                                                          "3",
+                                                          "2",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "4",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-4-t5",
+                                          "prompt":  "What does this print?\nn = 1\nfor i in range(1, n + 1):\n    print(i)",
+                                          "choices":  [
+                                                          "0\n1",
+                                                          "1",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "1\n0",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-4-t6",
+                                          "prompt":  "What does this print?\nn = 3\nfor i in range(1, n + 1):\n    print(i)",
+                                          "choices":  [
+                                                          "1\n2\n3",
+                                                          "0\n1\n2\n3",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "1\n2\n3\n0",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-4-t7",
+                                          "prompt":  "What does this print?\nn = 5\nfor i in range(1, n + 1):\n    print(i)",
+                                          "choices":  [
+                                                          "0\n1\n2\n3\n4\n5",
+                                                          "1\n2\n3\n4\n5",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "1\n2\n3\n4\n5\n0",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-4-t8",
+                                          "prompt":  "What does this print?\nn = 5\ntotal = 0\nfor i in range(1, n + 1):\n    total += i\nprint(total)",
+                                          "choices":  [
+                                                          "15",
+                                                          "10",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "16",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-4-t9",
+                                          "prompt":  "What does this print?\nn = 10\ntotal = 0\nfor i in range(1, n + 1):\n    total += i\nprint(total)",
+                                          "choices":  [
+                                                          "45",
+                                                          "55",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "56",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-4-t10",
+                                          "prompt":  "What does this print?\nn = 100\ntotal = 0\nfor i in range(1, n + 1):\n    total += i\nprint(total)",
+                                          "choices":  [
+                                                          "5050",
+                                                          "4950",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "5051",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-4-t11",
+                                          "prompt":  "What does this print?\nfor i in range(3):\n    print(\"*\", end=\"\")",
+                                          "choices":  [
+                                                          "* * *",
+                                                          "***",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "*\n*\n*",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-4-t12",
+                                          "prompt":  "How many lines does this print?\nfor k in range(1, 6):\n    print(f\"2 x 6 = {2 * k}\")",
+                                          "choices":  [
+                                                          "5",
+                                                          "4",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "6",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-4-t13",
+                                          "prompt":  "How many lines does this print?\nfor k in range(1, 6):\n    print(f\"4 x 6 = {4 * k}\")",
+                                          "choices":  [
+                                                          "4",
+                                                          "5",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "6",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-4-t14",
+                                          "prompt":  "Which loop runs forever?",
+                                          "choices":  [
+                                                          "while True:",
+                                                          "for i in range(10):",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "while i \u003e 0:",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-4-t15",
+                                          "prompt":  "What does the break statement do?",
+                                          "choices":  [
+                                                          "It skips one iteration",
+                                                          "It stops the loop immediately",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "It restarts the loop",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-4-t16",
+                                          "prompt":  "What does the continue statement do?",
+                                          "choices":  [
+                                                          "It jumps to the next iteration",
+                                                          "It stops the loop",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "It pauses the program",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-4-t17",
+                                          "prompt":  "How many lines does a loop of \"3 rows of 3 stars\" (nested loops) print?",
+                                          "choices":  [
+                                                          "6",
+                                                          "9",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "3",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-4-t18",
+                                          "prompt":  "What does this print?\ncount = 0\nwhile count \u003c 3:\n    count += 1\nprint(count)",
+                                          "choices":  [
+                                                          "3",
+                                                          "0",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "1",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-4-t19",
+                                          "prompt":  "What does this print?\nfor c in \"abc\":\n    print(c)",
+                                          "choices":  [
+                                                          "abc",
+                                                          "a\nb\nc",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "a b c",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-4-t20",
+                                          "prompt":  "What does this print?\nproduct = 1\nfor i in range(1, 4):\n    product *= i\nprint(product)",
+                                          "choices":  [
+                                                          "6",
+                                                          "9",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "1",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-4-t21",
+                                          "prompt":  "What does this print?\ncount = 3\nwhile count \u003c 3:\n    count += 1\nprint(count)",
+                                          "choices":  [
+                                                          "none of these (1)",
+                                                          "3",
+                                                          "none of these (2)",
+                                                          "none of these (3)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "4",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-4-t22",
+                                          "prompt":  "What does this print?\ncount = 4\nwhile count \u003c 5:\n    count += 1\nprint(count)",
+                                          "choices":  [
+                                                          "5",
+                                                          "4",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "5",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-4-t23",
+                                          "prompt":  "What does this print?\ncount = 6\nwhile count \u003c 4:\n    count += 1\nprint(count)",
+                                          "choices":  [
+                                                          "6",
+                                                          "4",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "7",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-4-t24",
+                                          "prompt":  "How many values does range(0, 5, 2) produce?",
+                                          "choices":  [
+                                                          "3",
+                                                          "2",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "4",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-4-t25",
+                                          "prompt":  "How many values does range(0, 6, 3) produce?",
+                                          "choices":  [
+                                                          "1",
+                                                          "2",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "3",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-4-t26",
+                                          "prompt":  "How many values does range(0, 10, 5) produce?",
+                                          "choices":  [
+                                                          "2",
+                                                          "1",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "3",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-4-t27",
+                                          "prompt":  "What does this print?\nn = 4\ncount = 0\nfor i in range(1, n + 1):\n    if i % 2 == 0:\n        count += 1\nprint(count)",
+                                          "choices":  [
+                                                          "3",
+                                                          "2",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "4",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-4-t28",
+                                          "prompt":  "What does this print?\nn = 6\ncount = 0\nfor i in range(1, n + 1):\n    if i % 2 == 0:\n        count += 1\nprint(count)",
+                                          "choices":  [
+                                                          "3",
+                                                          "4",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "6",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-4-t29",
+                                          "prompt":  "What does this print?\nfor i in range(1, 4):\n    for j in range(1, 3):\n        print(i * j, end=\" \")",
+                                          "choices":  [
+                                                          "1 2 3 4 2 4 6 8",
+                                                          "1 2 2 4 3 6 ",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-4-t30",
+                                          "prompt":  "What does this print?\ni = 0\nwhile i \u003c 6:\n    i += 2`nprint(i)",
+                                          "choices":  [
+                                                          "6",
+                                                          "5",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "4",
+                                          "xpReward":  15
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  5,
+                       "title":  "Strings",
+                       "description":  "Work with text: length, case and characters.",
+                       "xpReward":  250,
+                       "problems":  [
+                                        {
+                                            "id":  "py-5-1",
+                                            "title":  "Text Length",
+                                            "description":  "Read one word and print how many characters it has.",
+                                            "starterCode":  "word = input()\n# Print the number of characters",
+                                            "xpReward":  40,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "hello\n",
+                                                                  "expectedOutput":  "5\n"
+                                                              },
+                                                              {
+                                                                  "input":  "a\n",
+                                                                  "expectedOutput":  "1\n"
+                                                              },
+                                                              {
+                                                                  "input":  "python\n",
+                                                                  "expectedOutput":  "6\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "Every language has a way to ask a string for its length."
+                                                      ]
+                                        },
+                                        {
+                                            "id":  "py-5-2",
+                                            "title":  "Shout It",
+                                            "description":  "Read one word and print it in UPPER CASE.",
+                                            "starterCode":  "word = input()\n# Print the word in upper case",
+                                            "xpReward":  40,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "hello\n",
+                                                                  "expectedOutput":  "HELLO\n"
+                                                              },
+                                                              {
+                                                                  "input":  "ab\n",
+                                                                  "expectedOutput":  "AB\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "There is a built-in way to change case in every language."
+                                                      ]
+                                        },
+                                        {
+                                            "id":  "py-5-3",
+                                            "title":  "First Letter",
+                                            "description":  "Read one word and print only its first character.",
+                                            "starterCode":  "word = input()\n# Print the first character",
+                                            "xpReward":  40,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "python\n",
+                                                                  "expectedOutput":  "p\n"
+                                                              },
+                                                              {
+                                                                  "input":  "Cpp\n",
+                                                                  "expectedOutput":  "C\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "Positions in a string start at zero.",
+                                                          "Index 0 is the first character."
+                                                      ]
+                                        }
+                                    ],
+                       "theory":  [
+                                      {
+                                          "id":  "python-5-t1",
+                                          "prompt":  "What is \"python\"[0]?",
+                                          "choices":  [
+                                                          "none of these (1)",
+                                                          "p",
+                                                          "none of these (2)",
+                                                          "none of these (3)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-5-t2",
+                                          "prompt":  "What is \"Cpp\"[0]?",
+                                          "choices":  [
+                                                          "C",
+                                                          "none of these (1)",
+                                                          "none of these (2)",
+                                                          "none of these (3)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-5-t3",
+                                          "prompt":  "What is \"java\"[1]?",
+                                          "choices":  [
+                                                          "j",
+                                                          "a",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-5-t4",
+                                          "prompt":  "What is \"ruby\"[2]?",
+                                          "choices":  [
+                                                          "b",
+                                                          "r",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-5-t5",
+                                          "prompt":  "What is the last character of \"python\"?",
+                                          "choices":  [
+                                                          "p",
+                                                          "n",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-5-t6",
+                                          "prompt":  "What is the last character of \"code\"?",
+                                          "choices":  [
+                                                          "e",
+                                                          "c",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-5-t7",
+                                          "prompt":  "What is the last character of \"hello\"?",
+                                          "choices":  [
+                                                          "h",
+                                                          "o",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-5-t8",
+                                          "prompt":  "What does \"HELLO\".lower() return?",
+                                          "choices":  [
+                                                          "hello",
+                                                          "none of these (1)",
+                                                          "none of these (2)",
+                                                          "none of these (3)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-5-t9",
+                                          "prompt":  "What does \"PYTHON\".lower() return?",
+                                          "choices":  [
+                                                          "none of these (1)",
+                                                          "python",
+                                                          "none of these (2)",
+                                                          "none of these (3)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-5-t10",
+                                          "prompt":  "What is \"cat\" + \"dog\"?",
+                                          "choices":  [
+                                                          "catdog",
+                                                          "cat dog",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-5-t11",
+                                          "prompt":  "What is \"sun\" + \"rise\"?",
+                                          "choices":  [
+                                                          "sun rise",
+                                                          "sunrise",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-5-t12",
+                                          "prompt":  "Are Python strings mutable?",
+                                          "choices":  [
+                                                          "No, they are immutable",
+                                                          "Yes, you can change any character",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "Only if declared mutable",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-5-t13",
+                                          "prompt":  "What is \"python\"[1:4]?",
+                                          "choices":  [
+                                                          "ython",
+                                                          "yth",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-5-t14",
+                                          "prompt":  "What is \"abcdef\"[2:4]?",
+                                          "choices":  [
+                                                          "cd",
+                                                          "cdef",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-5-t15",
+                                          "prompt":  "What is \"hello\"[0:5]?",
+                                          "choices":  [
+                                                          "none of these (1)",
+                                                          "hello",
+                                                          "none of these (2)",
+                                                          "none of these (3)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-5-t16",
+                                          "prompt":  "What is \"a\" in \"cat\"?",
+                                          "choices":  [
+                                                          "True",
+                                                          "False",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-5-t17",
+                                          "prompt":  "What is \"z\" in \"dog\"?",
+                                          "choices":  [
+                                                          "True",
+                                                          "False",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-5-t18",
+                                          "prompt":  "What does \"a,b,c\".split(\",\") return?",
+                                          "choices":  [
+                                                          "[\u0027a\u0027, \u0027b\u0027, \u0027c\u0027]",
+                                                          "\u0027a,b,c\u0027",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "[\u0027a\u0027, \u0027b\u0027, \u0027c\u0027] without quotes",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-5-t19",
+                                          "prompt":  "What does \"  hi  \".strip() return?",
+                                          "choices":  [
+                                                          "\u0027  hi  \u0027",
+                                                          "\u0027hi\u0027",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "\u0027 hi \u0027",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-5-t20",
+                                          "prompt":  "What does \"a-b-c\".replace(\"-\", \"_\") return?",
+                                          "choices":  [
+                                                          "\u0027a_b_c\u0027",
+                                                          "\u0027a-b-c\u0027",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "\u0027_b_c\u0027",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-5-t21",
+                                          "prompt":  "What is \"cat\" * 3?",
+                                          "choices":  [
+                                                          "An error",
+                                                          "catcatcat",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "cat3",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-5-t22",
+                                          "prompt":  "What is \"ab\" * 3?",
+                                          "choices":  [
+                                                          "ababab",
+                                                          "An error",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "ab3",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-5-t23",
+                                          "prompt":  "What is \"hello\"[-1]?",
+                                          "choices":  [
+                                                          "h",
+                                                          "o",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-5-t24",
+                                          "prompt":  "What is \"hello\"[-2]?",
+                                          "choices":  [
+                                                          "l",
+                                                          "o",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-5-t25",
+                                          "prompt":  "What is \"world\"[-1]?",
+                                          "choices":  [
+                                                          "w",
+                                                          "d",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-5-t26",
+                                          "prompt":  "What is \"world\"[-2]?",
+                                          "choices":  [
+                                                          "l",
+                                                          "d",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-5-t27",
+                                          "prompt":  "How many vowels does \"education\" have?",
+                                          "choices":  [
+                                                          "6",
+                                                          "5",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "4",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-5-t28",
+                                          "prompt":  "How many vowels does \"sky\" have?",
+                                          "choices":  [
+                                                          "0",
+                                                          "1",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "-1",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-5-t29",
+                                          "prompt":  "What does \"aaa\".replace(\"a\", \"b\") return?",
+                                          "choices":  [
+                                                          "\u0027aaa\u0027",
+                                                          "\u0027bbb\u0027",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-5-t30",
+                                          "prompt":  "What does \"hello\".replace(\"l\", \"L\") return?",
+                                          "choices":  [
+                                                          "\u0027heLLo\u0027",
+                                                          "none of these (1)",
+                                                          "none of these (2)",
+                                                          "none of these (3)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  6,
+                       "title":  "Lists \u0026 Arrays",
+                       "description":  "Handle a whole group of numbers at once.",
+                       "xpReward":  300,
+                       "problems":  [
+                                        {
+                                            "id":  "py-6-1",
+                                            "title":  "Sum a Whole Line",
+                                            "description":  "Read a line with several numbers separated by spaces and print their sum.",
+                                            "starterCode":  "# Read a line of numbers and print their sum",
+                                            "xpReward":  50,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "10 20 30\n",
+                                                                  "expectedOutput":  "60\n"
+                                                              },
+                                                              {
+                                                                  "input":  "1 2 3 4 5\n",
+                                                                  "expectedOutput":  "15\n"
+                                                              },
+                                                              {
+                                                                  "input":  "-1 1\n",
+                                                                  "expectedOutput":  "0\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "Read until the input ends, keeping a running total."
+                                                      ]
+                                        },
+                                        {
+                                            "id":  "py-6-2",
+                                            "title":  "Biggest of the Line",
+                                            "description":  "Read a line with several numbers separated by spaces and print the largest one.",
+                                            "starterCode":  "# Read a line of numbers and print the largest",
+                                            "xpReward":  50,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "10 20 30\n",
+                                                                  "expectedOutput":  "30\n"
+                                                              },
+                                                              {
+                                                                  "input":  "-5 -1 -9\n",
+                                                                  "expectedOutput":  "-1\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "Keep the biggest number seen so far as you go."
+                                                      ]
+                                        },
+                                        {
+                                            "id":  "py-6-3",
+                                            "title":  "Count Above Ten",
+                                            "description":  "Read a line with several numbers separated by spaces and print how many of them are greater than 10.",
+                                            "starterCode":  "# Read a line of numbers and print how many are greater than 10",
+                                            "xpReward":  50,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "5 10 15 20\n",
+                                                                  "expectedOutput":  "2\n"
+                                                              },
+                                                              {
+                                                                  "input":  "1 2 3\n",
+                                                                  "expectedOutput":  "0\n"
+                                                              },
+                                                              {
+                                                                  "input":  "11 12\n",
+                                                                  "expectedOutput":  "2\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "Count only the numbers that pass the test.",
+                                                          "Greater than 10, not 10 itself."
+                                                      ]
+                                        }
+                                    ],
+                       "theory":  [
+                                      {
+                                          "id":  "python-6-t1",
+                                          "prompt":  "With nums = [10, 20, 30], what is nums[0]?",
+                                          "choices":  [
+                                                          "30",
+                                                          "10",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-6-t2",
+                                          "prompt":  "With nums = [10, 20, 30], what is nums[1]?",
+                                          "choices":  [
+                                                          "20",
+                                                          "10",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-6-t3",
+                                          "prompt":  "With nums = [10, 20, 30], what is nums[2]?",
+                                          "choices":  [
+                                                          "20",
+                                                          "30",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-6-t4",
+                                          "prompt":  "With nums = [5, 10, 15], what is len(nums)?",
+                                          "choices":  [
+                                                          "3",
+                                                          "2",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "4",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-6-t5",
+                                          "prompt":  "With nums = [5, 10, 15], what is sum(nums)?",
+                                          "choices":  [
+                                                          "31",
+                                                          "30",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "3",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-6-t6",
+                                          "prompt":  "With nums = [5, 10, 15], what is max(nums)?",
+                                          "choices":  [
+                                                          "15",
+                                                          "5",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "30",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-6-t7",
+                                          "prompt":  "With nums = [1, 2, 3, 4], what is len(nums)?",
+                                          "choices":  [
+                                                          "3",
+                                                          "4",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "5",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-6-t8",
+                                          "prompt":  "With nums = [1, 2, 3, 4], what is sum(nums)?",
+                                          "choices":  [
+                                                          "10",
+                                                          "11",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "4",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-6-t9",
+                                          "prompt":  "With nums = [1, 2, 3, 4], what is max(nums)?",
+                                          "choices":  [
+                                                          "1",
+                                                          "4",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "10",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-6-t10",
+                                          "prompt":  "With nums = [7], what is len(nums)?",
+                                          "choices":  [
+                                                          "1",
+                                                          "0",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "2",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-6-t11",
+                                          "prompt":  "With nums = [7], what is sum(nums)?",
+                                          "choices":  [
+                                                          "8",
+                                                          "7",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "1",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-6-t12",
+                                          "prompt":  "With nums = [7], what is max(nums)?",
+                                          "choices":  [
+                                                          "7",
+                                                          "none of these (1)",
+                                                          "none of these (2)",
+                                                          "none of these (3)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "7",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-6-t13",
+                                          "prompt":  "With nums = [1, 2, 3], what happens when you read nums[3]?",
+                                          "choices":  [
+                                                          "It returns 0",
+                                                          "IndexError",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "It returns 3",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-6-t14",
+                                          "prompt":  "How do you add the number 4 to the end of nums = [1, 2, 3]?",
+                                          "choices":  [
+                                                          "nums.append(4)",
+                                                          "nums.add(4)",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "nums.push(4)",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-6-t15",
+                                          "prompt":  "What is the index of the first item of a Python list?",
+                                          "choices":  [
+                                                          "1",
+                                                          "0",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "-1",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-6-t16",
+                                          "prompt":  "What does this print?\nnums = [1, 2, 3]\nnums[0] = 9\nprint(nums)",
+                                          "choices":  [
+                                                          "[9, 2, 3]",
+                                                          "1, 2, 3",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "[1, 2, 9]",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-6-t17",
+                                          "prompt":  "What does this print?\nnums = [3, 1, 2]\nnums.sort()`nprint(nums)",
+                                          "choices":  [
+                                                          "[3, 1, 2]",
+                                                          "[1, 2, 3]",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "[2, 1, 3]",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-6-t18",
+                                          "prompt":  "What does this print?\nnums = [1, 2, 3]\nnums.reverse()`nprint(nums)",
+                                          "choices":  [
+                                                          "[3, 2, 1]",
+                                                          "[1, 2, 3]",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "An error",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-6-t19",
+                                          "prompt":  "What does 2 in [1, 2, 3] return?",
+                                          "choices":  [
+                                                          "False",
+                                                          "True",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "1",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-6-t20",
+                                          "prompt":  "What does this print?\nnums = [10, 20, 30]\nprint(len(list(range(3))))\n",
+                                          "choices":  [
+                                                          "3",
+                                                          "10",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "2",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-6-t21",
+                                          "prompt":  "With nums = [5, 10, 15, 20], what does sum(1 for x in nums if x \u003e 10) return?",
+                                          "choices":  [
+                                                          "3",
+                                                          "2",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "4",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-6-t22",
+                                          "prompt":  "What does this print?\nnums = [1, 2]\nnums.append(3)\nnums.append(4)\nprint(nums)",
+                                          "choices":  [
+                                                          "[1, 2]",
+                                                          "[1, 2, 3, 4]",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "[3, 4]",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-6-t23",
+                                          "prompt":  "What does this print?\nnums = [3, 1, 2]\nprint(sorted(nums))",
+                                          "choices":  [
+                                                          "[1, 2, 3]",
+                                                          "[3, 1, 2]",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "[2, 1, 3]",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-6-t24",
+                                          "prompt":  "What does this print?\nnums = [1, 2, 3]\nnums.pop()\nprint(nums)",
+                                          "choices":  [
+                                                          "[1, 2, 3]",
+                                                          "[1, 2]",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "[2, 3]",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-6-t25",
+                                          "prompt":  "With nums = [-5, 3, -2], how many are negative?",
+                                          "choices":  [
+                                                          "2",
+                                                          "3",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "3",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-6-t26",
+                                          "prompt":  "With nums = [0, -1, -7], how many are negative?",
+                                          "choices":  [
+                                                          "3",
+                                                          "2",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "3",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-6-t27",
+                                          "prompt":  "With nums = [2, 4, 6], what is the sum of the even numbers?",
+                                          "choices":  [
+                                                          "12",
+                                                          "14",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "0",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-6-t28",
+                                          "prompt":  "With nums = [1, 3, 5, 7], what is the sum of the even numbers?",
+                                          "choices":  [
+                                                          "2",
+                                                          "0",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "0",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-6-t29",
+                                          "prompt":  "What does 3 in [1, 2, 3, 4] return?",
+                                          "choices":  [
+                                                          "True",
+                                                          "False",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "2",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-6-t30",
+                                          "prompt":  "What does [1, 2, 3].index(2) return?",
+                                          "choices":  [
+                                                          "0",
+                                                          "1",
+                                                          "none of these (1)",
+                                                          "none of these (2)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "2",
                                           "xpReward":  15
                                       }
                                   ]

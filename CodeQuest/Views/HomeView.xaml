@@ -8,6 +8,81 @@
             <TextBlock Text="Pick a language, clear its levels, earn XP and keep your streak alive. Everything runs offline on your machine."
                        Style="{StaticResource MutedText}" Margin="0,0,0,24" />
 
+            <!-- Statistics + badges (derived from progress, nothing stored) -->
+            <Border Style="{StaticResource Card}" Margin="0,0,0,20">
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="// statistics" Style="{StaticResource SectionTitle}" />
+                        <TextBlock Grid.Column="1" Text="{Binding Statistics.SummaryText}" Style="{StaticResource MutedText}" VerticalAlignment="Center" />
+                    </Grid>
+
+                    <Grid Margin="0,10,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Margin="0,0,14,0">
+                            <TextBlock Text="Problems" Style="{StaticResource MutedText}" />
+                            <ProgressBar Height="8" Margin="0,6" Maximum="{Binding Statistics.ProblemsTotal}" Value="{Binding Statistics.ProblemsSolved}"
+                                         Background="{StaticResource BgBrush}" BorderBrush="{StaticResource LineBrush}" Foreground="{StaticResource AccentBrush}" />
+                            <TextBlock Text="{Binding Statistics.ProblemsText}" FontSize="12" Foreground="{StaticResource TextBrush}" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Margin="0,0,14,0">
+                            <TextBlock Text="Theory" Style="{StaticResource MutedText}" />
+                            <ProgressBar Height="8" Margin="0,6" Maximum="{Binding Statistics.TheoryTotal}" Value="{Binding Statistics.TheorySolved}"
+                                         Background="{StaticResource BgBrush}" BorderBrush="{StaticResource LineBrush}" Foreground="{StaticResource AccentBrush}" />
+                            <TextBlock Text="{Binding Statistics.TheoryText}" FontSize="12" Foreground="{StaticResource TextBrush}" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Modules passed" Style="{StaticResource MutedText}" />
+                            <ProgressBar Height="8" Margin="0,6" Maximum="{Binding Statistics.ModulesTotal}" Value="{Binding Statistics.ModulesPassed}"
+                                         Background="{StaticResource BgBrush}" BorderBrush="{StaticResource LineBrush}" Foreground="{StaticResource AccentBrush}" />
+                            <TextBlock Text="{Binding Statistics.ModulesText}" FontSize="12" Foreground="{StaticResource TextBrush}" />
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Text="// badges" Style="{StaticResource SectionTitle}" Margin="0,18,0,2" />
+                    <TextBlock Text="{Binding AchievementsText}" Style="{StaticResource MutedText}" />
+                    <ItemsControl ItemsSource="{Binding Achievements}" Margin="0,8,0,0">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Margin="0,0,8,8" Padding="10,6" ToolTip="{Binding Description}">
+                                    <Border.Style>
+                                        <Style TargetType="Border" BasedOn="{StaticResource Badge}">
+                                            <Setter Property="Opacity" Value="0.4" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Earned}" Value="True">
+                                                    <Setter Property="Opacity" Value="1" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding Icon}" Margin="0,0,6,0" />
+                                        <TextBlock Text="{Binding Title}" FontSize="12" Foreground="{StaticResource TextBrush}" />
+                                        <TextBlock Text="{Binding ProgressText}" FontSize="11" Margin="6,0,0,0"
+                                                   Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
             <ItemsControl ItemsSource="{Binding Languages}">
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>

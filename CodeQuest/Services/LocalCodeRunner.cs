@@ -10,13 +10,15 @@ namespace CodeQuest.Services;
 /// one isolated temp folder per run, feeding each test case via stdin and
 /// comparing stdout with the expected output. Fully offline.
 ///
-/// Hardening note for the future: on Windows the per-run process is jailed with
-/// a timeout + kill and output limits here. Stronger containment (Job Objects
-/// with memory/CPU caps, or a container runtime) is the next step.
+/// Containment: on Windows the run step executes inside a Job Object
+/// (ProcessSandbox) with memory, CPU-time and process-count caps, plus a
+/// wall-clock timeout and output limits here. Compile steps run unsandboxed
+/// (they are our own toolchain, not user code).
 /// </summary>
 public class LocalCodeRunner(IRuntimeDetector detector) : ICodeRunner
 {
     private const int TimeoutMs = 10_000;
+    private const int CompileTimeoutMs = 60_000;
     private const int MaxOutputChars = 64_000;
 
     private sealed record PreparedRun(string FileName, string Arguments, string WorkingDirectory);
@@ -49,7 +51,7 @@ public class LocalCodeRunner(IRuntimeDetector detector) : ICodeRunner
             foreach (var test in testCases)
             {
                 ct.ThrowIfCancellationRequested();
-                var (stdOut, stdErr, exitCode, timedOut, buildError) = await ExecuteAsync(run, test.Input, ct);
+                var (stdOut, stdErr, exitCode, timedOut, buildError) = await ExecuteAsync(run, test.Input, TimeoutMs, sandboxed: true, ct);
 
                 if (timedOut)
                     return new RunResult(RunStatus.Timeout, results, "The program ran too long and was stopped.");
@@ -77,6 +79,8 @@ public class LocalCodeRunner(IRuntimeDetector detector) : ICodeRunner
 
     private async Task<Preparation> PrepareAsync(CodingLanguage language, string code, string workDir, CancellationToken ct)
     {
+        // compilation gets a longer budget than a single execution: a C# build
+        // (restore + compile in a temp project) legitimately takes several seconds
         switch (language)
         {
             case CodingLanguage.Python:
@@ -92,7 +96,7 @@ public class LocalCodeRunner(IRuntimeDetector detector) : ICodeRunner
                 var file = Path.Combine(workDir, "Main.java");
                 await File.WriteAllTextAsync(file, code, ct);
                 var javac = detector.GetExecutablePath(language);
-                var compile = await ExecuteAsync(new PreparedRun(javac, Quote(file), workDir), "", ct);
+                var compile = await ExecuteAsync(new PreparedRun(javac, Quote(file), workDir), "", CompileTimeoutMs, sandboxed: false, ct);
                 if (compile.ExitCode != 0)
                     return CompileFailed(compile.StdErr);
                 var java = Path.Combine(Path.GetDirectoryName(javac)!, "java.exe");
@@ -114,7 +118,7 @@ public class LocalCodeRunner(IRuntimeDetector detector) : ICodeRunner
                     """, ct);
                 var dotnet = detector.GetExecutablePath(language);
                 var build = await ExecuteAsync(
-                    new PreparedRun(dotnet, $"build {Quote(Path.Combine(workDir, "App.csproj"))} -c Debug --nologo -v q", workDir), "", ct);
+                    new PreparedRun(dotnet, $"build {Quote(Path.Combine(workDir, "App.csproj"))} -c Debug --nologo -v q", workDir), "", CompileTimeoutMs, sandboxed: false, ct);
                 if (build.ExitCode != 0)
                     return CompileFailed(build.StdErr);
                 var dll = Path.Combine(workDir, "bin", "Debug", "net8.0", "App.dll");
@@ -127,7 +131,7 @@ public class LocalCodeRunner(IRuntimeDetector detector) : ICodeRunner
                 await File.WriteAllTextAsync(file, code, ct);
                 var gpp = detector.GetExecutablePath(language);
                 var exe = Path.Combine(workDir, "main.exe");
-                var compile = await ExecuteAsync(new PreparedRun(gpp, $"{Quote(file)} -o {Quote(exe)}", workDir), "", ct);
+                var compile = await ExecuteAsync(new PreparedRun(gpp, $"{Quote(file)} -o {Quote(exe)}", workDir), "", CompileTimeoutMs, sandboxed: false, ct);
                 if (compile.ExitCode != 0)
                     return CompileFailed(compile.StdErr);
                 return new Preparation(new PreparedRun(exe, "", workDir), null);
@@ -142,7 +146,7 @@ public class LocalCodeRunner(IRuntimeDetector detector) : ICodeRunner
         new(null, new RunResult(RunStatus.CompileError, [], string.IsNullOrWhiteSpace(stderr) ? "Compilation failed." : stderr.Trim()));
 
     private static async Task<(string StdOut, string StdErr, int ExitCode, bool TimedOut, string? BuildError)> ExecuteAsync(
-        PreparedRun run, string input, CancellationToken ct)
+        PreparedRun run, string input, int timeoutMs, bool sandboxed, CancellationToken ct)
     {
         try
         {
@@ -167,6 +171,10 @@ public class LocalCodeRunner(IRuntimeDetector detector) : ICodeRunner
             if (!proc.Start())
                 return ("", "Process could not be started.", -1, false, "Process could not be started.");
 
+            // Jail the submission (memory, CPU, process count). Compile steps run
+            // outside the sandbox: they are our own toolchain, not user code.
+            using var sandbox = sandboxed ? ProcessSandbox.TryCreate(proc) : null;
+
             proc.BeginOutputReadLine();
             proc.BeginErrorReadLine();
 
@@ -174,7 +182,7 @@ public class LocalCodeRunner(IRuntimeDetector detector) : ICodeRunner
             proc.StandardInput.Close();
 
             using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
-            timeoutCts.CancelAfter(TimeoutMs);
+            timeoutCts.CancelAfter(timeoutMs);
 
             try
             {
@@ -182,7 +190,14 @@ public class LocalCodeRunner(IRuntimeDetector detector) : ICodeRunner
             }
             catch (OperationCanceledException)
             {
-                try { proc.Kill(entireProcessTree: true); } catch { /* Already dead. */ }
+                if (sandbox is not null)
+                {
+                    sandbox.Terminate(); // kills the whole job tree in one call
+                }
+                else
+                {
+                    try { proc.Kill(entireProcessTree: true); } catch { /* Already dead. */ }
+                }
                 return (outBuffer.ToString(), "Execution timed out.", -1, true, null);
             }
 

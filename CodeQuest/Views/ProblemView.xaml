@@ -1,6 +1,7 @@
 <UserControl x:Class="CodeQuest.Views.ProblemView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="clr-namespace:CodeQuest.Views"
              Background="{DynamicResource CdBg}">
     <UserControl.Resources>
         <ResourceDictionary>
@@ -72,10 +73,7 @@
                             <TextBlock Text="{Binding EditorTabTitle}" Style="{StaticResource CdChipText}" Foreground="{StaticResource CdText}" />
                         </StackPanel>
                     </Border>
-                    <TextBox Style="{StaticResource CdEditorBox}" Margin="4" Padding="8,6"
-                             VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
-                             AcceptsReturn="True" AcceptsTab="True"
-                             Text="{Binding Code, UpdateSourceTrigger=PropertyChanged}" />
+                    <views:CodeEditor x:Name="Editor" Margin="4" />
                 </DockPanel>
             </Border>
 

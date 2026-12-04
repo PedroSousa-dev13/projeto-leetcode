@@ -1,5 +1,6 @@
 using System.IO;
 using System.Globalization;
+using System.Text.Json;
 using CodeQuest.Models;
 using Microsoft.Data.Sqlite;
 
@@ -211,6 +212,143 @@ public class SqliteProgressStore : IProgressStore
             tx.Commit();
             return new TheorySessionOutcome(passedNow, correctCount, totalCount, completionXp, best);
         }
+    }
+
+    public string ExportProgressJson()
+    {
+        lock (_dbLock)
+        {
+            using var conn = Open(_dbPath);
+
+            var settings = new Dictionary<string, string>(StringComparer.Ordinal);
+            using (var cmd = conn.CreateCommand())
+            {
+                cmd.CommandText = "SELECT key, value FROM settings ORDER BY key";
+                using var reader = cmd.ExecuteReader();
+                while (reader.Read())
+                    settings[reader.GetString(0)] = reader.GetString(1);
+            }
+
+            var backup = new ProgressBackup(
+                ProgressBackup.CurrentVersion,
+                DateTimeOffset.Now,
+                settings,
+                ReadEntries(conn, "solved"),
+                ReadEntries(conn, "theory_solved"),
+                ReadModulePasses(conn));
+
+            return JsonSerializer.Serialize(backup, new JsonSerializerOptions { WriteIndented = true });
+        }
+    }
+
+    public ProgressImportResult ImportProgressJson(string json)
+    {
+        var backup = ParseBackup(json);
+
+        lock (_dbLock)
+        {
+            using var conn = Open(_dbPath);
+            using var tx = conn.BeginTransaction();
+
+            using (var wipe = conn.CreateCommand())
+            {
+                wipe.Transaction = tx;
+                wipe.CommandText = "DELETE FROM solved; DELETE FROM theory_solved; DELETE FROM module_pass; DELETE FROM settings;";
+                wipe.ExecuteNonQuery();
+            }
+
+            foreach (var (key, value) in backup.Settings)
+                SetSetting(conn, tx, key, value);
+
+            foreach (var entry in backup.Solved)
+                InsertEntry(conn, tx, "solved", entry);
+            foreach (var entry in backup.TheorySolved)
+                InsertEntry(conn, tx, "theory_solved", entry);
+
+            foreach (var module in backup.ModulePass)
+            {
+                using var insert = conn.CreateCommand();
+                insert.Transaction = tx;
+                insert.CommandText = """
+                    INSERT INTO module_pass (lang, level_id, best_correct, passed, passed_at)
+                    VALUES ($l, $v, $b, $p, $at)
+                    """;
+                insert.Parameters.AddWithValue("$l", module.Lang);
+                insert.Parameters.AddWithValue("$v", module.LevelId);
+                insert.Parameters.AddWithValue("$b", module.BestCorrect);
+                insert.Parameters.AddWithValue("$p", module.Passed ? 1 : 0);
+                insert.Parameters.AddWithValue("$at", (object?)module.PassedAt ?? DBNull.Value);
+                insert.ExecuteNonQuery();
+            }
+
+            tx.Commit();
+            return new ProgressImportResult(backup.Solved.Count, backup.TheorySolved.Count, backup.ModulePass.Count);
+        }
+    }
+
+    private static ProgressBackup ParseBackup(string json)
+    {
+        ProgressBackup? backup;
+        try
+        {
+            backup = JsonSerializer.Deserialize<ProgressBackup>(
+                json, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+        }
+        catch (JsonException ex)
+        {
+            throw new InvalidOperationException("The file is not valid progress JSON.", ex);
+        }
+
+        if (backup is null)
+            throw new InvalidOperationException("The progress file is empty.");
+        if (backup.Version != ProgressBackup.CurrentVersion)
+            throw new InvalidOperationException(
+                $"Unsupported progress version {backup.Version} (expected {ProgressBackup.CurrentVersion}).");
+        if (backup.Settings is null || backup.Solved is null || backup.TheorySolved is null || backup.ModulePass is null)
+            throw new InvalidOperationException("The progress file is incomplete.");
+        if (backup.Solved.Any(x => string.IsNullOrWhiteSpace(x.Id)) ||
+            backup.TheorySolved.Any(x => string.IsNullOrWhiteSpace(x.Id)))
+            throw new InvalidOperationException("The progress file contains entries without an id.");
+
+        return backup;
+    }
+
+    private static List<ProgressEntry> ReadEntries(SqliteConnection conn, string table)
+    {
+        var entries = new List<ProgressEntry>();
+        using var cmd = conn.CreateCommand();
+        cmd.CommandText = $"SELECT problem_id, solved_at, xp FROM {table} ORDER BY solved_at";
+        using var reader = cmd.ExecuteReader();
+        while (reader.Read())
+            entries.Add(new ProgressEntry(reader.GetString(0), reader.GetString(1), reader.GetInt32(2)));
+        return entries;
+    }
+
+    private static List<ModulePassEntry> ReadModulePasses(SqliteConnection conn)
+    {
+        var entries = new List<ModulePassEntry>();
+        using var cmd = conn.CreateCommand();
+        cmd.CommandText = "SELECT lang, level_id, best_correct, passed, passed_at FROM module_pass ORDER BY lang, level_id";
+        using var reader = cmd.ExecuteReader();
+        while (reader.Read())
+            entries.Add(new ModulePassEntry(
+                reader.GetString(0),
+                reader.GetInt32(1),
+                reader.GetInt32(2),
+                reader.GetInt64(3) == 1,
+                reader.IsDBNull(4) ? null : reader.GetString(4)));
+        return entries;
+    }
+
+    private static void InsertEntry(SqliteConnection conn, SqliteTransaction tx, string table, ProgressEntry entry)
+    {
+        using var insert = conn.CreateCommand();
+        insert.Transaction = tx;
+        insert.CommandText = $"INSERT INTO {table} (problem_id, solved_at, xp) VALUES ($id, $at, $xp)";
+        insert.Parameters.AddWithValue("$id", entry.Id);
+        insert.Parameters.AddWithValue("$at", entry.SolvedAt);
+        insert.Parameters.AddWithValue("$xp", entry.Xp);
+        insert.ExecuteNonQuery();
     }
 
     private static int GetModuleBest(SqliteConnection conn, SqliteTransaction tx, string languageSlug, int levelId)

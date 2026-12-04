@@ -129,6 +129,52 @@ public class SqliteProgressStoreTests : IDisposable
     }
 
     [Fact]
+    public void Export_and_import_round_trips_everything()
+    {
+        var store = new SqliteProgressStore();
+        store.RecordSolve("py-1-1", 50, Day1);
+        store.RecordTheorySolve("python-1-t1", 15, Day1);
+        store.RecordTheorySession("python", 1, 25, 30, 100, Day1);
+        var before = store.Get();
+        var json = store.ExportProgressJson();
+
+        // pollute the database, then restore the exported snapshot
+        store.RecordSolve("py-9-9", 999, Day2);
+        store.RecordTheorySession("cpp", 6, 10, 30, 100, Day2);
+
+        var result = store.ImportProgressJson(json);
+
+        var after = store.Get();
+        Assert.Equal(before.TotalXp, after.TotalXp);
+        Assert.Equal(before.CurrentStreak, after.CurrentStreak);
+        Assert.Equal(before.LastActivityDate, after.LastActivityDate);
+        Assert.True(store.IsSolved("py-1-1"));
+        Assert.False(store.IsSolved("py-9-9"));
+        Assert.True(store.IsTheorySolved("python-1-t1"));
+        Assert.True(store.IsModulePassed("python", 1));
+        Assert.False(store.IsModulePassed("cpp", 6));
+        Assert.Equal(1, result.SolvedCount);
+        Assert.Equal(1, result.TheoryCount);
+        Assert.Equal(1, result.ModulePassCount);
+    }
+
+    [Theory]
+    [InlineData("not json")]
+    [InlineData("{}")]
+    [InlineData("{ \"Version\": 99 }")]
+    [InlineData("null")]
+    public void Import_rejects_invalid_documents_and_keeps_progress(string json)
+    {
+        var store = new SqliteProgressStore();
+        store.RecordSolve("py-1-1", 50, Day1);
+
+        Assert.Throws<InvalidOperationException>(() => store.ImportProgressJson(json));
+
+        Assert.True(store.IsSolved("py-1-1"));
+        Assert.Equal(50, store.Get().TotalXp);
+    }
+
+    [Fact]
     public void Progress_survives_a_new_store_instance()
     {
         var first = new SqliteProgressStore();

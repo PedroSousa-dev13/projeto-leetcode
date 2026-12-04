@@ -30,4 +30,13 @@ public interface IProgressStore
         string languageSlug, int levelId, int correctCount, int totalCount, int completionBonus, DateOnly today);
 
     bool IsModulePassed(string languageSlug, int levelId);
+
+    /// <summary>Serializes all persisted progress as a portable JSON document.</summary>
+    string ExportProgressJson();
+
+    /// <summary>
+    /// Restores progress from a document produced by <see cref="ExportProgressJson"/>.
+    /// Replaces the current progress; throws on malformed or unsupported input.
+    /// </summary>
+    ProgressImportResult ImportProgressJson(string json);
 }

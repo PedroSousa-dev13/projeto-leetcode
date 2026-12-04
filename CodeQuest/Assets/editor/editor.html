@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline';" />
+    <title>CodeQuest Editor</title>
+    <style>
+        html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #12172B; }
+        #editor { position: absolute; inset: 0; }
+    </style>
+</head>
+<body>
+    <div id="editor"></div>
+    <script src="vs/loader.js"></script>
+    <script src="editor.js"></script>
+</body>
+</html>

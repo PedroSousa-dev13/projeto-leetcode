@@ -102,7 +102,22 @@ public partial class TheoryViewModel : ObservableObject
         BestCorrect = 0;
         CurrentIndex = 0;
         ResetQuestion();
+
+        // resume an unfinished attempt at this module (saved by a previous session)
+        var saved = _progress.GetLastQuizSession();
+        if (saved is not null && !saved.Finished && saved.Language == language && saved.LevelId == levelId
+            && Questions.Count > 0 && (saved.CurrentIndex > 0 || saved.CorrectCount > 0))
+        {
+            CurrentIndex = Math.Clamp(saved.CurrentIndex, 0, Questions.Count - 1);
+            CorrectCount = saved.CorrectCount;
+            SessionXp = saved.SessionXp;
+        }
     }
+
+    /// <summary>Persists the attempt so it can be resumed (and summarised on the Home page).</summary>
+    private void SaveSession(bool finished = false, bool passed = false) =>
+        _progress.SaveQuizSession(new QuizSession(
+            Language, LevelId, CurrentIndex, CorrectCount, SessionXp, finished, passed, DateTimeOffset.Now));
 
     private void ResetQuestion()
     {
@@ -150,6 +165,8 @@ public partial class TheoryViewModel : ObservableObject
                     Current.Id, Current.XpReward, DateOnly.FromDateTime(DateTime.Today));
             }
         }
+
+        SaveSession();
     }
 
     private bool CanCheck() => !FeedbackVisible && SelectedChoice is not null && !Finished;
@@ -168,6 +185,7 @@ public partial class TheoryViewModel : ObservableObject
         {
             CurrentIndex++;
             ResetQuestion();
+            SaveSession();
             return;
         }
 
@@ -179,7 +197,9 @@ public partial class TheoryViewModel : ObservableObject
         ModulePassed = outcome.Passed;
         CompletionXp = outcome.CompletionXp;
         BestCorrect = outcome.BestCorrect;
+        FeedbackVisible = false; // hides the popup so the summary is visible
         Finished = true;
+        SaveSession(finished: true, passed: outcome.Passed);
 
         OnPropertyChanged(nameof(ResultText));
         OnPropertyChanged(nameof(SessionXpText));

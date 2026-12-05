@@ -81,6 +81,7 @@
     <Style x:Key="ThTileButton" TargetType="Button">
         <Setter Property="Background" Value="{StaticResource ThCardAlt}" />
         <Setter Property="Foreground" Value="{StaticResource ThText}" />
+        <Setter Property="BorderBrush" Value="{StaticResource ThLine}" />
         <Setter Property="FontSize" Value="14" />
         <Setter Property="Padding" Value="16,14" />
         <Setter Property="Cursor" Value="Hand" />
@@ -89,7 +90,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="10" Padding="{TemplateBinding Padding}"
-                            BorderBrush="{StaticResource ThLine}" BorderThickness="1">
+                            BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1">
                         <ContentPresenter VerticalAlignment="Center" />
                     </Border>
                     <ControlTemplate.Triggers>

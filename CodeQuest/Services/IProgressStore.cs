@@ -31,6 +31,12 @@ public interface IProgressStore
 
     bool IsModulePassed(string languageSlug, int levelId);
 
+    /// <summary>The most recently touched quiz attempt, or null when none exists.</summary>
+    QuizSession? GetLastQuizSession();
+
+    /// <summary>Inserts or updates the attempt for its language + level.</summary>
+    void SaveQuizSession(QuizSession session);
+
     /// <summary>Serializes all persisted progress as a portable JSON document.</summary>
     string ExportProgressJson();
 

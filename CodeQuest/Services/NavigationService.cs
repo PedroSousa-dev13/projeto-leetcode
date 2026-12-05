@@ -13,6 +13,8 @@ public class NavigationService(IServiceProvider services) : INavigationService
 
     public event EventHandler? Navigated;
 
+    public AppPage CurrentPage { get; private set; } = AppPage.Home;
+
     public void Initialize(Frame frame) => _frame = frame;
 
     public void NavigateTo(AppPage page, object? parameter = null)
@@ -23,7 +25,8 @@ public class NavigationService(IServiceProvider services) : INavigationService
         FrameworkElement view = page switch
         {
             AppPage.Home => services.GetRequiredService<HomeView>(),
-            AppPage.Levels => services.GetRequiredService<LevelsView>(),
+            AppPage.Exercises => services.GetRequiredService<ExercisesView>(),
+            AppPage.Quizzes => services.GetRequiredService<QuizzesView>(),
             AppPage.Problem => services.GetRequiredService<ProblemView>(),
             AppPage.Theory => services.GetRequiredService<TheoryView>(),
             _ => throw new ArgumentOutOfRangeException(nameof(page))
@@ -32,7 +35,8 @@ public class NavigationService(IServiceProvider services) : INavigationService
         object viewModel = page switch
         {
             AppPage.Home => services.GetRequiredService<HomeViewModel>(),
-            AppPage.Levels => CreateLevelsViewModel(parameter),
+            AppPage.Exercises => services.GetRequiredService<ExercisesViewModel>(),
+            AppPage.Quizzes => services.GetRequiredService<QuizzesViewModel>(),
             AppPage.Problem => CreateProblemViewModel(parameter),
             AppPage.Theory => CreateTheoryViewModel(parameter),
             _ => throw new ArgumentOutOfRangeException(nameof(page))
@@ -40,15 +44,8 @@ public class NavigationService(IServiceProvider services) : INavigationService
 
         view.DataContext = viewModel;
         _frame.Content = view;
+        CurrentPage = page;
         Navigated?.Invoke(this, EventArgs.Empty);
-    }
-
-    private LevelsViewModel CreateLevelsViewModel(object? parameter)
-    {
-        var vm = services.GetRequiredService<LevelsViewModel>();
-        if (parameter is LevelsNavParam p)
-            vm.Load(p.Language);
-        return vm;
     }
 
     private ProblemViewModel CreateProblemViewModel(object? parameter)

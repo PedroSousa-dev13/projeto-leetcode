@@ -1,0 +1,64 @@
+<UserControl x:Class="CodeQuest.Views.QuizzesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="36,32">
+        <StackPanel MaxWidth="1040">
+            <TextBlock Text="Quizzes" Style="{StaticResource HeroTitle}" />
+            <TextBlock Text="30 questions per module. Pass with 80% to unlock the next level."
+                       Style="{StaticResource MutedText}" Margin="0,0,0,24" />
+
+            <ItemsControl ItemsSource="{Binding Sections}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource Card}" Margin="0,0,0,16" Padding="18,16">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                    <Border Width="12" Height="12" CornerRadius="6" Background="{Binding AccentColor}"
+                                            VerticalAlignment="Center" Margin="0,0,9,0" />
+                                    <TextBlock Text="{Binding Name}" FontSize="18" FontWeight="Bold"
+                                               Foreground="{StaticResource TextBrush}" />
+                                </StackPanel>
+
+                                <ItemsControl ItemsSource="{Binding Quizzes}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border CornerRadius="8" Padding="14,11" Margin="0,0,0,8">
+                                                <Border.Background>
+                                                    <SolidColorBrush Color="#1E1E28" />
+                                                </Border.Background>
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+
+                                                    <Border Grid.Column="0" Width="34" Height="34" CornerRadius="17"
+                                                            Background="{StaticResource AccentSoftBrush}" VerticalAlignment="Center" Margin="0,0,12,0">
+                                                        <TextBlock Text="🧠" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                    </Border>
+
+                                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                        <TextBlock Text="{Binding Title}" FontSize="13" FontWeight="SemiBold"
+                                                                   Foreground="{StaticResource TextBrush}" />
+                                                        <TextBlock Text="{Binding StatusText}" Style="{StaticResource MutedText}" Margin="0,2,0,0" />
+                                                    </StackPanel>
+
+                                                    <Button Grid.Column="2" Content="Start →" Style="{StaticResource AccentButton}"
+                                                            Padding="14,6" VerticalAlignment="Center"
+                                                            IsEnabled="{Binding Unlocked}"
+                                                            Command="{Binding DataContext.OpenQuizCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                            CommandParameter="{Binding}" />
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -58,8 +58,10 @@ public partial class HomeViewModel : ObservableObject
     public ObservableCollection<LanguageCard> Languages { get; }
 
     [RelayCommand]
-    private void PlayLanguage(CodingLanguage language) =>
-        _navigation.NavigateTo(AppPage.Levels, new LevelsNavParam(language));
+    private void OpenExercises() => _navigation.NavigateTo(AppPage.Exercises);
+
+    [RelayCommand]
+    private void OpenQuizzes() => _navigation.NavigateTo(AppPage.Quizzes);
 
     [RelayCommand]
     private void ExportProgress()

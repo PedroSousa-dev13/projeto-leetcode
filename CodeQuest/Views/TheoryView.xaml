@@ -127,7 +127,7 @@
                             </StackPanel>
                         </Border>
 
-                        <Button Content="← Back to levels" Style="{StaticResource ThGoldButton}" HorizontalAlignment="Center"
+                        <Button Content="← Back to quizzes" Style="{StaticResource ThGoldButton}" HorizontalAlignment="Center"
                                 Command="{Binding BackCommand}" />
                     </StackPanel>
                 </Border>

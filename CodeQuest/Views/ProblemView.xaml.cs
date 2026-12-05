@@ -8,6 +8,7 @@ namespace CodeQuest.Views;
 public partial class ProblemView : UserControl
 {
     private bool _syncingFromViewModel;
+    private bool _updatingFromEditor;
 
     public ProblemView()
     {
@@ -27,7 +28,12 @@ public partial class ProblemView : UserControl
         Editor.CodeChanged += (_, code) =>
         {
             if (_syncingFromViewModel) return;
-            if (!string.Equals(vm.Code, code, StringComparison.Ordinal)) vm.Code = code;
+            if (string.Equals(vm.Code, code, StringComparison.Ordinal)) return;
+            // remember that this change CAME FROM the editor: echoing it back would
+            // reset the caret (the text would then be typed backwards)
+            _updatingFromEditor = true;
+            try { vm.Code = code; }
+            finally { _updatingFromEditor = false; }
         };
 
         // Ctrl+Enter inside the editor runs the solution
@@ -40,6 +46,7 @@ public partial class ProblemView : UserControl
 
     private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
+        if (_updatingFromEditor) return; // the editor is the source: never echo back
         if (e.PropertyName == nameof(ProblemViewModel.Code) && DataContext is ProblemViewModel vm)
             PushToEditor(vm.Code);
     }

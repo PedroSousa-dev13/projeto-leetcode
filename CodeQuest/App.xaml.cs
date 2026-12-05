@@ -169,7 +169,7 @@ if (e.Args.Contains("--verify"))
                             var text = choice.Trim().ToLowerInvariant();
                             if (text.Length == 0)
                                 throw new InvalidOperationException($"empty choice in {q.Id}");
-                            if (text.Contains("none of") || text.Contains("all of") || text.Contains("neither of"))
+                            if (System.Text.RegularExpressions.Regex.IsMatch(text, @"\b(none|all|neither) of\b"))
                                 throw new InvalidOperationException($"filler choice '{choice}' in {q.Id}");
                         }
                         var distinct = q.Choices.Distinct(StringComparer.Ordinal).Count();

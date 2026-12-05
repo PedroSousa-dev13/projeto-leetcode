@@ -10,10 +10,8 @@ namespace CodeQuest.Tests;
 /// </summary>
 public class LevelCatalogTests
 {
-    private static readonly string[] FillerMarkers = ["none of", "all of", "neither of"];
-
     private static bool IsFiller(string choice) =>
-        FillerMarkers.Any(marker => choice.Trim().ToLowerInvariant().Contains(marker));
+        System.Text.RegularExpressions.Regex.IsMatch(choice.Trim().ToLowerInvariant(), @"\b(none|all|neither) of\b");
 
     [Fact]
     public void All_four_languages_load_with_full_content()
@@ -25,9 +23,9 @@ public class LevelCatalogTests
         foreach (var language in Enum.GetValues<CodingLanguage>())
         {
             var content = catalog.Get(language);
-            Assert.Equal(6, content.Levels.Count);
-            Assert.Equal(21, content.Levels.Sum(l => l.Problems.Count));
-            Assert.Equal(180, content.Levels.Sum(l => l.TheoryQuestions.Count));
+            Assert.Equal(8, content.Levels.Count);
+            Assert.Equal(27, content.Levels.Sum(l => l.Problems.Count));
+            Assert.Equal(240, content.Levels.Sum(l => l.TheoryQuestions.Count));
         }
     }
 

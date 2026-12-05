@@ -30,6 +30,12 @@ public partial class MainViewModel : ObservableObject
     [RelayCommand]
     private void GoHome() => _navigation.NavigateTo(AppPage.Home);
 
+    [RelayCommand]
+    private void GoExercises() => _navigation.NavigateTo(AppPage.Exercises);
+
+    [RelayCommand]
+    private void GoQuizzes() => _navigation.NavigateTo(AppPage.Quizzes);
+
     internal void Refresh()
     {
         var p = _progress.Get();

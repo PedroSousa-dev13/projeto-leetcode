@@ -2,42 +2,68 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="CodeQuest — Learn to Code by Playing"
-        Height="760" Width="1120" MinHeight="520" MinWidth="860"
+        Height="780" Width="1240" MinHeight="560" MinWidth="940"
         WindowStartupLocation="CenterScreen"
         Background="{StaticResource BgBrush}">
-    <DockPanel>
-        <!-- Header / HUD -->
-        <Border DockPanel.Dock="Top" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,0,1" Padding="18,12">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="232" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
 
-                <StackPanel x:Name="HeaderLogo" Grid.Column="0" Orientation="Horizontal" Cursor="Hand" MouseLeftButtonUp="HeaderLogo_OnMouseLeftButtonUp">
-                    <TextBlock Text="⚔️ CodeQuest" FontSize="18" FontWeight="Bold" Foreground="{StaticResource TextBrush}" VerticalAlignment="Center" />
+        <!-- Sidebar -->
+        <Border Grid.Column="0" Background="{StaticResource SurfaceBrush}"
+                BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,1,0">
+            <DockPanel Margin="14,18,14,14">
+
+                <!-- Brand -->
+                <StackPanel DockPanel.Dock="Top" x:Name="HeaderLogo" Cursor="Hand"
+                            MouseLeftButtonUp="HeaderLogo_OnMouseLeftButtonUp" Margin="8,0,0,20">
+                    <TextBlock Text="⚔️ CodeQuest" FontSize="19" FontWeight="Bold"
+                               Foreground="{StaticResource TextBrush}" />
+                    <TextBlock Text="learn to code by playing" FontSize="11"
+                               Foreground="{StaticResource FaintBrush}" Margin="0,2,0,0" />
                 </StackPanel>
 
-                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                    <StackPanel Margin="12,0" VerticalAlignment="Center">
-                        <TextBlock Text="Level" Style="{StaticResource MutedText}" HorizontalAlignment="Right" Margin="0,0,0,2" />
-                        <TextBlock Text="{Binding PlayerLevel}" FontSize="18" FontWeight="Bold" Foreground="{StaticResource AccentBrush}" HorizontalAlignment="Right" />
-                    </StackPanel>
-                    <StackPanel Margin="12,0" Width="180" VerticalAlignment="Center">
-                        <TextBlock Style="{StaticResource MutedText}" HorizontalAlignment="Right" Margin="0,0,0,2"
-                                   Text="{Binding XpProgressText}" />
-                        <ProgressBar Height="8" Maximum="{Binding XpSpan}" Value="{Binding XpIntoLevel}" Background="{StaticResource BgBrush}" BorderBrush="{StaticResource LineBrush}" Foreground="{StaticResource AccentBrush}" />
-                    </StackPanel>
-                    <StackPanel Margin="12,0" VerticalAlignment="Center">
-                        <TextBlock Text="🔥 Streak" Style="{StaticResource MutedText}" HorizontalAlignment="Right" Margin="0,0,0,2" />
-                        <TextBlock Text="{Binding CurrentStreak}" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" HorizontalAlignment="Right" />
-                    </StackPanel>
+                <!-- Sections -->
+                <StackPanel DockPanel.Dock="Top">
+                    <TextBlock Text="PLAY" Style="{StaticResource LabelText}" Margin="14,0,0,6" />
+                    <Button x:Name="NavHome" Content="🏠  Home" Style="{StaticResource NavItem}"
+                            Command="{Binding GoHomeCommand}" />
+                    <Button x:Name="NavExercises" Content="⚔️  Exercises" Style="{StaticResource NavItem}"
+                            Command="{Binding GoExercisesCommand}" />
+                    <Button x:Name="NavQuizzes" Content="🧠  Quizzes" Style="{StaticResource NavItem}"
+                            Command="{Binding GoQuizzesCommand}" />
                 </StackPanel>
-            </Grid>
+
+                <!-- Player HUD -->
+                <Border DockPanel.Dock="Bottom" Background="{StaticResource ElevatedBrush}"
+                        BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
+                        CornerRadius="12" Padding="14,12">
+                    <StackPanel>
+                        <Grid>
+                            <TextBlock Text="LEVEL" Style="{StaticResource LabelText}" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding PlayerLevel}" HorizontalAlignment="Right"
+                                       FontSize="18" FontWeight="Bold" Foreground="{StaticResource AccentBrush}" />
+                        </Grid>
+                        <ProgressBar Style="{StaticResource SlimProgress}" Margin="0,6,0,4"
+                                     Maximum="{Binding XpSpan}" Value="{Binding XpIntoLevel}" />
+                        <TextBlock Text="{Binding XpProgressText}" Style="{StaticResource MutedText}" FontSize="11" />
+                        <Grid Margin="0,10,0,0">
+                            <TextBlock Text="🔥 STREAK" Style="{StaticResource LabelText}" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding CurrentStreak}" HorizontalAlignment="Right"
+                                       FontWeight="SemiBold" Foreground="{StaticResource GoldBrush}" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- filler -->
+                <Grid />
+            </DockPanel>
         </Border>
 
         <!-- Content -->
-        <Frame x:Name="MainFrame" NavigationUIVisibility="Hidden" Background="{StaticResource BgBrush}" />
-    </DockPanel>
+        <Frame Grid.Column="1" x:Name="MainFrame" NavigationUIVisibility="Hidden"
+               Background="{StaticResource BgBrush}" />
+    </Grid>
 </Window>

@@ -138,7 +138,7 @@ public partial class ProblemViewModel : ObservableObject
     private void ToggleHints() => ShowHints = !ShowHints;
 
     [RelayCommand]
-    private void Back() => _navigation.NavigateTo(AppPage.Levels, new LevelsNavParam(Language));
+    private void Back() => _navigation.NavigateTo(AppPage.Exercises);
 }
 
 

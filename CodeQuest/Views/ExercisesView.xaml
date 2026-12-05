@@ -1,0 +1,122 @@
+<UserControl x:Class="CodeQuest.Views.ExercisesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="36,32">
+        <StackPanel MaxWidth="1040">
+            <TextBlock Text="Exercises" Style="{StaticResource HeroTitle}" />
+            <TextBlock Text="Every coding problem, grouped by language and level. A level unlocks when the previous one is complete."
+                       Style="{StaticResource MutedText}" Margin="0,0,0,24" />
+
+            <ItemsControl ItemsSource="{Binding Sections}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource Card}" Margin="0,0,0,16" Padding="18,16">
+                            <StackPanel>
+                                <!-- language header -->
+                                <Grid Margin="0,0,0,6">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0" Orientation="Horizontal">
+                                        <Border Width="12" Height="12" CornerRadius="6" Background="{Binding AccentColor}"
+                                                VerticalAlignment="Center" Margin="0,0,9,0" />
+                                        <TextBlock Text="{Binding Name}" FontSize="18" FontWeight="Bold"
+                                                   Foreground="{StaticResource TextBrush}" />
+                                    </StackPanel>
+                                    <Border Grid.Column="1" Style="{StaticResource Badge}">
+                                        <TextBlock Text="{Binding ProgressText}" FontSize="11" Foreground="{StaticResource MutedBrush}" />
+                                    </Border>
+                                </Grid>
+
+                                <ItemsControl ItemsSource="{Binding Levels}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Margin="0,12,0,0">
+                                                <Grid Margin="0,0,0,6">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Grid.Column="0" Text="{Binding Title}" FontSize="13" FontWeight="SemiBold"
+                                                               Foreground="{StaticResource TextBrush}" VerticalAlignment="Center" />
+                                                    <Border Grid.Column="1" Style="{StaticResource Badge}" Background="Transparent" Padding="4,2">
+                                                        <TextBlock Text="{Binding StatusText}" FontSize="11" Foreground="{StaticResource FaintBrush}" />
+                                                    </Border>
+                                                </Grid>
+
+                                                <ItemsControl ItemsSource="{Binding Problems}">
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <Border CornerRadius="8" Padding="12,9" Margin="0,0,0,6"
+                                                                    Cursor="Hand" MouseLeftButtonUp="Problem_OnMouseLeftButtonUp">
+                                                                <Border.Tag>
+                                                                    <Binding Path="DataContext" RelativeSource="{RelativeSource AncestorType=UserControl}" />
+                                                                </Border.Tag>
+                                                                <Border.Style>
+                                                                    <Style TargetType="Border">
+                                                                        <Setter Property="Background" Value="{StaticResource ElevatedBrush}" />
+                                                                        <Setter Property="Opacity" Value="0.45" />
+                                                                        <Style.Triggers>
+                                                                            <DataTrigger Binding="{Binding Unlocked}" Value="True">
+                                                                                <Setter Property="Opacity" Value="1" />
+                                                                            </DataTrigger>
+                                                                            <Trigger Property="IsMouseOver" Value="True">
+                                                                                <Setter Property="Background" Value="{StaticResource SurfaceHoverBrush}" />
+                                                                            </Trigger>
+                                                                        </Style.Triggers>
+                                                                    </Style>
+                                                                </Border.Style>
+                                                                <Grid>
+                                                                    <Grid.ColumnDefinitions>
+                                                                        <ColumnDefinition Width="24" />
+                                                                        <ColumnDefinition Width="*" />
+                                                                        <ColumnDefinition Width="Auto" />
+                                                                        <ColumnDefinition Width="Auto" />
+                                                                    </Grid.ColumnDefinitions>
+
+                                                                    <TextBlock Grid.Column="0" VerticalAlignment="Center">
+                                                                        <TextBlock.Style>
+                                                                            <Style TargetType="TextBlock">
+                                                                                <Setter Property="Text" Value="○" />
+                                                                                <Setter Property="Foreground" Value="{StaticResource FaintBrush}" />
+                                                                                <Style.Triggers>
+                                                                                    <DataTrigger Binding="{Binding Solved}" Value="True">
+                                                                                        <Setter Property="Text" Value="✔" />
+                                                                                        <Setter Property="Foreground" Value="{StaticResource PassBrush}" />
+                                                                                    </DataTrigger>
+                                                                                </Style.Triggers>
+                                                                            </Style>
+                                                                        </TextBlock.Style>
+                                                                    </TextBlock>
+
+                                                                    <StackPanel Grid.Column="1" Margin="4,0,12,0">
+                                                                        <TextBlock Text="{Binding Problem.Title}" FontSize="13" FontWeight="SemiBold"
+                                                                                   Foreground="{StaticResource TextBrush}" />
+                                                                        <TextBlock Style="{StaticResource MutedText}" Text="{Binding Problem.Description}"
+                                                                                   Margin="0,2,0,0" MaxHeight="32" TextTrimming="CharacterEllipsis" />
+                                                                    </StackPanel>
+
+                                                                    <Border Grid.Column="2" VerticalAlignment="Center" Style="{StaticResource Badge}">
+                                                                        <TextBlock Text="{Binding Problem.XpReward, StringFormat='{}{0} XP'}" FontSize="11"
+                                                                                   Foreground="{StaticResource GoldBrush}" />
+                                                                    </Border>
+                                                                    <TextBlock Grid.Column="3" Text="→" Margin="10,0,0,0" VerticalAlignment="Center"
+                                                                               Foreground="{StaticResource FaintBrush}" />
+                                                                </Grid>
+                                                            </Border>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

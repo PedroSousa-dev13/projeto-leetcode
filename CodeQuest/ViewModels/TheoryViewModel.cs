@@ -195,5 +195,5 @@ public partial class TheoryViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private void Back() => _navigation.NavigateTo(AppPage.Levels, new LevelsNavParam(Language));
+    private void Back() => _navigation.NavigateTo(AppPage.Quizzes);
 }

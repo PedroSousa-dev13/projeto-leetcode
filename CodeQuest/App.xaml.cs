@@ -29,14 +29,16 @@ public partial class App : Application
                 // ViewModels
                 services.AddSingleton<MainViewModel>();
                 services.AddTransient<HomeViewModel>();
-                services.AddTransient<LevelsViewModel>();
+                services.AddTransient<ExercisesViewModel>();
+                services.AddTransient<QuizzesViewModel>();
                 services.AddTransient<ProblemViewModel>();
                 services.AddTransient<TheoryViewModel>();
 
                 // Views
                 services.AddSingleton<MainWindow>();
                 services.AddTransient<HomeView>();
-                services.AddTransient<LevelsView>();
+                services.AddTransient<ExercisesView>();
+                services.AddTransient<QuizzesView>();
                 services.AddTransient<ProblemView>();
                 services.AddTransient<TheoryView>();
             })

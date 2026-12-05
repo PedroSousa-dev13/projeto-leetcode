@@ -135,6 +135,7 @@ public class SqliteProgressStoreTests : IDisposable
         store.RecordSolve("py-1-1", 50, Day1);
         store.RecordTheorySolve("python-1-t1", 15, Day1);
         store.RecordTheorySession("python", 1, 25, 30, 100, Day1);
+        store.SaveQuizSession(new QuizSession(CodingLanguage.Python, 1, 7, 5, 75, false, false, DateTimeOffset.Now));
         var before = store.Get();
         var json = store.ExportProgressJson();
 
@@ -156,6 +157,11 @@ public class SqliteProgressStoreTests : IDisposable
         Assert.Equal(1, result.SolvedCount);
         Assert.Equal(1, result.TheoryCount);
         Assert.Equal(1, result.ModulePassCount);
+
+        var session = store.GetLastQuizSession();
+        Assert.NotNull(session);
+        Assert.Equal(7, session!.CurrentIndex);
+        Assert.Equal(5, session.CorrectCount);
     }
 
     [Theory]

@@ -49,6 +49,16 @@ public class SqliteProgressStore : IProgressStore
                         passed INTEGER NOT NULL DEFAULT 0,
                         passed_at TEXT,
                         PRIMARY KEY (lang, level_id));
+                    CREATE TABLE IF NOT EXISTS quiz_session (
+                        lang TEXT NOT NULL,
+                        level_id INTEGER NOT NULL,
+                        current_index INTEGER NOT NULL DEFAULT 0,
+                        correct_count INTEGER NOT NULL DEFAULT 0,
+                        session_xp INTEGER NOT NULL DEFAULT 0,
+                        finished INTEGER NOT NULL DEFAULT 0,
+                        passed INTEGER NOT NULL DEFAULT 0,
+                        updated_at TEXT NOT NULL,
+                        PRIMARY KEY (lang, level_id));
                     """;
                 module.ExecuteNonQuery();
             }
@@ -214,6 +224,62 @@ public class SqliteProgressStore : IProgressStore
         }
     }
 
+    public QuizSession? GetLastQuizSession()
+    {
+        lock (_dbLock)
+        {
+            using var conn = Open(_dbPath);
+            using var cmd = conn.CreateCommand();
+            cmd.CommandText = """
+                SELECT lang, level_id, current_index, correct_count, session_xp, finished, passed, updated_at
+                FROM quiz_session ORDER BY updated_at DESC LIMIT 1
+                """;
+            using var reader = cmd.ExecuteReader();
+            if (!reader.Read())
+                return null;
+            if (!Enum.TryParse<CodingLanguage>(reader.GetString(0), ignoreCase: true, out var language))
+                return null;
+            return new QuizSession(
+                language,
+                reader.GetInt32(1),
+                reader.GetInt32(2),
+                reader.GetInt32(3),
+                reader.GetInt32(4),
+                reader.GetInt64(5) == 1,
+                reader.GetInt64(6) == 1,
+                DateTimeOffset.Parse(reader.GetString(7), CultureInfo.InvariantCulture));
+        }
+    }
+
+    public void SaveQuizSession(QuizSession session)
+    {
+        lock (_dbLock)
+        {
+            using var conn = Open(_dbPath);
+            using var cmd = conn.CreateCommand();
+            cmd.CommandText = """
+                INSERT INTO quiz_session (lang, level_id, current_index, correct_count, session_xp, finished, passed, updated_at)
+                VALUES ($l, $v, $i, $c, $x, $f, $p, $at)
+                ON CONFLICT(lang, level_id) DO UPDATE SET
+                    current_index = $i,
+                    correct_count = $c,
+                    session_xp = $x,
+                    finished = $f,
+                    passed = $p,
+                    updated_at = $at;
+                """;
+            cmd.Parameters.AddWithValue("$l", session.Language.Slug());
+            cmd.Parameters.AddWithValue("$v", session.LevelId);
+            cmd.Parameters.AddWithValue("$i", session.CurrentIndex);
+            cmd.Parameters.AddWithValue("$c", session.CorrectCount);
+            cmd.Parameters.AddWithValue("$x", session.SessionXp);
+            cmd.Parameters.AddWithValue("$f", session.Finished ? 1 : 0);
+            cmd.Parameters.AddWithValue("$p", session.Passed ? 1 : 0);
+            cmd.Parameters.AddWithValue("$at", session.UpdatedAt.ToString("O", CultureInfo.InvariantCulture));
+            cmd.ExecuteNonQuery();
+        }
+    }
+
     public string ExportProgressJson()
     {
         lock (_dbLock)
@@ -235,7 +301,8 @@ public class SqliteProgressStore : IProgressStore
                 settings,
                 ReadEntries(conn, "solved"),
                 ReadEntries(conn, "theory_solved"),
-                ReadModulePasses(conn));
+                ReadModulePasses(conn),
+                ReadQuizSessions(conn));
 
             return JsonSerializer.Serialize(backup, new JsonSerializerOptions { WriteIndented = true });
         }
@@ -253,7 +320,7 @@ public class SqliteProgressStore : IProgressStore
             using (var wipe = conn.CreateCommand())
             {
                 wipe.Transaction = tx;
-                wipe.CommandText = "DELETE FROM solved; DELETE FROM theory_solved; DELETE FROM module_pass; DELETE FROM settings;";
+                wipe.CommandText = "DELETE FROM solved; DELETE FROM theory_solved; DELETE FROM module_pass; DELETE FROM quiz_session; DELETE FROM settings;";
                 wipe.ExecuteNonQuery();
             }
 
@@ -278,6 +345,25 @@ public class SqliteProgressStore : IProgressStore
                 insert.Parameters.AddWithValue("$b", module.BestCorrect);
                 insert.Parameters.AddWithValue("$p", module.Passed ? 1 : 0);
                 insert.Parameters.AddWithValue("$at", (object?)module.PassedAt ?? DBNull.Value);
+                insert.ExecuteNonQuery();
+            }
+
+            foreach (var session in backup.QuizSessions ?? [])
+            {
+                using var insert = conn.CreateCommand();
+                insert.Transaction = tx;
+                insert.CommandText = """
+                    INSERT INTO quiz_session (lang, level_id, current_index, correct_count, session_xp, finished, passed, updated_at)
+                    VALUES ($l, $v, $i, $c, $x, $f, $p, $at)
+                    """;
+                insert.Parameters.AddWithValue("$l", session.Lang);
+                insert.Parameters.AddWithValue("$v", session.LevelId);
+                insert.Parameters.AddWithValue("$i", session.CurrentIndex);
+                insert.Parameters.AddWithValue("$c", session.CorrectCount);
+                insert.Parameters.AddWithValue("$x", session.SessionXp);
+                insert.Parameters.AddWithValue("$f", session.Finished ? 1 : 0);
+                insert.Parameters.AddWithValue("$p", session.Passed ? 1 : 0);
+                insert.Parameters.AddWithValue("$at", session.UpdatedAt);
                 insert.ExecuteNonQuery();
             }
 
@@ -337,6 +423,22 @@ public class SqliteProgressStore : IProgressStore
                 reader.GetInt32(2),
                 reader.GetInt64(3) == 1,
                 reader.IsDBNull(4) ? null : reader.GetString(4)));
+        return entries;
+    }
+
+    private static List<QuizSessionEntry> ReadQuizSessions(SqliteConnection conn)
+    {
+        var entries = new List<QuizSessionEntry>();
+        using var cmd = conn.CreateCommand();
+        cmd.CommandText = """
+            SELECT lang, level_id, current_index, correct_count, session_xp, finished, passed, updated_at
+            FROM quiz_session ORDER BY updated_at
+            """;
+        using var reader = cmd.ExecuteReader();
+        while (reader.Read())
+            entries.Add(new QuizSessionEntry(
+                reader.GetString(0), reader.GetInt32(1), reader.GetInt32(2), reader.GetInt32(3),
+                reader.GetInt32(4), reader.GetInt64(5) == 1, reader.GetInt64(6) == 1, reader.GetString(7)));
         return entries;
     }
 

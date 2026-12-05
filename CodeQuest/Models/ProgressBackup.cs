@@ -7,10 +7,21 @@ public record ProgressBackup(
     IReadOnlyDictionary<string, string> Settings,
     IReadOnlyList<ProgressEntry> Solved,
     IReadOnlyList<ProgressEntry> TheorySolved,
-    IReadOnlyList<ModulePassEntry> ModulePass)
+    IReadOnlyList<ModulePassEntry> ModulePass,
+    IReadOnlyList<QuizSessionEntry>? QuizSessions = null)
 {
     public const int CurrentVersion = 1;
 }
+
+public record QuizSessionEntry(
+    string Lang,
+    int LevelId,
+    int CurrentIndex,
+    int CorrectCount,
+    int SessionXp,
+    bool Finished,
+    bool Passed,
+    string UpdatedAt);
 
 public record ProgressEntry(string Id, string SolvedAt, int Xp);
 

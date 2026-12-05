@@ -9,6 +9,34 @@
             <TextBlock Text="Clear exercises, pass quizzes, earn XP and keep your streak alive. Everything runs offline on your machine."
                        Style="{StaticResource MutedText}" Margin="0,0,0,24" />
 
+            <!-- Last quiz: resume it or summarise it -->
+            <Border Style="{StaticResource Card}" Margin="0,0,0,20"
+                    Visibility="{Binding HasLastQuiz, Converter={StaticResource BoolToVisibility}}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" Width="46" Height="46" CornerRadius="12"
+                            Background="{Binding LastQuiz.AccentColor}" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding LastQuiz.Icon}" Foreground="White" FontWeight="Bold" FontSize="15"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+
+                    <StackPanel Grid.Column="1" Margin="14,0,12,0" VerticalAlignment="Center">
+                        <TextBlock Text="LAST QUIZ" Style="{StaticResource LabelText}" />
+                        <TextBlock Text="{Binding LastQuiz.Title}" FontSize="15" FontWeight="SemiBold"
+                                   Foreground="{StaticResource TextBrush}" Margin="0,2,0,0" />
+                        <TextBlock Text="{Binding LastQuiz.Detail}" Style="{StaticResource MutedText}" />
+                    </StackPanel>
+
+                    <Button Grid.Column="2" Content="{Binding LastQuiz.ActionLabel}" Style="{StaticResource AccentButton}"
+                            VerticalAlignment="Center" Command="{Binding ResumeQuizCommand}" />
+                </Grid>
+            </Border>
+
             <!-- Quick actions -->
             <Grid Margin="0,0,0,28">
                 <Grid.ColumnDefinitions>
@@ -113,7 +141,16 @@
                                 </Style>
                             </Border.Style>
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="{Binding Icon}" Margin="0,0,6,0" />
+                                <Grid Width="20" Height="18" Margin="0,0,6,0">
+                                    <Image Source="{Binding Icon}" Width="15" Height="15" Stretch="Uniform"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    <Border Background="#E6111116" CornerRadius="5" Width="14" Height="14"
+                                            HorizontalAlignment="Center" VerticalAlignment="Center"
+                                            Visibility="{Binding Earned, Converter={StaticResource InverseBoolToVisibility}}">
+                                        <Image Width="9" Height="9" Stretch="Uniform"
+                                               Source="{Binding DataContext.LockIconPath, RelativeSource={RelativeSource AncestorType=UserControl}}" />
+                                    </Border>
+                                </Grid>
                                 <TextBlock Text="{Binding Title}" FontSize="12" Foreground="{StaticResource TextBrush}" />
                                 <TextBlock Text="{Binding ProgressText}" FontSize="11" Margin="6,0,0,0"
                                            Foreground="{StaticResource FaintBrush}" VerticalAlignment="Center" />

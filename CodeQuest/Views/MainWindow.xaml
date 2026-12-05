@@ -64,6 +64,10 @@
 
         <!-- Content -->
         <Frame Grid.Column="1" x:Name="MainFrame" NavigationUIVisibility="Hidden"
-               Background="{StaticResource BgBrush}" />
+               Background="{StaticResource BgBrush}">
+            <Frame.RenderTransform>
+                <TranslateTransform X="0" Y="0" />
+            </Frame.RenderTransform>
+        </Frame>
     </Grid>
 </Window>

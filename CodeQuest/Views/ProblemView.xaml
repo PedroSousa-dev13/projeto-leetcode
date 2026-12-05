@@ -28,7 +28,10 @@
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
 
-            <Button Grid.Column="0" Content="← Exercises" Style="{StaticResource CdFlatButton}" Command="{Binding BackCommand}" />
+            <StackPanel Grid.Column="0" Orientation="Horizontal">
+                <Button Content="← Exercises" Style="{StaticResource CdFlatButton}" Command="{Binding BackCommand}" />
+                <Button Content="🏠 Menu" Style="{StaticResource CdFlatButton}" Margin="4,0,0,0" Command="{Binding GoHomeCommand}" />
+            </StackPanel>
 
             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0">
                 <TextBlock Text="{Binding Title}" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource CdText}" VerticalAlignment="Center" />

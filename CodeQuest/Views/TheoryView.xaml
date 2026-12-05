@@ -17,13 +17,17 @@
             <!-- Quiz in progress -->
             <StackPanel Visibility="{Binding Finished, Converter={StaticResource InverseBoolToVisibility}}">
 
-                <!-- Breadcrumb + progress -->
-                <Border Style="{StaticResource ThBreadcrumb}" HorizontalAlignment="Left" Margin="0,0,0,16">
-                    <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="🧠" FontSize="13" VerticalAlignment="Center" Margin="0,0,8,0" />
-                        <TextBlock Text="{Binding Title}" Style="{StaticResource ThMutedStyle}" Foreground="{StaticResource ThText}" VerticalAlignment="Center" />
-                    </StackPanel>
-                </Border>
+                <!-- Breadcrumb + menu -->
+                <Grid Margin="0,0,0,16">
+                    <Border Style="{StaticResource ThBreadcrumb}" HorizontalAlignment="Left">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="🧠" FontSize="13" VerticalAlignment="Center" Margin="0,0,8,0" />
+                            <TextBlock Text="{Binding Title}" Style="{StaticResource ThMutedStyle}" Foreground="{StaticResource ThText}" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Border>
+                    <Button Content="🏠 Menu" Style="{StaticResource ThFlat}" HorizontalAlignment="Right"
+                            Command="{Binding GoHomeCommand}" />
+                </Grid>
 
                 <Grid Margin="0,0,0,8">
                     <Grid.ColumnDefinitions>
@@ -50,6 +54,12 @@
                                     <Setter Property="Padding" Value="0" />
                                     <Setter Property="Margin" Value="0,0,0,10" />
                                     <Setter Property="Background" Value="Transparent" />
+                                    <Setter Property="RenderTransformOrigin" Value="0.5,0.5" />
+                                    <Setter Property="RenderTransform">
+                                        <Setter.Value>
+                                            <ScaleTransform ScaleX="1" ScaleY="1" />
+                                        </Setter.Value>
+                                    </Setter>
                                     <Setter Property="Template">
                                         <Setter.Value>
                                             <ControlTemplate TargetType="ListBoxItem">
@@ -59,6 +69,31 @@
                                             </ControlTemplate>
                                         </Setter.Value>
                                     </Setter>
+                                    <Style.Triggers>
+                                        <!-- selection animation: the chosen tile pops slightly -->
+                                        <Trigger Property="IsSelected" Value="True">
+                                            <Trigger.EnterActions>
+                                                <BeginStoryboard>
+                                                    <Storyboard>
+                                                        <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                                                                         To="1.02" Duration="0:0:0.12" />
+                                                        <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                                                         To="1.02" Duration="0:0:0.12" />
+                                                    </Storyboard>
+                                                </BeginStoryboard>
+                                            </Trigger.EnterActions>
+                                            <Trigger.ExitActions>
+                                                <BeginStoryboard>
+                                                    <Storyboard>
+                                                        <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                                                                         To="1" Duration="0:0:0.12" />
+                                                        <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                                                         To="1" Duration="0:0:0.12" />
+                                                    </Storyboard>
+                                                </BeginStoryboard>
+                                            </Trigger.ExitActions>
+                                        </Trigger>
+                                    </Style.Triggers>
                                 </Style>
                             </ListBox.ItemContainerStyle>
                         </ListBox>
@@ -68,22 +103,92 @@
                     </StackPanel>
                 </Border>
 
-                <!-- Feedback -->
+                <!-- Feedback: fades/slides in, shakes when wrong -->
                 <Border CornerRadius="12" Padding="20,16" Margin="0,16,0,0"
-                        Background="{StaticResource ThCardAlt}" Visibility="{Binding FeedbackVisible, Converter={StaticResource BoolToVisibility}}">
+                        Visibility="{Binding FeedbackVisible, Converter={StaticResource BoolToVisibility}}">
+                    <Border.RenderTransform>
+                        <TranslateTransform X="0" Y="0" />
+                    </Border.RenderTransform>
                     <Border.Style>
                         <Style TargetType="Border">
                             <Setter Property="Background" Value="{StaticResource ThCardAlt}" />
-                            <Setter Property="CornerRadius" Value="12" />
-                            <Setter Property="Padding" Value="20,16" />
-                            <Setter Property="Margin" Value="0,16,0,0" />
-                            <Setter Property="BorderThickness" Value="1" />
                             <Setter Property="BorderBrush" Value="{StaticResource ThLine}" />
+                            <Setter Property="BorderThickness" Value="1" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding FeedbackVisible}" Value="True">
+                                    <DataTrigger.EnterActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.22" />
+                                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                                                                 From="12" To="0" Duration="0:0:0.28">
+                                                    <DoubleAnimation.EasingFunction>
+                                                        <QuadraticEase EasingMode="EaseOut" />
+                                                    </DoubleAnimation.EasingFunction>
+                                                </DoubleAnimation>
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </DataTrigger.EnterActions>
+                                    <DataTrigger.ExitActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.1" />
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </DataTrigger.ExitActions>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding WasCorrect}" Value="False">
+                                    <DataTrigger.EnterActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)">
+                                                    <LinearDoubleKeyFrame Value="0" KeyTime="0:0:0" />
+                                                    <LinearDoubleKeyFrame Value="-8" KeyTime="0:0:0.06" />
+                                                    <LinearDoubleKeyFrame Value="8" KeyTime="0:0:0.12" />
+                                                    <LinearDoubleKeyFrame Value="-5" KeyTime="0:0:0.18" />
+                                                    <LinearDoubleKeyFrame Value="0" KeyTime="0:0:0.24" />
+                                                </DoubleAnimationUsingKeyFrames>
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </DataTrigger.EnterActions>
+                                </DataTrigger>
+                            </Style.Triggers>
                         </Style>
                     </Border.Style>
                     <StackPanel>
-                        <TextBlock Text="✔ Correct" FontSize="16" FontWeight="Bold" Foreground="{StaticResource ThPass}" Margin="0,0,0,6"
-                                   Visibility="{Binding WasCorrect, Converter={StaticResource BoolToVisibility}}" />
+                        <TextBlock Text="✔ Correct" FontSize="16" FontWeight="Bold" Foreground="{StaticResource ThPass}"
+                                   Margin="0,0,0,6" RenderTransformOrigin="0.5,0.5"
+                                   Visibility="{Binding WasCorrect, Converter={StaticResource BoolToVisibility}}">
+                            <TextBlock.RenderTransform>
+                                <ScaleTransform ScaleX="1" ScaleY="1" />
+                            </TextBlock.RenderTransform>
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding WasCorrect}" Value="True">
+                                            <DataTrigger.EnterActions>
+                                                <BeginStoryboard>
+                                                    <Storyboard>
+                                                        <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                                                                         From="0.5" To="1" Duration="0:0:0.35">
+                                                            <DoubleAnimation.EasingFunction>
+                                                                <BackEase Amplitude="0.7" EasingMode="EaseOut" />
+                                                            </DoubleAnimation.EasingFunction>
+                                                        </DoubleAnimation>
+                                                        <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                                                         From="0.5" To="1" Duration="0:0:0.35">
+                                                            <DoubleAnimation.EasingFunction>
+                                                                <BackEase Amplitude="0.7" EasingMode="EaseOut" />
+                                                            </DoubleAnimation.EasingFunction>
+                                                        </DoubleAnimation>
+                                                    </Storyboard>
+                                                </BeginStoryboard>
+                                            </DataTrigger.EnterActions>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
                         <StackPanel Visibility="{Binding WasCorrect, Converter={StaticResource InverseBoolToVisibility}}" Margin="0,0,0,6">
                             <TextBlock Text="✘ Not quite — the correct answer is:" FontSize="15" Foreground="{StaticResource ThFail}" />
                             <TextBlock Text="{Binding CorrectChoice}" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource ThText}" Margin="0,2,0,0" />
@@ -127,8 +232,12 @@
                             </StackPanel>
                         </Border>
 
-                        <Button Content="← Back to quizzes" Style="{StaticResource ThGoldButton}" HorizontalAlignment="Center"
-                                Command="{Binding BackCommand}" />
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                            <Button Content="← Back to quizzes" Style="{StaticResource ThGoldButton}"
+                                    Command="{Binding BackCommand}" />
+                            <Button Content="🏠 Menu" Style="{StaticResource ThFlat}" Margin="8,0,0,0"
+                                    Command="{Binding GoHomeCommand}" />
+                        </StackPanel>
                     </StackPanel>
                 </Border>
             </StackPanel>

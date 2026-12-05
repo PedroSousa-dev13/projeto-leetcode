@@ -196,4 +196,7 @@ public partial class TheoryViewModel : ObservableObject
 
     [RelayCommand]
     private void Back() => _navigation.NavigateTo(AppPage.Quizzes);
+
+    [RelayCommand]
+    private void GoHome() => _navigation.NavigateTo(AppPage.Home);
 }

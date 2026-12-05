@@ -139,6 +139,9 @@ public partial class ProblemViewModel : ObservableObject
 
     [RelayCommand]
     private void Back() => _navigation.NavigateTo(AppPage.Exercises);
+
+    [RelayCommand]
+    private void GoHome() => _navigation.NavigateTo(AppPage.Home);
 }
 
 

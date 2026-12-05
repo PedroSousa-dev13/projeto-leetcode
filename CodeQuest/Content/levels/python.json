@@ -273,9 +273,9 @@
                                           "id":  "python-1-t15",
                                           "prompt":  "What happens when Python divides by zero, as in 7 / 0?",
                                           "choices":  [
-                                                          "0",
-                                                          "{2 + 1} items",
                                                           "a new line",
+                                                          "Reads a line of text typed by the user",
+                                                          "Hello, Anna!",
                                                           "ZeroDivisionError"
                                                       ],
                                           "correctIndex":  3,
@@ -288,8 +288,8 @@
                                           "choices":  [
                                                           "#",
                                                           "//",
-                                                          "0",
-                                                          "-1"
+                                                          "Reads a line of text typed by the user",
+                                                          "Hello, Anna!"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "/*",
@@ -302,7 +302,7 @@
                                                           "a space",
                                                           "a new line",
                                                           "_hidden",
-                                                          "{2 + 1} items"
+                                                          "Reads a line of text typed by the user"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "the letter after it is skipped",
@@ -326,8 +326,8 @@
                                           "prompt":  "In Python, what does the escape sequence \"\\\\\" mean?",
                                           "choices":  [
                                                           "a space",
-                                                          "{2 + 1} items",
                                                           "a new line",
+                                                          "Reads a line of text typed by the user",
                                                           "a single backslash"
                                                       ],
                                           "correctIndex":  3,
@@ -354,7 +354,7 @@
                                                           "An int",
                                                           "Text (a str)",
                                                           "_hidden",
-                                                          "{2 + 1} items"
+                                                          "Reads a line of text typed by the user"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "A float",
@@ -367,7 +367,7 @@
                                                           "_hidden",
                                                           "//",
                                                           "2cool",
-                                                          "-1"
+                                                          "Reads a line of text typed by the user"
                                                       ],
                                           "correctIndex":  2,
                                           "explanation":  "my_var",
@@ -759,9 +759,9 @@
                                           "prompt":  "What is the value of 7 / 2?",
                                           "choices":  [
                                                           "3",
-                                                          "4,5",
+                                                          "4.5",
                                                           "3.5",
-                                                          "2,5"
+                                                          "2.5"
                                                       ],
                                           "correctIndex":  2,
                                           "explanation":  "Evaluating 7 / 2 gives 3,5. / is true division, so 7 / 2 = 3,5.",
@@ -772,8 +772,8 @@
                                           "prompt":  "What is the value of 5 / 2?",
                                           "choices":  [
                                                           "2",
-                                                          "3,5",
-                                                          "1,5",
+                                                          "3.5",
+                                                          "1.5",
                                                           "2.5"
                                                       ],
                                           "correctIndex":  3,
@@ -838,8 +838,8 @@
                                           "choices":  [
                                                           "//",
                                                           "/",
-                                                          "\"42\"",
-                                                          "%"
+                                                          "%",
+                                                          "float"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "// divides and drops the fractional part, keeping only the whole number.",
@@ -851,8 +851,8 @@
                                           "choices":  [
                                                           "int",
                                                           "float",
-                                                          "\"42\"",
-                                                          "//"
+                                                          "//",
+                                                          "%"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "str",
@@ -915,9 +915,9 @@
                                           "prompt":  "What does float(\"3.5\") return?",
                                           "choices":  [
                                                           "3",
-                                                          "4,5",
+                                                          "4.5",
                                                           "3.5",
-                                                          "2,5"
+                                                          "2.5"
                                                       ],
                                           "correctIndex":  2,
                                           "explanation":  "float() reads the text as a floating-point (decimal) number.",
@@ -942,8 +942,8 @@
                                           "choices":  [
                                                           "n % 2 == 0",
                                                           "n % 2 == 1",
-                                                          "3.33333333333333",
-                                                          "float"
+                                                          "float",
+                                                          "%"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "n / 2 == 0",
@@ -1732,10 +1732,10 @@
                                           "id":  "python-4-t14",
                                           "prompt":  "Which loop runs forever?",
                                           "choices":  [
-                                                          "for i in range(10):",
                                                           "* * *",
+                                                          "0\n1\n2\n3",
                                                           "while True:",
-                                                          "0\n1\n2\n3"
+                                                          "1\n2\n3"
                                                       ],
                                           "correctIndex":  2,
                                           "explanation":  "while i \u003e 0:",
@@ -2031,10 +2031,10 @@
                                           "id":  "python-5-t1",
                                           "prompt":  "What is \"python\"[0]?",
                                           "choices":  [
-                                                          "0",
+                                                          "y",
                                                           "p",
-                                                          "1",
-                                                          "5"
+                                                          "t",
+                                                          "h"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "Strings are zero-indexed, so index 0 of \"python\" is its character number 1 (p).",
@@ -2072,8 +2072,8 @@
                                           "choices":  [
                                                           "b",
                                                           "r",
-                                                          "0",
-                                                          "1"
+                                                          "u",
+                                                          "y"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "Strings are zero-indexed, so index 2 of \"ruby\" is its character number 3 (b).",
@@ -2085,8 +2085,8 @@
                                           "choices":  [
                                                           "p",
                                                           "n",
-                                                          "0",
-                                                          "1"
+                                                          "C",
+                                                          "a"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "The last character sits at index length-1 (or index -1).",
@@ -2097,9 +2097,9 @@
                                           "prompt":  "What is the last character of \"code\"?",
                                           "choices":  [
                                                           "c",
-                                                          "0",
+                                                          "p",
                                                           "e",
-                                                          "1"
+                                                          "C"
                                                       ],
                                           "correctIndex":  2,
                                           "explanation":  "The last character sits at index length-1 (or index -1).",
@@ -2110,8 +2110,8 @@
                                           "prompt":  "What is the last character of \"hello\"?",
                                           "choices":  [
                                                           "h",
-                                                          "0",
-                                                          "1",
+                                                          "p",
+                                                          "C",
                                                           "o"
                                                       ],
                                           "correctIndex":  3,
@@ -2123,9 +2123,9 @@
                                           "prompt":  "What does \"HELLO\".lower() return?",
                                           "choices":  [
                                                           "hello",
-                                                          "\u0027  hi  \u0027",
-                                                          "\u0027a,b,c\u0027",
-                                                          "\u0027a_b_c\u0027"
+                                                          "HELLO",
+                                                          "OLLEH",
+                                                          "HELL"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "lower() returns a copy with every letter in lower case.",
@@ -2135,10 +2135,10 @@
                                           "id":  "python-5-t9",
                                           "prompt":  "What does \"PYTHON\".lower() return?",
                                           "choices":  [
-                                                          "\u0027  hi  \u0027",
+                                                          "PYTHON",
                                                           "python",
-                                                          "\u0027a,b,c\u0027",
-                                                          "\u0027a_b_c\u0027"
+                                                          "NOHTYP",
+                                                          "PYTHO"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "lower() returns a copy with every letter in lower case.",
@@ -2148,10 +2148,10 @@
                                           "id":  "python-5-t10",
                                           "prompt":  "What is \"cat\" + \"dog\"?",
                                           "choices":  [
-                                                          "cat dog",
-                                                          "\u0027  hi  \u0027",
+                                                          "cat",
+                                                          "dog",
                                                           "catdog",
-                                                          "\u0027a,b,c\u0027"
+                                                          "dogcat"
                                                       ],
                                           "correctIndex":  2,
                                           "explanation":  "Concatenation joins the two texts without any separator.",
@@ -2161,9 +2161,9 @@
                                           "id":  "python-5-t11",
                                           "prompt":  "What is \"sun\" + \"rise\"?",
                                           "choices":  [
-                                                          "sun rise",
-                                                          "\u0027  hi  \u0027",
-                                                          "\u0027a,b,c\u0027",
+                                                          "sun",
+                                                          "rise",
+                                                          "risesun",
                                                           "sunrise"
                                                       ],
                                           "correctIndex":  3,
@@ -2176,8 +2176,8 @@
                                           "choices":  [
                                                           "No, they are immutable",
                                                           "Yes, you can change any character",
-                                                          "[\u0027a\u0027, \u0027b\u0027, \u0027c\u0027]",
-                                                          "#"
+                                                          "#",
+                                                          "p"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "Only if declared mutable",
@@ -2187,10 +2187,10 @@
                                           "id":  "python-5-t13",
                                           "prompt":  "What is \"python\"[1:4]?",
                                           "choices":  [
-                                                          "ython",
+                                                          "python",
                                                           "yth",
-                                                          "0",
-                                                          "1"
+                                                          "nohtyp",
+                                                          "pytho"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "Slicing [a:b] takes the characters from index a up to (not including) b.",
@@ -2200,10 +2200,10 @@
                                           "id":  "python-5-t14",
                                           "prompt":  "What is \"abcdef\"[2:4]?",
                                           "choices":  [
-                                                          "cdef",
-                                                          "0",
+                                                          "abcdef",
+                                                          "fedcba",
                                                           "cd",
-                                                          "1"
+                                                          "abcde"
                                                       ],
                                           "correctIndex":  2,
                                           "explanation":  "Slicing [a:b] takes the characters from index a up to (not including) b.",
@@ -2213,9 +2213,9 @@
                                           "id":  "python-5-t15",
                                           "prompt":  "What is \"hello\"[0:5]?",
                                           "choices":  [
-                                                          "\u0027  hi  \u0027",
-                                                          "\u0027a,b,c\u0027",
-                                                          "\u0027a_b_c\u0027",
+                                                          "olleh",
+                                                          "hell",
+                                                          "ello",
                                                           "hello"
                                                       ],
                                           "correctIndex":  3,
@@ -2252,22 +2252,22 @@
                                           "id":  "python-5-t18",
                                           "prompt":  "What does \"a,b,c\".split(\",\") return?",
                                           "choices":  [
-                                                          "\u0027a,b,c\u0027",
-                                                          "[\u0027c\u0027, \u0027b\u0027, \u0027a\u0027]",
                                                           "[\u0027a\u0027, \u0027b\u0027, \u0027c\u0027]",
-                                                          "[\u0027a\u0027]"
+                                                          "\u0027a b c\u0027",
+                                                          "\u0027a,b,c\u0027",
+                                                          "[\u0027abc\u0027]"
                                                       ],
-                                          "correctIndex":  2,
-                                          "explanation":  "[\u0027a\u0027, \u0027b\u0027, \u0027c\u0027] without quotes",
+                                          "correctIndex":  0,
+                                          "explanation":  "split(\",\") cuts the text at every comma and returns the pieces as a list.",
                                           "xpReward":  15
                                       },
                                       {
                                           "id":  "python-5-t19",
                                           "prompt":  "What does \" hi \".strip() return?",
                                           "choices":  [
-                                                          "\u0027  hi  \u0027",
                                                           "\u0027 hi \u0027",
-                                                          "\u0027 h\u0027",
+                                                          "\u0027 HI \u0027",
+                                                          "\u0027 ih \u0027",
                                                           "\u0027hi\u0027"
                                                       ],
                                           "correctIndex":  3,
@@ -2280,8 +2280,8 @@
                                           "choices":  [
                                                           "\u0027a_b_c\u0027",
                                                           "\u0027a-b-c\u0027",
-                                                          "\u0027a-\u0027",
-                                                          "\u0027-c\u0027"
+                                                          "\u0027a_b-c\u0027",
+                                                          "\u0027A-B-C\u0027"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "\u0027_b_c\u0027",
@@ -2291,10 +2291,10 @@
                                           "id":  "python-5-t21",
                                           "prompt":  "What is \"cat\" * 3?",
                                           "choices":  [
-                                                          "An error",
+                                                          "catcat",
                                                           "catcatcat",
-                                                          "\u0027  hi  \u0027",
-                                                          "[\u0027a\u0027, \u0027b\u0027, \u0027c\u0027]"
+                                                          "catcatcatcat",
+                                                          "cat"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "cat3",
@@ -2304,10 +2304,10 @@
                                           "id":  "python-5-t22",
                                           "prompt":  "What is \"ab\" * 3?",
                                           "choices":  [
-                                                          "An error",
-                                                          "\u0027  hi  \u0027",
+                                                          "abab",
+                                                          "abababab",
                                                           "ababab",
-                                                          "\u0027a,b,c\u0027"
+                                                          "ab"
                                                       ],
                                           "correctIndex":  2,
                                           "explanation":  "ab3",
@@ -2318,8 +2318,8 @@
                                           "prompt":  "What is \"hello\"[-1]?",
                                           "choices":  [
                                                           "h",
-                                                          "0",
-                                                          "1",
+                                                          "e",
+                                                          "l",
                                                           "o"
                                                       ],
                                           "correctIndex":  3,
@@ -2331,9 +2331,9 @@
                                           "prompt":  "What is \"hello\"[-2]?",
                                           "choices":  [
                                                           "l",
-                                                          "o",
-                                                          "0",
-                                                          "1"
+                                                          "h",
+                                                          "e",
+                                                          "o"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "Strings are zero-indexed, so index -2 of \"hello\" is its character number 4 (l).",
@@ -2345,8 +2345,8 @@
                                           "choices":  [
                                                           "w",
                                                           "d",
-                                                          "0",
-                                                          "1"
+                                                          "o",
+                                                          "r"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "Strings are zero-indexed, so index -1 of \"world\" is its character number 5 (d).",
@@ -2356,10 +2356,10 @@
                                           "id":  "python-5-t26",
                                           "prompt":  "What is \"world\"[-2]?",
                                           "choices":  [
-                                                          "d",
-                                                          "0",
+                                                          "w",
+                                                          "o",
                                                           "l",
-                                                          "1"
+                                                          "r"
                                                       ],
                                           "correctIndex":  2,
                                           "explanation":  "Strings are zero-indexed, so index -2 of \"world\" is its character number 4 (l).",
@@ -2395,10 +2395,10 @@
                                           "id":  "python-5-t29",
                                           "prompt":  "What does \"aaa\".replace(\"a\", \"b\") return?",
                                           "choices":  [
-                                                          "\u0027bba\u0027",
-                                                          "\u0027bbb\u0027",
                                                           "\u0027aaa\u0027",
-                                                          "\u0027b\u0027"
+                                                          "\u0027bbb\u0027",
+                                                          "\u0027baa\u0027",
+                                                          "\u0027AAA\u0027"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "replace() swaps every occurrence of the first argument with the second, leaving the rest of the text untouched.",
@@ -2409,9 +2409,9 @@
                                           "prompt":  "What does \"hello\".replace(\"l\", \"L\") return?",
                                           "choices":  [
                                                           "\u0027hello\u0027",
-                                                          "\u0027he\u0027",
+                                                          "\u0027heLlo\u0027",
                                                           "\u0027heLLo\u0027",
-                                                          "\u0027ello\u0027"
+                                                          "\u0027HELLO\u0027"
                                                       ],
                                           "correctIndex":  2,
                                           "explanation":  "replace() swaps every occurrence of the first argument with the second, leaving the rest of the text untouched.",
@@ -2659,26 +2659,26 @@
                                           "id":  "python-6-t13",
                                           "prompt":  "With nums = [1, 2, 3], what happens when you read nums[3]?",
                                           "choices":  [
-                                                          "It returns 0",
                                                           "IndexError",
-                                                          "[1, 2, 3, 4]",
-                                                          "[1, 2, 3]"
+                                                          "0",
+                                                          "3",
+                                                          "None"
                                                       ],
-                                          "correctIndex":  1,
-                                          "explanation":  "It returns 3",
+                                          "correctIndex":  0,
+                                          "explanation":  "A 3-element list has indexes 0-2, so nums[3] is out of range and raises IndexError.",
                                           "xpReward":  15
                                       },
                                       {
                                           "id":  "python-6-t14",
                                           "prompt":  "How do you add the number 4 to the end of nums = [1, 2, 3]?",
                                           "choices":  [
-                                                          "nums.add(4)",
-                                                          "[1, 2, 3, 4]",
                                                           "nums.append(4)",
-                                                          "[1, 2, 3]"
+                                                          "nums.add(4)",
+                                                          "nums.push(4)",
+                                                          "nums += 4"
                                                       ],
-                                          "correctIndex":  2,
-                                          "explanation":  "nums.push(4)",
+                                          "correctIndex":  0,
+                                          "explanation":  "append adds one element to the end of a list; add and push do not exist in Python.",
                                           "xpReward":  15
                                       },
                                       {

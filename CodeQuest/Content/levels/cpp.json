@@ -93,8 +93,8 @@
                                           "choices":  [
                                                           "std::cin",
                                                           "std::cout",
-                                                          "printf2()",
-                                                          "print()"
+                                                          "Ends the line",
+                                                          "\u0027a\u0027 is a char, \"a\" is a string"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "std::cout is the output stream: data flows out with \u003c\u003c. std::cin is its opposite and reads data in with \u003e\u003e.",
@@ -118,8 +118,8 @@
                                           "prompt":  "Which stream writes to the console in C++?",
                                           "choices":  [
                                                           "std::cin",
-                                                          "\u003ciostream\u003e",
-                                                          "\u003cstring\u003e",
+                                                          "Ends the line",
+                                                          "\u0027a\u0027 is a char, \"a\" is a string",
                                                           "std::cout"
                                                       ],
                                           "correctIndex":  3,
@@ -132,8 +132,8 @@
                                           "choices":  [
                                                           "Ends the line",
                                                           "Reads a line",
-                                                          "\u003ciostream\u003e",
-                                                          "\u003cstring\u003e"
+                                                          "std::cout",
+                                                          "\u0027a\u0027 is a char, \"a\" is a string"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "Clears the screen",
@@ -170,8 +170,8 @@
                                           "prompt":  "Which of these starts a single-line comment in C++?",
                                           "choices":  [
                                                           "#",
-                                                          ";",
-                                                          "104",
+                                                          "std::cout",
+                                                          "Ends the line",
                                                           "//"
                                                       ],
                                           "correctIndex":  3,
@@ -184,11 +184,11 @@
                                           "choices":  [
                                                           "\u003ciostream\u003e",
                                                           "\u003cstring\u003e",
-                                                          "2total",
-                                                          "A pointer"
+                                                          "\u003ccmath\u003e",
+                                                          "\u003cvector\u003e"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "\u003ccmath\u003e",
+                                          "explanation":  "std::cout lives in \u003ciostream\u003e; \u003ccmath\u003e is maths, \u003cstring\u003e is std::string and \u003cvector\u003e the dynamic array.",
                                           "xpReward":  15
                                       },
                                       {
@@ -222,8 +222,8 @@
                                           "prompt":  "Which operator reads input into a variable?",
                                           "choices":  [
                                                           "std::cout \u003c\u003c x",
-                                                          "\u003ciostream\u003e",
-                                                          "\u003cstring\u003e",
+                                                          "std::cout",
+                                                          "Ends the line",
                                                           "std::cin \u003e\u003e x"
                                                       ],
                                           "correctIndex":  3,
@@ -302,7 +302,7 @@
                                                           "3",
                                                           "x = 3",
                                                           "//",
-                                                          "\u003ciostream\u003e"
+                                                          "std::getline(std::cin, s)"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "x =",
@@ -340,8 +340,8 @@
                                           "choices":  [
                                                           "total2",
                                                           "2total",
-                                                          "\u003ciostream\u003e",
-                                                          "\u003cstring\u003e"
+                                                          "std::cout",
+                                                          "Ends the line"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "class",
@@ -353,8 +353,8 @@
                                           "choices":  [
                                                           "40",
                                                           "x = 40",
-                                                          "\u003ciostream\u003e",
-                                                          "\u003cstring\u003e"
+                                                          "std::getline(std::cin, s)",
+                                                          ";"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "x =",
@@ -365,9 +365,9 @@
                                           "prompt":  "What does this print?\nint x = 2;\nstd::cout \u003c\u003c \"x = \" \u003c\u003c 99;",
                                           "choices":  [
                                                           "99",
-                                                          "\u003ciostream\u003e",
+                                                          "std::getline(std::cin, s)",
                                                           "x = 99",
-                                                          "\u003cstring\u003e"
+                                                          ";"
                                                       ],
                                           "correctIndex":  2,
                                           "explanation":  "x =",
@@ -405,7 +405,7 @@
                                           "choices":  [
                                                           "Nothing",
                                                           "Prints an empty line",
-                                                          "\u003ciostream\u003e",
+                                                          "std::cout",
                                                           "Ends the line"
                                                       ],
                                           "correctIndex":  1,
@@ -417,9 +417,9 @@
                                           "prompt":  "Which type holds the text \"42\"?",
                                           "choices":  [
                                                           "int",
-                                                          "\u003ciostream\u003e",
+                                                          "std::cout",
                                                           "std::string",
-                                                          "\u003cstring\u003e"
+                                                          "Ends the line"
                                                       ],
                                           "correctIndex":  2,
                                           "explanation":  "char",
@@ -430,8 +430,8 @@
                                           "prompt":  "How do you declare an integer variable with the value 5?",
                                           "choices":  [
                                                           "x = 5;",
-                                                          "\u003ciostream\u003e",
-                                                          "\u003cstring\u003e",
+                                                          "std::getline(std::cin, s)",
+                                                          ";",
                                                           "int x = 5;"
                                                       ],
                                           "correctIndex":  3,
@@ -443,9 +443,9 @@
                                           "prompt":  "What does \"a\" + \"b\" mean for string literals?",
                                           "choices":  [
                                                           "It does not work on literals",
-                                                          "It gives \"ab\"",
-                                                          "\u0027a\u0027 is a char, \"a\" is a string",
-                                                          "You are using a name from the standard namespace"
+                                                          "a",
+                                                          "b",
+                                                          "ba"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "It gives \"a b\"",
@@ -455,13 +455,13 @@
                                           "id":  "cpp-1-t29",
                                           "prompt":  "Which header declares std::string?",
                                           "choices":  [
-                                                          "\u003ciostream\u003e",
                                                           "\u003cstring\u003e",
-                                                          "2.25",
-                                                          "2total"
+                                                          "\u003ccstring\u003e",
+                                                          "\u003ciostream\u003e",
+                                                          "\u003ctext\u003e"
                                                       ],
-                                          "correctIndex":  1,
-                                          "explanation":  "\u003ccstring\u003e",
+                                          "correctIndex":  0,
+                                          "explanation":  "std::string is declared in \u003cstring\u003e; \u003ccstring\u003e holds the old C functions like strlen.",
                                           "xpReward":  15
                                       },
                                       {
@@ -469,9 +469,9 @@
                                           "prompt":  "What is the correct signature of the entry point?",
                                           "choices":  [
                                                           "void main()",
-                                                          "\u003ciostream\u003e",
+                                                          "std::getline(std::cin, s)",
                                                           "int main()",
-                                                          "\u003cstring\u003e"
+                                                          ";"
                                                       ],
                                           "correctIndex":  2,
                                           "explanation":  "main()",
@@ -707,9 +707,9 @@
                                           "prompt":  "What is the type of 3 / 2.0?",
                                           "choices":  [
                                                           "int",
-                                                          "1.5",
+                                                          "%",
                                                           "double",
-                                                          "2.25"
+                                                          "static_cast\u003cint\u003e(x)"
                                                       ],
                                           "correctIndex":  2,
                                           "explanation":  "float",
@@ -720,8 +720,8 @@
                                           "prompt":  "How do you convert a double to an int in C++?",
                                           "choices":  [
                                                           "(int)x is wrong",
-                                                          "3.33333333333333",
                                                           "Subtracts one",
+                                                          "%",
                                                           "static_cast\u003cint\u003e(x)"
                                                       ],
                                           "correctIndex":  3,
@@ -852,7 +852,7 @@
                                                           "Subtracts one",
                                                           "Adds one",
                                                           "(int)x is wrong",
-                                                          "2.25"
+                                                          "%"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "Doubles",
@@ -863,9 +863,9 @@
                                           "prompt":  "What is 3.0 / 2?",
                                           "choices":  [
                                                           "1",
-                                                          "2,5",
+                                                          "2.5",
                                                           "1.5",
-                                                          "0,5"
+                                                          "0.5"
                                                       ],
                                           "correctIndex":  2,
                                           "explanation":  "Dividing gives 1.5.",
@@ -876,8 +876,8 @@
                                           "prompt":  "What is 5 + 2.5?",
                                           "choices":  [
                                                           "7",
-                                                          "8,5",
-                                                          "6,5",
+                                                          "8.5",
+                                                          "6.5",
                                                           "7.5"
                                                       ],
                                           "correctIndex":  3,
@@ -901,10 +901,10 @@
                                           "id":  "cpp-2-t25",
                                           "prompt":  "What does 1.0f + 2 produce?",
                                           "choices":  [
-                                                          "3",
-                                                          "3.0f",
                                                           "**",
-                                                          "-1"
+                                                          "3.0f",
+                                                          "%",
+                                                          "int"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "The f suffix makes the literal a float, so the whole expression is floating point.",
@@ -1617,8 +1617,8 @@
                                           "choices":  [
                                                           "Skips one iteration",
                                                           "Leaves the loop immediately",
-                                                          "for (int i = 0; i \u003c 10; i++)",
-                                                          "for (int i = 0; i \u003c 5; i++) { }"
+                                                          "Jumps to the next iteration",
+                                                          "1 2 3"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "Restarts the loop",
@@ -1629,9 +1629,9 @@
                                           "prompt":  "What does continue do inside a loop?",
                                           "choices":  [
                                                           "Ends the loop",
-                                                          "for (int i = 0; i \u003c 10; i++)",
+                                                          "Leaves the loop immediately",
                                                           "Jumps to the next iteration",
-                                                          "for (int i = 0; i \u003c 5; i++) { }"
+                                                          "1 2 3"
                                                       ],
                                           "correctIndex":  2,
                                           "explanation":  "continue skips the rest of this iteration and jumps to the next one.",
@@ -1686,7 +1686,7 @@
                                                           "14"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "total adds every i from 1 to 5, which is the sum 15: 15.",
+                                          "explanation":  "total adds every i from 1 to 5, which is the sum 15.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1699,7 +1699,7 @@
                                                           "55"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "total adds every i from 1 to 10, which is the sum 55: 55.",
+                                          "explanation":  "total adds every i from 1 to 10, which is the sum 55.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1722,7 +1722,7 @@
                                                           "Never",
                                                           "Once",
                                                           "1 2 3",
-                                                          "10"
+                                                          "Leaves the loop immediately"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "Twice",
@@ -1745,9 +1745,9 @@
                                           "id":  "cpp-4-t15",
                                           "prompt":  "Which loop walks every element of an array without an index?",
                                           "choices":  [
-                                                          "for (int i = 0; i \u003c a.size(); i--)",
-                                                          "for (int i = 0; i \u003c 10; i++)",
-                                                          "for (int i = 0; i \u003c 5; i++) { }",
+                                                          "Leaves the loop immediately",
+                                                          "Jumps to the next iteration",
+                                                          "1 2 3",
                                                           "range-based for: for (int x : a)"
                                                       ],
                                           "correctIndex":  3,
@@ -2031,10 +2031,10 @@
                                           "id":  "cpp-5-t1",
                                           "prompt":  "What is \"python\"[0]?",
                                           "choices":  [
-                                                          "n",
+                                                          "y",
                                                           "p",
-                                                          "0",
-                                                          "1"
+                                                          "t",
+                                                          "h"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "Strings are zero-indexed, so index 0 of \"python\" is its character number 1 (p).",
@@ -2110,8 +2110,8 @@
                                           "prompt":  "What is the last character of \"hello\"?",
                                           "choices":  [
                                                           "h",
-                                                          "0",
-                                                          "1",
+                                                          "p",
+                                                          "a",
                                                           "o"
                                                       ],
                                           "correctIndex":  3,
@@ -2123,9 +2123,9 @@
                                           "prompt":  "How do you print a std::string in upper case?",
                                           "choices":  [
                                                           "Loop with toupper and print the result",
-                                                          "Call toUpper()",
-                                                          "for (char c : s) std::cout \u003c\u003c c;",
-                                                          "for (int i = 1; i \u003c= s.size(); i++) std::cout \u003c\u003c s[i];"
+                                                          "p",
+                                                          "a",
+                                                          "o"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "Call upper()",
@@ -2135,10 +2135,10 @@
                                           "id":  "cpp-5-t9",
                                           "prompt":  "What does std::string a = \"cat\" + \"dog\"; give?",
                                           "choices":  [
-                                                          "An error",
+                                                          "cat",
                                                           "a is \"catdog\"",
-                                                          "\u003ciostream\u003e",
-                                                          "\u003cstring\u003e"
+                                                          "dog",
+                                                          "dogcat"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "a is \"cat dog\"",
@@ -2187,13 +2187,13 @@
                                           "id":  "cpp-5-t13",
                                           "prompt":  "Which header declares std::string?",
                                           "choices":  [
-                                                          "\u003ciostream\u003e",
                                                           "\u003cstring\u003e",
-                                                          "a is \"catdog\"",
-                                                          "An empty string"
+                                                          "\u003ccstring\u003e",
+                                                          "\u003ciostream\u003e",
+                                                          "\u003ctext\u003e"
                                                       ],
-                                          "correctIndex":  1,
-                                          "explanation":  "\u003ccstring\u003e",
+                                          "correctIndex":  0,
+                                          "explanation":  "std::string is declared in \u003cstring\u003e; \u003ccstring\u003e holds the old C functions like strlen.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2201,9 +2201,9 @@
                                           "prompt":  "What does std::cin \u003e\u003e s do when the input is \"hello world\"?",
                                           "choices":  [
                                                           "Reads the whole line",
-                                                          "\u003ciostream\u003e",
+                                                          "a is \"catdog\"",
                                                           "Reads only \"hello\"",
-                                                          "a is \"catdog\""
+                                                          "p"
                                                       ],
                                           "correctIndex":  2,
                                           "explanation":  "Reads nothing",
@@ -2227,9 +2227,9 @@
                                           "prompt":  "What happens with \"abc\"[3]?",
                                           "choices":  [
                                                           "Undefined behaviour",
-                                                          "It returns \u0027c\u0027",
-                                                          "\u003ciostream\u003e",
-                                                          "a is \"catdog\""
+                                                          "a",
+                                                          "b",
+                                                          "c"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "It returns an empty string",
@@ -2266,8 +2266,8 @@
                                           "prompt":  "What does \"hello\" + 5 do?",
                                           "choices":  [
                                                           "It appends 5",
-                                                          "\u003ciostream\u003e",
                                                           "a is \"catdog\"",
+                                                          "p",
                                                           "It does not compile"
                                                       ],
                                           "correctIndex":  3,
@@ -2280,7 +2280,7 @@
                                           "choices":  [
                                                           "toupper(c)",
                                                           "upper(c)",
-                                                          "\u003ciostream\u003e",
+                                                          "for (char c : s) std::cout \u003c\u003c c;",
                                                           "\u003cstring\u003e"
                                                       ],
                                           "correctIndex":  0,
@@ -2357,9 +2357,9 @@
                                           "prompt":  "What does \"hello\"[4] give?",
                                           "choices":  [
                                                           "\u0027h\u0027",
-                                                          "\u0027hello\u0027",
+                                                          "\u0027e\u0027",
                                                           "\u0027o\u0027",
-                                                          "\u0027he\u0027"
+                                                          "\u0027l\u0027"
                                                       ],
                                           "correctIndex":  2,
                                           "explanation":  "Strings are zero-indexed, so index 4 of \"hello\" is its character number 5 (\u0027o\u0027).",
@@ -2370,8 +2370,8 @@
                                           "prompt":  "What does \"hello\".substr(5) give?",
                                           "choices":  [
                                                           "An error",
-                                                          "\u003ciostream\u003e",
-                                                          "\u003cstring\u003e",
+                                                          "p",
+                                                          "a",
                                                           "An empty string"
                                                       ],
                                           "correctIndex":  3,
@@ -2395,10 +2395,10 @@
                                           "id":  "cpp-5-t29",
                                           "prompt":  "What does \" hello \" need to become \"hello\"?",
                                           "choices":  [
-                                                          "Call upper()",
+                                                          "p",
                                                           "Trim the spaces at both ends",
-                                                          "for (char c : s) std::cout \u003c\u003c c;",
-                                                          "for (int i = 1; i \u003c= s.size(); i++) std::cout \u003c\u003c s[i];"
+                                                          "a",
+                                                          "o"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "Call replace(\" \", \"\")",
@@ -2408,10 +2408,10 @@
                                           "id":  "cpp-5-t30",
                                           "prompt":  "What does \"hello\".find(\"z\") return?",
                                           "choices":  [
-                                                          "0",
-                                                          "\u003ciostream\u003e",
+                                                          "p",
+                                                          "a",
                                                           "std::string::npos",
-                                                          "\u003cstring\u003e"
+                                                          "o"
                                                       ],
                                           "correctIndex":  2,
                                           "explanation":  "find returns the zero-based position of the first match, or npos when absent.",
@@ -2568,10 +2568,10 @@
                                           "id":  "cpp-6-t6",
                                           "prompt":  "What do uninitialised local int arrays contain?",
                                           "choices":  [
-                                                          "0",
                                                           "Adds 4 to the end of the vector",
+                                                          "Undefined behaviour",
                                                           "Whatever was in memory (garbage)",
-                                                          "for (int i = 0; i \u003e= a.size(); i--)"
+                                                          "for (int x : a)"
                                                       ],
                                           "correctIndex":  2,
                                           "explanation":  "null",
@@ -2582,8 +2582,8 @@
                                           "prompt":  "What happens when you read a[5] of a 5-element array?",
                                           "choices":  [
                                                           "It returns 0",
-                                                          "a.add(9);",
-                                                          "a[0] = 9;",
+                                                          "Whatever was in memory (garbage)",
+                                                          "for (int x : a)",
                                                           "Undefined behaviour"
                                                       ],
                                           "correctIndex":  3,
@@ -2647,9 +2647,9 @@
                                           "prompt":  "Which loop visits every element of an array?",
                                           "choices":  [
                                                           "for (int x : a)",
-                                                          "for (int i = 0; i \u003e= a.size(); i--)",
-                                                          "a.add(9);",
-                                                          "a[0] = 9;"
+                                                          "Whatever was in memory (garbage)",
+                                                          "Undefined behaviour",
+                                                          "Adds 4 to the end of the vector"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "while (a)",
@@ -2700,8 +2700,8 @@
                                           "choices":  [
                                                           "Adds 4 to the end of the vector",
                                                           "Nothing",
-                                                          "for (int i = 0; i \u003e= a.size(); i--)",
-                                                          "for (int i = 1; i \u003c 2; i++) total += a[i];"
+                                                          "Whatever was in memory (garbage)",
+                                                          "Undefined behaviour"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "Overwrites the first element",
@@ -2739,7 +2739,7 @@
                                           "choices":  [
                                                           "It is faster to type",
                                                           "Adds 4 to the end of the vector",
-                                                          "for (int i = 0; i \u003e= a.size(); i--)",
+                                                          "Whatever was in memory (garbage)",
                                                           "It can grow and knows its size"
                                                       ],
                                           "correctIndex":  3,
@@ -2843,7 +2843,7 @@
                                           "choices":  [
                                                           "The size in bytes",
                                                           "for (int x : a)",
-                                                          "int a = new int[5];",
+                                                          "Whatever was in memory (garbage)",
                                                           "The number of elements"
                                                       ],
                                           "correctIndex":  3,

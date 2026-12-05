@@ -157,9 +157,9 @@
                                           "prompt":  "Which of these starts a single-line comment in Java?",
                                           "choices":  [
                                                           "#",
-                                                          ";",
+                                                          "A main method",
                                                           "//",
-                                                          "104"
+                                                          "It does not add a new line"
                                                       ],
                                           "correctIndex":  2,
                                           "explanation":  "--",
@@ -184,8 +184,8 @@
                                           "choices":  [
                                                           "Compiles .java files into bytecode",
                                                           "Runs the program",
-                                                          "public static void main(String[] args)",
-                                                          "."
+                                                          ".",
+                                                          "A main method"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "Formats the code",
@@ -299,10 +299,10 @@
                                           "id":  "java-1-t17",
                                           "prompt":  "What is the value of \"hi\" + 5 in Java?",
                                           "choices":  [
-                                                          "13",
-                                                          "\u0027hi5\u0027",
                                                           "\u0027hi\u0027",
-                                                          "\u0027h\u0027"
+                                                          "\u0027hi5\u0027",
+                                                          "\u0027h\u0027",
+                                                          "\u0027c\u0027"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "\u00275hi\u0027",
@@ -313,9 +313,9 @@
                                           "prompt":  "What must a public class in a file named Main.java be called?",
                                           "choices":  [
                                                           "//",
-                                                          "104",
+                                                          "A main method",
                                                           "Main",
-                                                          "13"
+                                                          "It does not add a new line"
                                                       ],
                                           "correctIndex":  2,
                                           "explanation":  "Program",
@@ -430,8 +430,8 @@
                                           "prompt":  "Which of these is a valid variable name in Java?",
                                           "choices":  [
                                                           "2total",
-                                                          "104",
-                                                          "2.25",
+                                                          "A main method",
+                                                          "It does not add a new line",
                                                           "total2"
                                                       ],
                                           "correctIndex":  3,
@@ -709,7 +709,7 @@
                                                           "int",
                                                           "(int) 3.9",
                                                           "double",
-                                                          "2.25"
+                                                          "%"
                                                       ],
                                           "correctIndex":  2,
                                           "explanation":  "float",
@@ -719,9 +719,9 @@
                                           "id":  "java-2-t11",
                                           "prompt":  "How do you convert the double 3.9 into an int?",
                                           "choices":  [
-                                                          "Math.round(3.9)",
-                                                          "2.25",
-                                                          "2147483647",
+                                                          "%",
+                                                          "double",
+                                                          "int",
                                                           "(int) 3.9"
                                                       ],
                                           "correctIndex":  3,
@@ -928,8 +928,8 @@
                                           "prompt":  "What is 5 + 2.5?",
                                           "choices":  [
                                                           "7",
-                                                          "8,5",
-                                                          "6,5",
+                                                          "8.5",
+                                                          "6.5",
                                                           "7.5"
                                                       ],
                                           "correctIndex":  3,
@@ -941,9 +941,9 @@
                                           "prompt":  "What is the default value of an uninitialized int field?",
                                           "choices":  [
                                                           "0",
-                                                          "null",
                                                           "1",
-                                                          "-1"
+                                                          "-1",
+                                                          "2"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "Java gives uninitialized numeric fields the default value 0.",
@@ -1249,7 +1249,7 @@
                                                           "It always runs",
                                                           "A compile error",
                                                           "Adds one",
-                                                          "Integer.larger()"
+                                                          "if"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "It never runs",
@@ -1340,7 +1340,7 @@
                                                           "Reverses a boolean",
                                                           "Adds one",
                                                           "A compile error",
-                                                          "Integer.larger()"
+                                                          "if"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "Compares two values",
@@ -1617,8 +1617,8 @@
                                           "choices":  [
                                                           "Skips one iteration",
                                                           "Leaves the loop immediately",
-                                                          "for (int i = 0; i \u003c 10; i++)",
-                                                          "for (int i = 0; i \u003c 5; i++) { }"
+                                                          "Jumps to the next iteration",
+                                                          "1 2 3"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "Restarts the loop",
@@ -1629,9 +1629,9 @@
                                           "prompt":  "What does continue do inside a loop?",
                                           "choices":  [
                                                           "Ends the loop",
-                                                          "for (int i = 0; i \u003c 10; i++)",
+                                                          "Leaves the loop immediately",
                                                           "Jumps to the next iteration",
-                                                          "for (int i = 0; i \u003c 5; i++) { }"
+                                                          "1 2 3"
                                                       ],
                                           "correctIndex":  2,
                                           "explanation":  "continue skips the rest of this iteration and jumps to the next one.",
@@ -1686,7 +1686,7 @@
                                                           "14"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "total adds every i from 1 to 5, which is the sum 15: 15.",
+                                          "explanation":  "total adds every i from 1 to 5, which is the sum 15.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1699,7 +1699,7 @@
                                                           "55"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "total adds every i from 1 to 10, which is the sum 55: 55.",
+                                          "explanation":  "total adds every i from 1 to 10, which is the sum 55.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1722,7 +1722,7 @@
                                                           "Never",
                                                           "Once",
                                                           "1 2 3",
-                                                          "10"
+                                                          "Leaves the loop immediately"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "Twice",
@@ -2033,8 +2033,8 @@
                                           "choices":  [
                                                           "n",
                                                           "p",
-                                                          "0",
-                                                          "1"
+                                                          "a",
+                                                          "No, they are immutable"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "charAt reads the character at the zero-based position given as its argument.",
@@ -2045,9 +2045,9 @@
                                           "prompt":  "What is \"Cpp\".charAt(1)?",
                                           "choices":  [
                                                           "C",
-                                                          "0",
+                                                          "a",
                                                           "p",
-                                                          "1"
+                                                          "No, they are immutable"
                                                       ],
                                           "correctIndex":  2,
                                           "explanation":  "charAt reads the character at the zero-based position given as its argument.",
@@ -2058,8 +2058,8 @@
                                           "prompt":  "What is \"java\".charAt(3)?",
                                           "choices":  [
                                                           "v",
-                                                          "0",
-                                                          "1",
+                                                          "p",
+                                                          "No, they are immutable",
                                                           "a"
                                                       ],
                                           "correctIndex":  3,
@@ -2135,10 +2135,10 @@
                                           "id":  "java-5-t9",
                                           "prompt":  "What does \"cat\" + \"dog\" evaluate to?",
                                           "choices":  [
-                                                          "\u0027cat dog\u0027",
-                                                          "\u0027catdog\u0027",
                                                           "\u0027cat\u0027",
-                                                          "\u0027ca\u0027"
+                                                          "\u0027catdog\u0027",
+                                                          "\u0027dog\u0027",
+                                                          "\u0027dogcat\u0027"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "Concatenation joins the two texts without any separator.",
@@ -2213,9 +2213,9 @@
                                           "id":  "java-5-t15",
                                           "prompt":  "What does \" hi \".trim() return?",
                                           "choices":  [
-                                                          "\u0027  hi  \u0027",
                                                           "\u0027 hi \u0027",
-                                                          "\u0027 h\u0027",
+                                                          "\u0027 HI \u0027",
+                                                          "\u0027 ih \u0027",
                                                           "\u0027hi\u0027"
                                                       ],
                                           "correctIndex":  3,
@@ -2266,8 +2266,8 @@
                                           "prompt":  "How do you build a string piece by piece efficiently?",
                                           "choices":  [
                                                           "Repeated concatenation with +",
-                                                          "\u0027  hi  \u0027",
                                                           "An empty string",
+                                                          "p",
                                                           "StringBuilder"
                                                       ],
                                           "correctIndex":  3,
@@ -2370,8 +2370,8 @@
                                           "prompt":  "What does \"hello\".replace(\"l\", \"L\") return?",
                                           "choices":  [
                                                           "\u0027hello\u0027",
-                                                          "\u0027he\u0027",
-                                                          "\u0027heLLL\u0027",
+                                                          "\u0027heLlo\u0027",
+                                                          "\u0027HELLO\u0027",
                                                           "\u0027heLLo\u0027"
                                                       ],
                                           "correctIndex":  3,
@@ -2397,8 +2397,8 @@
                                           "choices":  [
                                                           "An error",
                                                           "An empty string",
-                                                          "\u0027  hi  \u0027",
-                                                          "\u0027cat dog\u0027"
+                                                          "p",
+                                                          "a"
                                                       ],
                                           "correctIndex":  1,
                                           "explanation":  "It returns \u0027hello\u0027",
@@ -2409,9 +2409,9 @@
                                           "prompt":  "How do you build text efficiently in a loop?",
                                           "choices":  [
                                                           "String with + every time",
-                                                          "\u0027  hi  \u0027",
+                                                          "An empty string",
                                                           "StringBuilder",
-                                                          "An empty string"
+                                                          "p"
                                                       ],
                                           "correctIndex":  2,
                                           "explanation":  "char array",
@@ -2568,10 +2568,10 @@
                                           "id":  "java-6-t6",
                                           "prompt":  "What does new int[5] fill the array with?",
                                           "choices":  [
-                                                          "null",
                                                           "1",
+                                                          "-1",
                                                           "0",
-                                                          "-1"
+                                                          "10"
                                                       ],
                                           "correctIndex":  2,
                                           "explanation":  "Random numbers",
@@ -2582,8 +2582,8 @@
                                           "prompt":  "What happens when you read a[5] of a 5-element array?",
                                           "choices":  [
                                                           "It returns 0",
-                                                          "for (int i = 1; i \u003c a.length; i++)",
-                                                          "for (int i = 1; i \u003c a.length; i++) total += a[i];",
+                                                          "for (int x : a)",
+                                                          "Index out of bounds",
                                                           "ArrayIndexOutOfBoundsException"
                                                       ],
                                           "correctIndex":  3,
@@ -2647,9 +2647,9 @@
                                           "prompt":  "Which loop visits every element of an array?",
                                           "choices":  [
                                                           "for (int x : a)",
-                                                          "for (int i = 1; i \u003c a.length; i++)",
-                                                          "a.add(9);",
-                                                          "a[0] = 9;"
+                                                          "ArrayIndexOutOfBoundsException",
+                                                          "Index out of bounds",
+                                                          "The number of elements"
                                                       ],
                                           "correctIndex":  0,
                                           "explanation":  "while (a)",
@@ -2686,8 +2686,8 @@
                                           "prompt":  "What is wrong with int[] a = new int[3]; a[3] = 1;?",
                                           "choices":  [
                                                           "Nothing",
-                                                          "a.add(9);",
-                                                          "a[0] = 9;",
+                                                          "ArrayIndexOutOfBoundsException",
+                                                          "for (int x : a)",
                                                           "Index out of bounds"
                                                       ],
                                           "correctIndex":  3,

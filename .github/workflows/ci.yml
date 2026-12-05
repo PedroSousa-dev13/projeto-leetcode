@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    # the app targets net8.0-windows, so the job must run on Windows
+    runs-on: windows-latest
+    timeout-minutes: 25
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Set up Python (the judge tests execute Python)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Restore
+        run: dotnet restore CodeQuest/CodeQuest.csproj
+
+      - name: Build app
+        run: dotnet build CodeQuest/CodeQuest.csproj -c Release --no-restore
+
+      - name: Run tests
+        run: dotnet test tests/CodeQuest.Tests/CodeQuest.Tests.csproj -c Release --logger "console;verbosity=normal"
+
+      - name: Headless selftest
+        run: dotnet run --project CodeQuest/CodeQuest.csproj -c Release --no-build -- --selftest

@@ -2890,6 +2890,958 @@
                                           "xpReward":  15
                                       }
                                   ]
+                   },
+                   {
+                       "id":  7,
+                       "title":  "Functions \u0026 Scope",
+                       "description":  "Reuse code through functions: parameters, return values, local scope and the call stack.",
+                       "xpReward":  70,
+                       "problems":  [
+                                        {
+                                            "id":  "java-7-1",
+                                            "title":  "Rectangle Area",
+                                            "description":  "Read a width and a height on one line. Define a function area(w, h) that returns w * h and print its result.",
+                                            "starterCode":  "import java.util.Scanner;\n\npublic class Main {\n    static int area(int w, int h) {\n        // TODO\n        return 0;\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int w = sc.nextInt();\n        int h = sc.nextInt();\n        System.out.println(area(w, h));\n    }\n}",
+                                            "xpReward":  20,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "4 5\n",
+                                                                  "expectedOutput":  "20\n"
+                                                              },
+                                                              {
+                                                                  "input":  "3 3\n",
+                                                                  "expectedOutput":  "9\n"
+                                                              },
+                                                              {
+                                                                  "input":  "0 7\n",
+                                                                  "expectedOutput":  "0\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "A function can return an expression directly.",
+                                                          "Call the function with the two values you read."
+                                                      ],
+                                            "referenceSolution":  "import java.util.Scanner;\n\npublic class Main {\n    static int area(int w, int h) {\n        return w * h;\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int w = sc.nextInt();\n        int h = sc.nextInt();\n        System.out.println(area(w, h));\n    }\n}"
+                                        },
+                                        {
+                                            "id":  "java-7-2",
+                                            "title":  "Greet Function",
+                                            "description":  "Read one name. Define a function greet(name) that returns Hello, \u003cname\u003e! and print what it returns.",
+                                            "starterCode":  "import java.util.Scanner;\n\npublic class Main {\n    static String greet(String name) {\n        // TODO\n        return name;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(greet(new Scanner(System.in).nextLine()));\n    }\n}",
+                                            "xpReward":  20,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "Ada\n",
+                                                                  "expectedOutput":  "Hello, Ada!\n"
+                                                              },
+                                                              {
+                                                                  "input":  "Bjarne\n",
+                                                                  "expectedOutput":  "Hello, Bjarne!\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "Return the text, do not print inside the function.",
+                                                          "The caller prints the returned value."
+                                                      ],
+                                            "referenceSolution":  "import java.util.Scanner;\n\npublic class Main {\n    static String greet(String name) {\n        return \"Hello, \" + name + \"!\";\n    }\n\n    public static void main(String[] args) {\n        System.out.println(greet(new Scanner(System.in).nextLine()));\n    }\n}"
+                                        },
+                                        {
+                                            "id":  "java-7-3",
+                                            "title":  "Max Function",
+                                            "description":  "Read two integers. Define a function maxOf(a, b) that returns the larger one and print its result.",
+                                            "starterCode":  "import java.util.Scanner;\n\npublic class Main {\n    static int maxOf(int a, int b) {\n        // TODO\n        return a;\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.println(maxOf(sc.nextInt(), sc.nextInt()));\n    }\n}",
+                                            "xpReward":  20,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "3 9\n",
+                                                                  "expectedOutput":  "9\n"
+                                                              },
+                                                              {
+                                                                  "input":  "-5 -2\n",
+                                                                  "expectedOutput":  "-2\n"
+                                                              },
+                                                              {
+                                                                  "input":  "7 7\n",
+                                                                  "expectedOutput":  "7\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "Compare the two parameters inside the function.",
+                                                          "When they are equal, either value is fine."
+                                                      ],
+                                            "referenceSolution":  "import java.util.Scanner;\n\npublic class Main {\n    static int maxOf(int a, int b) {\n        return a \u003e b ? a : b;\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.println(maxOf(sc.nextInt(), sc.nextInt()));\n    }\n}"
+                                        }
+                                    ],
+                       "theory":  [
+                                      {
+                                          "id":  "java-7-t1",
+                                          "prompt":  "What is a parameter?",
+                                          "choices":  [
+                                                          "A variable a function declares to receive a value",
+                                                          "The value passed at the call site",
+                                                          "A function\u0027s return value",
+                                                          "A variable declared outside every function"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "Parameters are the names in the definition; the values you pass are the arguments.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-7-t2",
+                                          "prompt":  "What is an argument?",
+                                          "choices":  [
+                                                          "The name declared in the definition",
+                                                          "The value passed to a function when it is called",
+                                                          "The value a function returns",
+                                                          "A variable outside every function"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "The definition declares parameters; each call supplies arguments.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-7-t3",
+                                          "prompt":  "What does the return statement do?",
+                                          "choices":  [
+                                                          "Prints the value to the console",
+                                                          "Restarts the function",
+                                                          "Ends the function and hands a value back to the caller",
+                                                          "Declares a new variable"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "return leaves immediately, even from the middle of a loop.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-7-t4",
+                                          "prompt":  "What does a function return in Python when it has no return statement?",
+                                          "choices":  [
+                                                          "0",
+                                                          "An empty string",
+                                                          "Nothing - the call is an error",
+                                                          "None"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "Python functions always return something; without return it is None.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-7-t5",
+                                          "prompt":  "In C#, Java and C++, what return type does a function that returns nothing declare?",
+                                          "choices":  [
+                                                          "void",
+                                                          "null",
+                                                          "None",
+                                                          "empty"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "void means: the function performs work but hands back no value.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-7-t6",
+                                          "prompt":  "What is local scope?",
+                                          "choices":  [
+                                                          "Every name is visible everywhere",
+                                                          "Names declared inside a function are only visible there",
+                                                          "Variables are shared by all functions",
+                                                          "Only the first function can use them"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Each call gets its own locals; they disappear when the call ends.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-7-t7",
+                                          "prompt":  "Can code outside a function read a variable declared inside it?",
+                                          "choices":  [
+                                                          "Yes, always",
+                                                          "Only if it was assigned first",
+                                                          "No - the name is out of scope there",
+                                                          "Only in Python"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "Locals live inside the call\u0027s frame.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-7-t8",
+                                          "prompt":  "What is a global variable?",
+                                          "choices":  [
+                                                          "A variable that never changes",
+                                                          "A variable inside main only",
+                                                          "A constant",
+                                                          "A variable declared outside every function"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "Globals are visible to every function, which is exactly why they are risky.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-7-t9",
+                                          "prompt":  "What does shadowing mean?",
+                                          "choices":  [
+                                                          "A local name hides an outer (or global) one with the same name",
+                                                          "Two functions with the same name",
+                                                          "A variable assigned twice",
+                                                          "Deleting a variable"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "Inside the function you see the local one; outside the global one.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-7-t10",
+                                          "prompt":  "When a function modifies a global variable, what is that called?",
+                                          "choices":  [
+                                                          "A return value",
+                                                          "A side effect",
+                                                          "A parameter",
+                                                          "A pure function"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Anything a function changes outside itself is a side effect.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-7-t11",
+                                          "prompt":  "What is a pure function?",
+                                          "choices":  [
+                                                          "A function with no parameters",
+                                                          "A function that only prints",
+                                                          "One that returns the same result for the same arguments and changes nothing outside",
+                                                          "A function that calls another one"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "Pure functions are easy to test and reason about.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-7-t12",
+                                          "prompt":  "What is the call stack?",
+                                          "choices":  [
+                                                          "A list of every function ever written",
+                                                          "The order in which lines run inside one function",
+                                                          "The queue of events in the app",
+                                                          "The stack of active function calls, each with its own local variables"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "Each call pushes a frame; returning pops it.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-7-t13",
+                                          "prompt":  "What happens when a function calls itself?",
+                                          "choices":  [
+                                                          "Recursion - each call gets a new frame",
+                                                          "It runs forever, always",
+                                                          "It reuses the same variables",
+                                                          "It is an error in every language"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "The same code runs with new parameter values.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-7-t14",
+                                          "prompt":  "What is a recursive function\u0027s base case for?",
+                                          "choices":  [
+                                                          "It makes the function faster",
+                                                          "It stops the recursion",
+                                                          "It declares parameters",
+                                                          "It returns a list"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Without a base case the calls never stop.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-7-t15",
+                                          "prompt":  "What causes a stack overflow?",
+                                          "choices":  [
+                                                          "Too many variables in total",
+                                                          "A loop that runs once",
+                                                          "Too many nested calls, e.g. recursion without a base case",
+                                                          "A missing semicolon"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "The stack has a fixed size.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-7-t16",
+                                          "prompt":  "What does pass by value mean?",
+                                          "choices":  [
+                                                          "The function receives the caller\u0027s variable itself",
+                                                          "The argument cannot be read",
+                                                          "Only numbers can be passed",
+                                                          "The function receives a copy of the argument"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "Assigning to the parameter does not change the caller\u0027s variable.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-7-t17",
+                                          "prompt":  "Why can a function still change a list passed as an argument?",
+                                          "choices":  [
+                                                          "The copied value is a reference to the same list, so mutating it is visible outside",
+                                                          "Lists are passed by name",
+                                                          "Because lists are global",
+                                                          "It cannot - lists are always copied deeply"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "The reference is copied, not the elements.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-7-t18",
+                                          "prompt":  "What is a function signature?",
+                                          "choices":  [
+                                                          "The first line of its body",
+                                                          "Its name plus its parameter types (and return type)",
+                                                          "The value it returns",
+                                                          "Its comments"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Callers only need the signature.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-7-t19",
+                                          "prompt":  "What is an early return?",
+                                          "choices":  [
+                                                          "Returning from main",
+                                                          "A return inside a loop that runs after it ends",
+                                                          "Leaving a function before its last statement",
+                                                          "Returning a default value"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "It is often used to handle edge cases first.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-7-t20",
+                                          "prompt":  "What is a higher-order function?",
+                                          "choices":  [
+                                                          "A function with many parameters",
+                                                          "A function defined inside a class",
+                                                          "A recursive function",
+                                                          "A function that takes or returns another function"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "Sort with a comparator is a classic example.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-7-t21",
+                                          "prompt":  "What is a lambda (anonymous function)?",
+                                          "choices":  [
+                                                          "A function written inline without a name",
+                                                          "A function declared as static",
+                                                          "A variable holding a number",
+                                                          "A comment"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "Handy for short one-off operations.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-7-t22",
+                                          "prompt":  "Why split code into functions?",
+                                          "choices":  [
+                                                          "To make the program shorter at any cost",
+                                                          "Reuse, readability and easier testing",
+                                                          "Because loops are forbidden",
+                                                          "To avoid variables"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Small named pieces are easier to understand and verify.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-7-t23",
+                                          "prompt":  "If f(x) = x + 1, what is f(f(1))?",
+                                          "choices":  [
+                                                          "2",
+                                                          "1",
+                                                          "3",
+                                                          "An error"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "The inner call returns 2, then the outer call returns 3.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-7-t24",
+                                          "prompt":  "What happens when a function hits return inside a loop?",
+                                          "choices":  [
+                                                          "Only the loop ends",
+                                                          "The loop restarts",
+                                                          "The return is ignored",
+                                                          "It exits the loop and the function at once"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "return wins over break.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-7-t25",
+                                          "prompt":  "Can Java overload methods with the same name but different parameter types?",
+                                          "choices":  [
+                                                          "Yes",
+                                                          "No, names must be unique",
+                                                          "Only for constructors",
+                                                          "Only if the return types differ"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "Java resolves the overload from the argument types.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-7-t26",
+                                          "prompt":  "Does Java support default parameter values like Java\u0027s \u000boid f(int a, int b = 2)?",
+                                          "choices":  [
+                                                          "Yes, since Java 8",
+                                                          "No - write an overload instead",
+                                                          "Only for static methods",
+                                                          "Only for constructors"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Java has no default arguments.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-7-t27",
+                                          "prompt":  "void fill(int[] a) { a[0] = 9; }\nAfter calling it on an array, what does the caller see?",
+                                          "choices":  [
+                                                          "No change, the array was copied",
+                                                          "An error, arrays are immutable",
+                                                          "a[0] is 9",
+                                                          "A new array is returned"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "The reference is copied, the array object is shared.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-7-t28",
+                                          "prompt":  "static int f(int n) { if (n \u003e 0) return n; }\nWhat happens?",
+                                          "choices":  [
+                                                          "It returns 0 for n \u003c= 0",
+                                                          "It returns null",
+                                                          "It throws at runtime",
+                                                          "It does not compile: missing return statement"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "Every path of a non-void method must return.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-7-t29",
+                                          "prompt":  "for (int i = 0; i \u003c 3; i++) { }\nCan i be used after the loop?",
+                                          "choices":  [
+                                                          "No - it is scoped to the loop",
+                                                          "Yes, it stays in scope",
+                                                          "Only inside a static method",
+                                                          "Only in main"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "Block scope applies to the loop variable.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-7-t30",
+                                          "prompt":  "What is the difference between static and instance methods?",
+                                          "choices":  [
+                                                          "Static methods are faster",
+                                                          "Static methods belong to the class, instance methods to an object",
+                                                          "Instance methods cannot return values",
+                                                          "There is no difference"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Static methods have no this reference.",
+                                          "xpReward":  15
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  8,
+                       "title":  "Maps \u0026 Sets",
+                       "description":  "Key-value stores and unique collections: dictionaries, hash sets, counting and lookups.",
+                       "xpReward":  80,
+                       "problems":  [
+                                        {
+                                            "id":  "java-8-1",
+                                            "title":  "Distinct Words",
+                                            "description":  "Read one line of words. Print how many different words it contains.",
+                                            "starterCode":  "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String[] words = sc.nextLine().split(\" \");\n        // TODO: count only the distinct words\n        System.out.println(words.length);\n    }\n}",
+                                            "xpReward":  20,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "the cat and the dog\n",
+                                                                  "expectedOutput":  "4\n"
+                                                              },
+                                                              {
+                                                                  "input":  "a a a\n",
+                                                                  "expectedOutput":  "1\n"
+                                                              },
+                                                              {
+                                                                  "input":  "x y\n",
+                                                                  "expectedOutput":  "2\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "A set drops duplicates automatically.",
+                                                          "Split the line into words first."
+                                                      ],
+                                            "referenceSolution":  "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        Set\u003cString\u003e words = new HashSet\u003c\u003e(Arrays.asList(sc.nextLine().split(\" \")));\n        System.out.println(words.size());\n    }\n}"
+                                        },
+                                        {
+                                            "id":  "java-8-2",
+                                            "title":  "First Repeated",
+                                            "description":  "Read a line of numbers. Print the first value that appears twice; print none if every value is unique.",
+                                            "starterCode":  "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String[] parts = sc.nextLine().split(\" \");\n        Set\u003cInteger\u003e seen = new HashSet\u003c\u003e();\n        for (String part : parts) {\n            int n = Integer.parseInt(part);\n            // TODO: if n was already seen, print it and stop\n            seen.add(n);\n        }\n        System.out.println(\"none\");\n    }\n}",
+                                            "xpReward":  20,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "1 2 3 2 1\n",
+                                                                  "expectedOutput":  "2\n"
+                                                              },
+                                                              {
+                                                                  "input":  "1 2 3\n",
+                                                                  "expectedOutput":  "none\n"
+                                                              },
+                                                              {
+                                                                  "input":  "5 5\n",
+                                                                  "expectedOutput":  "5\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "Walk the values once, remembering what you have seen.",
+                                                          "A set answers \u0027have I seen this?\u0027 instantly."
+                                                      ],
+                                            "referenceSolution":  "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String[] parts = sc.nextLine().split(\" \");\n        Set\u003cInteger\u003e seen = new HashSet\u003c\u003e();\n        for (String part : parts) {\n            int n = Integer.parseInt(part);\n            if (!seen.add(n)) {\n                System.out.println(n);\n                return;\n            }\n        }\n        System.out.println(\"none\");\n    }\n}"
+                                        },
+                                        {
+                                            "id":  "java-8-3",
+                                            "title":  "Count a Value",
+                                            "description":  "Read a line of numbers, then one more number on the next line. Print how many times that number appears.",
+                                            "starterCode":  "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String[] parts = sc.nextLine().split(\" \");\n        int query = Integer.parseInt(sc.nextLine());\n        Map\u003cInteger, Integer\u003e counts = new HashMap\u003c\u003e();\n        // TODO: count the values, then print the count of query\n        System.out.println(0);\n    }\n}",
+                                            "xpReward":  20,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "1 2 2 3 2\n2\n",
+                                                                  "expectedOutput":  "3\n"
+                                                              },
+                                                              {
+                                                                  "input":  "5\n9\n",
+                                                                  "expectedOutput":  "0\n"
+                                                              },
+                                                              {
+                                                                  "input":  "7 7 1\n7\n",
+                                                                  "expectedOutput":  "2\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "Count each value once while you read the line.",
+                                                          "A missing key should count as zero."
+                                                      ],
+                                            "referenceSolution":  "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String[] parts = sc.nextLine().split(\" \");\n        int query = Integer.parseInt(sc.nextLine());\n        Map\u003cInteger, Integer\u003e counts = new HashMap\u003c\u003e();\n        for (String part : parts) {\n            int n = Integer.parseInt(part);\n            counts.put(n, counts.getOrDefault(n, 0) + 1);\n        }\n        System.out.println(counts.getOrDefault(query, 0));\n    }\n}"
+                                        }
+                                    ],
+                       "theory":  [
+                                      {
+                                          "id":  "java-8-t1",
+                                          "prompt":  "What is a key-value collection?",
+                                          "choices":  [
+                                                          "A container that stores each value under a unique key",
+                                                          "A list sorted by value",
+                                                          "A set of numbers only",
+                                                          "An array of fixed size"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "You look values up by their key, not by position.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-8-t2",
+                                          "prompt":  "What does a set guarantee?",
+                                          "choices":  [
+                                                          "Elements stay in insertion order",
+                                                          "Every element appears at most once",
+                                                          "Elements are always numbers",
+                                                          "Elements are sorted"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Adding a duplicate simply keeps the existing one.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-8-t3",
+                                          "prompt":  "What is hashing used for?",
+                                          "choices":  [
+                                                          "Encrypting the stored values",
+                                                          "Sorting the keys",
+                                                          "Turning a key into a bucket index for fast lookup",
+                                                          "Compressing the values"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "A hash map uses the hash to jump straight to the right bucket.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-8-t4",
+                                          "prompt":  "What is the average lookup time of a hash map?",
+                                          "choices":  [
+                                                          "O(n) - linear",
+                                                          "O(log n)",
+                                                          "O(n log n)",
+                                                          "O(1) - constant time"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "Without collisions, one hash and one bucket check is enough.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-8-t5",
+                                          "prompt":  "What is the worst case lookup time of a hash map?",
+                                          "choices":  [
+                                                          "O(n), when every key collides",
+                                                          "O(1) always",
+                                                          "O(log n)",
+                                                          "O(n^2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "All keys in one bucket degenerate into a list.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-8-t6",
+                                          "prompt":  "What happens when you add a duplicate to a set?",
+                                          "choices":  [
+                                                          "The set stores it twice",
+                                                          "The set keeps one copy",
+                                                          "An exception is thrown",
+                                                          "The set becomes a list"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "That is the whole point of a set.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-8-t7",
+                                          "prompt":  "Can a map hold two equal keys?",
+                                          "choices":  [
+                                                          "Yes, as long as the values differ",
+                                                          "Only in Java",
+                                                          "No - one value per key",
+                                                          "Only if the keys are numbers"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "Assigning an existing key replaces its value.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-8-t8",
+                                          "prompt":  "What happens when you assign to an existing key?",
+                                          "choices":  [
+                                                          "A second entry is added",
+                                                          "An error is raised",
+                                                          "The key is renamed",
+                                                          "The old value is replaced"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "A map is a function: each key maps to exactly one value.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-8-t9",
+                                          "prompt":  "What is a hash collision?",
+                                          "choices":  [
+                                                          "Two different keys landing in the same bucket",
+                                                          "Adding the same key twice",
+                                                          "Deleting a key while iterating",
+                                                          "A key whose value is null"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "The table then compares keys inside the bucket.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-8-t10",
+                                          "prompt":  "What must be true of a map\u0027s keys?",
+                                          "choices":  [
+                                                          "They must be strings",
+                                                          "Their hash must not change - so they are immutable",
+                                                          "They must be sorted",
+                                                          "They must be numbers"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "A mutable key would be lost in the table.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-8-t11",
+                                          "prompt":  "What does len(map) return?",
+                                          "choices":  [
+                                                          "The number of characters in the values",
+                                                          "The largest key",
+                                                          "The number of keys",
+                                                          "The memory used"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "Each key counts once.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-8-t12",
+                                          "prompt":  "Which structure answers \u0027have I seen this before?\u0027 fastest?",
+                                          "choices":  [
+                                                          "A list",
+                                                          "An array",
+                                                          "A string",
+                                                          "A set"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "Set membership is O(1) on average, list search is O(n).",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-8-t13",
+                                          "prompt":  "How do you count occurrences with a map?",
+                                          "choices":  [
+                                                          "Read the old count (default 0), add one, store it back",
+                                                          "Append every value to a list",
+                                                          "Sort the values",
+                                                          "Use a set of values"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "counts[x] = counts.get(x, 0) + 1.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-8-t14",
+                                          "prompt":  "Why are hash maps also called associative arrays?",
+                                          "choices":  [
+                                                          "They are always sorted",
+                                                          "They associate each key with a value, like an array associates an index with a value",
+                                                          "They only store arrays",
+                                                          "They are implemented with arrays of strings"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "An index is just a special kind of key.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-8-t15",
+                                          "prompt":  "What does checking \u0027key in map\u0027 test?",
+                                          "choices":  [
+                                                          "Whether a value is present",
+                                                          "Whether the map is empty",
+                                                          "Whether the key is present",
+                                                          "Whether the key is the largest"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "Use the language\u0027s contains operation.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-8-t16",
+                                          "prompt":  "When should you prefer a map over a list?",
+                                          "choices":  [
+                                                          "When order matters most",
+                                                          "When you need duplicates",
+                                                          "When the data is numbers",
+                                                          "When you look data up by a key rather than by position"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "Maps trade memory for fast lookup.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-8-t17",
+                                          "prompt":  "What does removing duplicates from a list with a set keep?",
+                                          "choices":  [
+                                                          "Only one copy of each value",
+                                                          "The original order guaranteed",
+                                                          "Only the first element",
+                                                          "Nothing - the list is emptied"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "Sets ignore order, so sort afterwards if you need it.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-8-t18",
+                                          "prompt":  "What is the difference between a map and a set?",
+                                          "choices":  [
+                                                          "A set stores pairs",
+                                                          "A map stores key-value pairs, a set only keys",
+                                                          "A map has no keys",
+                                                          "They are the same thing"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "A set is like a map without values.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-8-t19",
+                                          "prompt":  "Can a map store a list as a value?",
+                                          "choices":  [
+                                                          "No, values must be simple",
+                                                          "Only in Python",
+                                                          "Yes - only the keys need to be hashable",
+                                                          "Only if the list is sorted"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "Values can be anything.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-8-t20",
+                                          "prompt":  "What is the average cost of building a map from n items?",
+                                          "choices":  [
+                                                          "O(1)",
+                                                          "O(log n)",
+                                                          "O(n^2)",
+                                                          "O(n)"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "Each insertion is O(1) on average.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-8-t21",
+                                          "prompt":  "What is an associative lookup?",
+                                          "choices":  [
+                                                          "Finding a value by its key",
+                                                          "Finding an element by its index",
+                                                          "Sorting the data",
+                                                          "Removing an element"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "The key identifies the value.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-8-t22",
+                                          "prompt":  "What does it mean that Python dictionaries keep insertion order?",
+                                          "choices":  [
+                                                          "Keys iterate sorted",
+                                                          "Keys iterate in the order they were first added",
+                                                          "Keys iterate randomly always",
+                                                          "Keys cannot be iterated"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Since Python 3.7 this is guaranteed.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-8-t23",
+                                          "prompt":  "Which of these is a typical use of a set?",
+                                          "choices":  [
+                                                          "Storing a user name and its score",
+                                                          "Keeping elements in order",
+                                                          "Removing duplicates from a collection",
+                                                          "Mapping ids to objects"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "Uniqueness is the set\u0027s job.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-8-t24",
+                                          "prompt":  "What does the count operator of a C++ std::map return for a key?",
+                                          "choices":  [
+                                                          "The stored value",
+                                                          "The hash of the key",
+                                                          "The index of the key",
+                                                          "0 or 1 - how many times the key exists"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "A map has at most one entry per key.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-8-t25",
+                                          "prompt":  "Which Java interface stores key-value pairs?",
+                                          "choices":  [
+                                                          "Map",
+                                                          "Set",
+                                                          "List",
+                                                          "Collection"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "HashMap and TreeMap implement it.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-8-t26",
+                                          "prompt":  "What does Map.get(missingKey) return?",
+                                          "choices":  [
+                                                          "An exception",
+                                                          "null",
+                                                          "0",
+                                                          "An empty string"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "getOrDefault gives a friendlier default.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-8-t27",
+                                          "prompt":  "What does map.getOrDefault(key, 0) do?",
+                                          "choices":  [
+                                                          "Inserts 0 for the key",
+                                                          "Removes the key",
+                                                          "Returns the value, or 0 when the key is absent",
+                                                          "Sorts the map"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "Unlike get, you choose the fallback.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-8-t28",
+                                          "prompt":  "What does HashSet.add(x) return when x is already present?",
+                                          "choices":  [
+                                                          "true",
+                                                          "The element",
+                                                          "The size",
+                                                          "false"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "It returns true only when the element was new.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-8-t29",
+                                          "prompt":  "Which Java map keeps its keys sorted?",
+                                          "choices":  [
+                                                          "TreeMap",
+                                                          "HashMap",
+                                                          "LinkedHashMap",
+                                                          "IdentityHashMap"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "TreeMap orders by the natural order of keys.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-8-t30",
+                                          "prompt":  "What does m.put(k, v) do when k already exists?",
+                                          "choices":  [
+                                                          "Adds a second entry",
+                                                          "Replaces the old value and returns it",
+                                                          "Throws an exception",
+                                                          "Ignores the call"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "One value per key.",
+                                          "xpReward":  15
+                                      }
+                                  ]
                    }
                ]
 }

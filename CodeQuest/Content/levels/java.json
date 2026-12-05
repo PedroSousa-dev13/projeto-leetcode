@@ -3842,6 +3842,962 @@
                                           "xpReward":  15
                                       }
                                   ]
+                   },
+                   {
+                       "id":  9,
+                       "title":  "Recursion",
+                       "description":  "Solve a problem by solving a smaller copy of itself: base cases, recursive calls and the call stack.",
+                       "xpReward":  90,
+                       "problems":  [
+                                        {
+                                            "id":  "java-9-1",
+                                            "title":  "Factorial",
+                                            "description":  "Read one integer n and print n! (n factorial) computed with a recursive function.",
+                                            "starterCode":  "import java.util.Scanner;\n\npublic class Main {\n    static int fact(int n) {\n        // TODO: base case and recursive case\n        return 1;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(fact(new Scanner(System.in).nextInt()));\n    }\n}",
+                                            "xpReward":  20,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "5\n",
+                                                                  "expectedOutput":  "120\n"
+                                                              },
+                                                              {
+                                                                  "input":  "0\n",
+                                                                  "expectedOutput":  "1\n"
+                                                              },
+                                                              {
+                                                                  "input":  "1\n",
+                                                                  "expectedOutput":  "1\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "factorial(0) is 1 - that is your base case.",
+                                                          "Otherwise n! = n * (n-1)!."
+                                                      ],
+                                            "referenceSolution":  "import java.util.Scanner;\n\npublic class Main {\n    static int fact(int n) {\n        if (n \u003c= 1) return 1;\n        return n * fact(n - 1);\n    }\n\n    public static void main(String[] args) {\n        System.out.println(fact(new Scanner(System.in).nextInt()));\n    }\n}"
+                                        },
+                                        {
+                                            "id":  "java-9-2",
+                                            "title":  "Sum to N",
+                                            "description":  "Read one integer n and print 1 + 2 + ... + n using a recursive function.",
+                                            "starterCode":  "import java.util.Scanner;\n\npublic class Main {\n    static int total(int n) {\n        // TODO\n        return 0;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(total(new Scanner(System.in).nextInt()));\n    }\n}",
+                                            "xpReward":  20,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "5\n",
+                                                                  "expectedOutput":  "15\n"
+                                                              },
+                                                              {
+                                                                  "input":  "1\n",
+                                                                  "expectedOutput":  "1\n"
+                                                              },
+                                                              {
+                                                                  "input":  "0\n",
+                                                                  "expectedOutput":  "0\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "The sum of nothing is 0.",
+                                                          "sum(n) = n + sum(n - 1)."
+                                                      ],
+                                            "referenceSolution":  "import java.util.Scanner;\n\npublic class Main {\n    static int total(int n) {\n        if (n \u003c= 0) return 0;\n        return n + total(n - 1);\n    }\n\n    public static void main(String[] args) {\n        System.out.println(total(new Scanner(System.in).nextInt()));\n    }\n}"
+                                        },
+                                        {
+                                            "id":  "java-9-3",
+                                            "title":  "Fibonacci",
+                                            "description":  "Read one integer n (0 to 20) and print the n-th Fibonacci number with fib(0) = 0 and fib(1) = 1, using recursion.",
+                                            "starterCode":  "import java.util.Scanner;\n\npublic class Main {\n    static int fib(int n) {\n        // TODO\n        return n;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(fib(new Scanner(System.in).nextInt()));\n    }\n}",
+                                            "xpReward":  20,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "10\n",
+                                                                  "expectedOutput":  "55\n"
+                                                              },
+                                                              {
+                                                                  "input":  "0\n",
+                                                                  "expectedOutput":  "0\n"
+                                                              },
+                                                              {
+                                                                  "input":  "7\n",
+                                                                  "expectedOutput":  "13\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "Two base cases: 0 and 1.",
+                                                          "fib(n) = fib(n-1) + fib(n-2)."
+                                                      ],
+                                            "referenceSolution":  "import java.util.Scanner;\n\npublic class Main {\n    static int fib(int n) {\n        if (n \u003c= 1) return n;\n        return fib(n - 1) + fib(n - 2);\n    }\n\n    public static void main(String[] args) {\n        System.out.println(fib(new Scanner(System.in).nextInt()));\n    }\n}"
+                                        }
+                                    ],
+                       "theory":  [
+                                      {
+                                          "id":  "java-9-t1",
+                                          "prompt":  "What is a recursive function?",
+                                          "choices":  [
+                                                          "A function that calls itself",
+                                                          "A function with no parameters",
+                                                          "A function that loops",
+                                                          "A function that returns nothing"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "Each call works on a smaller problem.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-9-t2",
+                                          "prompt":  "What is the base case of a recursion for?",
+                                          "choices":  [
+                                                          "It makes the code faster",
+                                                          "It stops the recursion",
+                                                          "It stores the result",
+                                                          "It prints the answer"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Without it the calls never end.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-9-t3",
+                                          "prompt":  "What is the recursive case?",
+                                          "choices":  [
+                                                          "The first line of the function",
+                                                          "The return type",
+                                                          "The part that calls the function again with a smaller input",
+                                                          "The comment"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "It must move towards the base case.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-9-t4",
+                                          "prompt":  "What happens when a recursive function has no base case?",
+                                          "choices":  [
+                                                          "It returns 0",
+                                                          "It compiles but returns nothing",
+                                                          "It runs once",
+                                                          "Infinite recursion and a stack overflow"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "Every call keeps a frame alive.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-9-t5",
+                                          "prompt":  "What is a stack frame?",
+                                          "choices":  [
+                                                          "One call\u0027s local variables and return address on the call stack",
+                                                          "A sorting structure",
+                                                          "A type of loop",
+                                                          "A global variable"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "Frames are pushed on call and popped on return.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-9-t6",
+                                          "prompt":  "Why does each recursive call have its own parameters?",
+                                          "choices":  [
+                                                          "Parameters are global",
+                                                          "Each call gets a separate frame with its own copy",
+                                                          "They are shared deliberately",
+                                                          "They are constants"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "That is what makes recursion work.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-9-t7",
+                                          "prompt":  "For which kind of problem is recursion usually clearest?",
+                                          "choices":  [
+                                                          "Simple arithmetic",
+                                                          "File reading",
+                                                          "Problems defined in terms of themselves, like trees and lists",
+                                                          "Loops over a counter"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "The structure of the data mirrors the code.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-9-t8",
+                                          "prompt":  "Is recursion always faster than a loop?",
+                                          "choices":  [
+                                                          "Yes, always",
+                                                          "It is exactly as fast",
+                                                          "Only in C++",
+                                                          "No - calls have overhead, but clarity often wins"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "The compiler rarely removes the calls.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-9-t9",
+                                          "prompt":  "What is factorial(4)?",
+                                          "choices":  [
+                                                          "24",
+                                                          "12",
+                                                          "16",
+                                                          "4"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "4 * 3 * 2 * 1 = 24.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-9-t10",
+                                          "prompt":  "What is the recursion depth of factorial(n)?",
+                                          "choices":  [
+                                                          "1 frame",
+                                                          "About n frames",
+                                                          "n squared",
+                                                          "Log n"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Each call waits for the next one.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-9-t11",
+                                          "prompt":  "What does a recursive list function usually do?",
+                                          "choices":  [
+                                                          "Sort the list first",
+                                                          "Copy the whole list each time",
+                                                          "Process the first element and recurse on the rest",
+                                                          "Use a global counter"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "The list shrinks towards the empty list.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-9-t12",
+                                          "prompt":  "What is memoization?",
+                                          "choices":  [
+                                                          "Writing comments",
+                                                          "Sorting the arguments",
+                                                          "Using a loop instead",
+                                                          "Caching results of calls so they are computed once"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "It turns exponential recursion into polynomial time.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-9-t13",
+                                          "prompt":  "Why is naive Fibonacci slow for large n?",
+                                          "choices":  [
+                                                          "The same subproblems are recomputed many times",
+                                                          "It uses too little memory",
+                                                          "It sorts the numbers",
+                                                          "It never returns"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "The number of calls grows exponentially.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-9-t14",
+                                          "prompt":  "What is divide and conquer?",
+                                          "choices":  [
+                                                          "Try every option",
+                                                          "Split a problem, solve the parts recursively, combine",
+                                                          "Sort before acting",
+                                                          "Use a global variable"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Merge sort is a classic example.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-9-t15",
+                                          "prompt":  "What does a recursive tree traversal do?",
+                                          "choices":  [
+                                                          "Visits only the root",
+                                                          "Sorts the children",
+                                                          "Handles a node, then recurses into its children",
+                                                          "Uses a map"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "The recursion follows the shape of the tree.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-9-t16",
+                                          "prompt":  "What is mutual recursion?",
+                                          "choices":  [
+                                                          "A function calling itself twice",
+                                                          "A loop calling a function",
+                                                          "A function with two returns",
+                                                          "Two functions calling each other"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "Even and odd checks are a classic example.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-9-t17",
+                                          "prompt":  "What is the base case for summing a list recursively?",
+                                          "choices":  [
+                                                          "The empty list returns 0",
+                                                          "The last element",
+                                                          "The first element",
+                                                          "The length of the list"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "Every recursion needs a stopping point.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-9-t18",
+                                          "prompt":  "What happens when recursion goes too deep?",
+                                          "choices":  [
+                                                          "It returns null",
+                                                          "The stack overflows and the program crashes",
+                                                          "It gets faster",
+                                                          "Nothing, it is unlimited"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "The stack has a fixed size.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-9-t19",
+                                          "prompt":  "What is a recursive data structure?",
+                                          "choices":  [
+                                                          "An array of numbers",
+                                                          "A string",
+                                                          "One defined in terms of itself, like a list or a tree",
+                                                          "A constant"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "A node of a tree contains more trees.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-9-t20",
+                                          "prompt":  "What is the space cost of a recursion of depth d?",
+                                          "choices":  [
+                                                          "O(1)",
+                                                          "O(d^2)",
+                                                          "O(log d)",
+                                                          "O(d) stack frames"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "Each pending call keeps a frame.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-9-t21",
+                                          "prompt":  "In return n * f(n - 1), what is computed first?",
+                                          "choices":  [
+                                                          "f(n - 1) - the call must return before the multiplication",
+                                                          "n * n",
+                                                          "The multiplication of n by f",
+                                                          "Nothing, it is lazy"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "The inner call completes first.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-9-t22",
+                                          "prompt":  "What does a tail-recursive function do with its result?",
+                                          "choices":  [
+                                                          "Multiplies it by n",
+                                                          "Returns the call\u0027s result directly, without extra work after it",
+                                                          "Prints it",
+                                                          "Stores it globally"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Some languages can optimise this into a loop.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-9-t23",
+                                          "prompt":  "What is the difference between recursion and a stack used explicitly?",
+                                          "choices":  [
+                                                          "Recursion cannot be converted",
+                                                          "The stack is faster always",
+                                                          "They are equivalent; recursion uses the call stack",
+                                                          "They solve different problems"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "Any recursion can become a loop with a stack.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-9-t24",
+                                          "prompt":  "What does the recursion in merge sort do?",
+                                          "choices":  [
+                                                          "Sorts only the first half",
+                                                          "Reverses the list",
+                                                          "Finds the maximum",
+                                                          "Sorts the two halves recursively, then merges them"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "Both halves reach size 1, then merging starts.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-9-t25",
+                                          "prompt":  "static int f(int n) { return n == 0 ? 0 : n + f(n - 1); }\nWhat is f(3)?",
+                                          "choices":  [
+                                                          "6",
+                                                          "3",
+                                                          "0",
+                                                          "An error"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "3 + 2 + 1 + 0 = 6.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-9-t26",
+                                          "prompt":  "static int power(int b, int e) { return e == 0 ? 1 : b * power(b, e - 1); }\nWhat is power(2, 3)?",
+                                          "choices":  [
+                                                          "6",
+                                                          "8",
+                                                          "9",
+                                                          "An error"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "2 * 2 * 2 = 8.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-9-t27",
+                                          "prompt":  "What happens when Java recursion goes too deep?",
+                                          "choices":  [
+                                                          "The process always dies silently",
+                                                          "It returns null",
+                                                          "A StackOverflowError is thrown (it can be caught)",
+                                                          "It compiles but does nothing"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "It is an Error, not an Exception.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-9-t28",
+                                          "prompt":  "Where can a recursive method live in Java?",
+                                          "choices":  [
+                                                          "Only in main",
+                                                          "Only in an interface",
+                                                          "Only as a lambda",
+                                                          "In a class, like any other method"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "Java has no free functions.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-9-t29",
+                                          "prompt":  "static int sum(int n) { return n \u003c= 0 ? 0 : n + sum(n - 1); }\nWhat is sum(4)?",
+                                          "choices":  [
+                                                          "10",
+                                                          "6",
+                                                          "4",
+                                                          "An error"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "4 + 3 + 2 + 1 = 10.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-9-t30",
+                                          "prompt":  "What is the default stack size for the main thread roughly?",
+                                          "choices":  [
+                                                          "Unlimited",
+                                                          "About 1 MB, so a few thousand frames",
+                                                          "Exactly 10 frames",
+                                                          "1 GB"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Deep recursion runs out quickly.",
+                                          "xpReward":  15
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  10,
+                       "title":  "Sorting \u0026 Searching",
+                       "description":  "Order data and find things fast: built-in sorts, binary search and the complexity behind them.",
+                       "xpReward":  100,
+                       "problems":  [
+                                        {
+                                            "id":  "java-10-1",
+                                            "title":  "Sort the Line",
+                                            "description":  "Read a line of integers and print them sorted from smallest to largest, separated by spaces.",
+                                            "starterCode":  "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String[] parts = sc.nextLine().split(\" \");\n        int[] nums = new int[parts.length];\n        for (int i = 0; i \u003c parts.length; i++) nums[i] = Integer.parseInt(parts[i]);\n        // TODO: sort the numbers\n        StringBuilder sb = new StringBuilder();\n        for (int n : nums) sb.append(n).append(\u0027 \u0027);\n        System.out.println(sb.toString().trim());\n    }\n}",
+                                            "xpReward":  20,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "3 1 2\n",
+                                                                  "expectedOutput":  "1 2 3\n"
+                                                              },
+                                                              {
+                                                                  "input":  "5 4 4 2\n",
+                                                                  "expectedOutput":  "2 4 4 5\n"
+                                                              },
+                                                              {
+                                                                  "input":  "-1 0 -5\n",
+                                                                  "expectedOutput":  "-5 -1 0\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "Every language has a built-in sort - use it.",
+                                                          "Join the sorted values with a single space."
+                                                      ],
+                                            "referenceSolution":  "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String[] parts = sc.nextLine().split(\" \");\n        int[] nums = new int[parts.length];\n        for (int i = 0; i \u003c parts.length; i++) nums[i] = Integer.parseInt(parts[i]);\n        Arrays.sort(nums);\n        StringBuilder sb = new StringBuilder();\n        for (int n : nums) sb.append(n).append(\u0027 \u0027);\n        System.out.println(sb.toString().trim());\n    }\n}"
+                                        },
+                                        {
+                                            "id":  "java-10-2",
+                                            "title":  "Binary Search",
+                                            "description":  "Read a sorted line of integers, then one target number. Print the 0-based index of the target, or -1 if it is absent.",
+                                            "starterCode":  "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String[] parts = sc.nextLine().split(\" \");\n        int[] nums = new int[parts.length];\n        for (int i = 0; i \u003c parts.length; i++) nums[i] = Integer.parseInt(parts[i]);\n        int target = Integer.parseInt(sc.nextLine());\n        int lo = 0, hi = nums.length - 1, answer = -1;\n        // TODO: binary search\n        System.out.println(answer);\n    }\n}",
+                                            "xpReward":  20,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "1 3 5 7 9\n7\n",
+                                                                  "expectedOutput":  "3\n"
+                                                              },
+                                                              {
+                                                                  "input":  "1 3 5 7 9\n4\n",
+                                                                  "expectedOutput":  "-1\n"
+                                                              },
+                                                              {
+                                                                  "input":  "10\n10\n",
+                                                                  "expectedOutput":  "0\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "Keep a low and a high index and look at the middle.",
+                                                          "Halve the range each step: that is why it is fast."
+                                                      ],
+                                            "referenceSolution":  "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String[] parts = sc.nextLine().split(\" \");\n        int[] nums = new int[parts.length];\n        for (int i = 0; i \u003c parts.length; i++) nums[i] = Integer.parseInt(parts[i]);\n        int target = Integer.parseInt(sc.nextLine());\n        int lo = 0, hi = nums.length - 1, answer = -1;\n        while (lo \u003c= hi) {\n            int mid = (lo + hi) / 2;\n            if (nums[mid] == target) { answer = mid; break; }\n            if (nums[mid] \u003c target) lo = mid + 1;\n            else hi = mid - 1;\n        }\n        System.out.println(answer);\n    }\n}"
+                                        },
+                                        {
+                                            "id":  "java-10-3",
+                                            "title":  "Second Largest",
+                                            "description":  "Read a line of integers and print the second largest distinct value, or none if there is only one distinct value.",
+                                            "starterCode":  "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String[] parts = sc.nextLine().split(\" \");\n        TreeSet\u003cInteger\u003e nums = new TreeSet\u003c\u003e();\n        for (String p : parts) nums.add(Integer.parseInt(p));\n        // TODO: print the second largest or none\n        System.out.println(nums.first());\n    }\n}",
+                                            "xpReward":  20,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "3 9 1\n",
+                                                                  "expectedOutput":  "3\n"
+                                                              },
+                                                              {
+                                                                  "input":  "5 5 2\n",
+                                                                  "expectedOutput":  "2\n"
+                                                              },
+                                                              {
+                                                                  "input":  "7\n",
+                                                                  "expectedOutput":  "none\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "Duplicates do not count as a second value.",
+                                                          "Sorting and removing duplicates makes it easy."
+                                                      ],
+                                            "referenceSolution":  "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String[] parts = sc.nextLine().split(\" \");\n        TreeSet\u003cInteger\u003e nums = new TreeSet\u003c\u003e();\n        for (String p : parts) nums.add(Integer.parseInt(p));\n        if (nums.size() \u003e= 2) { nums.pollLast(); System.out.println(nums.last()); }\n        else System.out.println(\"none\");\n    }\n}"
+                                        }
+                                    ],
+                       "theory":  [
+                                      {
+                                          "id":  "java-10-t1",
+                                          "prompt":  "What is sorting?",
+                                          "choices":  [
+                                                          "Arranging elements in a defined order",
+                                                          "Removing duplicates",
+                                                          "Searching for a value",
+                                                          "Copying a collection"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "Ascending is the usual default.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-10-t2",
+                                          "prompt":  "What is the complexity of the best comparison sorts?",
+                                          "choices":  [
+                                                          "O(n)",
+                                                          "O(n log n)",
+                                                          "O(n^2)",
+                                                          "O(1)"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Comparison-based sorting cannot do better in the worst case.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-10-t3",
+                                          "prompt":  "Which sorts are simple but O(n^2) worst case?",
+                                          "choices":  [
+                                                          "Merge sort",
+                                                          "Quick sort",
+                                                          "Bubble, selection and insertion sort",
+                                                          "Heap sort"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "They are teaching sorts, fine for small data.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-10-t4",
+                                          "prompt":  "Is merge sort stable?",
+                                          "choices":  [
+                                                          "No",
+                                                          "Only for numbers",
+                                                          "Only in Java",
+                                                          "Yes"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "Equal elements keep their relative order.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-10-t5",
+                                          "prompt":  "Is quicksort stable in general?",
+                                          "choices":  [
+                                                          "No",
+                                                          "Yes, always",
+                                                          "Only in C++",
+                                                          "Only for strings"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "Partitioning can reorder equal elements.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-10-t6",
+                                          "prompt":  "What does a stable sort preserve?",
+                                          "choices":  [
+                                                          "The original array",
+                                                          "The relative order of equal elements",
+                                                          "The duplicates",
+                                                          "The memory usage"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Sort by one key after another and the last key wins.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-10-t7",
+                                          "prompt":  "What does binary search require?",
+                                          "choices":  [
+                                                          "A hash map",
+                                                          "A linked list",
+                                                          "A sorted collection",
+                                                          "Unique elements"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "Each step compares the middle element.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-10-t8",
+                                          "prompt":  "What is the complexity of binary search?",
+                                          "choices":  [
+                                                          "O(n)",
+                                                          "O(n log n)",
+                                                          "O(1)",
+                                                          "O(log n)"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "The range halves each step.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-10-t9",
+                                          "prompt":  "What is the complexity of linear search?",
+                                          "choices":  [
+                                                          "O(n)",
+                                                          "O(log n)",
+                                                          "O(1)",
+                                                          "O(n^2)"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "Every element may need checking.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-10-t10",
+                                          "prompt":  "What does binary search do at each step?",
+                                          "choices":  [
+                                                          "Swaps two elements",
+                                                          "Compares the middle and discards half the range",
+                                                          "Sorts the array",
+                                                          "Hashes the target"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "That halving gives the log factor.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-10-t11",
+                                          "prompt":  "What is quicksort\u0027s worst case?",
+                                          "choices":  [
+                                                          "O(n log n)",
+                                                          "O(n)",
+                                                          "O(n^2), with bad pivot choices",
+                                                          "O(log n)"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "Already sorted input with a first-element pivot is the classic trap.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-10-t12",
+                                          "prompt":  "What is quicksort\u0027s average complexity?",
+                                          "choices":  [
+                                                          "O(n^2)",
+                                                          "O(n)",
+                                                          "O(log n)",
+                                                          "O(n log n)"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "Good pivots split the array roughly in half.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-10-t13",
+                                          "prompt":  "Which sort is usually fastest in practice for arrays?",
+                                          "choices":  [
+                                                          "Quicksort (or introsort, its hybrid)",
+                                                          "Bubble sort",
+                                                          "Selection sort",
+                                                          "Insertion sort"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "Good constants and cache behaviour.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-10-t14",
+                                          "prompt":  "What is an in-place sort?",
+                                          "choices":  [
+                                                          "One that sorts the original only",
+                                                          "One that uses O(1) extra memory",
+                                                          "One that prints the result",
+                                                          "One that copies the input"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "It rearranges the elements inside the array.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-10-t15",
+                                          "prompt":  "Which sort is in-place?",
+                                          "choices":  [
+                                                          "Merge sort",
+                                                          "Counting sort",
+                                                          "Quicksort",
+                                                          "Radix sort"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "Merge sort needs an auxiliary array.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-10-t16",
+                                          "prompt":  "Which sort needs O(n) extra memory?",
+                                          "choices":  [
+                                                          "Quicksort",
+                                                          "Insertion sort",
+                                                          "Heap sort",
+                                                          "Merge sort"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "It merges into a temporary buffer.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-10-t17",
+                                          "prompt":  "What is a comparator?",
+                                          "choices":  [
+                                                          "A function that decides the order of two elements",
+                                                          "A counter of comparisons",
+                                                          "A type of loop",
+                                                          "A sorted array"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "Custom order, e.g. by length or descending.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-10-t18",
+                                          "prompt":  "Why sort before searching many times?",
+                                          "choices":  [
+                                                          "Sorting is free",
+                                                          "Binary search only works on sorted data, and it is much faster",
+                                                          "It removes duplicates",
+                                                          "Searching needs hashing"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "One sort, many O(log n) searches.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-10-t19",
+                                          "prompt":  "When is a set better than a sorted list for lookups?",
+                                          "choices":  [
+                                                          "Never",
+                                                          "Always",
+                                                          "When you do not need order: membership is O(1) on average",
+                                                          "Only for strings"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "Sets trade order for speed.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-10-t20",
+                                          "prompt":  "Which sort is best for nearly-sorted data?",
+                                          "choices":  [
+                                                          "Bubble sort",
+                                                          "Quick sort with a random pivot",
+                                                          "Merge sort",
+                                                          "Insertion sort - it approaches O(n)"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "Few elements are out of place.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-10-t21",
+                                          "prompt":  "What does counting sort require?",
+                                          "choices":  [
+                                                          "A small range of integer keys",
+                                                          "A comparator",
+                                                          "A hash function",
+                                                          "A tree"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "It counts occurrences per value.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-10-t22",
+                                          "prompt":  "Why is bubble sort rarely used in practice?",
+                                          "choices":  [
+                                                          "It is unstable",
+                                                          "It is O(n^2) with many swaps",
+                                                          "It needs extra memory",
+                                                          "It only works on strings"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Fine only for tiny inputs.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-10-t23",
+                                          "prompt":  "What is the lower bound argument for comparison sorting?",
+                                          "choices":  [
+                                                          "Arrays are slow",
+                                                          "Swaps are expensive",
+                                                          "With n items there are n! orders, and log2(n!) is O(n log n)",
+                                                          "Recursion is required"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "Each comparison distinguishes two groups of orders.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-10-t24",
+                                          "prompt":  "What does heap sort guarantee?",
+                                          "choices":  [
+                                                          "Stability",
+                                                          "O(n) best case",
+                                                          "Less memory than quicksort",
+                                                          "O(n log n) worst case, in place"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "A heap gives predictable performance.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-10-t25",
+                                          "prompt":  "What does Arrays.sort(nums) do for an int[]?",
+                                          "choices":  [
+                                                          "Sorts in place, ascending",
+                                                          "Returns a new array",
+                                                          "Sorts descending",
+                                                          "Removes duplicates"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "Primitives use a dual-pivot quicksort variant.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-10-t26",
+                                          "prompt":  "Is Arrays.sort for objects stable?",
+                                          "choices":  [
+                                                          "No, never",
+                                                          "Yes - objects are sorted with Timsort",
+                                                          "Only for Strings",
+                                                          "Only for Integer"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Primitives use quicksort, objects use Timsort.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-10-t27",
+                                          "prompt":  "What does Arrays.binarySearch require?",
+                                          "choices":  [
+                                                          "A HashSet",
+                                                          "Unique values",
+                                                          "The array sorted ascending",
+                                                          "An even length"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "The result is undefined otherwise.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-10-t28",
+                                          "prompt":  "What does Collections.sort(list) do?",
+                                          "choices":  [
+                                                          "Returns a new list",
+                                                          "Sorts descending",
+                                                          "Only works on arrays",
+                                                          "Sorts the list in place using natural order"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "Use a Comparator for custom order.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-10-t29",
+                                          "prompt":  "Can you sort an int[] in descending order directly with Arrays.sort?",
+                                          "choices":  [
+                                                          "No - sort ascending then reverse, or box to Integer[] with a comparator",
+                                                          "Yes with -1 as argument",
+                                                          "Yes, Arrays.sortDesc",
+                                                          "Only in Java 21"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "Primitive arrays have no comparator overload.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "java-10-t30",
+                                          "prompt":  "What does list.sort(Comparator.reverseOrder()) do?",
+                                          "choices":  [
+                                                          "Sorts ascending",
+                                                          "Sorts the list from largest to smallest",
+                                                          "Throws an exception",
+                                                          "Sorts by hash"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "A comparator defines the order.",
+                                          "xpReward":  15
+                                      }
+                                  ]
                    }
                ]
 }

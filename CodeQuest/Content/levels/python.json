@@ -4798,6 +4798,962 @@
                                           "xpReward":  15
                                       }
                                   ]
+                   },
+                   {
+                       "id":  11,
+                       "title":  "Classes \u0026 Objects",
+                       "description":  "Model the world with your own types: fields, constructors, methods, encapsulation and inheritance.",
+                       "xpReward":  110,
+                       "problems":  [
+                                        {
+                                            "id":  "python-11-1",
+                                            "title":  "Rectangle Class",
+                                            "description":  "Read a width and a height. Create a Rectangle object with them and print its area computed by a method.",
+                                            "starterCode":  "class Rectangle:\n    # TODO: __init__(self, w, h) and area(self)\n    pass\n\nw, h = map(int, input().split())\nr = Rectangle(w, h)\nprint(r.area())",
+                                            "xpReward":  20,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "4 5\n",
+                                                                  "expectedOutput":  "20\n"
+                                                              },
+                                                              {
+                                                                  "input":  "3 3\n",
+                                                                  "expectedOutput":  "9\n"
+                                                              },
+                                                              {
+                                                                  "input":  "0 7\n",
+                                                                  "expectedOutput":  "0\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "The constructor stores the two values in fields.",
+                                                          "The method multiplies the fields."
+                                                      ],
+                                            "referenceSolution":  "class Rectangle:\n    def __init__(self, w, h):\n        self.w = w\n        self.h = h\n\n    def area(self):\n        return self.w * self.h\n\nw, h = map(int, input().split())\nr = Rectangle(w, h)\nprint(r.area())"
+                                        },
+                                        {
+                                            "id":  "python-11-2",
+                                            "title":  "Counter Class",
+                                            "description":  "Read one integer n. Create a Counter, call increment() n times, then print its value.",
+                                            "starterCode":  "class Counter:\n    # TODO: value starts at 0, increment() adds 1\n    pass\n\nn = int(input())\nc = Counter()\nfor _ in range(n):\n    c.increment()\nprint(c.value)",
+                                            "xpReward":  20,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "3\n",
+                                                                  "expectedOutput":  "3\n"
+                                                              },
+                                                              {
+                                                                  "input":  "0\n",
+                                                                  "expectedOutput":  "0\n"
+                                                              },
+                                                              {
+                                                                  "input":  "10\n",
+                                                                  "expectedOutput":  "10\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "The counter starts at zero.",
+                                                          "increment() adds one to a field."
+                                                      ],
+                                            "referenceSolution":  "class Counter:\n    def __init__(self):\n        self.value = 0\n\n    def increment(self):\n        self.value += 1\n\nn = int(input())\nc = Counter()\nfor _ in range(n):\n    c.increment()\nprint(c.value)"
+                                        },
+                                        {
+                                            "id":  "python-11-3",
+                                            "title":  "Best Student",
+                                            "description":  "Read n, then n lines with a name and a score. Print the name of the student with the highest score (the first one wins ties).",
+                                            "starterCode":  "class Student:\n    def __init__(self, name, score):\n        self.name = name\n        self.score = score\n\nn = int(input())\nbest = None\nfor _ in range(n):\n    name, score = input().split()\n    s = Student(name, int(score))\n    # TODO: keep the best\nprint(best.name if best else \"none\")",
+                                            "xpReward":  20,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "2\nAda 90\nBjarne 85\n",
+                                                                  "expectedOutput":  "Ada\n"
+                                                              },
+                                                              {
+                                                                  "input":  "3\nA 10\nB 30\nC 20\n",
+                                                                  "expectedOutput":  "B\n"
+                                                              },
+                                                              {
+                                                                  "input":  "2\nX 5\nY 5\n",
+                                                                  "expectedOutput":  "X\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "Create one object per line and keep the best so far.",
+                                                          "Compare scores as you read."
+                                                      ],
+                                            "referenceSolution":  "class Student:\n    def __init__(self, name, score):\n        self.name = name\n        self.score = score\n\nn = int(input())\nbest = None\nfor _ in range(n):\n    name, score = input().split()\n    s = Student(name, int(score))\n    if best is None or s.score \u003e best.score:\n        best = s\nprint(best.name if best else \"none\")"
+                                        }
+                                    ],
+                       "theory":  [
+                                      {
+                                          "id":  "python-11-t1",
+                                          "prompt":  "What is a class?",
+                                          "choices":  [
+                                                          "A blueprint describing data and behaviour",
+                                                          "A running program",
+                                                          "A single variable",
+                                                          "A file"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "Objects are built from it.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-11-t2",
+                                          "prompt":  "What is an object?",
+                                          "choices":  [
+                                                          "A method",
+                                                          "An instance of a class",
+                                                          "A field",
+                                                          "A namespace"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Each object has its own state.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-11-t3",
+                                          "prompt":  "What is a field?",
+                                          "choices":  [
+                                                          "A function",
+                                                          "A loop",
+                                                          "Data stored inside an object",
+                                                          "A type"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "Fields hold the object\u0027s state.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-11-t4",
+                                          "prompt":  "What is a method?",
+                                          "choices":  [
+                                                          "A variable",
+                                                          "A constructor",
+                                                          "A field",
+                                                          "A function that belongs to a class or object"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "It usually works on the object\u0027s fields.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-11-t5",
+                                          "prompt":  "What is a constructor?",
+                                          "choices":  [
+                                                          "A special method that initialises a new object",
+                                                          "A method that deletes objects",
+                                                          "A field with a default value",
+                                                          "A static function"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "It runs on creation.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-11-t6",
+                                          "prompt":  "What does self (Python) or this (C#/Java/C++) refer to?",
+                                          "choices":  [
+                                                          "The class name",
+                                                          "The current object",
+                                                          "The parent class",
+                                                          "A global variable"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "It lets a method reach its own fields.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-11-t7",
+                                          "prompt":  "What is encapsulation?",
+                                          "choices":  [
+                                                          "Making every field public",
+                                                          "Writing many classes",
+                                                          "Hiding internals behind a controlled public interface",
+                                                          "Inheriting from a base class"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "Private state, public behaviour.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-11-t8",
+                                          "prompt":  "What is a property in C#?",
+                                          "choices":  [
+                                                          "A field that is constant",
+                                                          "A method with no body",
+                                                          "A namespace",
+                                                          "A member that looks like a field but runs get/set accessors"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "It can validate or compute values.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-11-t9",
+                                          "prompt":  "What is a static member?",
+                                          "choices":  [
+                                                          "A member that belongs to the class, not to an object",
+                                                          "A field that never changes",
+                                                          "A private method",
+                                                          "A constructor"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "There is one copy shared by all objects.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-11-t10",
+                                          "prompt":  "What is inheritance?",
+                                          "choices":  [
+                                                          "Copying a class",
+                                                          "A class deriving from another, reusing and extending it",
+                                                          "Making a class static",
+                                                          "Creating an instance"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "The derived class is-a base class.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-11-t11",
+                                          "prompt":  "What is an interface?",
+                                          "choices":  [
+                                                          "A class with fields",
+                                                          "A variable",
+                                                          "A contract listing methods a type must provide",
+                                                          "A file format"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "Implementations can differ freely.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-11-t12",
+                                          "prompt":  "What is polymorphism?",
+                                          "choices":  [
+                                                          "Many variables",
+                                                          "Many constructors",
+                                                          "A class with many fields",
+                                                          "The same call behaving according to the actual type"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "It is why a base reference can hold a derived object.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-11-t13",
+                                          "prompt":  "What is an object\u0027s state?",
+                                          "choices":  [
+                                                          "The current values of its fields",
+                                                          "Its class name",
+                                                          "Its methods",
+                                                          "Its file location"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "Methods change the state.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-11-t14",
+                                          "prompt":  "What does new do?",
+                                          "choices":  [
+                                                          "Deletes an object",
+                                                          "Allocates and constructs an object, returning a reference",
+                                                          "Copies a class",
+                                                          "Compiles code"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "The constructor then initialises it.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-11-t15",
+                                          "prompt":  "What is a reference?",
+                                          "choices":  [
+                                                          "A copy of an object",
+                                                          "A field",
+                                                          "A value that points to an object",
+                                                          "A method"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "Several references can share one object.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-11-t16",
+                                          "prompt":  "Can two references point to the same object?",
+                                          "choices":  [
+                                                          "No, never",
+                                                          "Only for strings",
+                                                          "Only in C#",
+                                                          "Yes - changes are seen through both"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "That is aliasing.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-11-t17",
+                                          "prompt":  "What does == compare for Java objects without an equals override?",
+                                          "choices":  [
+                                                          "The references (same object), not the contents",
+                                                          "The field values",
+                                                          "The hash codes",
+                                                          "The lengths"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "Use equals() for content equality.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-11-t18",
+                                          "prompt":  "What is the difference between a value type and a reference type?",
+                                          "choices":  [
+                                                          "Value types are faster always",
+                                                          "A value type is copied, a reference type shares the object",
+                                                          "Reference types cannot be null",
+                                                          "There is none"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "int is a value type, objects usually references.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-11-t19",
+                                          "prompt":  "What is a default constructor?",
+                                          "choices":  [
+                                                          "A constructor with all defaults",
+                                                          "A static constructor",
+                                                          "A parameterless constructor, generated when none is declared",
+                                                          "A private one"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "Writing any constructor removes the generated one.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-11-t20",
+                                          "prompt":  "What happens if you declare no constructor at all?",
+                                          "choices":  [
+                                                          "The class cannot be instantiated",
+                                                          "One with all fields required",
+                                                          "A compile error",
+                                                          "A default parameterless one is provided"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "Convenience for simple types.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-11-t21",
+                                          "prompt":  "What is a destructor for?",
+                                          "choices":  [
+                                                          "Releasing resources when an object dies",
+                                                          "Creating objects",
+                                                          "Copying objects",
+                                                          "Sorting fields"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "C++ runs it deterministically; others rely on the GC.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-11-t22",
+                                          "prompt":  "What is composition?",
+                                          "choices":  [
+                                                          "A class inheriting another",
+                                                          "One object containing another",
+                                                          "A static method",
+                                                          "Overloading"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Has-a instead of is-a.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-11-t23",
+                                          "prompt":  "What is a NullReferenceException?",
+                                          "choices":  [
+                                                          "A missing file",
+                                                          "A bad number",
+                                                          "Using a reference that points to nothing",
+                                                          "A division by zero"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "Check for null first.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-11-t24",
+                                          "prompt":  "What is the difference between overloading and overriding?",
+                                          "choices":  [
+                                                          "They are the same",
+                                                          "Overloading needs inheritance",
+                                                          "Overriding is only in C++",
+                                                          "Overloading: same name, different parameters; overriding: same signature in a subclass"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "One is resolved by arguments, the other by the object type.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-11-t25",
+                                          "prompt":  "What is __init__ in Python?",
+                                          "choices":  [
+                                                          "The constructor that runs when an object is created",
+                                                          "A destructor",
+                                                          "A static method",
+                                                          "A field"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "The first parameter is self.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-11-t26",
+                                          "prompt":  "How do you create a Dog object from class Dog?",
+                                          "choices":  [
+                                                          "new Dog()",
+                                                          "Dog()",
+                                                          "Dog.new()",
+                                                          "create Dog()"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "No new keyword in Python.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-11-t27",
+                                          "prompt":  "Are fields prefixed with _ really private in Python?",
+                                          "choices":  [
+                                                          "Yes, strictly",
+                                                          "Only in classes",
+                                                          "No - it is a convention, not enforced",
+                                                          "Only with __"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "Underscore names are a hint to other programmers, not a lock.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-11-t28",
+                                          "prompt":  "class Dog:\n    def __init__(self, name):\n        self.name = name\nd = Dog(\u0027Rex\u0027)\nWhat is d.name?",
+                                          "choices":  [
+                                                          "name",
+                                                          "None",
+                                                          "An error",
+                                                          "Rex"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "The constructor stored the argument in the object.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-11-t29",
+                                          "prompt":  "What does isinstance(x, Dog) check?",
+                                          "choices":  [
+                                                          "Whether x is a Dog (or a subclass)",
+                                                          "Whether x is exactly Dog",
+                                                          "Whether Dog is an instance of x",
+                                                          "Whether x has a name field"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "Subclasses count as well.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-11-t30",
+                                          "prompt":  "What is a @property in Python?",
+                                          "choices":  [
+                                                          "A field with no value",
+                                                          "A method exposed like an attribute",
+                                                          "A class variable",
+                                                          "A constructor"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Access can compute or validate.",
+                                          "xpReward":  15
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  12,
+                       "title":  "Errors \u0026 Exceptions",
+                       "description":  "Handle failure properly: exceptions, try/catch/finally, throwing your own and knowing when not to catch.",
+                       "xpReward":  120,
+                       "problems":  [
+                                        {
+                                            "id":  "python-12-1",
+                                            "title":  "Safe Divide",
+                                            "description":  "Read two integers. Print their integer division, or error if the second is zero.",
+                                            "starterCode":  "a, b = map(int, input().split())\n# TODO: print a // b, or error if b is 0\nprint(a // b)",
+                                            "xpReward":  20,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "6 2\n",
+                                                                  "expectedOutput":  "3\n"
+                                                              },
+                                                              {
+                                                                  "input":  "1 0\n",
+                                                                  "expectedOutput":  "error\n"
+                                                              },
+                                                              {
+                                                                  "input":  "7 1\n",
+                                                                  "expectedOutput":  "7\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "Check the divisor or catch the exception.",
+                                                          "C++ needs an explicit check: integer division by zero is undefined behaviour."
+                                                      ],
+                                            "referenceSolution":  "a, b = map(int, input().split())\ntry:\n    print(a // b)\nexcept ZeroDivisionError:\n    print(\"error\")"
+                                        },
+                                        {
+                                            "id":  "python-12-2",
+                                            "title":  "Parse Number",
+                                            "description":  "Read one line. Print it as an integer, or invalid if it is not a whole number.",
+                                            "starterCode":  "text = input()\n# TODO: print int(text), or invalid\nprint(int(text))",
+                                            "xpReward":  20,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "42\n",
+                                                                  "expectedOutput":  "42\n"
+                                                              },
+                                                              {
+                                                                  "input":  "abc\n",
+                                                                  "expectedOutput":  "invalid\n"
+                                                              },
+                                                              {
+                                                                  "input":  "-7\n",
+                                                                  "expectedOutput":  "-7\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "Parsing throws on bad text.",
+                                                          "There is often a Try variant that returns a flag instead."
+                                                      ],
+                                            "referenceSolution":  "text = input()\ntry:\n    print(int(text))\nexcept ValueError:\n    print(\"invalid\")"
+                                        },
+                                        {
+                                            "id":  "python-12-3",
+                                            "title":  "Safe Index",
+                                            "description":  "Read a line of integers and then an index. Print the element at that index, or out of range.",
+                                            "starterCode":  "nums = list(map(int, input().split()))\ni = int(input())\n# TODO: print nums[i], or out of range\nprint(nums[i])",
+                                            "xpReward":  20,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "1 2 3\n1\n",
+                                                                  "expectedOutput":  "2\n"
+                                                              },
+                                                              {
+                                                                  "input":  "1 2 3\n5\n",
+                                                                  "expectedOutput":  "out of range\n"
+                                                              },
+                                                              {
+                                                                  "input":  "9\n0\n",
+                                                                  "expectedOutput":  "9\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "A negative or too-large index is invalid.",
+                                                          "Prefer checking the bounds to catching the exception."
+                                                      ],
+                                            "referenceSolution":  "nums = list(map(int, input().split()))\ni = int(input())\nif 0 \u003c= i \u003c len(nums):\n    print(nums[i])\nelse:\n    print(\"out of range\")"
+                                        }
+                                    ],
+                       "theory":  [
+                                      {
+                                          "id":  "python-12-t1",
+                                          "prompt":  "What is an exception?",
+                                          "choices":  [
+                                                          "An object describing an error that interrupts normal flow",
+                                                          "A comment about an error",
+                                                          "A variable",
+                                                          "A return value"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "It is thrown and can be caught.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-12-t2",
+                                          "prompt":  "What does a try block do?",
+                                          "choices":  [
+                                                          "Ignores errors",
+                                                          "Runs code that may fail, watched by the handlers",
+                                                          "Defines a function",
+                                                          "Prints the error"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "catch/finally follow it.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-12-t3",
+                                          "prompt":  "What does a catch block do?",
+                                          "choices":  [
+                                                          "Throws an exception",
+                                                          "Skips the try",
+                                                          "Handles a matching exception",
+                                                          "Ends the program"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "Only matching types are handled.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-12-t4",
+                                          "prompt":  "What does finally guarantee?",
+                                          "choices":  [
+                                                          "It runs only on success",
+                                                          "It runs only on error",
+                                                          "Nothing",
+                                                          "Its code runs whatever happens - even after return"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "Perfect for cleanup.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-12-t5",
+                                          "prompt":  "What does throw do?",
+                                          "choices":  [
+                                                          "Raises an exception up the call stack",
+                                                          "Catches one",
+                                                          "Prints one",
+                                                          "Logs one"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "The nearest matching catch handles it.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-12-t6",
+                                          "prompt":  "What happens when no catch matches an exception?",
+                                          "choices":  [
+                                                          "It is ignored",
+                                                          "It propagates up; uncaught, it terminates the program",
+                                                          "It restarts the try block",
+                                                          "It becomes a warning"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "The runtime prints the stack trace.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-12-t7",
+                                          "prompt":  "Should you catch every exception?",
+                                          "choices":  [
+                                                          "Yes, always",
+                                                          "Yes, with a bare catch",
+                                                          "No - only what you can actually handle",
+                                                          "Only in main"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "Swallowing hides bugs.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-12-t8",
+                                          "prompt":  "What is a stack trace?",
+                                          "choices":  [
+                                                          "A list of errors",
+                                                          "The memory layout",
+                                                          "The exception message",
+                                                          "The chain of calls that led to the exception"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "It is the map for debugging.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-12-t9",
+                                          "prompt":  "Does catching a base exception type catch derived ones?",
+                                          "choices":  [
+                                                          "Yes - a handler for a base type matches subclasses",
+                                                          "No, exact type only",
+                                                          "Only in Java",
+                                                          "Only with rethrow"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "Catching Exception catches everything.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-12-t10",
+                                          "prompt":  "What is a custom exception for?",
+                                          "choices":  [
+                                                          "Making code longer",
+                                                          "Representing a domain-specific error type",
+                                                          "Avoiding try",
+                                                          "Replacing return values"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "It carries meaningful names and data.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-12-t11",
+                                          "prompt":  "What happens on integer division by zero in C#, Java and Python?",
+                                          "choices":  [
+                                                          "It returns 0",
+                                                          "It returns infinity",
+                                                          "An exception is thrown",
+                                                          "Nothing"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "C++ is the exception: it is undefined behaviour.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-12-t12",
+                                          "prompt":  "What happens on integer division by zero in C++?",
+                                          "choices":  [
+                                                          "An exception",
+                                                          "It returns 0",
+                                                          "It returns infinity",
+                                                          "Undefined behaviour - usually a crash"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "You must check the divisor yourself.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-12-t13",
+                                          "prompt":  "What is a common exception when parsing text into a number?",
+                                          "choices":  [
+                                                          "A format error (ValueError, FormatException, NumberFormatException...)",
+                                                          "A null error",
+                                                          "A file error",
+                                                          "A timeout"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "\u0027abc\u0027 is not a number.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-12-t14",
+                                          "prompt":  "What is a common exception when reading past an array?",
+                                          "choices":  [
+                                                          "A format error",
+                                                          "An index out of range error",
+                                                          "A null error",
+                                                          "A timeout"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Indexes are 0..length-1.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-12-t15",
+                                          "prompt":  "What is often better than exceptions for an expected failure?",
+                                          "choices":  [
+                                                          "Throwing deeper",
+                                                          "Ignoring it",
+                                                          "A return value: bool Try..., nullable, or an error result",
+                                                          "Catching and swallowing"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "Exceptions are for the exceptional.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-12-t16",
+                                          "prompt":  "What does int.TryParse return in C#?",
+                                          "choices":  [
+                                                          "The number or 0",
+                                                          "An exception",
+                                                          "The text length",
+                                                          "A bool, with the parsed value in an out parameter"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "No exception on bad input.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-12-t17",
+                                          "prompt":  "Why not use exceptions for normal control flow?",
+                                          "choices":  [
+                                                          "Throwing is expensive and hides the logic",
+                                                          "They are too fast",
+                                                          "They cannot be caught",
+                                                          "They break loops"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "They are for exceptional situations.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-12-t18",
+                                          "prompt":  "What happens to finally if try returns?",
+                                          "choices":  [
+                                                          "finally is skipped",
+                                                          "finally still runs before the method returns",
+                                                          "The return is cancelled",
+                                                          "An error is raised"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "The value may already be computed, though.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-12-t19",
+                                          "prompt":  "Can you rethrow an exception?",
+                                          "choices":  [
+                                                          "No, once caught it is gone",
+                                                          "Only in Python",
+                                                          "Yes - throw; keeps the original stack trace",
+                                                          "Only if you wrap it"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "throw ex; resets the trace - avoid it.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-12-t20",
+                                          "prompt":  "What usually causes a NullReferenceException?",
+                                          "choices":  [
+                                                          "Dividing by zero",
+                                                          "A bad index",
+                                                          "A missing file",
+                                                          "Using a reference that is null as if it were an object"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "Check for null (or use ?.).",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-12-t21",
+                                          "prompt":  "What is the difference between an Error and an Exception in Java?",
+                                          "choices":  [
+                                                          "Error is usually unrecoverable (e.g. StackOverflowError), Exception is not",
+                                                          "They are the same",
+                                                          "Errors are checked",
+                                                          "Exceptions are fatal"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "Both extend Throwable.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-12-t22",
+                                          "prompt":  "What does fail fast mean?",
+                                          "choices":  [
+                                                          "Catch everything",
+                                                          "Detect and report errors as early as possible",
+                                                          "Ignore small errors",
+                                                          "Retry forever"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Early failures are easier to debug.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-12-t23",
+                                          "prompt":  "What is an exception filter (e.g. catch (X) when (...))?",
+                                          "choices":  [
+                                                          "A logging tool",
+                                                          "A type cast",
+                                                          "A condition deciding whether the handler applies",
+                                                          "A loop"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "C# and some others support it.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-12-t24",
+                                          "prompt":  "What should a catch usually do?",
+                                          "choices":  [
+                                                          "Print and continue blindly",
+                                                          "Ignore the error",
+                                                          "Exit the app",
+                                                          "Handle, retry, wrap with context, or rethrow"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "Recovery or a clear propagation.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-12-t25",
+                                          "prompt":  "What is the syntax for a handler in Python?",
+                                          "choices":  [
+                                                          "try: ... except ValueError: ...",
+                                                          "try: ... catch: ...",
+                                                          "catch: ...",
+                                                          "try: ... error: ..."
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "except names the type.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-12-t26",
+                                          "prompt":  "What does a bare except: catch?",
+                                          "choices":  [
+                                                          "Only ValueErrors",
+                                                          "Everything, including system exits - discouraged",
+                                                          "Nothing",
+                                                          "Only zero division"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Catch a specific type instead.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-12-t27",
+                                          "prompt":  "What does try/except/else do?",
+                                          "choices":  [
+                                                          "else runs on error",
+                                                          "else replaces finally",
+                                                          "else runs when no exception occurred",
+                                                          "Nothing"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "finally still runs in both cases.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-12-t28",
+                                          "prompt":  "What exception does {\u0027a\u0027: 1}[\u0027b\u0027] raise?",
+                                          "choices":  [
+                                                          "IndexError",
+                                                          "ValueError",
+                                                          "TypeError",
+                                                          "KeyError"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "The key is missing.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-12-t29",
+                                          "prompt":  "What does raise ValueError(\u0027bad\u0027) do?",
+                                          "choices":  [
+                                                          "Raises a new ValueError carrying the message",
+                                                          "Prints it",
+                                                          "Returns it",
+                                                          "Catches it"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "raise creates the exception.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "python-12-t30",
+                                          "prompt":  "When does finally run in try/except/finally?",
+                                          "choices":  [
+                                                          "Only on success",
+                                                          "Always - success, error or return",
+                                                          "Only on error",
+                                                          "Never"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "It is the cleanup step.",
+                                          "xpReward":  15
+                                      }
+                                  ]
                    }
                ]
 }

@@ -9,10 +9,10 @@ problems earns XP, levels up your profile, and builds a daily streak.
 
 ## Features (scaffold)
 
-- **4 languages × 10 levels**: First Output, Numbers & Math, Decisions, Loops, Strings,
-  Lists & Arrays, Functions & Scope, Maps & Sets, Recursion, Sorting & Searching —
-  **33 coding problems + 30 theory questions per level** (132 problems and 1200 theory
-  questions in total). More CS levels are being added.
+- **4 languages × 12 levels**: First Output, Numbers & Math, Decisions, Loops, Strings,
+  Lists & Arrays, Functions & Scope, Maps & Sets, Recursion, Sorting & Searching,
+  Classes & Objects, Errors & Exceptions — **39 coding problems + 30 theory questions per
+  level** (156 problems and 1440 theory questions in total). More CS levels are being added.
 - **Real local execution**: Python via `python`, Java via `javac`/`java`, C# via a temp
   `dotnet` project, C++ via `g++`. Missing toolchains are detected and reported.
 - **Stdin/stdout judging**: feed input to the program, compare output with the expected result

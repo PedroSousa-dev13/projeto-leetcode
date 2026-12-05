@@ -4798,6 +4798,962 @@
                                           "xpReward":  15
                                       }
                                   ]
+                   },
+                   {
+                       "id":  11,
+                       "title":  "Classes \u0026 Objects",
+                       "description":  "Model the world with your own types: fields, constructors, methods, encapsulation and inheritance.",
+                       "xpReward":  110,
+                       "problems":  [
+                                        {
+                                            "id":  "csharp-11-1",
+                                            "title":  "Rectangle Class",
+                                            "description":  "Read a width and a height. Create a Rectangle object with them and print its area computed by a method.",
+                                            "starterCode":  "var parts = Console.ReadLine().Split();\nvar r = new Rectangle(int.Parse(parts[0]), int.Parse(parts[1]));\nConsole.WriteLine(r.Area());\n\nclass Rectangle\n{\n    // TODO: fields, constructor and Area()\n}",
+                                            "xpReward":  20,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "4 5\n",
+                                                                  "expectedOutput":  "20\n"
+                                                              },
+                                                              {
+                                                                  "input":  "3 3\n",
+                                                                  "expectedOutput":  "9\n"
+                                                              },
+                                                              {
+                                                                  "input":  "0 7\n",
+                                                                  "expectedOutput":  "0\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "The constructor stores the two values in fields.",
+                                                          "The method multiplies the fields."
+                                                      ],
+                                            "referenceSolution":  "var parts = Console.ReadLine().Split();\nvar r = new Rectangle(int.Parse(parts[0]), int.Parse(parts[1]));\nConsole.WriteLine(r.Area());\n\nclass Rectangle\n{\n    private readonly int _w;\n    private readonly int _h;\n\n    public Rectangle(int w, int h)\n    {\n        _w = w;\n        _h = h;\n    }\n\n    public int Area() =\u003e _w * _h;\n}"
+                                        },
+                                        {
+                                            "id":  "csharp-11-2",
+                                            "title":  "Counter Class",
+                                            "description":  "Read one integer n. Create a Counter, call increment() n times, then print its value.",
+                                            "starterCode":  "int n = int.Parse(Console.ReadLine()!);\nvar c = new Counter();\nfor (int i = 0; i \u003c n; i++) c.Increment();\nConsole.WriteLine(c.Value);\n\nclass Counter\n{\n    // TODO: Value property and Increment()\n}",
+                                            "xpReward":  20,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "3\n",
+                                                                  "expectedOutput":  "3\n"
+                                                              },
+                                                              {
+                                                                  "input":  "0\n",
+                                                                  "expectedOutput":  "0\n"
+                                                              },
+                                                              {
+                                                                  "input":  "10\n",
+                                                                  "expectedOutput":  "10\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "The counter starts at zero.",
+                                                          "increment() adds one to a field."
+                                                      ],
+                                            "referenceSolution":  "int n = int.Parse(Console.ReadLine()!);\nvar c = new Counter();\nfor (int i = 0; i \u003c n; i++) c.Increment();\nConsole.WriteLine(c.Value);\n\nclass Counter\n{\n    public int Value { get; private set; }\n    public void Increment() =\u003e Value++;\n}"
+                                        },
+                                        {
+                                            "id":  "csharp-11-3",
+                                            "title":  "Best Student",
+                                            "description":  "Read n, then n lines with a name and a score. Print the name of the student with the highest score (the first one wins ties).",
+                                            "starterCode":  "int n = int.Parse(Console.ReadLine()!);\nStudent? best = null;\nfor (int i = 0; i \u003c n; i++)\n{\n    var parts = Console.ReadLine()!.Split();\n    var s = new Student(parts[0], int.Parse(parts[1]));\n    // TODO: keep the best\n}\nConsole.WriteLine(best?.Name ?? \"none\");\n\nclass Student\n{\n    public Student(string name, int score) { Name = name; Score = score; }\n    public string Name { get; }\n    public int Score { get; }\n}",
+                                            "xpReward":  20,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "2\nAda 90\nBjarne 85\n",
+                                                                  "expectedOutput":  "Ada\n"
+                                                              },
+                                                              {
+                                                                  "input":  "3\nA 10\nB 30\nC 20\n",
+                                                                  "expectedOutput":  "B\n"
+                                                              },
+                                                              {
+                                                                  "input":  "2\nX 5\nY 5\n",
+                                                                  "expectedOutput":  "X\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "Create one object per line and keep the best so far.",
+                                                          "Compare scores as you read."
+                                                      ],
+                                            "referenceSolution":  "int n = int.Parse(Console.ReadLine()!);\nStudent? best = null;\nfor (int i = 0; i \u003c n; i++)\n{\n    var parts = Console.ReadLine()!.Split();\n    var s = new Student(parts[0], int.Parse(parts[1]));\n    if (best is null || s.Score \u003e best.Score) best = s;\n}\nConsole.WriteLine(best?.Name ?? \"none\");\n\nclass Student\n{\n    public Student(string name, int score) { Name = name; Score = score; }\n    public string Name { get; }\n    public int Score { get; }\n}"
+                                        }
+                                    ],
+                       "theory":  [
+                                      {
+                                          "id":  "csharp-11-t1",
+                                          "prompt":  "What is a class?",
+                                          "choices":  [
+                                                          "A blueprint describing data and behaviour",
+                                                          "A running program",
+                                                          "A single variable",
+                                                          "A file"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "Objects are built from it.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-11-t2",
+                                          "prompt":  "What is an object?",
+                                          "choices":  [
+                                                          "A method",
+                                                          "An instance of a class",
+                                                          "A field",
+                                                          "A namespace"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Each object has its own state.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-11-t3",
+                                          "prompt":  "What is a field?",
+                                          "choices":  [
+                                                          "A function",
+                                                          "A loop",
+                                                          "Data stored inside an object",
+                                                          "A type"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "Fields hold the object\u0027s state.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-11-t4",
+                                          "prompt":  "What is a method?",
+                                          "choices":  [
+                                                          "A variable",
+                                                          "A constructor",
+                                                          "A field",
+                                                          "A function that belongs to a class or object"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "It usually works on the object\u0027s fields.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-11-t5",
+                                          "prompt":  "What is a constructor?",
+                                          "choices":  [
+                                                          "A special method that initialises a new object",
+                                                          "A method that deletes objects",
+                                                          "A field with a default value",
+                                                          "A static function"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "It runs on creation.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-11-t6",
+                                          "prompt":  "What does self (Python) or this (C#/Java/C++) refer to?",
+                                          "choices":  [
+                                                          "The class name",
+                                                          "The current object",
+                                                          "The parent class",
+                                                          "A global variable"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "It lets a method reach its own fields.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-11-t7",
+                                          "prompt":  "What is encapsulation?",
+                                          "choices":  [
+                                                          "Making every field public",
+                                                          "Writing many classes",
+                                                          "Hiding internals behind a controlled public interface",
+                                                          "Inheriting from a base class"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "Private state, public behaviour.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-11-t8",
+                                          "prompt":  "What is a property in C#?",
+                                          "choices":  [
+                                                          "A field that is constant",
+                                                          "A method with no body",
+                                                          "A namespace",
+                                                          "A member that looks like a field but runs get/set accessors"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "It can validate or compute values.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-11-t9",
+                                          "prompt":  "What is a static member?",
+                                          "choices":  [
+                                                          "A member that belongs to the class, not to an object",
+                                                          "A field that never changes",
+                                                          "A private method",
+                                                          "A constructor"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "There is one copy shared by all objects.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-11-t10",
+                                          "prompt":  "What is inheritance?",
+                                          "choices":  [
+                                                          "Copying a class",
+                                                          "A class deriving from another, reusing and extending it",
+                                                          "Making a class static",
+                                                          "Creating an instance"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "The derived class is-a base class.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-11-t11",
+                                          "prompt":  "What is an interface?",
+                                          "choices":  [
+                                                          "A class with fields",
+                                                          "A variable",
+                                                          "A contract listing methods a type must provide",
+                                                          "A file format"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "Implementations can differ freely.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-11-t12",
+                                          "prompt":  "What is polymorphism?",
+                                          "choices":  [
+                                                          "Many variables",
+                                                          "Many constructors",
+                                                          "A class with many fields",
+                                                          "The same call behaving according to the actual type"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "It is why a base reference can hold a derived object.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-11-t13",
+                                          "prompt":  "What is an object\u0027s state?",
+                                          "choices":  [
+                                                          "The current values of its fields",
+                                                          "Its class name",
+                                                          "Its methods",
+                                                          "Its file location"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "Methods change the state.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-11-t14",
+                                          "prompt":  "What does new do?",
+                                          "choices":  [
+                                                          "Deletes an object",
+                                                          "Allocates and constructs an object, returning a reference",
+                                                          "Copies a class",
+                                                          "Compiles code"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "The constructor then initialises it.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-11-t15",
+                                          "prompt":  "What is a reference?",
+                                          "choices":  [
+                                                          "A copy of an object",
+                                                          "A field",
+                                                          "A value that points to an object",
+                                                          "A method"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "Several references can share one object.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-11-t16",
+                                          "prompt":  "Can two references point to the same object?",
+                                          "choices":  [
+                                                          "No, never",
+                                                          "Only for strings",
+                                                          "Only in C#",
+                                                          "Yes - changes are seen through both"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "That is aliasing.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-11-t17",
+                                          "prompt":  "What does == compare for Java objects without an equals override?",
+                                          "choices":  [
+                                                          "The references (same object), not the contents",
+                                                          "The field values",
+                                                          "The hash codes",
+                                                          "The lengths"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "Use equals() for content equality.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-11-t18",
+                                          "prompt":  "What is the difference between a value type and a reference type?",
+                                          "choices":  [
+                                                          "Value types are faster always",
+                                                          "A value type is copied, a reference type shares the object",
+                                                          "Reference types cannot be null",
+                                                          "There is none"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "int is a value type, objects usually references.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-11-t19",
+                                          "prompt":  "What is a default constructor?",
+                                          "choices":  [
+                                                          "A constructor with all defaults",
+                                                          "A static constructor",
+                                                          "A parameterless constructor, generated when none is declared",
+                                                          "A private one"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "Writing any constructor removes the generated one.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-11-t20",
+                                          "prompt":  "What happens if you declare no constructor at all?",
+                                          "choices":  [
+                                                          "The class cannot be instantiated",
+                                                          "One with all fields required",
+                                                          "A compile error",
+                                                          "A default parameterless one is provided"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "Convenience for simple types.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-11-t21",
+                                          "prompt":  "What is a destructor for?",
+                                          "choices":  [
+                                                          "Releasing resources when an object dies",
+                                                          "Creating objects",
+                                                          "Copying objects",
+                                                          "Sorting fields"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "C++ runs it deterministically; others rely on the GC.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-11-t22",
+                                          "prompt":  "What is composition?",
+                                          "choices":  [
+                                                          "A class inheriting another",
+                                                          "One object containing another",
+                                                          "A static method",
+                                                          "Overloading"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Has-a instead of is-a.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-11-t23",
+                                          "prompt":  "What is a NullReferenceException?",
+                                          "choices":  [
+                                                          "A missing file",
+                                                          "A bad number",
+                                                          "Using a reference that points to nothing",
+                                                          "A division by zero"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "Check for null first.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-11-t24",
+                                          "prompt":  "What is the difference between overloading and overriding?",
+                                          "choices":  [
+                                                          "They are the same",
+                                                          "Overloading needs inheritance",
+                                                          "Overriding is only in C++",
+                                                          "Overloading: same name, different parameters; overriding: same signature in a subclass"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "One is resolved by arguments, the other by the object type.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-11-t25",
+                                          "prompt":  "Where must a class declaration go in a C# top-level program?",
+                                          "choices":  [
+                                                          "After all the top-level statements",
+                                                          "Before them",
+                                                          "Inside main",
+                                                          "It cannot exist"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "Statements must come first.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-11-t26",
+                                          "prompt":  "What does public int Value { get; private set; } allow?",
+                                          "choices":  [
+                                                          "Everyone reads and writes",
+                                                          "Everyone reads, only the class writes",
+                                                          "Only reads inside the class",
+                                                          "Nothing"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "The setter is restricted.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-11-t27",
+                                          "prompt":  "What is a struct compared to a class in C#?",
+                                          "choices":  [
+                                                          "A reference type",
+                                                          "Always faster",
+                                                          "A value type copied on assignment",
+                                                          "A static type"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "Arrays of structs are contiguous.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-11-t28",
+                                          "prompt":  "What does public int X { get; set; } create?",
+                                          "choices":  [
+                                                          "A public field only",
+                                                          "A method X()",
+                                                          "A constant",
+                                                          "A hidden field plus a getter and a setter"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "Auto-properties generate the storage.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-11-t29",
+                                          "prompt":  "Why must a class come after the top-level statements in a C# program?",
+                                          "choices":  [
+                                                          "The compiler requires statements to precede type declarations",
+                                                          "Classes are optional",
+                                                          "It is only a style rule",
+                                                          "Classes cannot be in the same file"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "Top-level code is wrapped in a generated Main.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-11-t30",
+                                          "prompt":  "What is a record in C#?",
+                                          "choices":  [
+                                                          "A field",
+                                                          "A type with value equality and generated members",
+                                                          "A loop",
+                                                          "A file"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Handy for immutable data.",
+                                          "xpReward":  15
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  12,
+                       "title":  "Errors \u0026 Exceptions",
+                       "description":  "Handle failure properly: exceptions, try/catch/finally, throwing your own and knowing when not to catch.",
+                       "xpReward":  120,
+                       "problems":  [
+                                        {
+                                            "id":  "csharp-12-1",
+                                            "title":  "Safe Divide",
+                                            "description":  "Read two integers. Print their integer division, or error if the second is zero.",
+                                            "starterCode":  "var parts = Console.ReadLine()!.Split();\nint a = int.Parse(parts[0]), b = int.Parse(parts[1]);\n// TODO: print a / b, or error if b is 0\nConsole.WriteLine(a / b);",
+                                            "xpReward":  20,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "6 2\n",
+                                                                  "expectedOutput":  "3\n"
+                                                              },
+                                                              {
+                                                                  "input":  "1 0\n",
+                                                                  "expectedOutput":  "error\n"
+                                                              },
+                                                              {
+                                                                  "input":  "7 1\n",
+                                                                  "expectedOutput":  "7\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "Check the divisor or catch the exception.",
+                                                          "C++ needs an explicit check: integer division by zero is undefined behaviour."
+                                                      ],
+                                            "referenceSolution":  "var parts = Console.ReadLine()!.Split();\nint a = int.Parse(parts[0]), b = int.Parse(parts[1]);\ntry\n{\n    Console.WriteLine(a / b);\n}\ncatch (DivideByZeroException)\n{\n    Console.WriteLine(\"error\");\n}"
+                                        },
+                                        {
+                                            "id":  "csharp-12-2",
+                                            "title":  "Parse Number",
+                                            "description":  "Read one line. Print it as an integer, or invalid if it is not a whole number.",
+                                            "starterCode":  "var text = Console.ReadLine()!;\n// TODO: print the number, or invalid\nConsole.WriteLine(int.Parse(text));",
+                                            "xpReward":  20,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "42\n",
+                                                                  "expectedOutput":  "42\n"
+                                                              },
+                                                              {
+                                                                  "input":  "abc\n",
+                                                                  "expectedOutput":  "invalid\n"
+                                                              },
+                                                              {
+                                                                  "input":  "-7\n",
+                                                                  "expectedOutput":  "-7\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "Parsing throws on bad text.",
+                                                          "There is often a Try variant that returns a flag instead."
+                                                      ],
+                                            "referenceSolution":  "var text = Console.ReadLine()!;\nif (int.TryParse(text, out int value))\n{\n    Console.WriteLine(value);\n}\nelse\n{\n    Console.WriteLine(\"invalid\");\n}"
+                                        },
+                                        {
+                                            "id":  "csharp-12-3",
+                                            "title":  "Safe Index",
+                                            "description":  "Read a line of integers and then an index. Print the element at that index, or out of range.",
+                                            "starterCode":  "var nums = Console.ReadLine()!.Split().Select(int.Parse).ToArray();\nint i = int.Parse(Console.ReadLine()!);\n// TODO: print nums[i], or out of range\nConsole.WriteLine(nums[i]);",
+                                            "xpReward":  20,
+                                            "testCases":  [
+                                                              {
+                                                                  "input":  "1 2 3\n1\n",
+                                                                  "expectedOutput":  "2\n"
+                                                              },
+                                                              {
+                                                                  "input":  "1 2 3\n5\n",
+                                                                  "expectedOutput":  "out of range\n"
+                                                              },
+                                                              {
+                                                                  "input":  "9\n0\n",
+                                                                  "expectedOutput":  "9\n"
+                                                              }
+                                                          ],
+                                            "hints":  [
+                                                          "A negative or too-large index is invalid.",
+                                                          "Prefer checking the bounds to catching the exception."
+                                                      ],
+                                            "referenceSolution":  "var nums = Console.ReadLine()!.Split().Select(int.Parse).ToArray();\nint i = int.Parse(Console.ReadLine()!);\nif (i \u003e= 0 \u0026\u0026 i \u003c nums.Length)\n{\n    Console.WriteLine(nums[i]);\n}\nelse\n{\n    Console.WriteLine(\"out of range\");\n}"
+                                        }
+                                    ],
+                       "theory":  [
+                                      {
+                                          "id":  "csharp-12-t1",
+                                          "prompt":  "What is an exception?",
+                                          "choices":  [
+                                                          "An object describing an error that interrupts normal flow",
+                                                          "A comment about an error",
+                                                          "A variable",
+                                                          "A return value"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "It is thrown and can be caught.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-12-t2",
+                                          "prompt":  "What does a try block do?",
+                                          "choices":  [
+                                                          "Ignores errors",
+                                                          "Runs code that may fail, watched by the handlers",
+                                                          "Defines a function",
+                                                          "Prints the error"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "catch/finally follow it.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-12-t3",
+                                          "prompt":  "What does a catch block do?",
+                                          "choices":  [
+                                                          "Throws an exception",
+                                                          "Skips the try",
+                                                          "Handles a matching exception",
+                                                          "Ends the program"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "Only matching types are handled.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-12-t4",
+                                          "prompt":  "What does finally guarantee?",
+                                          "choices":  [
+                                                          "It runs only on success",
+                                                          "It runs only on error",
+                                                          "Nothing",
+                                                          "Its code runs whatever happens - even after return"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "Perfect for cleanup.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-12-t5",
+                                          "prompt":  "What does throw do?",
+                                          "choices":  [
+                                                          "Raises an exception up the call stack",
+                                                          "Catches one",
+                                                          "Prints one",
+                                                          "Logs one"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "The nearest matching catch handles it.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-12-t6",
+                                          "prompt":  "What happens when no catch matches an exception?",
+                                          "choices":  [
+                                                          "It is ignored",
+                                                          "It propagates up; uncaught, it terminates the program",
+                                                          "It restarts the try block",
+                                                          "It becomes a warning"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "The runtime prints the stack trace.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-12-t7",
+                                          "prompt":  "Should you catch every exception?",
+                                          "choices":  [
+                                                          "Yes, always",
+                                                          "Yes, with a bare catch",
+                                                          "No - only what you can actually handle",
+                                                          "Only in main"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "Swallowing hides bugs.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-12-t8",
+                                          "prompt":  "What is a stack trace?",
+                                          "choices":  [
+                                                          "A list of errors",
+                                                          "The memory layout",
+                                                          "The exception message",
+                                                          "The chain of calls that led to the exception"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "It is the map for debugging.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-12-t9",
+                                          "prompt":  "Does catching a base exception type catch derived ones?",
+                                          "choices":  [
+                                                          "Yes - a handler for a base type matches subclasses",
+                                                          "No, exact type only",
+                                                          "Only in Java",
+                                                          "Only with rethrow"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "Catching Exception catches everything.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-12-t10",
+                                          "prompt":  "What is a custom exception for?",
+                                          "choices":  [
+                                                          "Making code longer",
+                                                          "Representing a domain-specific error type",
+                                                          "Avoiding try",
+                                                          "Replacing return values"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "It carries meaningful names and data.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-12-t11",
+                                          "prompt":  "What happens on integer division by zero in C#, Java and Python?",
+                                          "choices":  [
+                                                          "It returns 0",
+                                                          "It returns infinity",
+                                                          "An exception is thrown",
+                                                          "Nothing"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "C++ is the exception: it is undefined behaviour.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-12-t12",
+                                          "prompt":  "What happens on integer division by zero in C++?",
+                                          "choices":  [
+                                                          "An exception",
+                                                          "It returns 0",
+                                                          "It returns infinity",
+                                                          "Undefined behaviour - usually a crash"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "You must check the divisor yourself.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-12-t13",
+                                          "prompt":  "What is a common exception when parsing text into a number?",
+                                          "choices":  [
+                                                          "A format error (ValueError, FormatException, NumberFormatException...)",
+                                                          "A null error",
+                                                          "A file error",
+                                                          "A timeout"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "\u0027abc\u0027 is not a number.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-12-t14",
+                                          "prompt":  "What is a common exception when reading past an array?",
+                                          "choices":  [
+                                                          "A format error",
+                                                          "An index out of range error",
+                                                          "A null error",
+                                                          "A timeout"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Indexes are 0..length-1.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-12-t15",
+                                          "prompt":  "What is often better than exceptions for an expected failure?",
+                                          "choices":  [
+                                                          "Throwing deeper",
+                                                          "Ignoring it",
+                                                          "A return value: bool Try..., nullable, or an error result",
+                                                          "Catching and swallowing"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "Exceptions are for the exceptional.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-12-t16",
+                                          "prompt":  "What does int.TryParse return in C#?",
+                                          "choices":  [
+                                                          "The number or 0",
+                                                          "An exception",
+                                                          "The text length",
+                                                          "A bool, with the parsed value in an out parameter"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "No exception on bad input.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-12-t17",
+                                          "prompt":  "Why not use exceptions for normal control flow?",
+                                          "choices":  [
+                                                          "Throwing is expensive and hides the logic",
+                                                          "They are too fast",
+                                                          "They cannot be caught",
+                                                          "They break loops"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "They are for exceptional situations.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-12-t18",
+                                          "prompt":  "What happens to finally if try returns?",
+                                          "choices":  [
+                                                          "finally is skipped",
+                                                          "finally still runs before the method returns",
+                                                          "The return is cancelled",
+                                                          "An error is raised"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "The value may already be computed, though.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-12-t19",
+                                          "prompt":  "Can you rethrow an exception?",
+                                          "choices":  [
+                                                          "No, once caught it is gone",
+                                                          "Only in Python",
+                                                          "Yes - throw; keeps the original stack trace",
+                                                          "Only if you wrap it"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "throw ex; resets the trace - avoid it.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-12-t20",
+                                          "prompt":  "What usually causes a NullReferenceException?",
+                                          "choices":  [
+                                                          "Dividing by zero",
+                                                          "A bad index",
+                                                          "A missing file",
+                                                          "Using a reference that is null as if it were an object"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "Check for null (or use ?.).",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-12-t21",
+                                          "prompt":  "What is the difference between an Error and an Exception in Java?",
+                                          "choices":  [
+                                                          "Error is usually unrecoverable (e.g. StackOverflowError), Exception is not",
+                                                          "They are the same",
+                                                          "Errors are checked",
+                                                          "Exceptions are fatal"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "Both extend Throwable.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-12-t22",
+                                          "prompt":  "What does fail fast mean?",
+                                          "choices":  [
+                                                          "Catch everything",
+                                                          "Detect and report errors as early as possible",
+                                                          "Ignore small errors",
+                                                          "Retry forever"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "Early failures are easier to debug.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-12-t23",
+                                          "prompt":  "What is an exception filter (e.g. catch (X) when (...))?",
+                                          "choices":  [
+                                                          "A logging tool",
+                                                          "A type cast",
+                                                          "A condition deciding whether the handler applies",
+                                                          "A loop"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "C# and some others support it.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-12-t24",
+                                          "prompt":  "What should a catch usually do?",
+                                          "choices":  [
+                                                          "Print and continue blindly",
+                                                          "Ignore the error",
+                                                          "Exit the app",
+                                                          "Handle, retry, wrap with context, or rethrow"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "Recovery or a clear propagation.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-12-t25",
+                                          "prompt":  "Which C# exception comes from dividing an int by zero?",
+                                          "choices":  [
+                                                          "DivideByZeroException",
+                                                          "ArithmeticException",
+                                                          "OverflowException",
+                                                          "FormatException"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "Floating point division gives infinity instead.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-12-t26",
+                                          "prompt":  "What does catch (Exception ex) catch?",
+                                          "choices":  [
+                                                          "Only nulls",
+                                                          "Any exception type",
+                                                          "Only IO errors",
+                                                          "Nothing"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "More specific handlers should come first.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-12-t27",
+                                          "prompt":  "What is the difference between throw; and throw ex;?",
+                                          "choices":  [
+                                                          "None",
+                                                          "throw; is illegal",
+                                                          "throw; keeps the stack trace, throw ex; resets it",
+                                                          "throw ex; is faster"
+                                                      ],
+                                          "correctIndex":  2,
+                                          "explanation":  "Preserve the original trace when rethrowing.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-12-t28",
+                                          "prompt":  "Which exception does int.Parse(\"abc\") throw?",
+                                          "choices":  [
+                                                          "DivideByZeroException",
+                                                          "NullReferenceException",
+                                                          "IndexOutOfRangeException",
+                                                          "FormatException"
+                                                      ],
+                                          "correctIndex":  3,
+                                          "explanation":  "TryParse avoids it.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-12-t29",
+                                          "prompt":  "Which exception does nums[10] throw for a 3-element array?",
+                                          "choices":  [
+                                                          "IndexOutOfRangeException",
+                                                          "ArgumentOutOfRangeException",
+                                                          "NullReferenceException",
+                                                          "OverflowException"
+                                                      ],
+                                          "correctIndex":  0,
+                                          "explanation":  "Lists throw ArgumentOutOfRangeException instead.",
+                                          "xpReward":  15
+                                      },
+                                      {
+                                          "id":  "csharp-12-t30",
+                                          "prompt":  "What does throw new ArgumentException(\"bad\"); do?",
+                                          "choices":  [
+                                                          "Logs it",
+                                                          "Creates and raises an ArgumentException with a message",
+                                                          "Returns it",
+                                                          "Catches it"
+                                                      ],
+                                          "correctIndex":  1,
+                                          "explanation":  "You can define your own exception classes too.",
+                                          "xpReward":  15
+                                      }
+                                  ]
                    }
                ]
 }

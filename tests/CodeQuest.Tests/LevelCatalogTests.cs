@@ -23,9 +23,9 @@ public class LevelCatalogTests
         foreach (var language in Enum.GetValues<CodingLanguage>())
         {
             var content = catalog.Get(language);
-            Assert.Equal(10, content.Levels.Count);
-            Assert.Equal(33, content.Levels.Sum(l => l.Problems.Count));
-            Assert.Equal(300, content.Levels.Sum(l => l.TheoryQuestions.Count));
+            Assert.Equal(12, content.Levels.Count);
+            Assert.Equal(39, content.Levels.Sum(l => l.Problems.Count));
+            Assert.Equal(360, content.Levels.Sum(l => l.TheoryQuestions.Count));
         }
     }
 

@@ -15,6 +15,7 @@ public partial class TheoryView : UserControl
     private TheoryViewModel? _vm;
     private TranslateTransform? _slide;
     private int _lastIndex = -1;
+    private int _direction = 1;
 
     public TheoryView()
     {
@@ -63,6 +64,7 @@ public partial class TheoryView : UserControl
 
         int direction = _vm.CurrentIndex >= _lastIndex ? 1 : -1;
         _lastIndex = _vm.CurrentIndex;
+        _direction = direction;
 
         _slide ??= new TranslateTransform();
         QuestionCard.RenderTransform = _slide;
@@ -72,6 +74,37 @@ public partial class TheoryView : UserControl
             new DoubleAnimation(20 * direction, 0, TimeSpan.FromMilliseconds(240)) { EasingFunction = easing });
         QuestionCard.BeginAnimation(OpacityProperty,
             new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(240)));
+    }
+
+    /// <summary>Fade + slide out (160ms) before the question is actually replaced.</summary>
+    private void AnimateQuestionOut(Action after)
+    {
+        _slide ??= new TranslateTransform();
+        QuestionCard.RenderTransform = _slide;
+
+        _slide.BeginAnimation(TranslateTransform.XProperty,
+            new DoubleAnimation(0, -20 * _direction, TimeSpan.FromMilliseconds(160))
+            {
+                EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseIn }
+            });
+        var fade = new DoubleAnimation(1, 0, TimeSpan.FromMilliseconds(160));
+        fade.Completed += (_, _) => after();
+        QuestionCard.BeginAnimation(OpacityProperty, fade);
+    }
+
+    private void Next_OnClick(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is TheoryViewModel vm && vm.FeedbackVisible)
+            AnimateQuestionOut(() => vm.NextCommand.Execute(null));
+    }
+
+    private void TheoryView_OnPreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key != Key.Enter || DataContext is not TheoryViewModel vm || !vm.FeedbackVisible)
+            return;
+
+        AnimateQuestionOut(() => vm.NextCommand.Execute(null));
+        e.Handled = true;
     }
 
     /// <summary>Enter confirma a resposta escolhida com o teclado (setas escolhem).</summary>

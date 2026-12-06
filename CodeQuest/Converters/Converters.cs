@@ -60,3 +60,34 @@ public class NewlineToSpaceConverter : IValueConverter
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) =>
         throw new NotSupportedException();
 }
+
+/// <summary>Estado do run: "a correr", "passou", "falhou" ou "pronto" (ordem: IsRunning, IsSolved, Results).</summary>
+public class RunStateConverter : IMultiValueConverter
+{
+    public object Convert(object[] values, Type targetType, object parameter, CultureInfo culture)
+    {
+        bool running = values.Length > 0 && values[0] is bool r && r;
+        bool solved = values.Length > 1 && values[1] is bool s && s;
+        if (running) return "a correr";
+        if (solved) return "passou";
+
+        if (values.Length > 2 && values[2] is System.Collections.IEnumerable results)
+        {
+            int count = 0;
+            bool failed = false;
+            foreach (var item in results)
+            {
+                count++;
+                if (item is Models.TestCaseResult test && !test.Passed)
+                    failed = true;
+            }
+
+            if (count > 0 && failed) return "falhou";
+        }
+
+        return "pronto";
+    }
+
+    public object[] ConvertBack(object value, Type[] targetTypes, object parameter, CultureInfo culture) =>
+        throw new NotSupportedException();
+}

@@ -2,9 +2,9 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="clr-namespace:CodeQuest.Controls"
+             PreviewKeyDown="TheoryView_OnPreviewKeyDown"
              Background="{DynamicResource ThBg}">
     <UserControl.InputBindings>
-        <KeyBinding Key="Enter" Command="{Binding NextCommand}" />
         <KeyBinding Key="Escape" Command="{Binding GoHomeCommand}" />
     </UserControl.InputBindings>
 
@@ -88,18 +88,18 @@
                                                     <ControlTemplate.Triggers>
                                                         <!-- a clearly visible selected state -->
                                                         <Trigger Property="IsSelected" Value="True">
-                                                            <Setter TargetName="tile" Property="Background" Value="#3A3350" />
+                                                            <Setter TargetName="tile" Property="Background" Value="{StaticResource AccentSoftBrush}" />
                                                             <Setter TargetName="tile" Property="BorderBrush" Value="{StaticResource ThGold}" />
                                                             <Setter TargetName="tile" Property="FontWeight" Value="SemiBold" />
                                                         </Trigger>
                                                         <!-- memoria visual: certa a verde, escolhida errada a vermelho -->
                                                         <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Value="Correct">
-                                                            <Setter TargetName="tile" Property="Background" Value="#1E3A2A" />
+                                                            <Setter TargetName="tile" Property="Background" Value="{StaticResource PassSoftBrush}" />
                                                             <Setter TargetName="tile" Property="BorderBrush" Value="{StaticResource ThPass}" />
                                                             <Setter TargetName="tile" Property="FontWeight" Value="SemiBold" />
                                                         </DataTrigger>
                                                         <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Value="Wrong">
-                                                            <Setter TargetName="tile" Property="Background" Value="#3B1D22" />
+                                                            <Setter TargetName="tile" Property="Background" Value="{StaticResource FailSoftBrush}" />
                                                             <Setter TargetName="tile" Property="BorderBrush" Value="{StaticResource ThFail}" />
                                                         </DataTrigger>
                                                     </ControlTemplate.Triggers>
@@ -211,7 +211,7 @@
                                        TextWrapping="Wrap" LineHeight="21" Margin="0,0,0,14" />
 
                             <Button Content="Seguinte →" Style="{StaticResource ThGoldButton}"
-                                    HorizontalAlignment="Right" Command="{Binding NextCommand}" />
+                                    HorizontalAlignment="Right" Click="Next_OnClick" />
                         </StackPanel>
                     </Border>
 

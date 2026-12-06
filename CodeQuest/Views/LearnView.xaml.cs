@@ -12,6 +12,8 @@ public partial class LearnView : UserControl
 {
     private LearnViewModel? _vm;
     private DispatcherTimer? _copyTimer;
+    private readonly List<FrameworkElement> _blocks = [];
+    private readonly HashSet<FrameworkElement> _animated = [];
 
     public LearnView()
     {
@@ -31,35 +33,70 @@ public partial class LearnView : UserControl
     private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
         if (e.PropertyName == nameof(LearnViewModel.ShowLesson) && _vm?.ShowLesson == true)
-            AnimateLesson();
+            PrepareLessonAnimation();
     }
 
-    /// <summary>Fade-in escalonado das secções quando a lição abre.</summary>
-    private void AnimateLesson()
+    /// <summary>Prepara o fade-in escalonado: cada secção aparece quando entra no viewport.</summary>
+    private void PrepareLessonAnimation()
     {
-        if (!SystemParameters.ClientAreaAnimation)
+        Dispatcher.BeginInvoke(new Action(() =>
+        {
+            _blocks.Clear();
+            _blocks.AddRange([WhyBlock, UseCaseBlock, ExamplesBlock, MistakesBlock, ChallengeBlock, KeyPointsBlock]);
+            _animated.Clear();
+
+            if (SystemParameters.ClientAreaAnimation)
+            {
+                foreach (var block in _blocks.Where(b => b.Visibility == Visibility.Visible))
+                    block.Opacity = 0;
+            }
+
+            AnimateVisibleBlocks();
+        }), DispatcherPriority.Loaded);
+    }
+
+    private void AnimateVisibleBlocks()
+    {
+        if (_blocks.Count == 0)
             return;
 
-        FrameworkElement[] blocks = [WhyBlock, UseCaseBlock, ExamplesBlock, MistakesBlock, ChallengeBlock, KeyPointsBlock];
-        for (int i = 0; i < blocks.Length; i++)
+        foreach (var block in _blocks)
         {
-            blocks[i].BeginAnimation(OpacityProperty,
+            if (_animated.Contains(block) || block.Visibility != Visibility.Visible)
+                continue;
+
+            double y;
+            try
+            {
+                y = block.TranslatePoint(new Point(0, 0), PageScroll).Y;
+            }
+            catch (InvalidOperationException)
+            {
+                continue; // ainda fora da árvore visual
+            }
+
+            if (y > PageScroll.ActualHeight - 60)
+                continue;
+
+            _animated.Add(block);
+            block.BeginAnimation(OpacityProperty,
                 new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(240))
                 {
-                    BeginTime = TimeSpan.FromMilliseconds(i * 60),
                     EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut }
                 });
         }
     }
 
-    /// <summary>Barra de progresso de leitura: fração do scroll já percorrida.</summary>
+    /// <summary>Progresso de leitura + fade das secções que entram no viewport.</summary>
     private void PageScroll_OnScrollChanged(object sender, ScrollChangedEventArgs e)
     {
-        if (ReadingProgress.RenderTransform is not ScaleTransform scale)
-            return;
+        if (ReadingProgress.RenderTransform is ScaleTransform scale)
+        {
+            double max = PageScroll.ScrollableHeight;
+            scale.ScaleX = max <= 0 ? 0 : Math.Clamp(PageScroll.VerticalOffset / max, 0, 1);
+        }
 
-        double max = PageScroll.ScrollableHeight;
-        scale.ScaleX = max <= 0 ? 0 : Math.Clamp(PageScroll.VerticalOffset / max, 0, 1);
+        AnimateVisibleBlocks();
     }
 
     private void CopyCode_OnClick(object sender, RoutedEventArgs e)

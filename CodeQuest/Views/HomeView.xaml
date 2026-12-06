@@ -218,14 +218,45 @@
                 <StackPanel>
                     <TextBlock Text="ÚLTIMOS 7 DIAS" Style="{StaticResource LabelText}" Margin="0,0,0,8" />
                     <controls:StreakDots Streak="{Binding DataContext.CurrentStreak, RelativeSource={RelativeSource AncestorType=Window}}"
+                                         ActiveToday="{Binding ActiveToday}"
                                          DotBrush="{StaticResource AccentBrush}"
                                          TrackBrush="{StaticResource LineBrush}"
                                          TodayBrush="{StaticResource MutedBrush}"
                                          HorizontalAlignment="Left" />
-                    <TextBlock Text="Cada ponto e um dia com atividade. O anel marca hoje."
+                    <TextBlock Text="Cada ponto é um dia com atividade; o anel marca hoje."
                                Style="{StaticResource MutedText}" FontSize="11" Margin="0,8,0,0" />
                 </StackPanel>
             </Border>
+
+            <!-- Explorar linguagens: linha secundária, tingida por linguagem -->
+            <TextBlock Text="EXPLORAR LINGUAGENS" Style="{StaticResource EyebrowText}" Margin="0,12,0,8" />
+            <ItemsControl ItemsSource="{Binding Languages}" Margin="0,0,0,8">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Columns="4" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Button Style="{StaticResource CardButton}" Padding="14,12" Margin="0,0,10,0"
+                                AutomationProperties.Name="{Binding Name}"
+                                Command="{Binding DataContext.OpenLanguageCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                CommandParameter="{Binding}">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding Icon}" FontFamily="{StaticResource MonoFont}"
+                                               FontWeight="Bold" FontSize="13" Foreground="{Binding AccentColor}"
+                                               VerticalAlignment="Center" Margin="0,0,8,0" />
+                                    <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="SemiBold"
+                                               Foreground="{StaticResource TextBrush}" VerticalAlignment="Center" />
+                                </StackPanel>
+                                <TextBlock Text="{Binding ProgressText}" FontFamily="{StaticResource MonoFont}"
+                                           FontSize="10" Foreground="{StaticResource FaintBrush}" Margin="0,6,0,0" />
+                            </StackPanel>
+                        </Button>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
         </StackPanel>
     </ScrollViewer>
 </UserControl>

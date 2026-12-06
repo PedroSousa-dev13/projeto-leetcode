@@ -6,4 +6,5 @@
     <conv:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibility" />
     <conv:NewlineToSpaceConverter x:Key="NewlineToSpaceConverter" />
     <conv:ChoiceStateConverter x:Key="ChoiceStateConverter" />
+    <conv:RunStateConverter x:Key="RunStateConverter" />
 </ResourceDictionary>

@@ -12,7 +12,6 @@
 
             <!-- ============ ESCOLHER LINGUAGEM ============ -->
             <StackPanel Visibility="{Binding ShowPicker, Converter={StaticResource BoolToVisibility}}">
-
                 <ItemsControl ItemsSource="{Binding Sections}">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
@@ -21,11 +20,9 @@
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <Button Style="{StaticResource CardButton}" Padding="20,18" Margin="0,0,12,12"
+                            <Border Style="{StaticResource Card}" Padding="20,18" Margin="0,0,12,12"
                                     BorderBrush="{Binding AccentColor}" BorderThickness="1"
-                                    AutomationProperties.Name="{Binding Name}"
-                                    Command="{Binding DataContext.SelectLanguageCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                                    CommandParameter="{Binding}">
+                                    Cursor="Hand" MouseLeftButtonUp="Language_OnMouseLeftButtonUp">
                                 <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="Auto" />
@@ -51,17 +48,23 @@
                                                    Margin="0,2,0,0" />
                                     </StackPanel>
 
-                                    <Grid Grid.Column="2" Width="44" Height="44" VerticalAlignment="Center" HorizontalAlignment="Right">
-                                        <controls:ProgressRing Value="{Binding PassedModules}" Maximum="{Binding TotalModules}"
-                                                               Thickness="3"
-                                                               TrackBrush="{StaticResource LineBrush}"
-                                                               ProgressBrush="{Binding AccentColor}" />
-                                        <TextBlock Text="{Binding PassedModules}" FontFamily="{StaticResource MonoFont}"
-                                                   FontSize="11" Foreground="{StaticResource TextBrush}"
-                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                    </Grid>
+                                    <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right">
+                                        <Grid Width="44" Height="44" HorizontalAlignment="Right">
+                                            <controls:ProgressRing Value="{Binding PassedModules}" Maximum="{Binding TotalModules}"
+                                                                   Thickness="3"
+                                                                   TrackBrush="{StaticResource LineBrush}"
+                                                                   ProgressBrush="{Binding AccentColor}" />
+                                            <TextBlock Text="{Binding PassedModules}" FontFamily="{StaticResource MonoFont}"
+                                                       FontSize="11" Foreground="{StaticResource TextBrush}"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        </Grid>
+                                        <TextBlock Text="{Binding TotalModules, StringFormat='{}{0} módulos'}"
+                                                   FontFamily="{StaticResource MonoFont}" FontSize="10"
+                                                   Foreground="{StaticResource FaintBrush}"
+                                                   HorizontalAlignment="Right" Margin="0,4,0,0" />
+                                    </StackPanel>
                                 </Grid>
-                            </Button>
+                            </Border>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
@@ -73,72 +76,88 @@
                         HorizontalAlignment="Left" Margin="0,0,0,16"
                         Command="{Binding BackCommand}" />
 
-                <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
-                    <Border Width="46" Height="46" CornerRadius="4" Background="{StaticResource AccentSoftBrush}"
-                            BorderBrush="{Binding Selected.AccentColor}" BorderThickness="1.5">
-                        <TextBlock Text="{Binding Selected.Icon}" Foreground="{Binding Selected.AccentColor}"
-                                   FontFamily="{StaticResource MonoFont}" FontWeight="Bold" FontSize="14"
-                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    </Border>
-                    <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
-                        <TextBlock Text="{Binding Selected.Name}" FontSize="24" FontWeight="SemiBold"
-                                   FontFamily="{StaticResource DisplayFont}" Foreground="{StaticResource TextBrush}" />
-                        <TextBlock Text="{Binding Selected.ProgressText}" Style="{StaticResource MutedText}" />
+                <Border Style="{StaticResource Card}" Padding="20,18">
+                    <StackPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0" Orientation="Horizontal">
+                                <Border Width="46" Height="46" CornerRadius="4" Background="{StaticResource AccentSoftBrush}"
+                                        BorderBrush="{Binding Selected.AccentColor}" BorderThickness="1.5">
+                                    <TextBlock Text="{Binding Selected.Icon}" Foreground="{Binding Selected.AccentColor}"
+                                               FontFamily="{StaticResource MonoFont}" FontWeight="Bold" FontSize="14"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Selected.Name}" FontSize="22" FontWeight="SemiBold"
+                                               FontFamily="{StaticResource DisplayFont}" Foreground="{StaticResource TextBrush}" />
+                                    <TextBlock Text="{Binding Selected.ProgressText}" Style="{StaticResource MutedText}" />
+                                </StackPanel>
+                            </StackPanel>
+
+                            <Border Grid.Column="1" Style="{StaticResource Badge}" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Selected.TotalModules, StringFormat='{}{0} módulos'}"
+                                           FontSize="11" Foreground="{StaticResource MutedBrush}" />
+                            </Border>
+                        </Grid>
+
+                        <ItemsControl ItemsSource="{Binding Selected.Quizzes}" Margin="0,16,0,0">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Button Style="{StaticResource ListRowButton}"
+                                            AutomationProperties.Name="{Binding Title}"
+                                            IsEnabled="{Binding Unlocked}"
+                                            Command="{Binding DataContext.OpenQuizCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            CommandParameter="{Binding}">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+
+                                            <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                                                <TextBlock Text="{Binding Title}" FontSize="13" FontWeight="SemiBold"
+                                                           Foreground="{StaticResource TextBrush}" />
+                                                <TextBlock Text="{Binding StatusText}" Style="{StaticResource MutedText}"
+                                                           FontSize="11" Margin="0,1,0,0" />
+                                            </StackPanel>
+
+                                            <Border Grid.Column="1" Style="{StaticResource Badge}" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding ProgressText}" FontFamily="{StaticResource MonoFont}"
+                                                           FontSize="10" Foreground="{StaticResource MutedBrush}" />
+                                            </Border>
+
+                                            <Path Grid.Column="2" Margin="12,0,0,0" VerticalAlignment="Center"
+                                                  Width="12" Height="12" Stretch="Uniform"
+                                                  ToolTip="Bloqueado - completa o nível anterior">
+                                                <Path.Style>
+                                                    <Style TargetType="Path">
+                                                        <Setter Property="Data" Value="{StaticResource IconArrow}" />
+                                                        <Setter Property="Fill" Value="{StaticResource FaintBrush}" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Unlocked}" Value="False">
+                                                                <Setter Property="Data" Value="{StaticResource IconLock}" />
+                                                                <Setter Property="Fill" Value="{StaticResource MutedBrush}" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Path.Style>
+                                            </Path>
+                                        </Grid>
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <Button Content="← Todas as linguagens" Style="{StaticResource FlatButton}"
+                                HorizontalAlignment="Left" Margin="0,10,0,0"
+                                Command="{Binding BackCommand}" />
                     </StackPanel>
-                </StackPanel>
-
-                <ItemsControl ItemsSource="{Binding Selected.Quizzes}">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate>
-                            <Button Style="{StaticResource CardButton}" Padding="16,14" Margin="0,0,0,8"
-                                    AutomationProperties.Name="{Binding Title}"
-                                    IsEnabled="{Binding Unlocked}"
-                                    Command="{Binding DataContext.OpenQuizCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                                    CommandParameter="{Binding}">
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="Auto" />
-                                    </Grid.ColumnDefinitions>
-
-                                    <StackPanel Grid.Column="0" Margin="0,0,12,0">
-                                        <TextBlock Text="{Binding Title}" FontSize="15" FontWeight="SemiBold"
-                                                   Foreground="{StaticResource TextBrush}" />
-                                        <TextBlock Text="{Binding StatusText}" Style="{StaticResource MutedText}"
-                                                   Margin="0,2,0,0" />
-                                    </StackPanel>
-
-                                    <Border Grid.Column="1" Style="{StaticResource Badge}" VerticalAlignment="Center">
-                                        <TextBlock Text="{Binding ProgressText}" FontFamily="{StaticResource MonoFont}"
-                                                   FontSize="10" Foreground="{StaticResource MutedBrush}" />
-                                    </Border>
-
-                                    <Path Grid.Column="2" Margin="12,0,0,0" VerticalAlignment="Center"
-                                          Width="13" Height="13" Stretch="Uniform"
-                                          ToolTip="Bloqueado - completa o nível anterior">
-                                        <Path.Style>
-                                            <Style TargetType="Path">
-                                                <Setter Property="Data" Value="{StaticResource IconArrow}" />
-                                                <Setter Property="Fill" Value="{StaticResource FaintBrush}" />
-                                                <Style.Triggers>
-                                                    <DataTrigger Binding="{Binding Unlocked}" Value="False">
-                                                        <Setter Property="Data" Value="{StaticResource IconLock}" />
-                                                        <Setter Property="Fill" Value="{StaticResource MutedBrush}" />
-                                                    </DataTrigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </Path.Style>
-                                    </Path>
-                                </Grid>
-                            </Button>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
-
-                <Button Content="← Todas as linguagens" Style="{StaticResource FlatButton}"
-                        HorizontalAlignment="Left" Margin="0,10,0,0"
-                        Command="{Binding BackCommand}" />
+                </Border>
             </StackPanel>
         </StackPanel>
     </ScrollViewer>

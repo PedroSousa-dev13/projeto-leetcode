@@ -243,9 +243,32 @@
         </Setter>
     </Style>
 
+    <!-- Linha de lista (módulos, quizzes): mesma escala das linhas de problemas -->
+    <Style x:Key="ListRowButton" TargetType="Button">
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Margin" Value="0,0,0,4" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="row" Background="{StaticResource ElevatedBrush}" CornerRadius="4" Padding="12,9">
+                        <ContentPresenter />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="row" Property="Background" Value="{StaticResource SurfaceHoverBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="row" Property="Opacity" Value="0.45" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <!-- Navegacao lateral -->
-    <Style x:Key="NavItem" TargetType="Button">
-        <Setter Property="Background" Value="Transparent" />
+    <Style x:Key="NavItem" TargetType="Button">        <Setter Property="Background" Value="Transparent" />
         <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
         <Setter Property="FontFamily" Value="{StaticResource BodyFont}" />
         <Setter Property="FontSize" Value="13" />

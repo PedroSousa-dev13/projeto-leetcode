@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Threading;
@@ -34,6 +35,17 @@ public partial class LearnView : UserControl
     {
         if (e.PropertyName == nameof(LearnViewModel.ShowLesson) && _vm?.ShowLesson == true)
             PrepareLessonAnimation();
+    }
+
+    /// <summary>Cartão de linguagem clicado (mesmo comportamento da página Exercícios).</summary>
+    private void Language_OnMouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+    {
+        if (sender is FrameworkElement { DataContext: LearnLanguageCard card }
+            && DataContext is LearnViewModel vm
+            && vm.SelectLanguageCommand.CanExecute(card))
+        {
+            vm.SelectLanguageCommand.Execute(card);
+        }
     }
 
     /// <summary>Prepara o fade-in escalonado: cada secção aparece quando entra no viewport.</summary>

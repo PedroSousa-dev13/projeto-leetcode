@@ -179,19 +179,26 @@
                                             </Path>
                                         </Grid>
                                         <TextBlock FontSize="10" FontFamily="{StaticResource MonoFont}" VerticalAlignment="Center">
+                                            <TextBlock.Text>
+                                                <MultiBinding Converter="{StaticResource RunStateConverter}">
+                                                    <Binding Path="IsRunning" />
+                                                    <Binding Path="IsSolved" />
+                                                    <Binding Path="Results" />
+                                                </MultiBinding>
+                                            </TextBlock.Text>
                                             <TextBlock.Style>
                                                 <Style TargetType="TextBlock">
-                                                    <Setter Property="Text" Value="pronto" />
                                                     <Setter Property="Foreground" Value="{StaticResource CdMuted}" />
                                                     <Style.Triggers>
-                                                        <DataTrigger Binding="{Binding IsSolved}" Value="True">
-                                                            <Setter Property="Text" Value="passou" />
+                                                        <Trigger Property="Text" Value="passou">
                                                             <Setter Property="Foreground" Value="{StaticResource CdPass}" />
-                                                        </DataTrigger>
-                                                        <DataTrigger Binding="{Binding IsRunning}" Value="True">
-                                                            <Setter Property="Text" Value="a correr" />
+                                                        </Trigger>
+                                                        <Trigger Property="Text" Value="a correr">
                                                             <Setter Property="Foreground" Value="{StaticResource CdGold}" />
-                                                        </DataTrigger>
+                                                        </Trigger>
+                                                        <Trigger Property="Text" Value="falhou">
+                                                            <Setter Property="Foreground" Value="{StaticResource CdFail}" />
+                                                        </Trigger>
                                                     </Style.Triggers>
                                                 </Style>
                                             </TextBlock.Style>

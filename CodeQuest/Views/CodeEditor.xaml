@@ -3,15 +3,15 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf">
     <Grid>
-        <wv2:WebView2 x:Name="Browser" Visibility="Collapsed" DefaultBackgroundColor="#12172B" />
+        <wv2:WebView2 x:Name="Browser" Visibility="Collapsed" />
         <!-- Fallback used when the WebView2 runtime is unavailable -->
         <TextBox x:Name="FallbackBox" Visibility="Collapsed"
                  AcceptsReturn="True" AcceptsTab="True"
                  FontFamily="Consolas" FontSize="14"
-                 Background="#12172B" Foreground="#EEF1FA" CaretBrush="#F5C542"
+                 Background="{StaticResource BgBrush}" Foreground="{StaticResource TextBrush}" CaretBrush="{StaticResource AccentBrush}"
                  BorderThickness="0" Padding="8"
                  VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" />
         <TextBlock x:Name="LoadingLabel" Text="A carregar editor..." HorizontalAlignment="Center" VerticalAlignment="Center"
-                   Foreground="#9AA6CC" Background="Transparent" IsHitTestVisible="False" />
+                   Foreground="{StaticResource MutedBrush}" Background="Transparent" IsHitTestVisible="False" />
     </Grid>
 </UserControl>

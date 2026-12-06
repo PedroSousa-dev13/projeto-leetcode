@@ -28,6 +28,12 @@ public partial class CodeEditor : UserControl
     public CodeEditor()
     {
         InitializeComponent();
+
+        // o WebView2 quer um System.Drawing.Color; o token de tema e um Media.Color
+        var editorBg = (System.Windows.Media.Color)FindResource("EditorBgColor");
+        Browser.DefaultBackgroundColor =
+            System.Drawing.Color.FromArgb(editorBg.A, editorBg.R, editorBg.G, editorBg.B);
+
         FallbackBox.TextChanged += (_, _) =>
         {
             if (_suppressSync) return;

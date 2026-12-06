@@ -24,6 +24,17 @@ public record NextStepCard(
     TheoryNavParam? Theory,
     ProblemNavParam? Problem);
 
+/// <summary>Resumo de uma linguagem na Home, tingido pela cor dela.</summary>
+public record HomeLanguageCard(
+    string Name,
+    string AccentColor,
+    string Icon,
+    int SolvedCount,
+    int TotalProblems)
+{
+    public string ProgressText => $"{SolvedCount}/{TotalProblems}";
+}
+
 public partial class HomeViewModel : ObservableObject
 {
     private readonly INavigationService _navigation;
@@ -33,6 +44,9 @@ public partial class HomeViewModel : ObservableObject
     [ObservableProperty] private string _streakText = "";
     [ObservableProperty] private NextStepCard? _nextStep;
     [ObservableProperty] private Achievement? _featuredAchievement;
+    [ObservableProperty] private bool _activeToday;
+
+    public IReadOnlyList<HomeLanguageCard> Languages { get; }
 
     public bool HasNextStep => NextStep is not null;
     public bool HasFeaturedAchievement => FeaturedAchievement is not null;
@@ -43,6 +57,20 @@ public partial class HomeViewModel : ObservableObject
 
         var snapshot = progress.Get();
         var allCatalogs = catalog.GetAll();
+
+        ActiveToday = snapshot.LastActivityDate == DateOnly.FromDateTime(DateTime.Today);
+
+        Languages = allCatalogs.Select(content =>
+        {
+            var problems = content.Levels.SelectMany(l => l.Problems).ToList();
+            var solved = problems.Count(p => snapshot.SolvedProblemIds.Contains(p.Id));
+            return new HomeLanguageCard(
+                content.Language.DisplayName(),
+                content.Language.AccentColor(),
+                LanguageTab.IconFor(content.Language),
+                solved,
+                problems.Count);
+        }).ToList();
 
         StreakText = snapshot.CurrentStreak <= 0
             ? "Sem streak ainda - resolve algo hoje"
@@ -143,4 +171,7 @@ public partial class HomeViewModel : ObservableObject
 
     [RelayCommand]
     private void OpenQuizzes() => _navigation.NavigateTo(AppPage.Quizzes);
+
+    [RelayCommand]
+    private void OpenLanguage(HomeLanguageCard card) => _navigation.NavigateTo(AppPage.Exercises);
 }

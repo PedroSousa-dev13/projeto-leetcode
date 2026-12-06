@@ -30,6 +30,8 @@
     <SolidColorBrush x:Key="FailSoftBrush" Color="#3B1D22" />
     <!-- véu por trás de overlays (command palette, popups) -->
     <SolidColorBrush x:Key="ScrimBrush" Color="#99000000" />
+    <!-- cores do editor (WebView2 precisa de Color, não Brush) -->
+    <Color x:Key="EditorBgColor">#0E0F11</Color>
     <!-- avisos inline (runtime em falta) -->
     <SolidColorBrush x:Key="WarningBrush" Color="#FFB37A" />
     <SolidColorBrush x:Key="WarningSoftBrush" Color="#3A2418" />

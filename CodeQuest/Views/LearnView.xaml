@@ -24,7 +24,7 @@
         <Border Grid.Row="1" Background="{StaticResource BgBrush}" BorderBrush="{StaticResource LineBrush}"
                 BorderThickness="0,0,0,1" Padding="36,6"
                 Visibility="{Binding ShowLesson, Converter={StaticResource BoolToVisibility}}">
-            <StackPanel Orientation="Horizontal">
+            <StackPanel Orientation="Horizontal" MaxWidth="1040" HorizontalAlignment="Center">
                 <TextBlock Text="NESTA LIÇÃO" Style="{StaticResource LabelText}" Margin="0,0,10,0"
                            VerticalAlignment="Center" />
                 <Button Content="Porquê" Style="{StaticResource FlatButton}" Padding="8,4" Tag="WhyBlock" Click="Toc_OnClick" />
@@ -337,7 +337,7 @@
         <Border Grid.Row="3" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource LineBrush}"
                 BorderThickness="0,1,0,0" Padding="36,10"
                 Visibility="{Binding ShowLesson, Converter={StaticResource BoolToVisibility}}">
-            <Grid>
+            <Grid MaxWidth="1040" HorizontalAlignment="Center">
                 <Button Content="Fazer o quiz deste módulo →" Style="{StaticResource AccentButton}"
                         HorizontalAlignment="Left" Command="{Binding OpenQuizzesCommand}" />
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">

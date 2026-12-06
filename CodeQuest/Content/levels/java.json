@@ -123,7 +123,7 @@
                                                           "System.out.println(\"hi\")"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "echo \"hi\"",
+                                          "explanation":  "System.out.println prints the text and moves to a new line afterwards.",
                                           "xpReward":  15
                                       },
                                       {
@@ -149,7 +149,7 @@
                                                           "//"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  ",",
+                                          "explanation":  "A simple statement ends with a semicolon.",
                                           "xpReward":  15
                                       },
                                       {
@@ -162,7 +162,7 @@
                                                           "It does not add a new line"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "--",
+                                          "explanation":  "// starts a single-line comment in Java; everything after it on that line is ignored.",
                                           "xpReward":  15
                                       },
                                       {
@@ -175,7 +175,7 @@
                                                           "public static void main(String[] args)"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "static void run()",
+                                          "explanation":  "The JVM looks for public static void main(String[] args) as the entry point.",
                                           "xpReward":  15
                                       },
                                       {
@@ -188,7 +188,7 @@
                                                           "A main method"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "Formats the code",
+                                          "explanation":  "javac compiles .java source files into JVM bytecode (.class files).",
                                           "xpReward":  15
                                       },
                                       {
@@ -227,7 +227,7 @@
                                                           "x = 5"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "x =",
+                                          "explanation":  "The literal \"x = \" is written first, then the value of x, which is 5.",
                                           "xpReward":  15
                                       },
                                       {
@@ -240,7 +240,7 @@
                                                           "104"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "x =",
+                                          "explanation":  "The literal \"x = \" is written first, then the value of x, which is 7.",
                                           "xpReward":  15
                                       },
                                       {
@@ -253,7 +253,7 @@
                                                           "104"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "x =",
+                                          "explanation":  "The literal \"x = \" is written first, then the value of x, which is 2.",
                                           "xpReward":  15
                                       },
                                       {
@@ -305,7 +305,7 @@
                                                           "\u0027c\u0027"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "\u00275hi\u0027",
+                                          "explanation":  "The number 5 is converted to text and appended to the right of \"hi\".",
                                           "xpReward":  15
                                       },
                                       {
@@ -318,7 +318,7 @@
                                                           "It does not add a new line"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "Program",
+                                          "explanation":  "A public class must live in a file named after it, so in Main.java it must be Main.",
                                           "xpReward":  15
                                       },
                                       {
@@ -331,7 +331,7 @@
                                                           "java.util.Scanner"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "java.io.Scanner",
+                                          "explanation":  "Scanner lives in the java.util package, so java.util.Scanner is the import.",
                                           "xpReward":  15
                                       },
                                       {
@@ -344,7 +344,7 @@
                                                           "A package declaration"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "A single character",
+                                          "explanation":  "nextInt() reads the next integer token, skipping whitespace before it.",
                                           "xpReward":  15
                                       },
                                       {
@@ -422,7 +422,7 @@
                                                           "A package declaration"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "Prints a backslash",
+                                          "explanation":  "\\\" ends the string literal; it does not print a backslash.",
                                           "xpReward":  15
                                       },
                                       {
@@ -435,7 +435,7 @@
                                                           "total2"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "class",
+                                          "explanation":  "total2 is valid: names may contain digits as long as they do not start with one.",
                                           "xpReward":  15
                                       },
                                       {
@@ -448,7 +448,7 @@
                                                           "2.25"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "x =",
+                                          "explanation":  "The literal \"x = \" is written first, then the number 40.",
                                           "xpReward":  15
                                       },
                                       {
@@ -461,7 +461,7 @@
                                                           "2.25"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "x =",
+                                          "explanation":  "The literal \"x = \" is written first, then the number 99.",
                                           "xpReward":  15
                                       },
                                       {
@@ -474,7 +474,7 @@
                                                           "104"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "x =",
+                                          "explanation":  "The literal \"x = \" is written first, then the number 6.",
                                           "xpReward":  15
                                       }
                                   ]
@@ -712,7 +712,7 @@
                                                           "%"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "float",
+                                          "explanation":  "One operand is a double literal (3.0), so the division runs in floating point and gives a double.",
                                           "xpReward":  15
                                       },
                                       {
@@ -725,7 +725,7 @@
                                                           "(int) 3.9"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "Integer.getValue(3.9)",
+                                          "explanation":  "A cast (int) 3.9 drops the fractional part and gives 3.",
                                           "xpReward":  15
                                       },
                                       {
@@ -881,7 +881,7 @@
                                                           "int"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "char",
+                                          "explanation":  "int is the type for whole numbers like 42; char holds a single character.",
                                           "xpReward":  15
                                       },
                                       {
@@ -907,7 +907,7 @@
                                                           "*"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "+=",
+                                          "explanation":  "++ adds exactly one to a variable; += adds a chosen amount.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1122,7 +1122,7 @@
                                                           "True"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "It doesn\u0027t compile",
+                                          "explanation":  "a is 5 and b is 3, so a > b compares 5 with 3 and gives true.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1135,7 +1135,7 @@
                                                           "It depends on the values"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "It doesn\u0027t compile",
+                                          "explanation":  "a is 5 and b is 3, so a < b compares 5 with 3 and gives false.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1148,7 +1148,7 @@
                                                           "It depends on the values"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "It doesn\u0027t compile",
+                                          "explanation":  "a and b are both 5, so a >= b gives true.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1161,7 +1161,7 @@
                                                           "It depends on the values"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "It doesn\u0027t compile",
+                                          "explanation":  "a is 3 and b is 5, so a <= b gives true.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1174,7 +1174,7 @@
                                                           "Even"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "Nothing",
+                                          "explanation":  "n = 8, so n % 2 == 0 is true and the first block prints Even.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1187,7 +1187,7 @@
                                                           "=="
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "Nothing",
+                                          "explanation":  "n = 13, so n % 2 == 0 is false and the Odd block runs.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1200,7 +1200,7 @@
                                                           "Adds one"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "Nothing",
+                                          "explanation":  "n = 0, so n % 2 == 0 is true and the Even block runs.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1213,7 +1213,7 @@
                                                           "Adds one"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "Error",
+                                          "explanation":  "score = 75 is at least 60, so the first branch prints Pass.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1226,7 +1226,7 @@
                                                           "Fail"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "Error",
+                                          "explanation":  "score = 59 is below 60, so the else branch prints Fail.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1239,7 +1239,7 @@
                                                           "B"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "===",
+                                          "explanation":  "== compares values for equality; = alone only assigns.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1356,7 +1356,7 @@
                                                           "Adds one"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "otherwise",
+                                          "explanation":  "else runs its code when the if condition is false.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1369,7 +1369,7 @@
                                                           "Adds one"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "s1 = s2",
+                                          "explanation":  "equals compares the characters of the two strings; == would compare references.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1395,7 +1395,7 @@
                                                           "Adds one"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "exit",
+                                          "explanation":  "break leaves the switch so the following cases are skipped.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1473,7 +1473,7 @@
                                                           "=="
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "Error",
+                                          "explanation":  "score = 95 satisfies score >= 90 first, so A is printed.",
                                           "xpReward":  15
                                       }
                                   ]
@@ -1712,7 +1712,7 @@
                                                           "1 2 3"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "for",
+                                          "explanation":  "do-while runs the body first and checks the condition afterwards.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1725,7 +1725,7 @@
                                                           "Leaves the loop immediately"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "Twice",
+                                          "explanation":  "The body runs once, because the condition is only checked after it.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1751,7 +1751,7 @@
                                                           "An array or collection"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "A break statement",
+                                          "explanation":  "A for-each loop walks the array or collection itself, so no counter is needed.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1790,7 +1790,7 @@
                                                           "1 2 3 4 2 4 6 8"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "Nothing, it\u0027s correct",
+                                          "explanation":  "i++ adds one to i; multiplying by two would be i *= 2.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1803,7 +1803,7 @@
                                                           "Adds one to i"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "Multiplies i by two",
+                                          "explanation":  "++ always adds one to i; a question about doubling would use i *= 2.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2154,7 +2154,7 @@
                                                           "It returns \u0027c\u0027"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "Yes, with brackets",
+                                          "explanation":  "No - a String is immutable: methods like substring return a new string.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2284,7 +2284,7 @@
                                                           "\u0027he\u0027"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "\u00276hello\u0027",
+                                          "explanation":  "The left operand is a string, so both numbers are appended: hello51.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2414,7 +2414,7 @@
                                                           "p"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "char array",
+                                          "explanation":  "StringBuilder appends without copying the whole text each time.",
                                           "xpReward":  15
                                       }
                                   ]
@@ -2652,7 +2652,7 @@
                                                           "The number of elements"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "while (a)",
+                                          "explanation":  "A for-each loop (for (int x : a)) visits every element without an index.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2665,7 +2665,7 @@
                                                           "for (int x : a)"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "a[1] = 9;",
+                                          "explanation":  "a[0] = 9; stores 9 in the first slot; a[1] would be the second.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2704,7 +2704,7 @@
                                                           "Each index"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "int a = {1, 2, 3};",
+                                          "explanation":  "Curly braces with the values initialise the array: int[] a = {1, 2, 3};",
                                           "xpReward":  15
                                       },
                                       {
@@ -2717,7 +2717,7 @@
                                                           "for (int x : a)"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "The size in bytes",
+                                          "explanation":  "length is the number of elements in the array, not the last index.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2730,7 +2730,7 @@
                                                           "for (int i = 1; i \u003c a.length; i++)"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "System.out.println(a);",
+                                          "explanation":  "A for-each loop prints each element in turn without index arithmetic.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2847,7 +2847,7 @@
                                                           "Sorts the array in place"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "Reverses it",
+                                          "explanation":  "Arrays.sort orders the elements in place, from smallest to largest.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2886,7 +2886,7 @@
                                                           "Index out of bounds"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "The array itself",
+                                          "explanation":  "The loop variable holds each element value, one at a time.",
                                           "xpReward":  15
                                       }
                                   ]

@@ -123,7 +123,7 @@
                                                           "std::cout"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "std::cerr \u003c\u003c terminator",
+                                          "explanation":  "std::cout is the output stream; data flows out with <<.",
                                           "xpReward":  15
                                       },
                                       {
@@ -136,7 +136,7 @@
                                                           "\u0027a\u0027 is a char, \"a\" is a string"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "Clears the screen",
+                                          "explanation":  "std::endl writes a new line and flushes the stream.",
                                           "xpReward":  15
                                       },
                                       {
@@ -149,7 +149,7 @@
                                                           "You are using a name from the standard namespace"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "Both are strings",
+                                          "explanation":  "'a' is a char literal; \"a\" is a string literal.",
                                           "xpReward":  15
                                       },
                                       {
@@ -162,7 +162,7 @@
                                                           "//"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  ",",
+                                          "explanation":  "A simple statement ends with a semicolon.",
                                           "xpReward":  15
                                       },
                                       {
@@ -175,7 +175,7 @@
                                                           "//"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "--",
+                                          "explanation":  "// starts a single-line comment; the rest of the line is ignored.",
                                           "xpReward":  15
                                       },
                                       {
@@ -201,7 +201,7 @@
                                                           "//"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "bool",
+                                          "explanation":  "main returns an int: 0 usually means the program finished successfully.",
                                           "xpReward":  15
                                       },
                                       {
@@ -214,7 +214,7 @@
                                                           "It does not work on literals"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "A constant",
+                                          "explanation":  "std:: qualifies a name from the standard library namespace.",
                                           "xpReward":  15
                                       },
                                       {
@@ -227,7 +227,7 @@
                                                           "std::cin \u003e\u003e x"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "read(x)",
+                                          "explanation":  "std::cin >> x reads from standard input into x; cout writes.",
                                           "xpReward":  15
                                       },
                                       {
@@ -305,7 +305,7 @@
                                                           "std::getline(std::cin, s)"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "x =",
+                                          "explanation":  "The literal \"x = \" is written first, then the number 3.",
                                           "xpReward":  15
                                       },
                                       {
@@ -344,7 +344,7 @@
                                                           "Ends the line"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "class",
+                                          "explanation":  "total2 is valid: C++ names may contain digits as long as they do not start with one.",
                                           "xpReward":  15
                                       },
                                       {
@@ -357,7 +357,7 @@
                                                           ";"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "x =",
+                                          "explanation":  "The literal \"x = \" is written first, then the number 40.",
                                           "xpReward":  15
                                       },
                                       {
@@ -370,7 +370,7 @@
                                                           ";"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "x =",
+                                          "explanation":  "The literal \"x = \" is written first, then the number 99.",
                                           "xpReward":  15
                                       },
                                       {
@@ -409,7 +409,7 @@
                                                           "Ends the line"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "Ends the program",
+                                          "explanation":  "With nothing before it, std::endl alone writes an empty line.",
                                           "xpReward":  15
                                       },
                                       {
@@ -422,7 +422,7 @@
                                                           "Ends the line"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "char",
+                                          "explanation":  "Text is held by std::string; char holds a single character.",
                                           "xpReward":  15
                                       },
                                       {
@@ -435,7 +435,7 @@
                                                           "int x = 5;"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "integer x = 5;",
+                                          "explanation":  "int x = 5; declares an int named x and gives it the value 5.",
                                           "xpReward":  15
                                       },
                                       {
@@ -474,7 +474,7 @@
                                                           ";"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "main()",
+                                          "explanation":  "int main() is the standard signature; it returns an int status code.",
                                           "xpReward":  15
                                       }
                                   ]
@@ -712,7 +712,7 @@
                                                           "static_cast\u003cint\u003e(x)"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "float",
+                                          "explanation":  "One operand is a double literal (2.0), so the division happens in floating point and gives a double.",
                                           "xpReward":  15
                                       },
                                       {
@@ -725,7 +725,7 @@
                                                           "static_cast\u003cint\u003e(x)"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "int.to(x)",
+                                          "explanation":  "static_cast<int>(x) explicitly converts the double to an int, dropping the fractional part.",
                                           "xpReward":  15
                                       },
                                       {
@@ -777,7 +777,7 @@
                                                           "%"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "\\\\",
+                                          "explanation":  "% gives the remainder of an integer division.",
                                           "xpReward":  15
                                       },
                                       {
@@ -855,7 +855,7 @@
                                                           "%"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "Doubles",
+                                          "explanation":  "++ adds one to a variable.",
                                           "xpReward":  15
                                       },
                                       {
@@ -894,7 +894,7 @@
                                                           "**"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "char",
+                                          "explanation":  "int stores whole numbers like 42; char holds a single character.",
                                           "xpReward":  15
                                       },
                                       {
@@ -946,7 +946,7 @@
                                                           "5"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "It declares an integer variable x and stores the whole number value.",
+                                          "explanation":  "Assigning 3.9 to an int keeps only the whole part, so x stores 3.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1122,7 +1122,7 @@
                                                           "True"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "It doesn\u0027t compile",
+                                          "explanation":  "a is 5 and b is 3, so a > b gives true.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1135,7 +1135,7 @@
                                                           "It depends on the values"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "It doesn\u0027t compile",
+                                          "explanation":  "a is 5 and b is 3, so a < b gives false.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1148,7 +1148,7 @@
                                                           "It depends on the values"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "It doesn\u0027t compile",
+                                          "explanation":  "a and b are both 5, so a >= b gives true.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1161,7 +1161,7 @@
                                                           "It depends on the values"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "It doesn\u0027t compile",
+                                          "explanation":  "a is 3 and b is 5, so a <= b gives true.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1174,7 +1174,7 @@
                                                           "Even"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "Nothing",
+                                          "explanation":  "n = 8, so n % 2 == 0 is true and Even is written.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1187,7 +1187,7 @@
                                                           "=="
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "Nothing",
+                                          "explanation":  "n = 13, so n % 2 == 0 is false and Odd is written.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1200,7 +1200,7 @@
                                                           "==="
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "Nothing",
+                                          "explanation":  "n = 0, so n % 2 == 0 is true and Even is written.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1213,7 +1213,7 @@
                                                           "==="
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "Error",
+                                          "explanation":  "score = 75 is at least 60, so Pass is written.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1226,7 +1226,7 @@
                                                           "Fail"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "Error",
+                                          "explanation":  "score = 59 is below 60, so Fail is written.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1252,7 +1252,7 @@
                                                           "Rounding errors can make equal values differ in the last bits"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "It never runs",
+                                          "explanation":  "= assigns 5 to x, which is truthy, so the if body runs - almost always a bug written instead of ==.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1291,7 +1291,7 @@
                                                           "It depends on the values"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "It doesn\u0027t compile",
+                                          "explanation":  "Both operands are non-zero, so a && b is true.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1317,7 +1317,7 @@
                                                           "It depends on the values"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "It doesn\u0027t compile",
+                                          "explanation":  "a is non-zero, so a || b is true even though b is 0.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1356,7 +1356,7 @@
                                                           "==="
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "otherwise",
+                                          "explanation":  "else runs its code when the if condition is false.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1395,7 +1395,7 @@
                                                           "It compiles but is usually a bug"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "It always works perfectly",
+                                          "explanation":  "Doubles hold rounded values, so two results that should be equal can differ in the last bits.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1434,7 +1434,7 @@
                                                           "True"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "It doesn\u0027t compile",
+                                          "explanation":  "Both values are non-zero, so a != 0 && b != 0 is true.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1447,7 +1447,7 @@
                                                           "It depends on the values"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "It doesn\u0027t compile",
+                                          "explanation":  "a is 0, so the first comparison is false and the whole && is false.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1460,7 +1460,7 @@
                                                           "It depends on the values"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "It doesn\u0027t compile",
+                                          "explanation":  "a is non-zero, so a != 0 || b != 0 is true.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1473,7 +1473,7 @@
                                                           "=="
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "Error",
+                                          "explanation":  "score = 95 satisfies the first test (score >= 90), so A is written.",
                                           "xpReward":  15
                                       }
                                   ]
@@ -1608,7 +1608,7 @@
                                                           "1 2 3 4 2 4 6 8"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "for (int i = 1; i \u003c= 1; i++) { }",
+                                          "explanation":  "for (;;) has no condition, so nothing stops the loop.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1712,7 +1712,7 @@
                                                           "1 2 3"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "for",
+                                          "explanation":  "do-while runs the body first and checks the condition afterwards.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1725,7 +1725,7 @@
                                                           "Leaves the loop immediately"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "Twice",
+                                          "explanation":  "The body runs once, because the condition is only checked after it.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1751,7 +1751,7 @@
                                                           "range-based for: for (int x : a)"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "while (a)",
+                                          "explanation":  "A range-based for walks the elements without any index.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1777,7 +1777,7 @@
                                                           "1 2 3 4 2 4 6 8"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "It is skipped",
+                                          "explanation":  "i >= 0 is true for every unsigned value, so the loop never ends.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1790,7 +1790,7 @@
                                                           "1 2 3 4 2 4 6 8"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "Doubles i",
+                                          "explanation":  "i++ adds one to i; doubling would be i *= 2.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1803,7 +1803,7 @@
                                                           "continue"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "return",
+                                          "explanation":  "continue skips the rest of the iteration; return leaves the function.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1946,7 +1946,7 @@
                                                           "for (int i = 0; i \u003c a.size(); i--)"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "for (int i = 0; i \u003c= 10; i++)",
+                                          "explanation":  "i < 10 gives exactly the ten values 0..9, so the body runs 10 times.",
                                           "xpReward":  15
                                       }
                                   ]
@@ -2128,7 +2128,7 @@
                                                           "o"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "Call upper()",
+                                          "explanation":  "C++ strings have no upper() method: loop the characters and apply toupper.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2141,7 +2141,7 @@
                                                           "dogcat"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "a is \"cat dog\"",
+                                          "explanation":  "The two literals are joined with +, so a holds catdog.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2154,7 +2154,7 @@
                                                           "An empty string"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "Only via char*",
+                                          "explanation":  "Yes - std::string gives you methods like += and replace to modify it in place.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2232,7 +2232,7 @@
                                                           "c"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "It returns an empty string",
+                                          "explanation":  "Index 3 is past the end of \"abc\"; reading it is undefined behaviour, not an empty string.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2245,7 +2245,7 @@
                                                           "Trim the spaces at both ends"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "while (s)",
+                                          "explanation":  "A range-based for prints each character of s in turn.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2375,7 +2375,7 @@
                                                           "An empty string"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "\u0027hello\u0027",
+                                          "explanation":  "substr(5) starts at index 5, past the last character, so the result is empty.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2401,7 +2401,7 @@
                                                           "o"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "Call replace(\" \", \"\")",
+                                          "explanation":  "std::string has no trim: the spaces have to be stripped from both ends by hand.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2574,7 +2574,7 @@
                                                           "for (int x : a)"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "null",
+                                          "explanation":  "Local arrays are not initialised: they hold whatever was in that memory.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2600,7 +2600,7 @@
                                                           "26"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "Adding all 0 values gives 0.",
+                                          "explanation":  "Adding the three values 4 + 8 + 12 gives 24.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2613,7 +2613,7 @@
                                                           "11"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "Comparing all the values, the maximum is 0.",
+                                          "explanation":  "Comparing the values, 12 is the largest.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2626,7 +2626,7 @@
                                                           "19"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "Adding all 0 values gives 0.",
+                                          "explanation":  "Adding the four values 2 + 5 + 9 + 1 gives 17.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2639,7 +2639,7 @@
                                                           "9"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "Comparing all the values, the maximum is 0.",
+                                          "explanation":  "Comparing the values, 9 is the largest.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2652,7 +2652,7 @@
                                                           "Adds 4 to the end of the vector"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "while (a)",
+                                          "explanation":  "A range-based for visits every element without an index.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2665,7 +2665,7 @@
                                                           "int a[5];"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "a[1] = 9;",
+                                          "explanation":  "a[0] = 9; stores 9 in the first slot; a[1] would be the second.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2691,7 +2691,7 @@
                                                           "int a[5];"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "int[] a;",
+                                          "explanation":  "C++ declares the size in brackets: int a[5];",
                                           "xpReward":  15
                                       },
                                       {
@@ -2717,7 +2717,7 @@
                                                           "a[0] = 9;"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "sizeof(v)",
+                                          "explanation":  "v.size() returns the number of elements; sizeof measures bytes.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2756,7 +2756,7 @@
                                                           "4"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "Count the values below zero: there are 0.",
+                                          "explanation":  "Only -5 and -2 are below zero, so the count is 2.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2769,7 +2769,7 @@
                                                           "4"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "Count the values below zero: there are 0.",
+                                          "explanation":  "Only -1 and -7 are below zero, so the count is 2.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2834,7 +2834,7 @@
                                                           "2"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "Arrays are zero-indexed, so index 0 holds the 1(ordinal-suffix) value: 0.",
+                                          "explanation":  "Index 0 of {3, 1, 2} holds 3.",
                                           "xpReward":  15
                                       },
                                       {

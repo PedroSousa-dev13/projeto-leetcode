@@ -30,6 +30,9 @@
     <SolidColorBrush x:Key="FailSoftBrush" Color="#3B1D22" />
     <!-- véu por trás de overlays (command palette, popups) -->
     <SolidColorBrush x:Key="ScrimBrush" Color="#99000000" />
+    <!-- avisos inline (runtime em falta) -->
+    <SolidColorBrush x:Key="WarningBrush" Color="#FFB37A" />
+    <SolidColorBrush x:Key="WarningSoftBrush" Color="#3A2418" />
     <SolidColorBrush x:Key="GoldBrush" Color="#E3A857" />
     <!-- texto sobre superficies de latão (botoes primarios) -->
     <SolidColorBrush x:Key="OnAccentBrush" Color="#14110B" />

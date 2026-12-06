@@ -1,6 +1,7 @@
 <UserControl x:Class="CodeQuest.Views.StatsView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:CodeQuest.Controls">
     <ScrollViewer Style="{StaticResource PageScroll}">
         <StackPanel Style="{StaticResource PageContent}">
 
@@ -12,41 +13,76 @@
             <TextBlock Text="O teu progresso, badges, domínio por linguagem e backup dos dados."
                        Style="{StaticResource MutedText}" Margin="0,0,0,24" />
 
-            <!-- 00 - JOGADOR -->
-            <Grid Margin="0,0,0,8">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="12" />
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="12" />
-                    <ColumnDefinition Width="*" />
-                </Grid.ColumnDefinitions>
+            <!-- Cartão do jogador, em destaque -->
+            <Border Style="{StaticResource Card}" Padding="24" Margin="0,0,0,12" Opacity="0">
+                <Border.Triggers>
+                    <EventTrigger RoutedEvent="Loaded">
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.3" />
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </EventTrigger>
+                </Border.Triggers>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
 
-                <Border Grid.Column="0" Style="{StaticResource StatCard}">
-                    <StackPanel>
-                        <TextBlock Text="NÍVEL" Style="{StaticResource LabelText}" />
-                        <TextBlock Text="{Binding PlayerLevel}" Style="{StaticResource StatValue}" Margin="0,4,0,0" />
+                    <Grid Grid.Column="0" Width="84" Height="84" VerticalAlignment="Center">
+                        <controls:ProgressRing Value="{Binding DataContext.XpIntoLevel, RelativeSource={RelativeSource AncestorType=Window}}"
+                                               Maximum="{Binding DataContext.XpSpan, RelativeSource={RelativeSource AncestorType=Window}}"
+                                               Thickness="4"
+                                               TrackBrush="{StaticResource LineBrush}"
+                                               ProgressBrush="{StaticResource AccentBrush}" />
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding PlayerLevel}" FontSize="28" FontWeight="Bold"
+                                       Foreground="{StaticResource AccentBrush}" HorizontalAlignment="Center" />
+                            <TextBlock Text="NÍVEL" FontFamily="{StaticResource MonoFont}" FontSize="8"
+                                       Foreground="{StaticResource FaintBrush}" HorizontalAlignment="Center" />
+                        </StackPanel>
+                    </Grid>
+
+                    <StackPanel Grid.Column="1" Margin="20,0,12,0" VerticalAlignment="Center">
+                        <TextBlock Text="XP TOTAL" Style="{StaticResource LabelText}" Margin="0,0,0,2" />
+                        <StackPanel Orientation="Horizontal">
+                            <controls:AnimatedNumber Value="{Binding TotalXp}"
+                                                     FontFamily="{StaticResource MonoFont}" FontSize="26"
+                                                     FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
+                            <TextBlock Text=" XP" FontFamily="{StaticResource MonoFont}" FontSize="12"
+                                       Foreground="{StaticResource MutedBrush}" VerticalAlignment="Bottom" Margin="0,0,0,4" />
+                        </StackPanel>
+                        <TextBlock Text="{Binding DataContext.XpProgressText, RelativeSource={RelativeSource AncestorType=Window}}"
+                                   Style="{StaticResource MutedText}" FontSize="11" />
                     </StackPanel>
-                </Border>
 
-                <Border Grid.Column="2" Style="{StaticResource StatCard}">
-                    <StackPanel>
-                        <TextBlock Text="XP TOTAL" Style="{StaticResource LabelText}" />
-                        <TextBlock Text="{Binding TotalXp}" Style="{StaticResource StatValue}" Margin="0,4,0,0" />
-                    </StackPanel>
-                </Border>
+                    <Border Grid.Column="2" Background="{StaticResource AccentSoftBrush}" CornerRadius="6"
+                            Padding="12,7" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="{StaticResource IconFlame}" Fill="{StaticResource AccentBrush}"
+                                  Width="14" Height="14" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,7,0" />
+                            <TextBlock Text="{Binding CurrentStreak}" FontSize="16" FontWeight="Bold"
+                                       Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center" />
+                            <TextBlock Text="dias" FontSize="11" Foreground="{StaticResource AccentBrush}"
+                                       VerticalAlignment="Center" Margin="4,0,0,0" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
 
-                <Border Grid.Column="4" Style="{StaticResource StatCard}">
-                    <StackPanel>
-                        <TextBlock Text="STREAK" Style="{StaticResource LabelText}" />
-                        <TextBlock Text="{Binding CurrentStreak, StringFormat={}{0} dias}" Style="{StaticResource StatValue}" Margin="0,4,0,0" />
-                    </StackPanel>
-                </Border>
-            </Grid>
-
-            <!-- 01 - PROGRESSO -->
-            <TextBlock Text="01 · PROGRESSO" Style="{StaticResource SectionLabel}" Margin="0,16,0,8" />
-            <Grid Margin="0,0,0,8">
+            <!-- Linha de 3 estatísticas com contadores animados -->
+            <Grid Margin="0,0,0,8" Opacity="0">
+                <Grid.Triggers>
+                    <EventTrigger RoutedEvent="Loaded">
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.3" BeginTime="0:0:0.06" />
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </EventTrigger>
+                </Grid.Triggers>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="12" />
@@ -58,7 +94,11 @@
                 <Border Grid.Column="0" Style="{StaticResource StatCard}">
                     <StackPanel>
                         <TextBlock Text="PROBLEMAS" Style="{StaticResource LabelText}" />
-                        <TextBlock Text="{Binding Statistics.ProblemsText}" Style="{StaticResource StatValue}" Margin="0,4,0,8" />
+                        <StackPanel Orientation="Horizontal" Margin="0,4,0,8">
+                            <controls:AnimatedNumber Value="{Binding Statistics.ProblemsSolved}" Style="{StaticResource StatValue}" />
+                            <TextBlock Text="{Binding Statistics.ProblemsTotal, StringFormat=' / {0}'}"
+                                       Style="{StaticResource StatValue}" Foreground="{StaticResource FaintBrush}" />
+                        </StackPanel>
                         <ProgressBar Style="{StaticResource SlimProgress}" Maximum="{Binding Statistics.ProblemsTotal}" Value="{Binding Statistics.ProblemsSolved}" />
                     </StackPanel>
                 </Border>
@@ -66,7 +106,11 @@
                 <Border Grid.Column="2" Style="{StaticResource StatCard}">
                     <StackPanel>
                         <TextBlock Text="TEORIA" Style="{StaticResource LabelText}" />
-                        <TextBlock Text="{Binding Statistics.TheoryText}" Style="{StaticResource StatValue}" Margin="0,4,0,8" />
+                        <StackPanel Orientation="Horizontal" Margin="0,4,0,8">
+                            <controls:AnimatedNumber Value="{Binding Statistics.TheorySolved}" Style="{StaticResource StatValue}" />
+                            <TextBlock Text="{Binding Statistics.TheoryTotal, StringFormat=' / {0}'}"
+                                       Style="{StaticResource StatValue}" Foreground="{StaticResource FaintBrush}" />
+                        </StackPanel>
                         <ProgressBar Style="{StaticResource SlimProgress}" Maximum="{Binding Statistics.TheoryTotal}" Value="{Binding Statistics.TheorySolved}" />
                     </StackPanel>
                 </Border>
@@ -74,19 +118,32 @@
                 <Border Grid.Column="4" Style="{StaticResource StatCard}">
                     <StackPanel>
                         <TextBlock Text="MÓDULOS PASSADOS" Style="{StaticResource LabelText}" />
-                        <TextBlock Text="{Binding Statistics.ModulesText}" Style="{StaticResource StatValue}" Margin="0,4,0,8" />
+                        <StackPanel Orientation="Horizontal" Margin="0,4,0,8">
+                            <controls:AnimatedNumber Value="{Binding Statistics.ModulesPassed}" Style="{StaticResource StatValue}" />
+                            <TextBlock Text="{Binding Statistics.ModulesTotal, StringFormat=' / {0}'}"
+                                       Style="{StaticResource StatValue}" Foreground="{StaticResource FaintBrush}" />
+                        </StackPanel>
                         <ProgressBar Style="{StaticResource SlimProgress}" Maximum="{Binding Statistics.ModulesTotal}" Value="{Binding Statistics.ModulesPassed}" />
                     </StackPanel>
                 </Border>
             </Grid>
 
-            <!-- 02 - BADGES -->
-            <Grid Margin="0,16,0,8">
-                <TextBlock Text="02 · BADGES" Style="{StaticResource SectionLabel}" Margin="0" />
+            <!-- Badges: vitrine de troféus -->
+            <Grid Margin="0,20,0,10">
+                <TextBlock Text="BADGES" Style="{StaticResource EyebrowText}" Margin="0" VerticalAlignment="Center" />
                 <TextBlock Text="{Binding AchievementsText}" Style="{StaticResource MutedText}"
-                           HorizontalAlignment="Right" VerticalAlignment="Center" />
+                           HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="11" />
             </Grid>
-            <ItemsControl ItemsSource="{Binding Achievements}" Margin="0,0,0,8">
+            <ItemsControl ItemsSource="{Binding Achievements}" Margin="0,0,0,8" Opacity="0">
+                <ItemsControl.Triggers>
+                    <EventTrigger RoutedEvent="Loaded">
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.3" BeginTime="0:0:0.12" />
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </EventTrigger>
+                </ItemsControl.Triggers>
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
                         <WrapPanel />
@@ -94,42 +151,81 @@
                 </ItemsControl.ItemsPanel>
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Border Margin="0,0,8,8" Padding="9,5" ToolTip="{Binding Description}">
+                        <Border Width="64" Height="64" Margin="0,0,8,8" CornerRadius="8"
+                                ToolTip="{Binding Description}"
+                                AutomationProperties.Name="{Binding Title}"
+                                RenderTransformOrigin="0.5,0.5">
+                            <Border.RenderTransform>
+                                <TranslateTransform Y="0" />
+                            </Border.RenderTransform>
                             <Border.Style>
-                                <Style TargetType="Border" BasedOn="{StaticResource Badge}">
-                                    <Setter Property="Opacity" Value="0.45" />
+                                <Style TargetType="Border">
+                                    <Setter Property="Background" Value="{StaticResource ElevatedBrush}" />
+                                    <Setter Property="BorderBrush" Value="{StaticResource LineBrush}" />
+                                    <Setter Property="BorderThickness" Value="1" />
+                                    <Setter Property="Opacity" Value="0.5" />
                                     <Style.Triggers>
                                         <DataTrigger Binding="{Binding Earned}" Value="True">
                                             <Setter Property="Opacity" Value="1" />
                                             <Setter Property="Background" Value="{StaticResource AccentSoftBrush}" />
+                                            <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}" />
                                         </DataTrigger>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="BorderBrush" Value="{StaticResource MutedBrush}" />
+                                            <Trigger.EnterActions>
+                                                <BeginStoryboard>
+                                                    <Storyboard>
+                                                        <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                                                                         To="-2" Duration="0:0:0.1" />
+                                                    </Storyboard>
+                                                </BeginStoryboard>
+                                            </Trigger.EnterActions>
+                                            <Trigger.ExitActions>
+                                                <BeginStoryboard>
+                                                    <Storyboard>
+                                                        <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                                                                         To="0" Duration="0:0:0.1" />
+                                                    </Storyboard>
+                                                </BeginStoryboard>
+                                            </Trigger.ExitActions>
+                                        </Trigger>
                                     </Style.Triggers>
                                 </Style>
                             </Border.Style>
-                            <StackPanel Orientation="Horizontal">
-                                <Grid Width="20" Height="18" Margin="0,0,6,0">
-                                    <Image Source="{Binding Icon}" Width="15" Height="15" Stretch="Uniform"
-                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                    <Border Background="#E60E0F11" CornerRadius="3" Width="14" Height="14"
-                                            HorizontalAlignment="Center" VerticalAlignment="Center"
-                                            Visibility="{Binding Earned, Converter={StaticResource InverseBoolToVisibility}}">
-                                        <Image Width="9" Height="9" Stretch="Uniform"
-                                               Source="{Binding DataContext.LockIconPath, RelativeSource={RelativeSource AncestorType=UserControl}}" />
-                                    </Border>
+
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <Grid Grid.Row="0" Width="24" Height="24" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                    <Image Source="{Binding Icon}" Width="22" Height="22" Stretch="Uniform" />
+                                    <Path Data="{StaticResource IconLock}" Fill="{StaticResource MutedBrush}"
+                                          Width="16" Height="16" Stretch="Uniform"
+                                          HorizontalAlignment="Center" VerticalAlignment="Center"
+                                          Visibility="{Binding Earned, Converter={StaticResource InverseBoolToVisibility}}" />
                                 </Grid>
-                                <TextBlock Text="{Binding Title}" FontSize="12" Foreground="{StaticResource TextBrush}" />
-                                <TextBlock Text="{Binding ProgressText}" FontSize="11" Margin="6,0,0,0"
-                                           FontFamily="{StaticResource MonoFont}"
-                                           Foreground="{StaticResource FaintBrush}" VerticalAlignment="Center" />
-                            </StackPanel>
+                                <TextBlock Grid.Row="1" Text="{Binding ProgressText}" FontFamily="{StaticResource MonoFont}"
+                                           FontSize="9" Foreground="{StaticResource FaintBrush}"
+                                           HorizontalAlignment="Center" Margin="0,0,0,4" />
+                            </Grid>
                         </Border>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
 
-            <!-- 03 - LINGUAGENS -->
-            <TextBlock Text="03 · LINGUAGENS" Style="{StaticResource SectionLabel}" Margin="0,16,0,8" />
-            <ItemsControl ItemsSource="{Binding Languages}" Margin="0,0,0,8">
+            <!-- Linguagens -->
+            <TextBlock Text="LINGUAGENS" Style="{StaticResource EyebrowText}" Margin="0,12,0,10" />
+            <ItemsControl ItemsSource="{Binding Languages}" Margin="0,0,0,8" Opacity="0">
+                <ItemsControl.Triggers>
+                    <EventTrigger RoutedEvent="Loaded">
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.3" BeginTime="0:0:0.18" />
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </EventTrigger>
+                </ItemsControl.Triggers>
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
                         <UniformGrid Columns="2" />
@@ -137,33 +233,42 @@
                 </ItemsControl.ItemsPanel>
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Border Style="{StaticResource Card}" Margin="0,0,12,12">
-                            <StackPanel>
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="Auto" />
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="{Binding Name}" FontFamily="{StaticResource MonoFont}"
+                        <Border Style="{StaticResource Card}" Margin="0,0,12,12"
+                                BorderBrush="{Binding AccentColor}" BorderThickness="1">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                                    <TextBlock Text="{Binding Name}" FontFamily="{StaticResource MonoFont}"
                                                FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
-                                    <Border Grid.Column="1" Style="{StaticResource Badge}">
-                                        <TextBlock Text="{Binding StatusText}" FontSize="11" Foreground="{StaticResource MutedBrush}" />
-                                    </Border>
+                                    <TextBlock Text="{Binding StatusText}" Style="{StaticResource MutedText}" FontSize="11"
+                                               Margin="0,2,0,0" />
+                                    <ProgressBar Style="{StaticResource SlimProgress}" Margin="0,10,0,0"
+                                                 Maximum="{Binding TotalTheoryCount}" Value="{Binding SolvedTheoryCount}" />
+                                </StackPanel>
+                                <Grid Grid.Column="1" Width="44" Height="44" VerticalAlignment="Center">
+                                    <controls:ProgressRing Value="{Binding SolvedCount}" Maximum="{Binding TotalProblems}"
+                                                           Thickness="3"
+                                                           TrackBrush="{StaticResource LineBrush}"
+                                                           ProgressBrush="{Binding AccentColor}" />
+                                    <TextBlock Text="{Binding SolvedCount}" FontFamily="{StaticResource MonoFont}"
+                                               FontSize="11" Foreground="{StaticResource TextBrush}"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center" />
                                 </Grid>
-                                <ProgressBar Style="{StaticResource SlimProgress}" Margin="0,12,0,0"
-                                             Maximum="{Binding TotalProblems}" Value="{Binding SolvedCount}" />
-                            </StackPanel>
+                            </Grid>
                         </Border>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
 
-            <!-- 04 - BACKUP -->
-            <TextBlock Text="04 · BACKUP" Style="{StaticResource SectionLabel}" Margin="0,16,0,8" />
+            <!-- Backup: ações secundárias -->
+            <TextBlock Text="BACKUP" Style="{StaticResource EyebrowText}" Margin="0,12,0,8" />
             <StackPanel Orientation="Horizontal">
-                <Button Content="⬇ Exportar progresso" Style="{StaticResource FlatButton}"
+                <Button Content="Exportar progresso" Style="{StaticResource FlatButton}"
                         Command="{Binding ExportProgressCommand}" />
-                <Button Content="⬆ Importar progresso" Style="{StaticResource FlatButton}" Margin="8,0,0,0"
+                <Button Content="Importar progresso" Style="{StaticResource FlatButton}" Margin="8,0,0,0"
                         Command="{Binding ImportProgressCommand}" />
             </StackPanel>
             <TextBlock Text="{Binding TransferStatus}" Style="{StaticResource MutedText}" Margin="0,6,0,0" />

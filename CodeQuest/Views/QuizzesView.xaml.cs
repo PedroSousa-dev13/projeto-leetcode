@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using CodeQuest.ViewModels;
@@ -24,6 +25,17 @@ public partial class QuizzesView : UserControl
         _vm = DataContext as QuizzesViewModel;
         if (_vm is not null)
             _vm.PropertyChanged += OnViewModelPropertyChanged;
+    }
+
+    /// <summary>Cartão de linguagem clicado (mesmo comportamento da página Exercícios).</summary>
+    private void Language_OnMouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+    {
+        if (sender is FrameworkElement { DataContext: QuizSection section }
+            && DataContext is QuizzesViewModel vm
+            && vm.SelectLanguageCommand.CanExecute(section))
+        {
+            vm.SelectLanguageCommand.Execute(section);
+        }
     }
 
     /// <summary>Entrada animada da lista quando os módulos de uma linguagem abrem.</summary>

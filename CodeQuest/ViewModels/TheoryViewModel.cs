@@ -47,7 +47,7 @@ public partial class TheoryViewModel : ObservableObject
     /// <summary>Correct answers needed to pass (80%).</summary>
     public int NeededCorrect => (int)Math.Ceiling(Questions.Count * UserProgress.TheoryPassThreshold);
 
-    public string PassRuleText => $"Answer at least {NeededCorrect} of {Questions.Count} correctly ({UserProgress.TheoryPassThreshold:P0}) to pass this module.";
+    public string PassRuleText => $"Responde certo a pelo menos {NeededCorrect} de {Questions.Count} perguntas ({UserProgress.TheoryPassThreshold:P0}) para passares este módulo.";
 
     public TheoryQuestion? Current =>
         CurrentIndex >= 0 && CurrentIndex < Questions.Count ? Questions[CurrentIndex] : null;
@@ -57,26 +57,26 @@ public partial class TheoryViewModel : ObservableObject
         : null;
 
     public string ProgressText => Questions.Count == 0
-        ? "No questions in this module yet."
-        : $"Question {CurrentIndex + 1} of {Questions.Count} · {CorrectCount} correct so far";
+        ? "Ainda não há perguntas neste módulo."
+        : $"{CurrentIndex + 1}/{Questions.Count}";
 
     public bool IsLastQuestion => Questions.Count > 0 && CurrentIndex == Questions.Count - 1;
 
-    public string ResultText => $"You answered {CorrectCount} of {Questions.Count} correctly ({CorrectCount * 100.0 / Math.Max(1, Questions.Count):F0}%)";
+    public string ResultText => $"Acertaste {CorrectCount} de {Questions.Count} perguntas ({CorrectCount * 100.0 / Math.Max(1, Questions.Count):F0}%)";
 
-    public string SessionXpText => SessionXp > 0 ? $"+{SessionXp} XP from correct answers" : "No new XP (already answered before)";
+    public string SessionXpText => SessionXp > 0 ? $"+{SessionXp} XP por respostas certas" : "Sem XP novo (já respondidas antes)";
 
     public string CompletionText => CompletionXp > 0
-        ? $"Module passed! +{CompletionXp} XP bonus. The next level is now unlocked."
-        : "Module already passed before, so no bonus XP this time.";
+        ? $"Módulo passado! +{CompletionXp} XP de bónus. O nível seguinte ficou desbloqueado."
+        : "Módulo já passado antes, por isso sem XP de bónus desta vez.";
 
-    public string NextLabel => IsLastQuestion ? "Finish →" : "Next →";
+    public string NextLabel => IsLastQuestion ? "Terminar →" : "Seguinte →";
 
     public string ResultEmoji => ModulePassed ? "🏆" : "💪";
 
-    public string ResultHeadline => ModulePassed ? "Module passed!" : "Not yet — give it another go";
+    public string ResultHeadline => ModulePassed ? "Módulo passado!" : "Ainda não — tenta outra vez";
 
-    public string BestText => BestCorrect > 0 ? $"Your best score here is {BestCorrect}/{Questions.Count}." : "";
+    public string BestText => BestCorrect > 0 ? $"O teu melhor resultado aqui é {BestCorrect}/{Questions.Count}." : "";
 
     partial void OnCurrentIndexChanged(int value)
     {
@@ -89,7 +89,8 @@ public partial class TheoryViewModel : ObservableObject
         Language = language;
         LevelId = levelId;
         Title = $"{levelTitle} — Theory";
-        Questions = new ObservableCollection<TheoryQuestion>(questions);
+        // Embaralha as opções de cada pergunta: a resposta certa não fica sempre na mesma posição.
+        Questions = new ObservableCollection<TheoryQuestion>(questions.Select(ShuffleChoices));
         _completionBonus = completionBonus;
         _alreadySolved.Clear();
         _alreadySolved.UnionWith(_progress.Get().SolvedTheoryIds);
@@ -112,6 +113,20 @@ public partial class TheoryViewModel : ObservableObject
             CorrectCount = saved.CorrectCount;
             SessionXp = saved.SessionXp;
         }
+    }
+
+    /// <summary>Reorders a question's choices (keeping the correct one tracked) so every attempt feels different.</summary>
+    private static TheoryQuestion ShuffleChoices(TheoryQuestion question)
+    {
+        if (question.Choices.Count <= 1)
+            return question;
+
+        var order = Enumerable.Range(0, question.Choices.Count)
+            .OrderBy(_ => Random.Shared.Next())
+            .ToList();
+        var choices = order.Select(i => question.Choices[i]).ToList();
+        var correct = order.IndexOf(question.CorrectIndex);
+        return question with { Choices = choices, CorrectIndex = correct };
     }
 
     /// <summary>Persists the attempt so it can be resumed (and summarised on the Home page).</summary>
@@ -210,8 +225,12 @@ public partial class TheoryViewModel : ObservableObject
     [RelayCommand]
     private void SelectChoice(string choice)
     {
-        if (!FeedbackVisible)
-            SelectedChoice = choice;
+        if (FeedbackVisible)
+            return;
+
+        // Escolher a resposta é a própria verificação: não há botão "Verificar".
+        SelectedChoice = choice;
+        Check();
     }
 
     [RelayCommand]

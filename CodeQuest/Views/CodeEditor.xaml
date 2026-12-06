@@ -11,7 +11,7 @@
                  Background="#12172B" Foreground="#EEF1FA" CaretBrush="#F5C542"
                  BorderThickness="0" Padding="8"
                  VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" />
-        <TextBlock x:Name="LoadingLabel" Text="Loading editor..." HorizontalAlignment="Center" VerticalAlignment="Center"
+        <TextBlock x:Name="LoadingLabel" Text="A carregar editor..." HorizontalAlignment="Center" VerticalAlignment="Center"
                    Foreground="#9AA6CC" Background="Transparent" IsHitTestVisible="False" />
     </Grid>
 </UserControl>

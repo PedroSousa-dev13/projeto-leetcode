@@ -15,6 +15,8 @@ public class SqliteProgressStore : IProgressStore
     private readonly string _dbPath;
     private readonly object _dbLock = new();
 
+    public event EventHandler? ProgressChanged;
+
     public SqliteProgressStore()
     {
         var configuredDir = Environment.GetEnvironmentVariable("CODEQUEST_DATA_DIR");
@@ -148,6 +150,7 @@ public class SqliteProgressStore : IProgressStore
             AwardXp(conn, tx, xpReward, today);
 
             tx.Commit();
+            ProgressChanged?.Invoke(this, EventArgs.Empty);
             return xpReward;
         }
     }
@@ -175,6 +178,7 @@ public class SqliteProgressStore : IProgressStore
             AwardXp(conn, tx, xpReward, today);
 
             tx.Commit();
+            ProgressChanged?.Invoke(this, EventArgs.Empty);
             return xpReward;
         }
     }
@@ -220,6 +224,8 @@ public class SqliteProgressStore : IProgressStore
             }
 
             tx.Commit();
+            if (completionXp > 0)
+                ProgressChanged?.Invoke(this, EventArgs.Empty);
             return new TheorySessionOutcome(passedNow, correctCount, totalCount, completionXp, best);
         }
     }

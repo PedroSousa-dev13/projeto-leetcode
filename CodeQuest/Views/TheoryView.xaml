@@ -18,39 +18,36 @@
 
     <Grid>
         <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="36,28">
-            <StackPanel MaxWidth="760" HorizontalAlignment="Center">
+            <StackPanel MaxWidth="920" HorizontalAlignment="Center">
 
                 <!-- Quiz in progress -->
                 <StackPanel Visibility="{Binding Finished, Converter={StaticResource InverseBoolToVisibility}}">
 
-                    <!-- Breadcrumb + menu -->
+                    <!-- Breadcrumb -->
                     <Grid Margin="0,0,0,16">
-                        <Border Style="{StaticResource ThBreadcrumb}" HorizontalAlignment="Left">
+                        <Border Style="{StaticResource ThBreadcrumb}" HorizontalAlignment="Center">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="🧠" FontSize="13" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                <Path Data="{StaticResource IconBrain}" Fill="{StaticResource ThMuted}"
+                                      Width="13" Height="13" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,8,0" />
                                 <TextBlock Text="{Binding Title}" Style="{StaticResource ThMutedStyle}" Foreground="{StaticResource ThText}" VerticalAlignment="Center" />
                             </StackPanel>
                         </Border>
-                        <Button Content="🏠 Menu" Style="{StaticResource ThFlat}" HorizontalAlignment="Right"
-                                Command="{Binding GoHomeCommand}" />
+                        <Button x:Name="SoundToggle" Style="{StaticResource ThFlat}" HorizontalAlignment="Right"
+                                VerticalAlignment="Center" Click="SoundToggle_OnClick"
+                                ToolTip="Ligar/desligar som" AutomationProperties.Name="Som" />
                     </Grid>
 
-                    <Grid Margin="0,0,0,8">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <TextBlock Grid.Column="0" Text="{Binding ProgressText}" Style="{StaticResource ThMutedStyle}" VerticalAlignment="Center" />
-                        <TextBlock Grid.Column="1" Text="PASS: 80%" Style="{StaticResource ThMutedStyle}" Foreground="{StaticResource ThGold}" VerticalAlignment="Center" />
-                    </Grid>
+                    <!-- Progresso: só o contador e a barra por baixo -->
+                    <TextBlock Text="{Binding ProgressText}" Style="{StaticResource ThMutedStyle}" Margin="0,0,0,8" />
                     <ProgressBar Height="8" Margin="0,0,0,16" Maximum="{Binding Questions.Count}" Value="{Binding CurrentIndex}"
                                  Background="{StaticResource ThCard}" BorderBrush="{StaticResource ThLine}" Foreground="{StaticResource ThGold}" />
 
                     <!-- Question card -->
-                    <Border Style="{StaticResource ThCardStyle}">
+                    <Border x:Name="QuestionCard" Style="{StaticResource ThCardStyle}">
                         <StackPanel>
-                            <TextBlock Text="{Binding Current.Prompt}" FontSize="17" Foreground="{StaticResource ThText}"
-                                       TextWrapping="Wrap" Margin="0,0,0,20" />
+                            <TextBlock Text="{Binding Current.Prompt}" FontSize="26" FontWeight="SemiBold"
+                                       Foreground="{StaticResource ThText}" TextAlignment="Center"
+                                       TextWrapping="Wrap" Margin="0,4,0,24" />
 
                             <ListBox ItemsSource="{Binding Current.Choices}"
                                      SelectedItem="{Binding SelectedChoice, Mode=TwoWay}"
@@ -66,6 +63,17 @@
                                                 <ScaleTransform ScaleX="1" ScaleY="1" />
                                             </Setter.Value>
                                         </Setter>
+                                        <!-- estado da opcao apos feedback: "", "Correct" ou "Wrong" -->
+                                        <Setter Property="Tag">
+                                            <Setter.Value>
+                                                <MultiBinding Converter="{StaticResource ChoiceStateConverter}">
+                                                    <Binding />
+                                                    <Binding Path="DataContext.CorrectChoice" RelativeSource="{RelativeSource AncestorType=UserControl}" />
+                                                    <Binding Path="DataContext.SelectedChoice" RelativeSource="{RelativeSource AncestorType=UserControl}" />
+                                                    <Binding Path="DataContext.FeedbackVisible" RelativeSource="{RelativeSource AncestorType=UserControl}" />
+                                                </MultiBinding>
+                                            </Setter.Value>
+                                        </Setter>
                                         <Setter Property="Template">
                                             <Setter.Value>
                                                 <ControlTemplate TargetType="ListBoxItem">
@@ -79,6 +87,16 @@
                                                             <Setter TargetName="tile" Property="BorderBrush" Value="{StaticResource ThGold}" />
                                                             <Setter TargetName="tile" Property="FontWeight" Value="SemiBold" />
                                                         </Trigger>
+                                                        <!-- memoria visual: certa a verde, escolhida errada a vermelho -->
+                                                        <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Value="Correct">
+                                                            <Setter TargetName="tile" Property="Background" Value="#1E3A2A" />
+                                                            <Setter TargetName="tile" Property="BorderBrush" Value="{StaticResource ThPass}" />
+                                                            <Setter TargetName="tile" Property="FontWeight" Value="SemiBold" />
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Value="Wrong">
+                                                            <Setter TargetName="tile" Property="Background" Value="#3B1D22" />
+                                                            <Setter TargetName="tile" Property="BorderBrush" Value="{StaticResource ThFail}" />
+                                                        </DataTrigger>
                                                     </ControlTemplate.Triggers>
                                                 </ControlTemplate>
                                             </Setter.Value>
@@ -111,10 +129,18 @@
                                 </ListBox.ItemContainerStyle>
                             </ListBox>
 
-                            <Button Content="Check answer" Style="{StaticResource ThGoldButton}" HorizontalAlignment="Left"
-                                    Command="{Binding CheckCommand}" />
                         </StackPanel>
                     </Border>
+
+                    <!-- Menu no fundo, à direita -->
+                    <Button Style="{StaticResource ThFlat}" HorizontalAlignment="Right"
+                            Margin="0,14,0,0" Command="{Binding GoHomeCommand}">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="{StaticResource IconHome}" Fill="{StaticResource ThMuted}"
+                                  Width="12" Height="12" Stretch="Uniform" VerticalAlignment="Center" />
+                            <TextBlock Text="Menu" Margin="6,0,0,0" />
+                        </StackPanel>
+                    </Button>
                 </StackPanel>
 
                 <!-- Summary -->
@@ -148,10 +174,16 @@
                             </Border>
 
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                                <Button Content="← Back to quizzes" Style="{StaticResource ThGoldButton}"
+                                <Button Content="← Voltar aos quizzes" Style="{StaticResource ThGoldButton}"
                                         Command="{Binding BackCommand}" />
-                                <Button Content="🏠 Menu" Style="{StaticResource ThFlat}" Margin="8,0,0,0"
-                                        Command="{Binding GoHomeCommand}" />
+                                <Button Style="{StaticResource ThFlat}" Margin="8,0,0,0"
+                                        Command="{Binding GoHomeCommand}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path Data="{StaticResource IconHome}" Fill="{StaticResource ThMuted}"
+                                              Width="12" Height="12" Stretch="Uniform" VerticalAlignment="Center" />
+                                        <TextBlock Text="Menu" Margin="6,0,0,0" />
+                                    </StackPanel>
+                                </Button>
                             </StackPanel>
                         </StackPanel>
                     </Border>
@@ -160,7 +192,8 @@
         </ScrollViewer>
 
         <!-- Feedback popup: click anywhere to continue -->
-        <Grid Visibility="{Binding FeedbackVisible, Converter={StaticResource BoolToVisibility}}"
+        <Grid x:Name="FeedbackPopup"
+              Visibility="{Binding FeedbackVisible, Converter={StaticResource BoolToVisibility}}"
               MouseLeftButtonUp="Feedback_OnMouseLeftButtonUp" Cursor="Hand">
             <Border Background="#B3050710">
                 <Border.Style>
@@ -234,28 +267,28 @@
 
                 <StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                        <TextBlock FontSize="34" VerticalAlignment="Center" Margin="0,0,12,0">
-                            <TextBlock.Style>
-                                <Style TargetType="TextBlock">
-                                    <Setter Property="Text" Value="✔" />
-                                    <Setter Property="Foreground" Value="{StaticResource ThPass}" />
+                        <Path Width="28" Height="28" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,12,0">
+                            <Path.Style>
+                                <Style TargetType="Path">
+                                    <Setter Property="Data" Value="{StaticResource IconCheck}" />
+                                    <Setter Property="Fill" Value="{StaticResource ThPass}" />
                                     <Style.Triggers>
                                         <DataTrigger Binding="{Binding WasCorrect}" Value="False">
-                                            <Setter Property="Text" Value="✘" />
-                                            <Setter Property="Foreground" Value="{StaticResource ThFail}" />
+                                            <Setter Property="Data" Value="{StaticResource IconCross}" />
+                                            <Setter Property="Fill" Value="{StaticResource ThFail}" />
                                         </DataTrigger>
                                     </Style.Triggers>
                                 </Style>
-                            </TextBlock.Style>
-                        </TextBlock>
+                            </Path.Style>
+                        </Path>
                         <TextBlock FontSize="24" FontWeight="Bold" VerticalAlignment="Center">
                             <TextBlock.Style>
                                 <Style TargetType="TextBlock">
-                                    <Setter Property="Text" Value="Correct!" />
+                                    <Setter Property="Text" Value="Certo!" />
                                     <Setter Property="Foreground" Value="{StaticResource ThPass}" />
                                     <Style.Triggers>
                                         <DataTrigger Binding="{Binding WasCorrect}" Value="False">
-                                            <Setter Property="Text" Value="Not quite" />
+                                            <Setter Property="Text" Value="Não foi dessa vez" />
                                             <Setter Property="Foreground" Value="{StaticResource ThFail}" />
                                         </DataTrigger>
                                     </Style.Triggers>
@@ -265,15 +298,18 @@
                     </StackPanel>
 
                     <TextBlock FontSize="15" Foreground="{StaticResource ThText}" Margin="0,0,0,12" TextWrapping="Wrap"
-                               Visibility="{Binding WasCorrect, Converter={StaticResource InverseBoolToVisibility}}"><Run Text="The correct answer is: " /><Run Text="{Binding CorrectChoice, Mode=OneWay}" FontWeight="SemiBold" /></TextBlock>
+                               Visibility="{Binding WasCorrect, Converter={StaticResource InverseBoolToVisibility}}"><Run Text="A resposta certa é: " /><Run Text="{Binding CorrectChoice, Mode=OneWay}" FontWeight="SemiBold" /></TextBlock>
 
                     <TextBlock Text="{Binding Explanation}" FontSize="14" Foreground="{StaticResource ThMuted}"
                                TextWrapping="Wrap" LineHeight="21" Margin="0,0,0,18" />
 
-                    <TextBlock Text="Click anywhere to continue →" FontSize="12" Foreground="{StaticResource ThGold}"
+                    <TextBlock Text="Clica para continuar →" FontSize="12" Foreground="{StaticResource ThGold}"
                                HorizontalAlignment="Right" />
                 </StackPanel>
             </Border>
         </Grid>
+
+        <!-- Confetti do acerto: decorativo, nunca apanha cliques -->
+        <Canvas x:Name="ConfettiLayer" IsHitTestVisible="False" ClipToBounds="True" />
     </Grid>
 </UserControl>

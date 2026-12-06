@@ -1,4 +1,3 @@
-using System.Collections.ObjectModel;
 using CodeQuest.Models;
 using CodeQuest.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -20,8 +19,8 @@ public record QuizItem(
     IReadOnlyList<TheoryQuestion> Questions)
 {
     public string StatusText => !Unlocked
-        ? "Locked - finish the previous level first"
-        : Passed ? "✔ Passed" : $"{Answered}/{Total} answered · pass needs {CorrectNeeded}/{Total}";
+        ? "Bloqueado - completa o nível anterior"
+        : Passed ? "✔ Passado" : $"{Answered}/{Total} respondidas · passar exige {CorrectNeeded}/{Total}";
 
     public string ProgressText => $"{Answered}/{Total}";
 }
@@ -32,27 +31,27 @@ public record QuizSection(
     string AccentColor,
     string Icon,
     string ProgressText,
+    int PassedModules,
+    int TotalModules,
     IReadOnlyList<QuizItem> Quizzes);
 
-/// <summary>The "Quizzes" window: every theory module, one language at a time.</summary>
+/// <summary>The "Quizzes" window: pick a language, then browse its theory modules.</summary>
 public partial class QuizzesViewModel : ObservableObject
 {
     private readonly INavigationService _navigation;
-    private readonly List<QuizSection> _sections;
 
     public QuizzesViewModel(INavigationService navigation, ILevelCatalog catalog, IProgressStore progress)
     {
         _navigation = navigation;
         var snapshot = progress.Get();
 
-        _sections = [];
-        foreach (var content in catalog.GetAll())
+        Sections = catalog.GetAll().Select(content =>
         {
             var levels = ProgressOverview.BuildLevels(content, snapshot);
             var quizzes = levels.Select(l => new QuizItem(
                 content.Language,
                 l.Id,
-                $"Level {l.Id} · {l.Title}",
+                $"Nível {l.Id} · {l.Title}",
                 l.Description,
                 l.Unlocked,
                 l.ModulePassed,
@@ -62,30 +61,34 @@ public partial class QuizzesViewModel : ObservableObject
                 l.XpReward,
                 l.TheoryQuestions)).ToList();
 
-            _sections.Add(new QuizSection(
+            return new QuizSection(
                 content.Language,
                 content.Language.DisplayName(),
                 content.Language.AccentColor(),
                 LanguageTab.IconFor(content.Language),
-                $"{quizzes.Count(q => q.Passed)}/{quizzes.Count} modules passed",
-                quizzes));
-        }
-
-        Tabs = new ObservableCollection<LanguageTab>(_sections.Select(s => LanguageTab.From(s.Language)));
-        SelectLanguage(Tabs[0]);
+                $"{quizzes.Count(q => q.Passed)}/{quizzes.Count} módulos passados",
+                quizzes.Count(q => q.Passed),
+                quizzes.Count,
+                quizzes);
+        }).ToList();
     }
 
-    public ObservableCollection<LanguageTab> Tabs { get; }
+    /// <summary>One entry per language, shown as cards on the picker screen.</summary>
+    public IReadOnlyList<QuizSection> Sections { get; }
 
-    [ObservableProperty] private QuizSection? _selected;
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowDetail))]
+    [NotifyPropertyChangedFor(nameof(ShowPicker))]
+    private QuizSection? _selected;
+
+    public bool ShowDetail => Selected is not null;
+    public bool ShowPicker => Selected is null;
 
     [RelayCommand]
-    private void SelectLanguage(LanguageTab tab)
-    {
-        foreach (var t in Tabs)
-            t.IsSelected = ReferenceEquals(t, tab);
-        Selected = _sections.FirstOrDefault(s => s.Language == tab.Language);
-    }
+    private void SelectLanguage(QuizSection section) => Selected = section;
+
+    [RelayCommand]
+    private void Back() => Selected = null;
 
     [RelayCommand]
     private void OpenQuiz(QuizItem item)

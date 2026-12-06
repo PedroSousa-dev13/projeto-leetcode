@@ -27,5 +27,5 @@ public record ProgressStatistics(
     public string ProblemsText => $"{ProblemsSolved} / {ProblemsTotal}";
     public string TheoryText => $"{TheorySolved} / {TheoryTotal}";
     public string ModulesText => $"{ModulesPassed} / {ModulesTotal}";
-    public string SummaryText => $"Level {PlayerLevel} · {TotalXp} XP · {CurrentStreak}-day streak";
+    public string SummaryText => $"Nível {PlayerLevel} · {TotalXp} XP · streak de {CurrentStreak} dias";
 }

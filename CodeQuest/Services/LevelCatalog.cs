@@ -32,7 +32,7 @@ public class LevelCatalog : ILevelCatalog
     public LanguageCatalog Get(CodingLanguage language) =>
         _catalogs.Value.TryGetValue(language, out var catalog)
             ? catalog
-            : throw new InvalidOperationException($"No level content found for {language}.");
+            : throw new InvalidOperationException($"Não foi encontrado conteúdo de níveis para {language}.");
 
     private IReadOnlyDictionary<CodingLanguage, LanguageCatalog> LoadAll()
     {

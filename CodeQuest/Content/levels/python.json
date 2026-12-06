@@ -880,8 +880,8 @@
                                                           "4",
                                                           "5"
                                                       ],
-                                          "correctIndex":  3,
-                                          "explanation":  "Evaluating 10 + 2 - 3 gives 9. evaluating 10 + 2 - 3 gives 9.",
+                                          "correctIndex":  0,
+                                          "explanation":  "Addition and subtraction are evaluated left to right: 10 + 2 = 12, then 12 - 3 = 9.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1394,8 +1394,8 @@
                                                           "It raises an error",
                                                           "It depends on the values"
                                                       ],
-                                          "correctIndex":  0,
-                                          "explanation":  "Comparing 50 \u003e 0 gives true, so the value is False.",
+                                          "correctIndex":  1,
+                                          "explanation":  "Comparing 50 \u003e 0 gives True, since 50 is greater than 0.",
                                           "xpReward":  15
                                       },
                                       {

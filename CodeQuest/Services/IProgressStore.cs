@@ -4,6 +4,9 @@ namespace CodeQuest.Services;
 
 public interface IProgressStore
 {
+    /// <summary>Raised after progress changes (solve, theory answer, module result) so the HUD can react.</summary>
+    event EventHandler? ProgressChanged;
+
     UserProgress Get();
 
     bool IsSolved(string problemId);

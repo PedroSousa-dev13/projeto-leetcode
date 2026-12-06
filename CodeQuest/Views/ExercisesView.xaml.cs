@@ -12,6 +12,16 @@ public partial class ExercisesView : UserControl
         InitializeComponent();
     }
 
+    private void Language_OnMouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+    {
+        if (sender is FrameworkElement { DataContext: ExerciseSection section }
+            && DataContext is ExercisesViewModel vm
+            && vm.SelectLanguageCommand.CanExecute(section))
+        {
+            vm.SelectLanguageCommand.Execute(section);
+        }
+    }
+
     private void Problem_OnMouseLeftButtonUp(object sender, MouseButtonEventArgs e)
     {
         if (sender is FrameworkElement { DataContext: ExerciseItem item, Tag: ExercisesViewModel vm }

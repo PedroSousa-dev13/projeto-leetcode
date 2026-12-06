@@ -19,8 +19,8 @@ public record LevelProgress(
     public bool IsComplete => AllSolved && ModulePassed;
 
     public string TheoryProgressText => ModulePassed
-        ? "✔ Quiz passed"
-        : $"{TheorySolvedCount}/{TheoryQuestions.Count} answered · needs {(int)Math.Ceiling(TheoryQuestions.Count * UserProgress.TheoryPassThreshold)} correct";
+        ? "✔ Quiz passado"
+        : $"{TheorySolvedCount}/{TheoryQuestions.Count} respondidas · precisa de {(int)Math.Ceiling(TheoryQuestions.Count * UserProgress.TheoryPassThreshold)} certas";
 
-    public string StatusText => !Unlocked ? "Locked" : IsComplete ? "Completed" : "In progress";
+    public string StatusText => !Unlocked ? "Bloqueado" : IsComplete ? "Completo" : "Em curso";
 }

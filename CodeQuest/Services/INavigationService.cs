@@ -6,7 +6,9 @@ namespace CodeQuest.Services;
 public enum AppPage
 {
     Home,
+    Learn,
     Exercises,
+    Stats,
     Quizzes,
     Problem,
     Theory

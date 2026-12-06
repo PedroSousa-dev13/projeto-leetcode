@@ -14,7 +14,7 @@ public partial class TheoryView : UserControl
 {
     private TheoryViewModel? _vm;
     private TranslateTransform? _slide;
-    private bool _closingFeedback;
+    private int _lastIndex = -1;
 
     public TheoryView()
     {
@@ -37,6 +37,7 @@ public partial class TheoryView : UserControl
         if (_vm is not null)
             _vm.PropertyChanged -= OnViewModelPropertyChanged;
         _vm = DataContext as TheoryViewModel;
+        _lastIndex = -1;
         if (_vm is not null)
             _vm.PropertyChanged += OnViewModelPropertyChanged;
     }
@@ -46,15 +47,40 @@ public partial class TheoryView : UserControl
         if (e.PropertyName == nameof(TheoryViewModel.CurrentIndex))
             AnimateQuestion();
 
-        // ao reaparecer, limpa a animação de saída do popup anterior
-        if (e.PropertyName == nameof(TheoryViewModel.FeedbackVisible) && _vm?.FeedbackVisible == true)
-            FeedbackPopup.BeginAnimation(OpacityProperty, null);
-
         // WasCorrect é definido depois de FeedbackVisible: aqui ambos já estão atualizados
         if (e.PropertyName == nameof(TheoryViewModel.WasCorrect) && _vm is { WasCorrect: true, FeedbackVisible: true })
         {
             SpawnConfetti();
             SoundService.PlayCorrect();
+        }
+    }
+
+    /// <summary>Slide + fade with direction, 240ms, when the next question replaces the current one.</summary>
+    private void AnimateQuestion()
+    {
+        if (_vm is null)
+            return;
+
+        int direction = _vm.CurrentIndex >= _lastIndex ? 1 : -1;
+        _lastIndex = _vm.CurrentIndex;
+
+        _slide ??= new TranslateTransform();
+        QuestionCard.RenderTransform = _slide;
+
+        var easing = new QuadraticEase { EasingMode = EasingMode.EaseOut };
+        _slide.BeginAnimation(TranslateTransform.XProperty,
+            new DoubleAnimation(20 * direction, 0, TimeSpan.FromMilliseconds(240)) { EasingFunction = easing });
+        QuestionCard.BeginAnimation(OpacityProperty,
+            new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(240)));
+    }
+
+    /// <summary>Enter confirma a resposta escolhida com o teclado (setas escolhem).</summary>
+    private void AnswerList_OnPreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Enter && DataContext is TheoryViewModel vm && vm.CheckCommand.CanExecute(null))
+        {
+            vm.CheckCommand.Execute(null);
+            e.Handled = true;
         }
     }
 
@@ -119,35 +145,5 @@ public partial class TheoryView : UserControl
                     BeginTime = TimeSpan.FromSeconds(seconds * 0.55)
                 });
         }
-    }
-
-    /// <summary>Slide + fade when the next question replaces the current one.</summary>
-    private void AnimateQuestion()
-    {
-        _slide ??= new TranslateTransform();
-        QuestionCard.RenderTransform = _slide;
-
-        var easing = new QuadraticEase { EasingMode = EasingMode.EaseOut };
-        _slide.BeginAnimation(TranslateTransform.XProperty,
-            new DoubleAnimation(16, 0, TimeSpan.FromMilliseconds(200)) { EasingFunction = easing });
-        QuestionCard.BeginAnimation(OpacityProperty,
-            new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(200)));
-    }
-
-    /// <summary>Clicking the feedback popup fades it out, then moves on to the next question.</summary>
-    private void Feedback_OnMouseLeftButtonUp(object sender, MouseButtonEventArgs e)
-    {
-        if (_closingFeedback || DataContext is not TheoryViewModel vm || !vm.NextCommand.CanExecute(null))
-            return;
-
-        _closingFeedback = true;
-        var fade = new DoubleAnimation(1, 0, TimeSpan.FromMilliseconds(140));
-        fade.Completed += (_, _) =>
-        {
-            _closingFeedback = false;
-            vm.NextCommand.Execute(null);
-        };
-        FeedbackPopup.BeginAnimation(OpacityProperty, fade);
-        e.Handled = true;
     }
 }

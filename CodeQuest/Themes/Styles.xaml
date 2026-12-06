@@ -79,7 +79,7 @@
 
     <Style x:Key="PageContent" TargetType="StackPanel">
         <Setter Property="MaxWidth" Value="1040" />
-        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
     </Style>
 
     <Style x:Key="SectionTitle" TargetType="TextBlock">

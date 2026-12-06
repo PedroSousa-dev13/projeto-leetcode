@@ -54,7 +54,7 @@
 
     <Style x:Key="ThGoldButton" TargetType="Button">
         <Setter Property="Background" Value="{StaticResource ThGold}" />
-        <Setter Property="Foreground" Value="#14110B" />
+        <Setter Property="Foreground" Value="{StaticResource OnAccentBrush}" />
         <Setter Property="FontSize" Value="13" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="Padding" Value="16,8" />

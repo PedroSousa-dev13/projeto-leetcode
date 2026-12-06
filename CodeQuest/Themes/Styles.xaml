@@ -31,6 +31,13 @@
     <!-- véu por trás de overlays (command palette, popups) -->
     <SolidColorBrush x:Key="ScrimBrush" Color="#99000000" />
     <SolidColorBrush x:Key="GoldBrush" Color="#E3A857" />
+    <!-- texto sobre superficies de latão (botoes primarios) -->
+    <SolidColorBrush x:Key="OnAccentBrush" Color="#14110B" />
+    <!-- identidade de cada linguagem -->
+    <SolidColorBrush x:Key="LangPythonBrush" Color="#3776AB" />
+    <SolidColorBrush x:Key="LangJavaBrush" Color="#E76F00" />
+    <SolidColorBrush x:Key="LangCSharpBrush" Color="#68217A" />
+    <SolidColorBrush x:Key="LangCppBrush" Color="#00599C" />
     <!-- O tema claro vive em IdentityLight.xaml com as mesmas chaves. -->
 
     <!-- A unica sombra do sistema: elevacao de cartoes -->
@@ -118,7 +125,7 @@
     <!-- ===================== Botoes ===================== -->
     <Style x:Key="AccentButton" TargetType="Button">
         <Setter Property="Background" Value="{StaticResource AccentBrush}" />
-        <Setter Property="Foreground" Value="#14110B" />
+        <Setter Property="Foreground" Value="{StaticResource OnAccentBrush}" />
         <Setter Property="FontFamily" Value="{StaticResource BodyFont}" />
         <Setter Property="FontSize" Value="13" />
         <Setter Property="FontWeight" Value="SemiBold" />

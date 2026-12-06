@@ -63,21 +63,25 @@
                 </Border>
             </StackPanel>
 
-            <Button Grid.Column="2" Style="{StaticResource CdRunButton}"
-                    Command="{Binding RunCommand}" IsEnabled="{Binding IsRunning, Converter={StaticResource NotConverter}}">
-                <TextBlock>
-                    <TextBlock.Style>
-                        <Style TargetType="TextBlock">
-                            <Setter Property="Text" Value="▶ Correr" />
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding IsRunning}" Value="True">
-                                    <Setter Property="Text" Value="A correr..." />
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </TextBlock.Style>
-                </TextBlock>
-            </Button>
+            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="Ctrl+Enter" FontFamily="{StaticResource MonoFont}" FontSize="10"
+                           Foreground="{StaticResource CdMuted}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                <Button Style="{StaticResource CdRunButton}"
+                        Command="{Binding RunCommand}" IsEnabled="{Binding IsRunning, Converter={StaticResource NotConverter}}">
+                    <TextBlock>
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Text" Value="▶ Correr" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsRunning}" Value="True">
+                                        <Setter Property="Text" Value="A correr..." />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Button>
+            </StackPanel>
         </Grid>
 
         <!-- Editor + problem side by side -->
@@ -88,21 +92,127 @@
                 <ColumnDefinition Width="380" />
             </Grid.ColumnDefinitions>
 
-            <!-- Code editor pane -->
-            <Border Grid.Column="0" Style="{StaticResource CdPanelStyle}">
+            <!-- Code editor pane: o herói. Ao resolver, a moldura ganha latão. -->
+            <Border Grid.Column="0">
+                <Border.Style>
+                    <Style TargetType="Border" BasedOn="{StaticResource CdPanelStyle}">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding SuccessVisible}" Value="True">
+                                <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+                                <Setter Property="BorderThickness" Value="1.5" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
                 <DockPanel>
-                    <Border DockPanel.Dock="Top" Background="{StaticResource CdPanelAlt}" CornerRadius="8,8,0,0" Padding="12,8">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="●" Foreground="{StaticResource CdRun}" FontSize="11" VerticalAlignment="Center" Margin="0,0,6,0" />
-                            <TextBlock Text="●" Foreground="{StaticResource CdGold}" FontSize="11" VerticalAlignment="Center" Margin="0,0,6,0" />
-                            <TextBlock Text="●" Foreground="{StaticResource CdFail}" FontSize="11" VerticalAlignment="Center" Margin="0,0,10,0" />
-                            <TextBlock Text="{Binding EditorTabTitle}" Style="{StaticResource CdChipText}" Foreground="{StaticResource CdText}" />
-                        </StackPanel>
+                    <Border DockPanel.Dock="Top" Background="{StaticResource CdPanelAlt}" CornerRadius="8,8,0,0" Padding="12,6">
+                        <Grid>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <!-- ponto da linguagem -->
+                                <Ellipse Width="8" Height="8" VerticalAlignment="Center" Margin="0,0,8,0">
+                                    <Ellipse.Style>
+                                        <Style TargetType="Ellipse">
+                                            <Setter Property="Fill" Value="{StaticResource CdMuted}" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Language}" Value="Python">
+                                                    <Setter Property="Fill" Value="{StaticResource LangPythonBrush}" />
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding Language}" Value="Java">
+                                                    <Setter Property="Fill" Value="{StaticResource LangJavaBrush}" />
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding Language}" Value="CSharp">
+                                                    <Setter Property="Fill" Value="{StaticResource LangCSharpBrush}" />
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding Language}" Value="Cpp">
+                                                    <Setter Property="Fill" Value="{StaticResource LangCppBrush}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Ellipse.Style>
+                                </Ellipse>
+                                <TextBlock Text="{Binding EditorTabTitle}" Style="{StaticResource CdChipText}"
+                                           Foreground="{StaticResource CdText}" VerticalAlignment="Center" />
+
+                                <!-- estado do run: pronto / a correr / passou -->
+                                <Border Background="{StaticResource CdPanel}" CornerRadius="4" Padding="7,2"
+                                        Margin="10,0,0,0" VerticalAlignment="Center">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Grid Width="10" Height="10" Margin="0,0,5,0" VerticalAlignment="Center">
+                                            <Ellipse Width="6" Height="6">
+                                                <Ellipse.Style>
+                                                    <Style TargetType="Ellipse">
+                                                        <Setter Property="Fill" Value="{StaticResource CdMuted}" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsSolved}" Value="True">
+                                                                <Setter Property="Fill" Value="{StaticResource CdPass}" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Ellipse.Style>
+                                            </Ellipse>
+                                            <Path Data="M12 2 A10 10 0 0 1 22 12" Stroke="{StaticResource CdGold}"
+                                                  StrokeThickness="2.5" Stretch="Uniform" RenderTransformOrigin="0.5,0.5">
+                                                <Path.RenderTransform>
+                                                    <RotateTransform Angle="0" />
+                                                </Path.RenderTransform>
+                                                <Path.Style>
+                                                    <Style TargetType="Path">
+                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsRunning}" Value="True">
+                                                                <Setter Property="Visibility" Value="Visible" />
+                                                                <DataTrigger.EnterActions>
+                                                                    <BeginStoryboard x:Name="spinStory">
+                                                                        <Storyboard>
+                                                                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)"
+                                                                                             From="0" To="360" Duration="0:0:0.9" RepeatBehavior="Forever" />
+                                                                        </Storyboard>
+                                                                    </BeginStoryboard>
+                                                                </DataTrigger.EnterActions>
+                                                                <DataTrigger.ExitActions>
+                                                                    <StopStoryboard BeginStoryboardName="spinStory" />
+                                                                </DataTrigger.ExitActions>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Path.Style>
+                                            </Path>
+                                        </Grid>
+                                        <TextBlock FontSize="10" FontFamily="{StaticResource MonoFont}" VerticalAlignment="Center">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Text" Value="pronto" />
+                                                    <Setter Property="Foreground" Value="{StaticResource CdMuted}" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsSolved}" Value="True">
+                                                            <Setter Property="Text" Value="passou" />
+                                                            <Setter Property="Foreground" Value="{StaticResource CdPass}" />
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding IsRunning}" Value="True">
+                                                            <Setter Property="Text" Value="a correr" />
+                                                            <Setter Property="Foreground" Value="{StaticResource CdGold}" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+
+                            <!-- badge de celebração no chrome (não sobre o editor) -->
+                            <Border HorizontalAlignment="Right" VerticalAlignment="Center"
+                                    Background="{StaticResource AccentSoftBrush}" CornerRadius="4" Padding="7,2"
+                                    Visibility="{Binding SuccessVisible, Converter={StaticResource BoolToVisibility}}">
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Data="{StaticResource IconCheck}" Fill="{StaticResource AccentBrush}"
+                                          Width="9" Height="9" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,4,0" />
+                                    <TextBlock Text="Resolvido" FontSize="10" Foreground="{StaticResource AccentBrush}" />
+                                </StackPanel>
+                            </Border>
+                        </Grid>
                     </Border>
-                    <!-- O WebView2 é um HWND nativo: nada em WPF fica por cima dele.
-                         Por isso o editor é colapsado enquanto o popup de sucesso está aberto. -->
-                    <views:CodeEditor x:Name="Editor" Margin="4"
-                                      Visibility="{Binding SuccessVisible, Converter={StaticResource InverseBoolToVisibility}}" />
+                    <views:CodeEditor x:Name="Editor" Margin="4" />
                 </DockPanel>
             </Border>
 
@@ -154,72 +264,90 @@
             </Border>
         </Grid>
 
-        <!-- Console / result output -->
+        <!-- Console / result output: resultados por teste, não um texto único -->
         <Border Grid.Row="3" Style="{StaticResource CdPanelStyle}">
             <DockPanel>
-                <TextBlock DockPanel.Dock="Top" Text="// output" Style="{StaticResource CdLabel}" Margin="14,10,14,4" />
-                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="14,0,14,12">
-                    <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource CdMono}" FontSize="12.5" />
-                </ScrollViewer>
+                <Grid DockPanel.Dock="Top" Margin="14,10,14,4">
+                    <TextBlock Text="// output" Style="{StaticResource CdLabel}" />
+                    <TextBlock Text="{Binding StatusMessage}" HorizontalAlignment="Right"
+                               FontFamily="{StaticResource MonoFont}" FontSize="11"
+                               Foreground="{StaticResource CdMuted}" TextTrimming="CharacterEllipsis" MaxWidth="700" />
+                </Grid>
+
+                <!-- celebração vive no chrome da consola, nunca sobre o WebView2 -->
+                <Border DockPanel.Dock="Bottom" Background="{StaticResource CdPanelAlt}"
+                        BorderBrush="{StaticResource AccentBrush}" BorderThickness="0,1,0,0" Padding="12,8"
+                        Visibility="{Binding SuccessVisible, Converter={StaticResource BoolToVisibility}}">
+                    <Grid>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Path Data="{StaticResource IconCheck}" Fill="{StaticResource AccentBrush}"
+                                  Width="12" Height="12" Stretch="Uniform" VerticalAlignment="Center" />
+                            <TextBlock Text="Resolvido" FontWeight="SemiBold" FontSize="13"
+                                       Foreground="{StaticResource CdText}" Margin="6,0,10,0" VerticalAlignment="Center" />
+                            <Border Background="{StaticResource AccentSoftBrush}" CornerRadius="4" Padding="7,2">
+                                <TextBlock Text="{Binding SuccessXpText}" FontFamily="{StaticResource MonoFont}"
+                                           FontSize="11" Foreground="{StaticResource AccentBrush}" />
+                            </Border>
+                            <TextBlock Text="{Binding NextHintText}" Margin="12,0,0,0" FontSize="11"
+                                       Foreground="{StaticResource CdMuted}" VerticalAlignment="Center"
+                                       TextTrimming="CharacterEllipsis" MaxWidth="380" />
+                        </StackPanel>
+                        <Button Content="Próximo →" Style="{StaticResource AccentButton}" Padding="12,4"
+                                HorizontalAlignment="Right" Command="{Binding NextProblemCommand}" />
+                    </Grid>
+                </Border>
+
+                <Grid>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="14,0,14,12">
+                        <ItemsControl ItemsSource="{Binding Results}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="{StaticResource CdPanelAlt}" CornerRadius="6" Padding="10,7" Margin="0,0,0,6">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+
+                                            <Path Grid.Column="0" Width="10" Height="10" Stretch="Uniform"
+                                                  VerticalAlignment="Top" Margin="0,3,8,0">
+                                                <Path.Style>
+                                                    <Style TargetType="Path">
+                                                        <Setter Property="Data" Value="{StaticResource IconCheck}" />
+                                                        <Setter Property="Fill" Value="{StaticResource CdPass}" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Passed}" Value="False">
+                                                                <Setter Property="Data" Value="{StaticResource IconCross}" />
+                                                                <Setter Property="Fill" Value="{StaticResource CdFail}" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Path.Style>
+                                            </Path>
+
+                                            <StackPanel Grid.Column="1">
+                                                <TextBlock Style="{StaticResource CdMono}" FontSize="11"
+                                                           Foreground="{StaticResource CdMuted}"
+                                                           Text="{Binding TestCase.Input, StringFormat='in   {0}', Converter={StaticResource NewlineToSpaceConverter}}" />
+                                                <TextBlock Style="{StaticResource CdMono}" FontSize="11"
+                                                           Foreground="{StaticResource CdMuted}"
+                                                           Text="{Binding TestCase.ExpectedOutput, StringFormat='exp  {0}', Converter={StaticResource NewlineToSpaceConverter}}" />
+                                                <TextBlock Style="{StaticResource CdMono}" FontSize="11"
+                                                           Text="{Binding ActualOutput, StringFormat='got  {0}', Converter={StaticResource NewlineToSpaceConverter}}" />
+                                                <TextBlock Text="{Binding Error}" FontFamily="{StaticResource MonoFont}"
+                                                           FontSize="11" Foreground="{StaticResource CdFail}" TextWrapping="Wrap" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+
+                    <!-- partículas da celebração, dentro do painel da consola -->
+                    <Canvas x:Name="ConsoleConfetti" IsHitTestVisible="False" ClipToBounds="True" />
+                </Grid>
             </DockPanel>
         </Border>
-
-        <!-- Success popup: click anywhere to continue -->
-        <Grid Grid.RowSpan="4" Background="#E6050710" Cursor="Hand" Panel.ZIndex="100"
-              Visibility="{Binding SuccessVisible, Converter={StaticResource BoolToVisibility}}"
-              MouseLeftButtonUp="Success_OnMouseLeftButtonUp">
-            <Border MaxWidth="520" Margin="48" Padding="30,26" CornerRadius="18"
-                    HorizontalAlignment="Center" VerticalAlignment="Center"
-                    Background="{StaticResource CdPanelAlt}"
-                    BorderBrush="{StaticResource CdPass}" BorderThickness="2"
-                    RenderTransformOrigin="0.5,0.5">
-                <Border.RenderTransform>
-                    <ScaleTransform ScaleX="1" ScaleY="1" />
-                </Border.RenderTransform>
-                <Border.Style>
-                    <Style TargetType="Border">
-                        <Style.Triggers>
-                            <DataTrigger Binding="{Binding SuccessVisible}" Value="True">
-                                <DataTrigger.EnterActions>
-                                    <BeginStoryboard>
-                                        <Storyboard>
-                                            <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.18" />
-                                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
-                                                             From="0.9" To="1" Duration="0:0:0.25">
-                                                <DoubleAnimation.EasingFunction>
-                                                    <BackEase Amplitude="0.5" EasingMode="EaseOut" />
-                                                </DoubleAnimation.EasingFunction>
-                                            </DoubleAnimation>
-                                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
-                                                             From="0.9" To="1" Duration="0:0:0.25">
-                                                <DoubleAnimation.EasingFunction>
-                                                    <BackEase Amplitude="0.5" EasingMode="EaseOut" />
-                                                </DoubleAnimation.EasingFunction>
-                                            </DoubleAnimation>
-                                        </Storyboard>
-                                    </BeginStoryboard>
-                                </DataTrigger.EnterActions>
-                            </DataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </Border.Style>
-
-                <StackPanel>
-                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
-                        <Path Data="{StaticResource IconCheck}" Fill="{StaticResource CdPass}"
-                              Width="26" Height="26" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,12,0" />
-                        <TextBlock Text="Certo!" FontSize="26" FontWeight="Bold"
-                                   Foreground="{StaticResource CdPass}" VerticalAlignment="Center" />
-                    </StackPanel>
-
-                    <TextBlock Text="{Binding SuccessXpText}" FontSize="15" Foreground="{StaticResource CdText}"
-                               TextWrapping="Wrap" />
-                    <TextBlock Text="{Binding NextHintText}" FontSize="13" Foreground="{StaticResource CdMuted}"
-                               Margin="0,10,0,0" TextWrapping="Wrap" />
-                    <TextBlock Text="Clica em qualquer sítio para continuar →" FontSize="12"
-                               Foreground="{StaticResource CdAccent}" HorizontalAlignment="Right" Margin="0,20,0,0" />
-                </StackPanel>
-            </Border>
-        </Grid>
     </Grid>
 </UserControl>

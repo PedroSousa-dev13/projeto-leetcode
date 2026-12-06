@@ -203,6 +203,17 @@ if (e.Args.Contains("--verify"))
             }
             report.AppendLine("theory integrity: OK (30 per module, 4 real choices, no fillers, all positions used)");
 
+            // 5b. Theory consistency: an explanation must not contradict, replace or truncate the
+            // correct answer, and generator placeholders must never reach the answer pool.
+            var consistencyIssues = TheoryContentValidator.ValidateAll(integrityCatalog);
+            if (consistencyIssues.Count > 0)
+            {
+                var first = consistencyIssues[0];
+                throw new InvalidOperationException(
+                    $"theory consistency: {consistencyIssues.Count} issue(s), first: {first.QuestionId} [{first.Rule}] {first.Detail}");
+            }
+            report.AppendLine("theory consistency: OK (0 issues)");
+
             // 6. Pass rule: 80% passes and unlocks; below 80% fails.
             var pyLevel = theoryCatalog.Get(Models.CodingLanguage.Python).Levels[0];
             var pass = theoryStore.RecordTheorySession("python", pyLevel.Id, 24, 30, pyLevel.XpReward, DateOnly.FromDateTime(DateTime.Today));

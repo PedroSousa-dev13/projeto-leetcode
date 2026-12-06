@@ -123,7 +123,7 @@
                                                           "Console.WriteLine"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "print",
+                                          "explanation":  "Console.WriteLine writes the text and moves to a new line afterwards.",
                                           "xpReward":  15
                                       },
                                       {
@@ -149,7 +149,7 @@
                                                           "A line of text typed by the user"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "The first word only",
+                                          "explanation":  "ReadLine returns the whole line the user typed, without the line break.",
                                           "xpReward":  15
                                       },
                                       {
@@ -162,7 +162,7 @@
                                                           "Console.WriteLine"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "Convert.ToString",
+                                          "explanation":  "int.Parse converts text like \"42\" into the int 42.",
                                           "xpReward":  15
                                       },
                                       {
@@ -175,7 +175,7 @@
                                                           "+"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "*",
+                                          "explanation":  "+ joins the two strings end to end in C#.",
                                           "xpReward":  15
                                       },
                                       {
@@ -188,7 +188,7 @@
                                                           "It does not add a new line"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "2 + 1 items",
+                                          "explanation":  "The placeholder is evaluated, so 2 + 1 becomes 3.",
                                           "xpReward":  15
                                       },
                                       {
@@ -279,7 +279,7 @@
                                                           "Yes"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "Only in Main",
+                                          "explanation":  "Yes - a simple statement ends with a semicolon.",
                                           "xpReward":  15
                                       },
                                       {
@@ -292,7 +292,7 @@
                                                           "+"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "--",
+                                          "explanation":  "// starts a single-line comment; the rest of the line is ignored.",
                                           "xpReward":  15
                                       },
                                       {
@@ -305,7 +305,7 @@
                                                           "Code that runs without an explicit Main method"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "using System.Net;",
+                                          "explanation":  "Console comes from System and List comes from System.Collections.Generic.",
                                           "xpReward":  15
                                       },
                                       {
@@ -318,7 +318,7 @@
                                                           "Console.WriteLine"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "Using directives",
+                                          "explanation":  "Top-level statements let you write code at the file root, without an explicit Main method.",
                                           "xpReward":  15
                                       },
                                       {
@@ -383,7 +383,7 @@
                                                           "total2"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "class",
+                                          "explanation":  "total2 is valid: names may contain digits as long as they do not start with one.",
                                           "xpReward":  15
                                       },
                                       {
@@ -396,7 +396,7 @@
                                                           "2.25"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "x =",
+                                          "explanation":  "The literal \"x = \" is written first, then the number 40.",
                                           "xpReward":  15
                                       },
                                       {
@@ -409,7 +409,7 @@
                                                           "2.25"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "x =",
+                                          "explanation":  "The literal \"x = \" is written first, then the number 99.",
                                           "xpReward":  15
                                       },
                                       {
@@ -448,7 +448,7 @@
                                                           "2total"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "A space",
+                                          "explanation":  "WriteLine() with no arguments writes only the line break: an empty line.",
                                           "xpReward":  15
                                       },
                                       {
@@ -461,7 +461,7 @@
                                                           "Console.WriteLine"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "char",
+                                          "explanation":  "Text is stored as a string; char holds a single character.",
                                           "xpReward":  15
                                       },
                                       {
@@ -474,7 +474,7 @@
                                                           "2total"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "integer x = 5;",
+                                          "explanation":  "int x = 5; declares an int named x and gives it the value 5.",
                                           "xpReward":  15
                                       }
                                   ]
@@ -712,7 +712,7 @@
                                                           "Adds one"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "decimal",
+                                          "explanation":  "Because one operand is a double literal (2.0), the division runs in floating point and gives a double.",
                                           "xpReward":  15
                                       },
                                       {
@@ -725,7 +725,7 @@
                                                           "(int) value"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "value.ToInteger()",
+                                          "explanation":  "(int) value casts the double to an int, dropping the fractional part.",
                                           "xpReward":  15
                                       },
                                       {
@@ -855,7 +855,7 @@
                                                           "Adds one"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "string",
+                                          "explanation":  "int stores whole numbers like 42; double stores values with a fractional part.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1122,7 +1122,7 @@
                                                           "True"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "It doesn\u0027t compile",
+                                          "explanation":  "a is 5 and b is 3, so a > b gives true.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1135,7 +1135,7 @@
                                                           "It depends on the values"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "It doesn\u0027t compile",
+                                          "explanation":  "a is 5 and b is 3, so a < b gives false.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1148,7 +1148,7 @@
                                                           "It depends on the values"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "It doesn\u0027t compile",
+                                          "explanation":  "a and b are both 5, so a >= b gives true.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1161,7 +1161,7 @@
                                                           "It depends on the values"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "It doesn\u0027t compile",
+                                          "explanation":  "a is 3 and b is 5, so a <= b gives true.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1174,7 +1174,7 @@
                                                           "Even"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "Nothing",
+                                          "explanation":  "n = 8, so n % 2 == 0 is true and Even is written.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1187,7 +1187,7 @@
                                                           "=="
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "Nothing",
+                                          "explanation":  "n = 13, so n % 2 == 0 is false and Odd is written.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1200,7 +1200,7 @@
                                                           "Adds one"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "Nothing",
+                                          "explanation":  "n = 0, so n % 2 == 0 is true and Even is written.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1213,7 +1213,7 @@
                                                           "Adds one"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "Error",
+                                          "explanation":  "score = 75 is at least 60, so Pass is written.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1226,7 +1226,7 @@
                                                           "Fail"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "Error",
+                                          "explanation":  "score = 59 is below 60, so Fail is written.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1239,7 +1239,7 @@
                                                           "bool"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "===",
+                                          "explanation":  "== compares values for equality; = alone only assigns.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1356,7 +1356,7 @@
                                                           "Adds one"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "otherwise",
+                                          "explanation":  "else runs its code when the if condition is false.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1369,7 +1369,7 @@
                                                           "Both sides always run"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "Arithmetic",
+                                          "explanation":  "The is operator checks whether an object is of a given type.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1382,7 +1382,7 @@
                                                           "break"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "exit",
+                                          "explanation":  "break leaves the switch so the remaining cases are skipped.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1434,7 +1434,7 @@
                                                           "Odd"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "Nothing",
+                                          "explanation":  "n = 3 leaves a remainder, so the false branch gives Odd.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1447,7 +1447,7 @@
                                                           "=="
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "Nothing",
+                                          "explanation":  "n = 9 leaves a remainder, so the false branch gives Odd.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1608,7 +1608,7 @@
                                                           "1 2 3 4 2 4 6 8"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "while (false) { }",
+                                          "explanation":  "for (;;) has no condition at all, so nothing ever stops the loop.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1712,7 +1712,7 @@
                                                           "1 2 3"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "for",
+                                          "explanation":  "do-while runs the body first and checks the condition afterwards.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1725,7 +1725,7 @@
                                                           "Leaves the loop immediately"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "Twice",
+                                          "explanation":  "The body runs once, because the condition is only checked after it.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1751,7 +1751,7 @@
                                                           "foreach"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "while (list)",
+                                          "explanation":  "foreach walks every element of the list for you.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1790,7 +1790,7 @@
                                                           "1 2 3 4 2 4 6 8"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "Doubles i",
+                                          "explanation":  "i++ adds one to i; doubling would be i *= 2.",
                                           "xpReward":  15
                                       },
                                       {
@@ -1946,7 +1946,7 @@
                                                           "1"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "e",
+                                          "explanation":  "The loop prints word[0], word[1] and word[2]: c, o, d.",
                                           "xpReward":  15
                                       }
                                   ]
@@ -2154,7 +2154,7 @@
                                                           "It returns \u0027c\u0027"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "Yes, with charAt",
+                                          "explanation":  "No - a string is immutable; methods return new strings instead of changing the original.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2271,7 +2271,7 @@
                                                           "StringBuilder"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "char array joins only",
+                                          "explanation":  "StringBuilder appends the pieces without rebuilding the whole text each time.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2414,7 +2414,7 @@
                                                           "a"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "\u0027hello\u0027",
+                                          "explanation":  "Substring(5) starts at index 5, past the last character, so the result is an empty string.",
                                           "xpReward":  15
                                       }
                                   ]
@@ -2574,7 +2574,7 @@
                                                           "10"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "Random numbers",
+                                          "explanation":  "new int[5] zeroes every element: all five slots start at 0.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2587,7 +2587,7 @@
                                                           "IndexOutOfRangeException"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "It wraps around",
+                                          "explanation":  "Index 5 is outside a 5-element array (valid indexes are 0..4), so the runtime throws IndexOutOfRangeException.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2652,7 +2652,7 @@
                                                           "Count"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "while (a)",
+                                          "explanation":  "foreach walks every element of the array for you.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2665,7 +2665,7 @@
                                                           "It returns 0"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "a[1] = 9;",
+                                          "explanation":  "a[0] = 9; stores 9 in the first slot; a[1] would be the second.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2704,7 +2704,7 @@
                                                           "foreach (int x in a)"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "int a = {1, 2, 3};",
+                                          "explanation":  "Curly braces with the values initialise the array: int[] a = {1, 2, 3};",
                                           "xpReward":  15
                                       },
                                       {
@@ -2717,7 +2717,7 @@
                                                           "a[0] = 9;"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "list.Push(4)",
+                                          "explanation":  "Add inserts the value at the end of the list; Push does not exist for List<T>.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2730,7 +2730,7 @@
                                                           "foreach (int x in a)"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "Size",
+                                          "explanation":  "Count is the List<T> property holding the number of items.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2860,7 +2860,7 @@
                                                           "IndexOutOfRangeException"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "Reverses it",
+                                          "explanation":  "Array.Sort orders the elements in place, from smallest to largest.",
                                           "xpReward":  15
                                       },
                                       {

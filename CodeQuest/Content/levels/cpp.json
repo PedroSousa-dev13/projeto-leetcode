@@ -2185,15 +2185,15 @@
                                       },
                                       {
                                           "id":  "cpp-5-t13",
-                                          "prompt":  "Which header declares std::string?",
+                                          "prompt":  "Which std::string method removes the last character?",
                                           "choices":  [
-                                                          "\u003cstring\u003e",
-                                                          "\u003ccstring\u003e",
-                                                          "\u003ciostream\u003e",
-                                                          "\u003ctext\u003e"
+                                                          "pop_back()",
+                                                          "remove_last()",
+                                                          "trim()",
+                                                          "chop()"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "std::string is declared in \u003cstring\u003e; \u003ccstring\u003e holds the old C functions like strlen.",
+                                          "explanation":  "pop_back() removes the last character (C++11+); erase(size() - 1) also works.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2975,15 +2975,15 @@
                        "theory":  [
                                       {
                                           "id":  "cpp-7-t1",
-                                          "prompt":  "What is a parameter?",
+                                          "prompt":  "In C++, what does const on a parameter (e.g. const std::string& s) promise?",
                                           "choices":  [
-                                                          "A variable a function declares to receive a value",
-                                                          "The value passed at the call site",
-                                                          "A function\u0027s return value",
-                                                          "A variable declared outside every function"
+                                                          "That s will not be modified inside the function",
+                                                          "That s is a copy",
+                                                          "That s cannot be read",
+                                                          "That the function returns const"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "Parameters are the names in the definition; the values you pass are the arguments.",
+                                          "explanation":  "const documents and enforces read-only access; with & it also avoids a copy.",
                                           "xpReward":  15
                                       },
                                       {
@@ -3144,15 +3144,15 @@
                                       },
                                       {
                                           "id":  "cpp-7-t14",
-                                          "prompt":  "What is a recursive function\u0027s base case for?",
+                                          "prompt":  "In C++, what is a function pointer?",
                                           "choices":  [
-                                                          "It makes the function faster",
-                                                          "It stops the recursion",
-                                                          "It declares parameters",
-                                                          "It returns a list"
+                                                          "A variable that stores the address of a function and can call it",
+                                                          "A pointer to a local variable inside a function",
+                                                          "A function that returns a pointer",
+                                                          "A reference to a class method"
                                                       ],
-                                          "correctIndex":  1,
-                                          "explanation":  "Without a base case the calls never stop.",
+                                          "correctIndex":  0,
+                                          "explanation":  "It lets you choose the function at runtime, e.g. for callbacks.",
                                           "xpReward":  15
                                       },
                                       {
@@ -3235,15 +3235,15 @@
                                       },
                                       {
                                           "id":  "cpp-7-t21",
-                                          "prompt":  "What is a lambda (anonymous function)?",
+                                          "prompt":  "In C++, what is the capture list of a lambda for?",
                                           "choices":  [
-                                                          "A function written inline without a name",
-                                                          "A function declared as static",
-                                                          "A variable holding a number",
-                                                          "A comment"
+                                                          "It decides which outer variables the lambda can use",
+                                                          "It lists the lambda parameters",
+                                                          "It declares the return type",
+                                                          "It names the lambda"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "Handy for short one-off operations.",
+                                          "explanation":  "[x] captures x by value, [&x] by reference, [=] and [&] capture everything.",
                                           "xpReward":  15
                                       },
                                       {

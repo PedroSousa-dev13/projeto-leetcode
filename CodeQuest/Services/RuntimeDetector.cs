@@ -24,11 +24,11 @@ public class RuntimeDetector : IRuntimeDetector
 
     public string GetMissingRuntimeMessage(CodingLanguage language) => language switch
     {
-        CodingLanguage.Python => "Python is not installed or not on PATH. Install Python 3 from python.org and make sure 'python' works in a terminal.",
-        CodingLanguage.Java => "A JDK is not installed or not on PATH. Install a JDK (e.g. Temurin 17+) and make sure 'javac' and 'java' work in a terminal.",
-        CodingLanguage.CSharp => ".NET SDK is not installed or not on PATH. Install the .NET 8+ SDK from dotnet.microsoft.com and make sure 'dotnet' works in a terminal.",
-        CodingLanguage.Cpp => "No C++ compiler found. Install MinGW-w64 (g++) or Visual Studio with the 'Desktop development with C++' workload, and make sure the compiler is on PATH.",
-        _ => "Required runtime is missing."
+        CodingLanguage.Python => "O Python não está instalado ou não está no PATH. Instala o Python 3 de python.org e confirma que 'python' funciona no terminal.",
+        CodingLanguage.Java => "O JDK não está instalado ou não está no PATH. Instala um JDK (ex.: Temurin 17+) e confirma que 'javac' e 'java' funcionam no terminal.",
+        CodingLanguage.CSharp => "O SDK .NET não está instalado ou não está no PATH. Instala o SDK .NET 8+ de dotnet.microsoft.com e confirma que 'dotnet' funciona no terminal.",
+        CodingLanguage.Cpp => "Não foi encontrado um compilador de C++. Instala o MinGW-w64 (g++) ou o Visual Studio com a carga de trabalho 'Desenvolvimento para Desktop com C++', e garante que o compilador está no PATH.",
+        _ => "O runtime necessário não está instalado."
     };
 
     private IReadOnlyDictionary<CodingLanguage, string?> DetectAll() => new Dictionary<CodingLanguage, string?>

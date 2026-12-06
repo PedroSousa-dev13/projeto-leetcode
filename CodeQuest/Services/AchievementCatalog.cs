@@ -23,20 +23,20 @@ public static class AchievementCatalog
 
         return
         [
-            new("first-solve", "First Steps", "Solve your first coding problem.", Icon("first-solve"), solved, 1),
-            new("ten-solves", "Code Apprentice", "Solve 10 coding problems.", Icon("ten-solves"), solved, 10),
-            new("twentyfive-solves", "Code Master", "Solve 25 coding problems.", Icon("twentyfive-solves"), solved, 25),
-            new("all-solves", "Completionist", $"Solve all {problems.Count} coding problems.", Icon("all-solves"), solved, problems.Count),
-            new("first-theory", "Theory Rookie", "Answer your first theory question.", Icon("first-theory"), theory, 1),
-            new("theory-100", "Theory Scholar", "Answer 100 theory questions.", Icon("theory-100"), theory, 100),
-            new("all-theory", "Quiz Champion", $"Answer all {theoryCount} theory questions.", Icon("all-theory"), theory, theoryCount),
-            new("first-module", "Module Clear", "Pass your first theory module at 80%.", Icon("first-module"), passed, 1),
-            new("all-modules", "Module Master", $"Pass all {moduleCount} theory modules.", Icon("all-modules"), passed, moduleCount),
-            new("polyglot", "Polyglot", "Solve a problem in all 4 languages.", Icon("polyglot"), languagesTouched, catalogs.Count),
-            new("streak-3", "On a Roll", "Keep a 3-day streak.", Icon("streak-3"), progress.CurrentStreak, 3),
-            new("streak-7", "Unstoppable", "Keep a 7-day streak.", Icon("streak-7"), progress.CurrentStreak, 7),
-            new("level-5", "Rising Star", "Reach player level 5.", Icon("level-5"), progress.PlayerLevel, 5),
-            new("level-10", "Legend", "Reach player level 10.", Icon("level-10"), progress.PlayerLevel, 10),
+            new("first-solve", "Primeiros Passos", "Resolve o teu primeiro problema de código.", Icon("first-solve"), solved, 1),
+            new("ten-solves", "Aprendiz", "Resolve 10 problemas de código.", Icon("ten-solves"), solved, 10),
+            new("twentyfive-solves", "Mestre do Código", "Resolve 25 problemas de código.", Icon("twentyfive-solves"), solved, 25),
+            new("all-solves", "Complecionista", $"Resolve os {problems.Count} problemas de código.", Icon("all-solves"), solved, problems.Count),
+            new("first-theory", "Curioso da Teoria", "Responde à tua primeira pergunta de teoria.", Icon("first-theory"), theory, 1),
+            new("theory-100", "Estudioso", "Responde a 100 perguntas de teoria.", Icon("theory-100"), theory, 100),
+            new("all-theory", "Campeão dos Quizzes", $"Responde às {theoryCount} perguntas de teoria.", Icon("all-theory"), theory, theoryCount),
+            new("first-module", "Módulo Limpo", "Passa o teu primeiro módulo de teoria a 80%.", Icon("first-module"), passed, 1),
+            new("all-modules", "Mestre dos Módulos", $"Passa os {moduleCount} módulos de teoria.", Icon("all-modules"), passed, moduleCount),
+            new("polyglot", "Poliglota", "Resolve um problema nas 4 linguagens.", Icon("polyglot"), languagesTouched, catalogs.Count),
+            new("streak-3", "Em Marcha", "Mantém uma streak de 3 dias.", Icon("streak-3"), progress.CurrentStreak, 3),
+            new("streak-7", "Imparável", "Mantém uma streak de 7 dias.", Icon("streak-7"), progress.CurrentStreak, 7),
+            new("level-5", "Estrela em Ascensão", "Chega ao nível 5 de jogador.", Icon("level-5"), progress.PlayerLevel, 5),
+            new("level-10", "Lenda", "Chega ao nível 10 de jogador.", Icon("level-10"), progress.PlayerLevel, 10),
         ];
     }
 

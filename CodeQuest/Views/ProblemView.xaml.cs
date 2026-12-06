@@ -51,6 +51,12 @@ public partial class ProblemView : UserControl
             PushToEditor(vm.Code);
     }
 
+    private void Success_OnMouseLeftButtonUp(object sender, System.Windows.Input.MouseButtonEventArgs e)
+    {
+        if (DataContext is ProblemViewModel vm && vm.NextProblemCommand.CanExecute(null))
+            vm.NextProblemCommand.Execute(null);
+    }
+
     private void PushToEditor(string code)
     {
         _syncingFromViewModel = true;

@@ -1,15 +1,15 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <!-- Quiz palette: deep indigo + gold accents -->
-    <SolidColorBrush x:Key="ThBg" Color="#12172B" />
-    <SolidColorBrush x:Key="ThCard" Color="#1B2440" />
-    <SolidColorBrush x:Key="ThCardAlt" Color="#222C4E" />
-    <SolidColorBrush x:Key="ThLine" Color="#2E3A63" />
-    <SolidColorBrush x:Key="ThText" Color="#EEF1FA" />
-    <SolidColorBrush x:Key="ThMuted" Color="#9AA6CC" />
-    <SolidColorBrush x:Key="ThGold" Color="#F5C542" />
-    <SolidColorBrush x:Key="ThGoldHover" Color="#FFD766" />
+    <!-- Quiz palette: mesmos neutros quentes e acento latão do núcleo da app -->
+    <SolidColorBrush x:Key="ThBg" Color="#0E0F11" />
+    <SolidColorBrush x:Key="ThCard" Color="#16181B" />
+    <SolidColorBrush x:Key="ThCardAlt" Color="#1B1E22" />
+    <SolidColorBrush x:Key="ThLine" Color="#2A2E33" />
+    <SolidColorBrush x:Key="ThText" Color="#E8E6E1" />
+    <SolidColorBrush x:Key="ThMuted" Color="#9A9C9E" />
+    <SolidColorBrush x:Key="ThGold" Color="#E3A857" />
+    <SolidColorBrush x:Key="ThGoldHover" Color="#F0BC74" />
     <SolidColorBrush x:Key="ThPass" Color="#5AD1A0" />
     <SolidColorBrush x:Key="ThFail" Color="#FB7185" />
 
@@ -54,15 +54,15 @@
 
     <Style x:Key="ThGoldButton" TargetType="Button">
         <Setter Property="Background" Value="{StaticResource ThGold}" />
-        <Setter Property="Foreground" Value="#241C05" />
-        <Setter Property="FontSize" Value="14" />
-        <Setter Property="FontWeight" Value="Bold" />
-        <Setter Property="Padding" Value="22,10" />
+        <Setter Property="Foreground" Value="#14110B" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Padding" Value="16,8" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="10" Padding="{TemplateBinding Padding}">
+                    <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="4" Padding="{TemplateBinding Padding}">
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>
                     <ControlTemplate.Triggers>
@@ -110,13 +110,13 @@
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="Foreground" Value="{StaticResource ThMuted}" />
         <Setter Property="FontSize" Value="12" />
-        <Setter Property="Padding" Value="10,5" />
+        <Setter Property="Padding" Value="10,6" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="HorizontalContentAlignment" Value="Left" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                    <Border Background="{TemplateBinding Background}" CornerRadius="4" Padding="{TemplateBinding Padding}">
                         <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center" />
                     </Border>
                     <ControlTemplate.Triggers>

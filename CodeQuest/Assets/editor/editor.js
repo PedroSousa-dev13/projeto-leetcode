@@ -25,18 +25,18 @@ require(['vs/editor/editor.main'], function () {
             { token: 'identifier', foreground: 'EEF1FA' }
         ],
         colors: {
-            'editor.background': '#12172B',
-            'editor.foreground': '#EEF1FA',
-            'editorLineNumber.foreground': '#4C5A7A',
-            'editorLineNumber.activeForeground': '#F5C542',
-            'editor.selectionBackground': '#2E3A63',
-            'editor.lineHighlightBackground': '#1B2440',
-            'editorCursor.foreground': '#F5C542',
-            'editorWidget.background': '#1B2440',
-            'editorSuggestWidget.background': '#1B2440',
-            'editorSuggestWidget.selectedBackground': '#2E3A63',
-            'scrollbarSlider.background': '#2E3A6388',
-            'scrollbarSlider.hoverBackground': '#3B4A7788'
+            'editor.background': '#0E0F11',
+            'editor.foreground': '#E8E6E1',
+            'editorLineNumber.foreground': '#4A4C50',
+            'editorLineNumber.activeForeground': '#E3A857',
+            'editor.selectionBackground': '#2A2E33',
+            'editor.lineHighlightBackground': '#16181B',
+            'editorCursor.foreground': '#E3A857',
+            'editorWidget.background': '#1B1E22',
+            'editorSuggestWidget.background': '#1B1E22',
+            'editorSuggestWidget.selectedBackground': '#2A2E33',
+            'scrollbarSlider.background': '#2A2E3388',
+            'scrollbarSlider.hoverBackground': '#3A3E4488'
         }
     });
 

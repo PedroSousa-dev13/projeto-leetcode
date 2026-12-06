@@ -1283,7 +1283,7 @@
                                       },
                                       {
                                           "id":  "csharp-3-t16",
-                                          "prompt":  "With a = 5, b = 3, what is a \u0026\u0026 b?",
+                                          "prompt":  "With bool a = true, b = true, what is a \u0026\u0026 b?",
                                           "choices":  [
                                                           "True",
                                                           "False",
@@ -1291,12 +1291,12 @@
                                                           "It depends on the values"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "It doesn\u0027t compile",
+                                          "explanation":  "\u0026\u0026 is true only when both operands are true.",
                                           "xpReward":  15
                                       },
                                       {
                                           "id":  "csharp-3-t17",
-                                          "prompt":  "With a = 0, b = 3, what is a \u0026\u0026 b?",
+                                          "prompt":  "With bool a = false, b = true, what is a \u0026\u0026 b?",
                                           "choices":  [
                                                           "It throws an exception",
                                                           "False",
@@ -1304,12 +1304,12 @@
                                                           "It does not compile"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "It doesn\u0027t compile",
+                                          "explanation":  "\u0026\u0026 short-circuits on the first false operand.",
                                           "xpReward":  15
                                       },
                                       {
                                           "id":  "csharp-3-t18",
-                                          "prompt":  "With a = 5, b = 0, what is a || b?",
+                                          "prompt":  "With bool a = true, b = false, what is a || b?",
                                           "choices":  [
                                                           "False",
                                                           "It throws an exception",
@@ -1317,12 +1317,12 @@
                                                           "It depends on the values"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "It doesn\u0027t compile",
+                                          "explanation":  "|| is true when at least one operand is true.",
                                           "xpReward":  15
                                       },
                                       {
                                           "id":  "csharp-3-t19",
-                                          "prompt":  "With a = 0, b = 0, what is a || b?",
+                                          "prompt":  "With bool a = false, b = false, what is a || b?",
                                           "choices":  [
                                                           "It throws an exception",
                                                           "It depends on the values",
@@ -1330,7 +1330,7 @@
                                                           "False"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "It doesn\u0027t compile",
+                                          "explanation":  "|| is false only when both operands are false.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2975,15 +2975,15 @@
                        "theory":  [
                                       {
                                           "id":  "csharp-7-t1",
-                                          "prompt":  "What is a parameter?",
+                                          "prompt":  "In C#, what does the ref keyword do to a parameter?",
                                           "choices":  [
-                                                          "A variable a function declares to receive a value",
-                                                          "The value passed at the call site",
-                                                          "A function\u0027s return value",
-                                                          "A variable declared outside every function"
+                                                          "Passes the caller variable by reference, so changes are visible outside",
+                                                          "Copies the value twice",
+                                                          "Makes the parameter optional",
+                                                          "Returns the value to the caller"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "Parameters are the names in the definition; the values you pass are the arguments.",
+                                          "explanation":  "ref requires the variable to be initialized before the call; out is similar but does not.",
                                           "xpReward":  15
                                       },
                                       {
@@ -3105,15 +3105,15 @@
                                       },
                                       {
                                           "id":  "csharp-7-t11",
-                                          "prompt":  "What is a pure function?",
+                                          "prompt":  "In C#, what is an expression-bodied member (=>)?",
                                           "choices":  [
-                                                          "A function with no parameters",
-                                                          "A function that only prints",
-                                                          "One that returns the same result for the same arguments and changes nothing outside",
-                                                          "A function that calls another one"
+                                                          "A concise syntax for a method or property with a single expression",
+                                                          "A field computed once at construction",
+                                                          "A lambda stored in a delegate",
+                                                          "A read-only property"
                                                       ],
-                                          "correctIndex":  2,
-                                          "explanation":  "Pure functions are easy to test and reason about.",
+                                          "correctIndex":  0,
+                                          "explanation":  "int Area() => w * h; is the same as int Area() { return w * h; }.",
                                           "xpReward":  15
                                       },
                                       {
@@ -3209,15 +3209,15 @@
                                       },
                                       {
                                           "id":  "csharp-7-t19",
-                                          "prompt":  "What is an early return?",
+                                          "prompt":  "In C#, what is a local function?",
                                           "choices":  [
-                                                          "Returning from main",
-                                                          "A return inside a loop that runs after it ends",
-                                                          "Leaving a function before its last statement",
-                                                          "Returning a default value"
+                                                          "A function declared inside another method",
+                                                          "A function that runs only once",
+                                                          "A private static method",
+                                                          "A lambda stored in a variable"
                                                       ],
-                                          "correctIndex":  2,
-                                          "explanation":  "It is often used to handle edge cases first.",
+                                          "correctIndex":  0,
+                                          "explanation":  "Local functions can capture the enclosing method variables and are not visible outside it.",
                                           "xpReward":  15
                                       },
                                       {

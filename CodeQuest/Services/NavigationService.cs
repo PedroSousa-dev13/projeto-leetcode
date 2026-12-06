@@ -25,7 +25,9 @@ public class NavigationService(IServiceProvider services) : INavigationService
         FrameworkElement view = page switch
         {
             AppPage.Home => services.GetRequiredService<HomeView>(),
+            AppPage.Learn => services.GetRequiredService<LearnView>(),
             AppPage.Exercises => services.GetRequiredService<ExercisesView>(),
+            AppPage.Stats => services.GetRequiredService<StatsView>(),
             AppPage.Quizzes => services.GetRequiredService<QuizzesView>(),
             AppPage.Problem => services.GetRequiredService<ProblemView>(),
             AppPage.Theory => services.GetRequiredService<TheoryView>(),
@@ -35,7 +37,9 @@ public class NavigationService(IServiceProvider services) : INavigationService
         object viewModel = page switch
         {
             AppPage.Home => services.GetRequiredService<HomeViewModel>(),
+            AppPage.Learn => services.GetRequiredService<LearnViewModel>(),
             AppPage.Exercises => services.GetRequiredService<ExercisesViewModel>(),
+            AppPage.Stats => services.GetRequiredService<StatsViewModel>(),
             AppPage.Quizzes => services.GetRequiredService<QuizzesViewModel>(),
             AppPage.Problem => CreateProblemViewModel(parameter),
             AppPage.Theory => CreateTheoryViewModel(parameter),

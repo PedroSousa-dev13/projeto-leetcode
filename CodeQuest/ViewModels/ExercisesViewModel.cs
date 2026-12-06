@@ -1,4 +1,3 @@
-using System.Collections.ObjectModel;
 using CodeQuest.Models;
 using CodeQuest.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -23,20 +22,23 @@ public record ExerciseSection(
     bool RuntimeAvailable,
     string ProgressText,
     string LevelProgressText,
+    int SolvedCount,
+    int TotalProblems,
+    int CompletedLevels,
+    int TotalLevels,
     IReadOnlyList<ExerciseLevelGroup> Levels);
 
-/// <summary>The "Exercises" window: every coding problem, one language at a time.</summary>
+/// <summary>The "Exercises" window: pick a language, then browse its levels and problems.</summary>
 public partial class ExercisesViewModel : ObservableObject
 {
     private readonly INavigationService _navigation;
-    private readonly List<ExerciseSection> _sections;
 
     public ExercisesViewModel(INavigationService navigation, ILevelCatalog catalog, IProgressStore progress, IRuntimeDetector runtime)
     {
         _navigation = navigation;
         var snapshot = progress.Get();
 
-        _sections = [];
+        var sections = new List<ExerciseSection>();
         foreach (var content in catalog.GetAll())
         {
             var levels = ProgressOverview.BuildLevels(content, snapshot);
@@ -45,41 +47,49 @@ public partial class ExercisesViewModel : ObservableObject
                 var items = l.Problems.Select(p => new ExerciseItem(content.Language, p.Problem, p.Solved, p.Unlocked)).ToList();
                 return new ExerciseLevelGroup(
                     l.Id,
-                    $"Level {l.Id} · {l.Title}",
+                    $"Nível {l.Id} · {l.Title}",
                     l.StatusText,
-                    $"{items.Count(x => x.Solved)}/{items.Count} solved",
+                    $"{items.Count(x => x.Solved)}/{items.Count} resolvidos",
                     items);
             }).ToList();
 
             var total = groups.Sum(g => g.Problems.Count);
             var done = groups.Sum(g => g.Problems.Count(p => p.Solved));
             var completedLevels = levels.Count(l => l.IsComplete);
-            _sections.Add(new ExerciseSection(
+            sections.Add(new ExerciseSection(
                 content.Language,
                 content.Language.DisplayName(),
                 content.Language.AccentColor(),
                 LanguageTab.IconFor(content.Language),
                 runtime.IsAvailable(content.Language),
-                $"{done}/{total} problems solved",
-                $"{completedLevels}/{levels.Count} levels complete",
+                $"{done}/{total} problemas resolvidos",
+                $"{completedLevels}/{levels.Count} níveis completos",
+                done,
+                total,
+                completedLevels,
+                levels.Count,
                 groups));
         }
 
-        Tabs = new ObservableCollection<LanguageTab>(_sections.Select(s => LanguageTab.From(s.Language)));
-        SelectLanguage(Tabs[0]);
+        Sections = sections;
     }
 
-    public ObservableCollection<LanguageTab> Tabs { get; }
+    /// <summary>One entry per language, shown as cards on the picker screen.</summary>
+    public IReadOnlyList<ExerciseSection> Sections { get; }
 
-    [ObservableProperty] private ExerciseSection? _selected;
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowDetail))]
+    [NotifyPropertyChangedFor(nameof(ShowPicker))]
+    private ExerciseSection? _selected;
+
+    public bool ShowDetail => Selected is not null;
+    public bool ShowPicker => Selected is null;
 
     [RelayCommand]
-    private void SelectLanguage(LanguageTab tab)
-    {
-        foreach (var t in Tabs)
-            t.IsSelected = ReferenceEquals(t, tab);
-        Selected = _sections.FirstOrDefault(s => s.Language == tab.Language);
-    }
+    private void SelectLanguage(ExerciseSection section) => Selected = section;
+
+    [RelayCommand]
+    private void Back() => Selected = null;
 
     [RelayCommand]
     private void OpenProblem(ExerciseItem item)

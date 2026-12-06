@@ -1283,7 +1283,7 @@
                                       },
                                       {
                                           "id":  "java-3-t16",
-                                          "prompt":  "With a = 5 and b = 3, what is a \u0026\u0026 b?",
+                                          "prompt":  "With boolean a = true, b = true, what is a \u0026\u0026 b?",
                                           "choices":  [
                                                           "True",
                                                           "False",
@@ -1291,12 +1291,12 @@
                                                           "It depends on the values"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "It doesn\u0027t compile",
+                                          "explanation":  "\u0026\u0026 is true only when both operands are true.",
                                           "xpReward":  15
                                       },
                                       {
                                           "id":  "java-3-t17",
-                                          "prompt":  "With a = 0 and b = 3, what is a \u0026\u0026 b?",
+                                          "prompt":  "With boolean a = false, b = true, what is a \u0026\u0026 b?",
                                           "choices":  [
                                                           "It throws an exception",
                                                           "False",
@@ -1304,12 +1304,12 @@
                                                           "It does not compile"
                                                       ],
                                           "correctIndex":  1,
-                                          "explanation":  "It doesn\u0027t compile",
+                                          "explanation":  "\u0026\u0026 short-circuits on the first false operand.",
                                           "xpReward":  15
                                       },
                                       {
                                           "id":  "java-3-t18",
-                                          "prompt":  "With a = 5 and b = 0, what is a || b?",
+                                          "prompt":  "With boolean a = true, b = false, what is a || b?",
                                           "choices":  [
                                                           "False",
                                                           "It throws an exception",
@@ -1317,12 +1317,12 @@
                                                           "It depends on the values"
                                                       ],
                                           "correctIndex":  2,
-                                          "explanation":  "It doesn\u0027t compile",
+                                          "explanation":  "|| is true when at least one operand is true.",
                                           "xpReward":  15
                                       },
                                       {
                                           "id":  "java-3-t19",
-                                          "prompt":  "With a = 0 and b = 0, what is a || b?",
+                                          "prompt":  "With boolean a = false, b = false, what is a || b?",
                                           "choices":  [
                                                           "It throws an exception",
                                                           "It depends on the values",
@@ -1330,7 +1330,7 @@
                                                           "False"
                                                       ],
                                           "correctIndex":  3,
-                                          "explanation":  "It doesn\u0027t compile",
+                                          "explanation":  "|| is false only when both operands are false.",
                                           "xpReward":  15
                                       },
                                       {
@@ -2988,15 +2988,15 @@
                                       },
                                       {
                                           "id":  "java-7-t2",
-                                          "prompt":  "What is an argument?",
+                                          "prompt":  "In Java, what does the final keyword on a parameter mean?",
                                           "choices":  [
-                                                          "The name declared in the definition",
-                                                          "The value passed to a function when it is called",
-                                                          "The value a function returns",
-                                                          "A variable outside every function"
+                                                          "The parameter cannot be reassigned inside the method",
+                                                          "The method cannot be called twice",
+                                                          "The argument is passed by reference",
+                                                          "The method returns nothing"
                                                       ],
-                                          "correctIndex":  1,
-                                          "explanation":  "The definition declares parameters; each call supplies arguments.",
+                                          "correctIndex":  0,
+                                          "explanation":  "final only prevents reassigning the parameter; the object it references can still change.",
                                           "xpReward":  15
                                       },
                                       {
@@ -3079,15 +3079,15 @@
                                       },
                                       {
                                           "id":  "java-7-t9",
-                                          "prompt":  "What does shadowing mean?",
+                                          "prompt":  "In Java, how do you access a field hidden by a parameter with the same name?",
                                           "choices":  [
-                                                          "A local name hides an outer (or global) one with the same name",
-                                                          "Two functions with the same name",
-                                                          "A variable assigned twice",
-                                                          "Deleting a variable"
+                                                          "this.field",
+                                                          "super.field",
+                                                          "Class.field",
+                                                          "You cannot - the field is lost"
                                                       ],
                                           "correctIndex":  0,
-                                          "explanation":  "Inside the function you see the local one; outside the global one.",
+                                          "explanation":  "this refers to the current object; without it the parameter wins.",
                                           "xpReward":  15
                                       },
                                       {
@@ -3196,15 +3196,15 @@
                                       },
                                       {
                                           "id":  "java-7-t18",
-                                          "prompt":  "What is a function signature?",
+                                          "prompt":  "In Java, what is a default method in an interface?",
                                           "choices":  [
-                                                          "The first line of its body",
-                                                          "Its name plus its parameter types (and return type)",
-                                                          "The value it returns",
-                                                          "Its comments"
+                                                          "A method with a body that implementers may inherit",
+                                                          "A method that returns null",
+                                                          "A constructor of the interface",
+                                                          "A method only callable from the same package"
                                                       ],
-                                          "correctIndex":  1,
-                                          "explanation":  "Callers only need the signature.",
+                                          "correctIndex":  0,
+                                          "explanation":  "Added in Java 8 so interfaces can evolve without breaking implementers.",
                                           "xpReward":  15
                                       },
                                       {

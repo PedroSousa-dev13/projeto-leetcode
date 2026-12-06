@@ -21,6 +21,7 @@ public partial class App : Application
             {
                 // Services
                 services.AddSingleton<ILevelCatalog, LevelCatalog>();
+                services.AddSingleton<ILessonCatalog, LessonCatalog>();
                 services.AddSingleton<IRuntimeDetector, RuntimeDetector>();
                 services.AddSingleton<ICodeRunner, LocalCodeRunner>();
                 services.AddSingleton<IProgressStore, SqliteProgressStore>();
@@ -29,7 +30,9 @@ public partial class App : Application
                 // ViewModels
                 services.AddSingleton<MainViewModel>();
                 services.AddTransient<HomeViewModel>();
+                services.AddTransient<LearnViewModel>();
                 services.AddTransient<ExercisesViewModel>();
+                services.AddTransient<StatsViewModel>();
                 services.AddTransient<QuizzesViewModel>();
                 services.AddTransient<ProblemViewModel>();
                 services.AddTransient<TheoryViewModel>();
@@ -37,7 +40,9 @@ public partial class App : Application
                 // Views
                 services.AddSingleton<MainWindow>();
                 services.AddTransient<HomeView>();
+                services.AddTransient<LearnView>();
                 services.AddTransient<ExercisesView>();
+                services.AddTransient<StatsView>();
                 services.AddTransient<QuizzesView>();
                 services.AddTransient<ProblemView>();
                 services.AddTransient<TheoryView>();
@@ -111,6 +116,11 @@ if (e.Args.Contains("--verify"))
         // Headless smoke test: "CodeQuest --selftest" verifies the offline judge without opening a window.
         if (e.Args.Contains("--selftest"))
         {
+            // Never touch the player's real progress: run the selftest against a throwaway data dir.
+            var sandbox = Path.Combine(Path.GetTempPath(), "codequest-selftest-data");
+            if (Directory.Exists(sandbox)) Directory.Delete(sandbox, true);
+            Environment.SetEnvironmentVariable("CODEQUEST_DATA_DIR", sandbox);
+
             var runner = _host.Services.GetRequiredService<ICodeRunner>();
             var report = new System.Text.StringBuilder();
 

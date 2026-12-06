@@ -4,6 +4,27 @@ using System.Windows.Data;
 
 namespace CodeQuest.Converters;
 
+/// <summary>Estado de uma opção de resposta depois do feedback: "", "Correct" ou "Wrong".</summary>
+public class ChoiceStateConverter : IMultiValueConverter
+{
+    public object Convert(object[] values, Type targetType, object parameter, CultureInfo culture)
+    {
+        if (values.Length < 4 || values[3] is not bool feedback || !feedback)
+            return "";
+        var choice = values[0] as string;
+        var correct = values[1] as string;
+        var selected = values[2] as string;
+        if (choice is null)
+            return "";
+        if (choice == correct)
+            return "Correct";
+        return choice == selected ? "Wrong" : "";
+    }
+
+    public object[] ConvertBack(object value, Type[] targetTypes, object parameter, CultureInfo culture) =>
+        throw new NotSupportedException();
+}
+
 public class InverseBoolConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture) =>

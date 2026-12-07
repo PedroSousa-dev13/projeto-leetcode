@@ -32,5 +32,6 @@ public class RuntimeDetectorTests
         }
         Assert.Contains("python", detector.GetMissingRuntimeMessage(CodingLanguage.Python).ToLowerInvariant());
         Assert.Contains("jdk", detector.GetMissingRuntimeMessage(CodingLanguage.Java).ToLowerInvariant());
+        Assert.Contains("rustc", detector.GetMissingRuntimeMessage(CodingLanguage.Rust).ToLowerInvariant());
     }
 }

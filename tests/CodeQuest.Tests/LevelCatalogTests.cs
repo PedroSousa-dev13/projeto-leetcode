@@ -1,4 +1,4 @@
-using CodeQuest.Models;
+﻿using CodeQuest.Models;
 using CodeQuest.Services;
 using Xunit;
 
@@ -14,18 +14,27 @@ public class LevelCatalogTests
         System.Text.RegularExpressions.Regex.IsMatch(choice.Trim().ToLowerInvariant(), @"\b(none|all|neither) of\b");
 
     [Fact]
-    public void All_four_languages_load_with_full_content()
+    public void All_languages_load_with_full_content()
     {
         var catalog = new LevelCatalog();
         var all = catalog.GetAll();
 
-        Assert.Equal(4, all.Count);
+        Assert.Equal(5, all.Count);
         foreach (var language in Enum.GetValues<CodingLanguage>())
         {
             var content = catalog.Get(language);
-            Assert.Equal(12, content.Levels.Count);
-            Assert.Equal(39, content.Levels.Sum(l => l.Problems.Count));
-            Assert.Equal(360, content.Levels.Sum(l => l.TheoryQuestions.Count));
+            if (language == CodingLanguage.Rust)
+            {
+                Assert.Equal(4, content.Levels.Count);
+                Assert.Equal(12, content.Levels.Sum(l => l.Problems.Count));
+                Assert.Equal(120, content.Levels.Sum(l => l.TheoryQuestions.Count));
+            }
+            else
+            {
+                Assert.Equal(12, content.Levels.Count);
+                Assert.Equal(39, content.Levels.Sum(l => l.Problems.Count));
+                Assert.Equal(360, content.Levels.Sum(l => l.TheoryQuestions.Count));
+            }
         }
     }
 

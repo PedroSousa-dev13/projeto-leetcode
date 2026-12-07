@@ -1,0 +1,1865 @@
+{
+    "language": "rust",
+    "levels": [
+        {
+            "id": 1,
+            "title": "First Output",
+            "description": "Make the computer talk: print text, format values and read a line from the terminal.",
+            "xpReward": 50,
+            "problems": [
+                {
+                    "id": "ps-1-1",
+                    "title": "Hello, Coder!",
+                    "description": "Print exactly the text Hello, Coder! on the screen. Nothing more, nothing less.",
+                    "starterCode": "fn main() {\n    println!(\"Say hello to the world!\");\n}",
+                    "xpReward": 20,
+                    "testCases": [
+                        {
+                            "input": "",
+                            "expectedOutput": "Hello, Coder!\n"
+                        }
+                    ],
+                    "hints": [
+                        "Use the println! macro with a string literal.",
+                        "The text must match exactly, including capital letters."
+                    ],
+                    "referenceSolution": "fn main() {\n    println!(\"Hello, Coder!\");\n}"
+                },
+                {
+                    "id": "ps-1-2",
+                    "title": "Personal Echo",
+                    "description": "Read one line containing a name and print Hello, <name>! using that name.",
+                    "starterCode": "fn main() {\n    // read a line, then greet the person\n}",
+                    "xpReward": 25,
+                    "testCases": [
+                        {
+                            "input": "Ada\n",
+                            "expectedOutput": "Hello, Ada!\n"
+                        },
+                        {
+                            "input": "Bjarne\n",
+                            "expectedOutput": "Hello, Bjarne!\n"
+                        }
+                    ],
+                    "hints": [
+                        "Read stdin into a mutable String with read_line and trim it.",
+                        "Use a {} placeholder in println!."
+                    ],
+                    "referenceSolution": "use std::io::{self, BufRead};\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().lock().read_line(&mut line).unwrap();\n    let name = line.trim();\n    println!(\"Hello, {}!\", name);\n}"
+                },
+                {
+                    "id": "ps-1-3",
+                    "title": "Two Lines",
+                    "description": "Print exactly these two lines: Hello! and then How are you?",
+                    "starterCode": "fn main() {\n    // print two lines here\n}",
+                    "xpReward": 20,
+                    "testCases": [
+                        {
+                            "input": "",
+                            "expectedOutput": "Hello!\nHow are you?\n"
+                        }
+                    ],
+                    "hints": [
+                        "One println! per line.",
+                        "Check the question mark and the exclamation marks."
+                    ],
+                    "referenceSolution": "fn main() {\n    println!(\"Hello!\");\n    println!(\"How are you?\");\n}"
+                }
+            ],
+            "theory": [
+                {
+                    "id": "rust-1-t1",
+                    "prompt": "Which macro writes a line of text to the screen in Rust?",
+                    "choices": [
+                        "print()",
+                        "println!()",
+                        "printf()",
+                        "Console.WriteLine()"
+                    ],
+                    "correctIndex": 1,
+                    "explanation": "println! is a built-in macro that writes to stdout and appends a newline; Rust has no print function.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-1-t2",
+                    "prompt": "How does print! differ from println!?",
+                    "choices": [
+                        "It writes to stderr",
+                        "It only accepts numbers",
+                        "It does not append a newline",
+                        "It returns a String"
+                    ],
+                    "correctIndex": 2,
+                    "explanation": "print! writes the formatted text as-is, while println! adds a trailing newline.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-1-t3",
+                    "prompt": "Which punctuation normally ends a Rust statement?",
+                    "choices": [
+                        "A period",
+                        "A colon",
+                        "Nothing at all",
+                        "A semicolon"
+                    ],
+                    "correctIndex": 3,
+                    "explanation": "A semicolon separates statements; omitting it at the end of a block can make the block yield a value.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-1-t4",
+                    "prompt": "What is the entry point of a Rust binary?",
+                    "choices": [
+                        "fn main()",
+                        "function main()",
+                        "def main():",
+                        "int main(void)"
+                    ],
+                    "correctIndex": 0,
+                    "explanation": "The Rust compiler looks for a function named main with no arguments as the program entry point.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-1-t5",
+                    "prompt": "What is the type of the literal \"Hello\"?",
+                    "choices": [
+                        "String",
+                        "&str",
+                        "char",
+                        "Vec<u8>"
+                    ],
+                    "correctIndex": 1,
+                    "explanation": "A string literal is a borrowed string slice (&str); String is the growable owned version.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-1-t6",
+                    "prompt": "Which placeholder inserts a value into a println! format string?",
+                    "choices": [
+                        "%s",
+                        "{0:d}",
+                        "{}",
+                        "$1"
+                    ],
+                    "correctIndex": 2,
+                    "explanation": "A pair of braces is the display placeholder; named arguments use {name} and debug uses {:?}.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-1-t7",
+                    "prompt": "Which line prints two values separated by a space?",
+                    "choices": [
+                        "println!(a, b);",
+                        "print(a, b);",
+                        "println!(\"{}\", a + b);",
+                        "println!(\"{} {}\", a, b);"
+                    ],
+                    "correctIndex": 3,
+                    "explanation": "The format string supplies two placeholders and the following arguments fill them in order.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-1-t8",
+                    "prompt": "What does format! produce?",
+                    "choices": [
+                        "An owned String",
+                        "A &str slice",
+                        "A printed line",
+                        "A Result value"
+                    ],
+                    "correctIndex": 0,
+                    "explanation": "format! uses the same syntax as println! but returns the formatted text as a String instead of printing it.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-1-t9",
+                    "prompt": "Which escape sequence inserts a newline inside a string literal?",
+                    "choices": [
+                        "\\t",
+                        "\\n",
+                        "\\\\n",
+                        "<br>"
+                    ],
+                    "correctIndex": 1,
+                    "explanation": "The backslash-n escape becomes a line feed in the resulting string.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-1-t10",
+                    "prompt": "How do you print a literal opening brace with println!?",
+                    "choices": [
+                        "Use \\{",
+                        "Use [[",
+                        "Use {{",
+                        "It is impossible"
+                    ],
+                    "correctIndex": 2,
+                    "explanation": "Braces are special in format strings, so a literal brace is doubled: {{ for { and }} for }.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-1-t11",
+                    "prompt": "What is a raw string literal in Rust?",
+                    "choices": [
+                        "'text'",
+                        "\"text\"s",
+                        "@text",
+                        "r#\"text\"#"
+                    ],
+                    "correctIndex": 3,
+                    "explanation": "Raw strings do not process escape sequences, which is handy for paths and regular expressions.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-1-t12",
+                    "prompt": "Which macro writes a diagnostic to standard error?",
+                    "choices": [
+                        "eprintln!",
+                        "println!",
+                        "errln!",
+                        "log!"
+                    ],
+                    "correctIndex": 0,
+                    "explanation": "eprintln! formats and prints to stderr, keeping diagnostic output separate from program output.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-1-t13",
+                    "prompt": "How do you read a line of text from standard input?",
+                    "choices": [
+                        "input()",
+                        "stdin().read_line(&mut buffer)",
+                        "scanf(\"%s\")",
+                        "cin >> buffer"
+                    ],
+                    "correctIndex": 1,
+                    "explanation": "read_line appends bytes to a mutable String buffer and returns how many bytes were read.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-1-t14",
+                    "prompt": "What does read_line return?",
+                    "choices": [
+                        "The line itself",
+                        "A boolean",
+                        "A Result containing the byte count",
+                        "The number of characters"
+                    ],
+                    "correctIndex": 2,
+                    "explanation": "The Result must be handled (for example with .unwrap()); on success it contains the number of bytes appended.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-1-t15",
+                    "prompt": "Why is .trim() commonly called on input?",
+                    "choices": [
+                        "To uppercase the text",
+                        "To split into words",
+                        "To validate the encoding",
+                        "To remove the trailing newline"
+                    ],
+                    "correctIndex": 3,
+                    "explanation": "read_line keeps the newline character, so trim removes it before comparing or parsing.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-1-t16",
+                    "prompt": "What does {:?} request in a format string?",
+                    "choices": [
+                        "Debug formatting",
+                        "Decimal formatting",
+                        "A quoted string",
+                        "A hexadecimal dump"
+                    ],
+                    "correctIndex": 0,
+                    "explanation": "The Debug trait supplies a developer-friendly representation; Display is requested by plain {}.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-1-t17",
+                    "prompt": "Which trait must a type implement to be printed with {:?}?",
+                    "choices": [
+                        "Display",
+                        "Debug",
+                        "Copy",
+                        "Clone"
+                    ],
+                    "correctIndex": 1,
+                    "explanation": "The {:?} formatter calls the Debug trait implementation, often derived with #[derive(Debug)].",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-1-t18",
+                    "prompt": "Which syntax starts a line comment?",
+                    "choices": [
+                        "#",
+                        "--",
+                        "//",
+                        "/*"
+                    ],
+                    "correctIndex": 2,
+                    "explanation": "Rust uses // for line comments and /* ... */ for block comments that can nest.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-1-t19",
+                    "prompt": "Is println! a function or a macro?",
+                    "choices": [
+                        "A function",
+                        "A method",
+                        "A keyword",
+                        "A macro"
+                    ],
+                    "correctIndex": 3,
+                    "explanation": "The exclamation mark marks a macro invocation; macros are expanded by the compiler before type checking.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-1-t20",
+                    "prompt": "Which command compiles a single .rs file into an executable?",
+                    "choices": [
+                        "rustc main.rs",
+                        "rust build main.rs",
+                        "cargo compile",
+                        "dotnet build"
+                    ],
+                    "correctIndex": 0,
+                    "explanation": "rustc is the Rust compiler; cargo is the package manager that drives rustc for projects.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-1-t21",
+                    "prompt": "Which command builds and runs a Cargo project?",
+                    "choices": [
+                        "cargo start",
+                        "cargo run",
+                        "rustc run",
+                        "cargo exec"
+                    ],
+                    "correctIndex": 1,
+                    "explanation": "cargo run compiles the current package (if needed) and then executes the resulting binary.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-1-t22",
+                    "prompt": "Which file describes a Cargo project and its dependencies?",
+                    "choices": [
+                        "package.json",
+                        "Makefile",
+                        "Cargo.toml",
+                        "main.rs"
+                    ],
+                    "correctIndex": 2,
+                    "explanation": "Cargo.toml holds package metadata and dependencies; Cargo.lock pins exact resolved versions.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-1-t23",
+                    "prompt": "What does panic! do?",
+                    "choices": [
+                        "Returns an error value",
+                        "Skips the next statement",
+                        "Prints a warning and continues",
+                        "Terminates the current thread with an error"
+                    ],
+                    "correctIndex": 3,
+                    "explanation": "panic! starts unwinding (or aborts, depending on configuration), so it is not a recoverable error value.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-1-t24",
+                    "prompt": "What does the let keyword do?",
+                    "choices": [
+                        "Binds a value to a name",
+                        "Declares a constant",
+                        "Starts a loop",
+                        "Imports a module"
+                    ],
+                    "correctIndex": 0,
+                    "explanation": "let introduces a new binding, which is immutable by default.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-1-t25",
+                    "prompt": "Can a Rust string literal contain non-ASCII characters?",
+                    "choices": [
+                        "No, only ASCII",
+                        "Yes, source files and strings are UTF-8",
+                        "Only inside raw strings",
+                        "Only with a special crate"
+                    ],
+                    "correctIndex": 1,
+                    "explanation": "Rust source is UTF-8 and string slices are UTF-8 encoded text.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-1-t26",
+                    "prompt": "Which placeholder prints a named argument?",
+                    "choices": [
+                        "%name",
+                        "$(name)",
+                        "{name}",
+                        "@name"
+                    ],
+                    "correctIndex": 2,
+                    "explanation": "println!(\"{name}\", name = value) fills the named placeholder from the matching argument.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-1-t27",
+                    "prompt": "What is stdout?",
+                    "choices": [
+                        "A file containing errors",
+                        "The compiler log",
+                        "The input buffer",
+                        "The standard output stream"
+                    ],
+                    "correctIndex": 3,
+                    "explanation": "stdout is the stream a program uses for normal output; stderr is reserved for diagnostics.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-1-t28",
+                    "prompt": "Which macro is the debug counterpart of println!?",
+                    "choices": [
+                        "dbg!",
+                        "err!",
+                        "trace!",
+                        "log!"
+                    ],
+                    "correctIndex": 0,
+                    "explanation": "dbg! prints to stderr with the file and line number and returns the value, which is useful while debugging.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-1-t29",
+                    "prompt": "What happens if a format string has more placeholders than arguments?",
+                    "choices": [
+                        "Empty text is printed",
+                        "Compilation fails",
+                        "The last argument is repeated",
+                        "A warning is printed at runtime"
+                    ],
+                    "correctIndex": 1,
+                    "explanation": "Format strings are checked at compile time, so a mismatch is reported before the program runs.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-1-t30",
+                    "prompt": "Which line prints the value of a variable named answer?",
+                    "choices": [
+                        "println!(answer);",
+                        "print(answer);",
+                        "println!(\"{}\", answer);",
+                        "echo answer;"
+                    ],
+                    "correctIndex": 2,
+                    "explanation": "println! needs a literal format string; the variable is supplied as an argument.",
+                    "xpReward": 15
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "title": "Variables & Types",
+            "description": "Bind values, choose the right numeric type and understand ownership basics.",
+            "xpReward": 75,
+            "problems": [
+                {
+                    "id": "ps-2-1",
+                    "title": "Sum of Two Numbers",
+                    "description": "Read two integers, one per line, and print their sum.",
+                    "starterCode": "fn main() {\n    // read two numbers and add them\n}",
+                    "xpReward": 25,
+                    "testCases": [
+                        {
+                            "input": "2\n3\n",
+                            "expectedOutput": "5\n"
+                        },
+                        {
+                            "input": "10\n-4\n",
+                            "expectedOutput": "6\n"
+                        }
+                    ],
+                    "hints": [
+                        "Parse each trimmed line with .parse::<i32>().",
+                        "The sum of 2 and 3 is printed as a single number."
+                    ],
+                    "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().lock().read_to_string(&mut input).unwrap();\n    let nums: Vec<i32> = input.split_whitespace()\n        .map(|s| s.parse().unwrap()).collect();\n    println!(\"{}\", nums[0] + nums[1]);\n}"
+                },
+                {
+                    "id": "ps-2-2",
+                    "title": "Rectangle Area",
+                    "description": "Read a width and a height, one per line, and print their product.",
+                    "starterCode": "fn main() {\n    // multiply the two inputs\n}",
+                    "xpReward": 25,
+                    "testCases": [
+                        {
+                            "input": "3\n4\n",
+                            "expectedOutput": "12\n"
+                        },
+                        {
+                            "input": "7\n2\n",
+                            "expectedOutput": "14\n"
+                        }
+                    ],
+                    "hints": [
+                        "Both values can be stored as i32.",
+                        "Multiplication uses the * operator."
+                    ],
+                    "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let nums: Vec<i32> = input.split_whitespace()\n        .map(|s| s.parse().unwrap()).collect();\n    println!(\"{}\", nums[0] * nums[1]);\n}"
+                },
+                {
+                    "id": "ps-2-3",
+                    "title": "Swap the Lines",
+                    "description": "Read two words, one per line, and print them in the opposite order.",
+                    "starterCode": "fn main() {\n    // print the second word first\n}",
+                    "xpReward": 25,
+                    "testCases": [
+                        {
+                            "input": "hello\nworld\n",
+                            "expectedOutput": "world\nhello\n"
+                        },
+                        {
+                            "input": "foo\nbar\n",
+                            "expectedOutput": "bar\nfoo\n"
+                        }
+                    ],
+                    "hints": [
+                        "Keep each trimmed line in its own binding.",
+                        "The two println! calls can be in any order you like."
+                    ],
+                    "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let words: Vec<&str> = input.split_whitespace().collect();\n    println!(\"{}\", words[1]);\n    println!(\"{}\", words[0]);\n}"
+                }
+            ],
+            "theory": [
+                {
+                    "id": "rust-2-t1",
+                    "prompt": "Which keyword declares a binding that cannot be reassigned?",
+                    "choices": [
+                        "const",
+                        "var",
+                        "let",
+                        "static"
+                    ],
+                    "correctIndex": 2,
+                    "explanation": "let creates an immutable binding by default; add mut when reassignment is needed.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-2-t2",
+                    "prompt": "How do you declare a binding that can be reassigned?",
+                    "choices": [
+                        "mut x = 1;",
+                        "var x = 1;",
+                        "let x := 1;",
+                        "let mut x = 1;"
+                    ],
+                    "correctIndex": 3,
+                    "explanation": "The mut keyword goes after let and before the name, making that particular binding mutable.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-2-t3",
+                    "prompt": "What is shadowing in Rust?",
+                    "choices": [
+                        "Declaring a new binding with the same name",
+                        "Changing a mutable value in place",
+                        "Copying a reference",
+                        "Renaming a variable"
+                    ],
+                    "correctIndex": 0,
+                    "explanation": "A second let with the same name creates a new binding and can even change its type.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-2-t4",
+                    "prompt": "What is the default type of an integer literal such as 42?",
+                    "choices": [
+                        "i64",
+                        "i32",
+                        "usize",
+                        "u8"
+                    ],
+                    "correctIndex": 1,
+                    "explanation": "When no other type is known, Rust infers signed 32-bit integers for whole-number literals.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-2-t5",
+                    "prompt": "What is the default type of a floating-point literal?",
+                    "choices": [
+                        "f32",
+                        "i32",
+                        "f64",
+                        "Decimal"
+                    ],
+                    "correctIndex": 2,
+                    "explanation": "Unsuffixed float literals infer f64, the double-precision type.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-2-t6",
+                    "prompt": "What is the type of the literal 3.0?",
+                    "choices": [
+                        "i32",
+                        "str",
+                        "bool",
+                        "f64"
+                    ],
+                    "correctIndex": 3,
+                    "explanation": "A decimal point makes the literal a floating-point value, which defaults to f64.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-2-t7",
+                    "prompt": "What is the type of the literal true?",
+                    "choices": [
+                        "bool",
+                        "i32",
+                        "char",
+                        "String"
+                    ],
+                    "correctIndex": 0,
+                    "explanation": "The bool type has exactly two values, true and false, and is used by conditions.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-2-t8",
+                    "prompt": "What is the type of the literal 'x'?",
+                    "choices": [
+                        "&str",
+                        "char",
+                        "String",
+                        "u8"
+                    ],
+                    "correctIndex": 1,
+                    "explanation": "Single quotes delimit a Unicode scalar value; double quotes delimit a string slice.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-2-t9",
+                    "prompt": "What is the type of the literal \"x\"?",
+                    "choices": [
+                        "char",
+                        "String",
+                        "&str",
+                        "&[char]"
+                    ],
+                    "correctIndex": 2,
+                    "explanation": "A double-quoted literal is a borrowed, statically allocated string slice.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-2-t10",
+                    "prompt": "What does String::from(\"hi\") create?",
+                    "choices": [
+                        "A borrowed &str",
+                        "A char array",
+                        "A Vec<bool>",
+                        "An owned growable String"
+                    ],
+                    "correctIndex": 3,
+                    "explanation": "String::from allocates owned storage for the characters, unlike the borrowed literal.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-2-t11",
+                    "prompt": "Which method converts a &str into an owned String?",
+                    "choices": [
+                        "to_string()",
+                        "to_owned_bytes()",
+                        "as_str()",
+                        "chars()"
+                    ],
+                    "correctIndex": 0,
+                    "explanation": "to_string() allocates a new String with the same text.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-2-t12",
+                    "prompt": "What does the usize type represent?",
+                    "choices": [
+                        "A signed 64-bit integer",
+                        "A non-negative size or index",
+                        "A floating-point number",
+                        "A single byte"
+                    ],
+                    "correctIndex": 1,
+                    "explanation": "usize is large enough to address any position in memory on the target platform, so collections use it for indices.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-2-t13",
+                    "prompt": "What happens with let x: u8 = 300;?",
+                    "choices": [
+                        "It wraps to 44",
+                        "It becomes 300u16",
+                        "A compile-time error",
+                        "It becomes a float"
+                    ],
+                    "correctIndex": 2,
+                    "explanation": "300 is outside the u8 range, and the compiler rejects an out-of-range literal at compile time.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-2-t14",
+                    "prompt": "What does the as keyword do?",
+                    "choices": [
+                        "Creates a reference",
+                        "Starts an assertion",
+                        "Declares an alias",
+                        "Performs a type cast"
+                    ],
+                    "correctIndex": 3,
+                    "explanation": "as converts between numeric types, truncating floats toward zero when needed.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-2-t15",
+                    "prompt": "Which type has a fixed length known at compile time?",
+                    "choices": [
+                        "[i32; 3]",
+                        "Vec<i32>",
+                        "String",
+                        "Box<i32>"
+                    ],
+                    "correctIndex": 0,
+                    "explanation": "An array carries its length in its type, while a Vec can grow at runtime.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-2-t16",
+                    "prompt": "How do you read the first element of an array a?",
+                    "choices": [
+                        "a(0)",
+                        "a[0]",
+                        "a.get[0]",
+                        "a.first"
+                    ],
+                    "correctIndex": 1,
+                    "explanation": "Rust uses square brackets for indexing and panics when the index is out of bounds.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-2-t17",
+                    "prompt": "How do you access the second field of a tuple t?",
+                    "choices": [
+                        "t[1]",
+                        "t->1",
+                        "t.1",
+                        "t.get(1)"
+                    ],
+                    "correctIndex": 2,
+                    "explanation": "Tuple fields are accessed by numeric position starting at zero, using a dot.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-2-t18",
+                    "prompt": "How does const differ from let?",
+                    "choices": [
+                        "A const can be changed later",
+                        "A const is heap allocated",
+                        "A const is a function",
+                        "A const needs an explicit type and a constant value"
+                    ],
+                    "correctIndex": 3,
+                    "explanation": "Constants are evaluated at compile time and must always carry an explicit type annotation.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-2-t19",
+                    "prompt": "How long does a static item live?",
+                    "choices": [
+                        "For the whole program",
+                        "Until the end of the block",
+                        "Only inside one function",
+                        "Until the next garbage collection"
+                    ],
+                    "correctIndex": 0,
+                    "explanation": "A static has a fixed address and a lifetime equal to the entire program.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-2-t20",
+                    "prompt": "What does ownership mean in Rust?",
+                    "choices": [
+                        "Values are garbage collected",
+                        "Each value has exactly one owner",
+                        "All variables are references",
+                        "The compiler copies every value"
+                    ],
+                    "correctIndex": 1,
+                    "explanation": "When the owner goes out of scope the value is dropped; this is checked at compile time.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-2-t21",
+                    "prompt": "After let b = a; where a is a String, what happens to a?",
+                    "choices": [
+                        "It is copied",
+                        "It becomes a reference to b",
+                        "It is moved and can no longer be used",
+                        "It is dropped immediately"
+                    ],
+                    "correctIndex": 2,
+                    "explanation": "Non-Copy types move on assignment, so only b owns the String afterwards.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-2-t22",
+                    "prompt": "How can you keep both bindings usable after copying text?",
+                    "choices": [
+                        "let b = a;",
+                        "let b = &a;",
+                        "let b = a.move();",
+                        "let b = a.clone();"
+                    ],
+                    "correctIndex": 3,
+                    "explanation": "clone performs a deep copy of the String allocation, leaving both values independent.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-2-t23",
+                    "prompt": "What does &s produce for a String s?",
+                    "choices": [
+                        "A shared reference to s",
+                        "A copy of the characters",
+                        "A new String",
+                        "The length of s"
+                    ],
+                    "correctIndex": 0,
+                    "explanation": "A shared borrow lets you read the value without taking ownership; only one of mutable or shared borrows can be active.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-2-t24",
+                    "prompt": "What is required to modify a value through &mut s?",
+                    "choices": [
+                        "Nothing, references are always mutable",
+                        "The binding s must be mutable",
+                        "The value must be cloned",
+                        "The type must implement Copy"
+                    ],
+                    "correctIndex": 1,
+                    "explanation": "A mutable borrow is only possible if the original binding was declared with mut.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-2-t25",
+                    "prompt": "What is the unit type in Rust?",
+                    "choices": [
+                        "null",
+                        "void",
+                        "()",
+                        "None"
+                    ],
+                    "correctIndex": 2,
+                    "explanation": "The empty tuple () is returned by functions and expressions that produce no meaningful value.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-2-t26",
+                    "prompt": "What does i32::MAX represent?",
+                    "choices": [
+                        "The smallest signed 32-bit integer",
+                        "The size of an i32 in bytes",
+                        "A random seed",
+                        "The largest signed 32-bit integer"
+                    ],
+                    "correctIndex": 3,
+                    "explanation": "Associated constants such as i32::MAX document the boundaries of the numeric type.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-2-t27",
+                    "prompt": "Which type can hold negative whole numbers?",
+                    "choices": [
+                        "i32",
+                        "u32",
+                        "usize",
+                        "u8"
+                    ],
+                    "correctIndex": 0,
+                    "explanation": "Types starting with i are signed; types starting with u are unsigned and cannot be negative.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-2-t28",
+                    "prompt": "Why does let v = Vec::new(); often need a type annotation?",
+                    "choices": [
+                        "Vec::new is private",
+                        "The element type cannot be inferred yet",
+                        "Vectors must be mutable",
+                        "It allocates on the heap"
+                    ],
+                    "correctIndex": 1,
+                    "explanation": "Without later use or an explicit annotation, the compiler cannot determine T in Vec<T>.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-2-t29",
+                    "prompt": "What does the suffix in 5u8 specify?",
+                    "choices": [
+                        "The number of digits",
+                        "The byte order",
+                        "The exact integer type",
+                        "The variable name"
+                    ],
+                    "correctIndex": 2,
+                    "explanation": "A numeric suffix fixes the literal's type, here the unsigned 8-bit integer u8.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-2-t30",
+                    "prompt": "What does type Meters = f64; create?",
+                    "choices": [
+                        "A new struct",
+                        "A constant",
+                        "A function",
+                        "An alias for f64"
+                    ],
+                    "correctIndex": 3,
+                    "explanation": "Type aliases give an existing type a more descriptive name without creating a distinct type.",
+                    "xpReward": 15
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "title": "Decisions",
+            "description": "Branch with if, match and Option; compare values without truthiness.",
+            "xpReward": 100,
+            "problems": [
+                {
+                    "id": "ps-3-1",
+                    "title": "Even or Odd",
+                    "description": "Read an integer and print even if it is divisible by two, otherwise print odd.",
+                    "starterCode": "fn main() {\n    // use the remainder operator\n}",
+                    "xpReward": 25,
+                    "testCases": [
+                        {
+                            "input": "4\n",
+                            "expectedOutput": "even\n"
+                        },
+                        {
+                            "input": "7\n",
+                            "expectedOutput": "odd\n"
+                        }
+                    ],
+                    "hints": [
+                        "The remainder operator is %.",
+                        "Compare the remainder with zero using ==."
+                    ],
+                    "referenceSolution": "use std::io::{self, BufRead};\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().lock().read_line(&mut line).unwrap();\n    let n: i32 = line.trim().parse().unwrap();\n    if n % 2 == 0 {\n        println!(\"even\");\n    } else {\n        println!(\"odd\");\n    }\n}"
+                },
+                {
+                    "id": "ps-3-2",
+                    "title": "Largest of Three",
+                    "description": "Read three integers, one per line, and print the largest one.",
+                    "starterCode": "fn main() {\n    // compare the three numbers\n}",
+                    "xpReward": 30,
+                    "testCases": [
+                        {
+                            "input": "2\n9\n4\n",
+                            "expectedOutput": "9\n"
+                        },
+                        {
+                            "input": "8\n1\n5\n",
+                            "expectedOutput": "8\n"
+                        }
+                    ],
+                    "hints": [
+                        "You can use if / else if / else or the max method.",
+                        "Print only the number, not a sentence."
+                    ],
+                    "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let nums: Vec<i32> = input.split_whitespace()\n        .map(|s| s.parse().unwrap()).collect();\n    let biggest = nums[0].max(nums[1]).max(nums[2]);\n    println!(\"{}\", biggest);\n}"
+                },
+                {
+                    "id": "ps-3-3",
+                    "title": "Grade Bucket",
+                    "description": "Read a score from 0 to 100 and print A for 90 or more, B for 70 or more, otherwise C.",
+                    "starterCode": "fn main() {\n    // choose a grade band\n}",
+                    "xpReward": 30,
+                    "testCases": [
+                        {
+                            "input": "85\n",
+                            "expectedOutput": "B\n"
+                        },
+                        {
+                            "input": "92\n",
+                            "expectedOutput": "A\n"
+                        },
+                        {
+                            "input": "50\n",
+                            "expectedOutput": "C\n"
+                        }
+                    ],
+                    "hints": [
+                        "Check the highest band first.",
+                        "Use else if for the remaining bands."
+                    ],
+                    "referenceSolution": "use std::io::{self, BufRead};\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().lock().read_line(&mut line).unwrap();\n    let score: i32 = line.trim().parse().unwrap();\n    let grade = if score >= 90 { \"A\" }\n                else if score >= 70 { \"B\" }\n                else { \"C\" };\n    println!(\"{}\", grade);\n}"
+                }
+            ],
+            "theory": [
+                {
+                    "id": "rust-3-t1",
+                    "prompt": "What type must the condition of an if expression have?",
+                    "choices": [
+                        "i32",
+                        "Any type",
+                        "&str",
+                        "bool"
+                    ],
+                    "correctIndex": 3,
+                    "explanation": "Rust has no truthiness: conditions must be exactly true or false.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-3-t2",
+                    "prompt": "Why is if called an expression in Rust?",
+                    "choices": [
+                        "It can produce a value",
+                        "It always loops",
+                        "It declares a function",
+                        "It returns a Result"
+                    ],
+                    "correctIndex": 0,
+                    "explanation": "The value of the branch taken can be bound to a name, provided all branches have the same type.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-3-t3",
+                    "prompt": "Which operator means logical AND?",
+                    "choices": [
+                        "&",
+                        "&&",
+                        "and",
+                        "||"
+                    ],
+                    "correctIndex": 1,
+                    "explanation": "&& short-circuits: the right side is evaluated only when the left side is true.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-3-t4",
+                    "prompt": "What is the value of !true?",
+                    "choices": [
+                        "true",
+                        "1",
+                        "false",
+                        "0"
+                    ],
+                    "correctIndex": 2,
+                    "explanation": "The unary ! negates a boolean value.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-3-t5",
+                    "prompt": "What does it mean that match is exhaustive?",
+                    "choices": [
+                        "All arms must return the same number",
+                        "It must have at least ten arms",
+                        "It can only match numbers",
+                        "Every possible value must be covered"
+                    ],
+                    "correctIndex": 3,
+                    "explanation": "The compiler checks that some arm handles every value of the scrutinee's type.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-3-t6",
+                    "prompt": "What does the _ arm in a match do?",
+                    "choices": [
+                        "Matches any remaining value",
+                        "Matches only zero",
+                        "Ends the program",
+                        "Declares a variable"
+                    ],
+                    "correctIndex": 0,
+                    "explanation": "The wildcard pattern catches everything not handled by earlier arms.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-3-t7",
+                    "prompt": "What does if let Some(x) = opt do?",
+                    "choices": [
+                        "Always runs the block",
+                        "Runs the block only when opt contains a value",
+                        "Unwraps and panics on None",
+                        "Compares two options"
+                    ],
+                    "correctIndex": 1,
+                    "explanation": "if let matches a single pattern and ignores all other cases.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-3-t8",
+                    "prompt": "Which variants does Option<T> have?",
+                    "choices": [
+                        "Ok(T) and Err(E)",
+                        "True and False",
+                        "Some(T) and None",
+                        "Left and Right"
+                    ],
+                    "correctIndex": 2,
+                    "explanation": "Option models an optional value; Result models an operation that can fail.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-3-t9",
+                    "prompt": "What is the difference between == and =?",
+                    "choices": [
+                        "Both assign",
+                        "Both compare",
+                        "== declares a constant",
+                        "== compares, = assigns"
+                    ],
+                    "correctIndex": 3,
+                    "explanation": "Using a single equals in a condition is a type error because assignment is not a boolean expression.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-3-t10",
+                    "prompt": "Which comparison means strictly greater than?",
+                    "choices": [
+                        ">",
+                        ">=",
+                        "=<",
+                        "!=="
+                    ],
+                    "correctIndex": 0,
+                    "explanation": "Rust uses the familiar operators <, >, <=, >=, == and != for comparisons.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-3-t11",
+                    "prompt": "What is a match guard?",
+                    "choices": [
+                        "A second match inside an arm",
+                        "An extra if condition on an arm",
+                        "A default arm",
+                        "A loop around the match"
+                    ],
+                    "correctIndex": 1,
+                    "explanation": "A guard such as Some(x) if x > 0 refines a pattern before the arm is selected.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-3-t12",
+                    "prompt": "What does the matches! macro return?",
+                    "choices": [
+                        "An Option",
+                        "A Result",
+                        "A bool",
+                        "The matched value"
+                    ],
+                    "correctIndex": 2,
+                    "explanation": "matches! is a compact way to test whether a value fits a pattern.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-3-t13",
+                    "prompt": "What happens when .unwrap() is called on None?",
+                    "choices": [
+                        "It returns zero",
+                        "It returns another Option",
+                        "It compiles with an error",
+                        "The program panics"
+                    ],
+                    "correctIndex": 3,
+                    "explanation": "unwrap assumes the success case and panics otherwise, so it should be avoided where failure is expected.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-3-t14",
+                    "prompt": "What does .unwrap_or(0) do on an Option<i32>?",
+                    "choices": [
+                        "Returns the contained value or 0",
+                        "Always returns 0",
+                        "Panics on None",
+                        "Returns an Option"
+                    ],
+                    "correctIndex": 0,
+                    "explanation": "unwrap_or supplies a default value for the None case.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-3-t15",
+                    "prompt": "Why is if 1 invalid in Rust?",
+                    "choices": [
+                        "1 is too small",
+                        "Integers are not booleans",
+                        "if needs braces on the same line",
+                        "Numbers must be cast first"
+                    ],
+                    "correctIndex": 1,
+                    "explanation": "There is no implicit conversion from numbers to bool in conditions.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-3-t16",
+                    "prompt": "Which construct checks several conditions in order?",
+                    "choices": [
+                        "switch",
+                        "case",
+                        "else if",
+                        "when"
+                    ],
+                    "correctIndex": 2,
+                    "explanation": "An else if chain evaluates its conditions top to bottom and runs the first matching block.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-3-t17",
+                    "prompt": "What usually separates match arms?",
+                    "choices": [
+                        "A semicolon",
+                        "A colon",
+                        "Nothing",
+                        "A comma"
+                    ],
+                    "correctIndex": 3,
+                    "explanation": "Arms are expressions separated by commas; an arm with a block may omit the trailing comma.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-3-t18",
+                    "prompt": "What must be true about the branches of an if expression used as a value?",
+                    "choices": [
+                        "They must have the same type",
+                        "They must all be numbers",
+                        "They must all be empty",
+                        "They must contain a return"
+                    ],
+                    "correctIndex": 0,
+                    "explanation": "Type checking requires one common type for the value produced by every branch.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-3-t19",
+                    "prompt": "What changes when you add a semicolon after an if expression?",
+                    "choices": [
+                        "It returns the branch value",
+                        "The expression becomes a statement yielding ()",
+                        "It skips the else branch",
+                        "It causes a compile error"
+                    ],
+                    "correctIndex": 1,
+                    "explanation": "A trailing semicolon discards the value and turns the expression into a unit-valued statement.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-3-t20",
+                    "prompt": "What does a.cmp(b) return?",
+                    "choices": [
+                        "A bool",
+                        "The difference",
+                        "An Ordering value",
+                        "An Option"
+                    ],
+                    "correctIndex": 2,
+                    "explanation": "Ord::cmp returns Less, Equal or Greater and is the basis for sorting.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-3-t21",
+                    "prompt": "What does a <= b mean?",
+                    "choices": [
+                        "a is not equal to b",
+                        "a is greater than b",
+                        "a is assigned to b",
+                        "a is less than or equal to b"
+                    ],
+                    "correctIndex": 3,
+                    "explanation": "The <= operator combines less-than and equality.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-3-t22",
+                    "prompt": "What is a nested if?",
+                    "choices": [
+                        "An if inside another if",
+                        "Two ifs in different files",
+                        "An if after a loop",
+                        "An if with no else"
+                    ],
+                    "correctIndex": 0,
+                    "explanation": "Nesting lets you refine a condition, though a match or guard is often clearer.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-3-t23",
+                    "prompt": "Can characters be compared with < in Rust?",
+                    "choices": [
+                        "No, only with ==",
+                        "Yes, by Unicode scalar value",
+                        "Only inside a match",
+                        "Only with a crate"
+                    ],
+                    "correctIndex": 1,
+                    "explanation": "char implements Ord, so comparisons follow Unicode code point order.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-3-t24",
+                    "prompt": "Can two Strings be compared with ==?",
+                    "choices": [
+                        "No, only pointers",
+                        "Only after parsing",
+                        "Yes, by content",
+                        "Only with cmp_str"
+                    ],
+                    "correctIndex": 2,
+                    "explanation": "String implements PartialEq by value, unlike languages where == compares object identity.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-3-t25",
+                    "prompt": "What values can a match on a bool have?",
+                    "choices": [
+                        "0 and 1",
+                        "yes and no",
+                        "Any integer",
+                        "true and false"
+                    ],
+                    "correctIndex": 3,
+                    "explanation": "Matching on a bool needs two arms, or one arm plus a wildcard.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-3-t26",
+                    "prompt": "What does if let else provide?",
+                    "choices": [
+                        "A fallback when the pattern does not match",
+                        "A second condition",
+                        "A loop",
+                        "A compile-time assertion"
+                    ],
+                    "correctIndex": 0,
+                    "explanation": "The else block runs when the pattern fails, which is useful with Option and Result.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-3-t27",
+                    "prompt": "What does the pattern 1..=5 match?",
+                    "choices": [
+                        "Only 1 and 5",
+                        "Any integer from 1 through 5",
+                        "Numbers above 5",
+                        "The length of a range"
+                    ],
+                    "correctIndex": 1,
+                    "explanation": "An inclusive range pattern covers both endpoints.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-3-t28",
+                    "prompt": "What does Option::is_some() return?",
+                    "choices": [
+                        "The contained value",
+                        "An iterator",
+                        "true when the option holds a value",
+                        "The number of variants"
+                    ],
+                    "correctIndex": 2,
+                    "explanation": "Predicates such as is_some and is_none avoid unwrapping just to test the case.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-3-t29",
+                    "prompt": "How does expect differ from unwrap?",
+                    "choices": [
+                        "expect never panics",
+                        "expect returns a Result",
+                        "expect only works on Result",
+                        "expect adds a custom panic message"
+                    ],
+                    "correctIndex": 3,
+                    "explanation": "Both panic on the failure case; expect includes your message in the panic output.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-3-t30",
+                    "prompt": "Why does && short-circuit?",
+                    "choices": [
+                        "The right side is skipped when the left side decides the result",
+                        "It evaluates both sides in reverse",
+                        "It converts values to integers",
+                        "It always evaluates twice"
+                    ],
+                    "correctIndex": 0,
+                    "explanation": "Short-circuiting avoids unnecessary work and prevents errors such as indexing after a failed bounds check.",
+                    "xpReward": 15
+                }
+            ]
+        },
+        {
+            "id": 4,
+            "title": "Loops",
+            "description": "Repeat work with loop, while and for; get comfortable with iterators.",
+            "xpReward": 125,
+            "problems": [
+                {
+                    "id": "ps-4-1",
+                    "title": "Countdown",
+                    "description": "Read a positive integer n and print the numbers from n down to 1, one per line.",
+                    "starterCode": "fn main() {\n    // count downwards\n}",
+                    "xpReward": 30,
+                    "testCases": [
+                        {
+                            "input": "3\n",
+                            "expectedOutput": "3\n2\n1\n"
+                        },
+                        {
+                            "input": "1\n",
+                            "expectedOutput": "1\n"
+                        }
+                    ],
+                    "hints": [
+                        "A for loop over a range is the simplest approach.",
+                        "Remember that 1..=n includes its upper bound."
+                    ],
+                    "referenceSolution": "use std::io::{self, BufRead};\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().lock().read_line(&mut line).unwrap();\n    let n: i32 = line.trim().parse().unwrap();\n    for x in (1..=n).rev() {\n        println!(\"{}\", x);\n    }\n}"
+                },
+                {
+                    "id": "ps-4-2",
+                    "title": "Sum to N",
+                    "description": "Read a non-negative integer n and print the sum of all integers from 1 to n.",
+                    "starterCode": "fn main() {\n    // add every number up to n\n}",
+                    "xpReward": 30,
+                    "testCases": [
+                        {
+                            "input": "5\n",
+                            "expectedOutput": "15\n"
+                        },
+                        {
+                            "input": "0\n",
+                            "expectedOutput": "0\n"
+                        }
+                    ],
+                    "hints": [
+                        "An inclusive range 1..=n includes n.",
+                        "Start the accumulator at zero."
+                    ],
+                    "referenceSolution": "use std::io::{self, BufRead};\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().lock().read_line(&mut line).unwrap();\n    let n: i32 = line.trim().parse().unwrap();\n    let mut total = 0;\n    for x in 1..=n {\n        total += x;\n    }\n    println!(\"{}\", total);\n}"
+                },
+                {
+                    "id": "ps-4-3",
+                    "title": "Repeat the Word",
+                    "description": "Read a word and then a count, one per line, and print the word that many times, once per line.",
+                    "starterCode": "fn main() {\n    // repeat the word\n}",
+                    "xpReward": 30,
+                    "testCases": [
+                        {
+                            "input": "hi\n3\n",
+                            "expectedOutput": "hi\nhi\nhi\n"
+                        },
+                        {
+                            "input": "ok\n2\n",
+                            "expectedOutput": "ok\nok\n"
+                        }
+                    ],
+                    "hints": [
+                        "The word may contain any non-space characters.",
+                        "Use a range of 0..count."
+                    ],
+                    "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let parts: Vec<&str> = input.split_whitespace().collect();\n    let count: i32 = parts[1].parse().unwrap();\n    for _ in 0..count {\n        println!(\"{}\", parts[0]);\n    }\n}"
+                }
+            ],
+            "theory": [
+                {
+                    "id": "rust-4-t1",
+                    "prompt": "What does a plain loop do?",
+                    "choices": [
+                        "Repeats until break",
+                        "Runs exactly once",
+                        "Runs while a condition is false",
+                        "Iterates over a range"
+                    ],
+                    "correctIndex": 0,
+                    "explanation": "loop starts an unconditional infinite loop; leave it with break or a return.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-4-t2",
+                    "prompt": "What does break do inside a loop?",
+                    "choices": [
+                        "Skips one iteration",
+                        "Exits the loop",
+                        "Restarts the program",
+                        "Returns from main"
+                    ],
+                    "correctIndex": 1,
+                    "explanation": "break transfers control to the statement after the enclosing loop.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-4-t3",
+                    "prompt": "What does continue do inside a loop?",
+                    "choices": [
+                        "Exits the loop",
+                        "Ends the program",
+                        "Skips the rest of the current iteration",
+                        "Repeats only the first iteration"
+                    ],
+                    "correctIndex": 2,
+                    "explanation": "continue jumps to the next iteration, including the loop condition in while loops.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-4-t4",
+                    "prompt": "When does a while loop stop?",
+                    "choices": [
+                        "After ten iterations",
+                        "When continue is used",
+                        "When the body is empty",
+                        "When its condition becomes false"
+                    ],
+                    "correctIndex": 3,
+                    "explanation": "while checks the condition before each iteration.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-4-t5",
+                    "prompt": "Which values does 0..5 produce in a for loop?",
+                    "choices": [
+                        "0, 1, 2, 3, 4",
+                        "0 through 5",
+                        "1 through 5",
+                        "5, 4, 3, 2, 1"
+                    ],
+                    "correctIndex": 0,
+                    "explanation": "The exclusive range operator .. omits its upper bound.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-4-t6",
+                    "prompt": "Which values does 0..=5 produce?",
+                    "choices": [
+                        "0 through 4",
+                        "0, 1, 2, 3, 4, 5",
+                        "1 through 5",
+                        "Only 5"
+                    ],
+                    "correctIndex": 1,
+                    "explanation": "The inclusive range operator ..= includes the upper bound.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-4-t7",
+                    "prompt": "What does for x in [1, 2, 3] do?",
+                    "choices": [
+                        "Borrows each element",
+                        "Copies the whole array into x",
+                        "Moves each array element into x",
+                        "Runs three times with zero"
+                    ],
+                    "correctIndex": 2,
+                    "explanation": "IntoIterator for an array yields owned values, so the array is consumed.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-4-t8",
+                    "prompt": "What does iter() provide for a collection?",
+                    "choices": [
+                        "An iterator over owned values",
+                        "A copy of the collection",
+                        "The collection length",
+                        "An iterator over shared references"
+                    ],
+                    "correctIndex": 3,
+                    "explanation": "iter() borrows elements, while into_iter() consumes the collection and yields owned values.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-4-t9",
+                    "prompt": "What does into_iter() do for a Vec?",
+                    "choices": [
+                        "Consumes the Vec and yields owned elements",
+                        "Borrows each element",
+                        "Sorts the Vec",
+                        "Returns a slice"
+                    ],
+                    "correctIndex": 0,
+                    "explanation": "The owned iterator takes the collection apart, so the Vec cannot be used afterwards.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-4-t10",
+                    "prompt": "What does enumerate() add to an iterator?",
+                    "choices": [
+                        "A random value",
+                        "The index together with each item",
+                        "Only the last item",
+                        "The item count"
+                    ],
+                    "correctIndex": 1,
+                    "explanation": "enumerate wraps each item in a (index, item) tuple.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-4-t11",
+                    "prompt": "How can a loop produce a value?",
+                    "choices": [
+                        "return value; from a for loop",
+                        "By assigning inside while",
+                        "break value; from a loop expression",
+                        "Loops never produce values"
+                    ],
+                    "correctIndex": 2,
+                    "explanation": "Only loop can break with a value; for and while are statements.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-4-t12",
+                    "prompt": "What is a loop label such as 'outer used for?",
+                    "choices": [
+                        "Naming a variable",
+                        "Declaring a lifetime",
+                        "Marking a function",
+                        "Breaking or continuing a specific outer loop"
+                    ],
+                    "correctIndex": 3,
+                    "explanation": "Labels disambiguate which nested loop break or continue targets.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-4-t13",
+                    "prompt": "What does while let Some(x) = it.next() do?",
+                    "choices": [
+                        "Loops while the iterator keeps yielding items",
+                        "Loops forever",
+                        "Checks only the first item",
+                        "Requires a match inside"
+                    ],
+                    "correctIndex": 0,
+                    "explanation": "while let repeats a pattern match, ending as soon as the pattern stops matching.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-4-t14",
+                    "prompt": "What does map do on an iterator?",
+                    "choices": [
+                        "Immediately builds a new Vec",
+                        "Transforms each item lazily",
+                        "Removes items",
+                        "Counts items"
+                    ],
+                    "correctIndex": 1,
+                    "explanation": "Adapters such as map are lazy: work happens when the iterator is consumed.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-4-t15",
+                    "prompt": "What does filter keep?",
+                    "choices": [
+                        "All items unchanged",
+                        "Only the first item",
+                        "Only items passing a predicate",
+                        "Only the last item"
+                    ],
+                    "correctIndex": 2,
+                    "explanation": "filter's closure returns a bool deciding whether each item is yielded.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-4-t16",
+                    "prompt": "What does collect() do?",
+                    "choices": [
+                        "Prints the items",
+                        "Returns the first item",
+                        "Sorts the items",
+                        "Consumes an iterator into a collection"
+                    ],
+                    "correctIndex": 3,
+                    "explanation": "collect uses the target type to decide which FromIterator implementation to build.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-4-t17",
+                    "prompt": "Why does sum() sometimes need a type annotation?",
+                    "choices": [
+                        "Several numeric types implement Sum",
+                        "It only works on floats",
+                        "It returns an iterator",
+                        "It is not a method"
+                    ],
+                    "correctIndex": 0,
+                    "explanation": "The compiler needs to know which numeric type to produce from the iterator.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-4-t18",
+                    "prompt": "What does step_by(2) do?",
+                    "choices": [
+                        "Doubles each item",
+                        "Yields every second item",
+                        "Stops after two items",
+                        "Starts at item two"
+                    ],
+                    "correctIndex": 1,
+                    "explanation": "step_by skips a fixed number of items between yields.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-4-t19",
+                    "prompt": "What does rev() do on an iterator?",
+                    "choices": [
+                        "Reverses each string",
+                        "Returns only the last item",
+                        "Reverses the order of iteration",
+                        "Sorts descending"
+                    ],
+                    "correctIndex": 2,
+                    "explanation": "rev requires a DoubleEndedIterator so items can be taken from the back.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-4-t20",
+                    "prompt": "What does the underscore in for _ in 0..3 mean?",
+                    "choices": [
+                        "The loop runs zero times",
+                        "It is a typo",
+                        "It means infinity",
+                        "The value is intentionally ignored"
+                    ],
+                    "correctIndex": 3,
+                    "explanation": "An underscore binding discards the value without creating a variable.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-4-t21",
+                    "prompt": "How is a for loop implemented in Rust?",
+                    "choices": [
+                        "As syntactic sugar over an Iterator",
+                        "As a C-style counting loop",
+                        "Using recursion only",
+                        "Using threads"
+                    ],
+                    "correctIndex": 0,
+                    "explanation": "for calls into_iter on its expression and advances the iterator until it is exhausted.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-4-t22",
+                    "prompt": "What does next() return for an iterator?",
+                    "choices": [
+                        "The item or panic",
+                        "An Option of the next item",
+                        "A bool",
+                        "The remaining count"
+                    ],
+                    "correctIndex": 1,
+                    "explanation": "None signals that the iterator is exhausted.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-4-t23",
+                    "prompt": "What does count() do?",
+                    "choices": [
+                        "Returns the first item",
+                        "Prints the items",
+                        "Consumes the iterator and counts items",
+                        "Creates a Vec"
+                    ],
+                    "correctIndex": 2,
+                    "explanation": "count walks the whole iterator, so the iterator cannot be reused afterwards.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-4-t24",
+                    "prompt": "What does take(3) do?",
+                    "choices": [
+                        "Skips three items",
+                        "Multiplies items by three",
+                        "Repeats three times",
+                        "Limits the iterator to three items"
+                    ],
+                    "correctIndex": 3,
+                    "explanation": "take stops after at most the requested number of items.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-4-t25",
+                    "prompt": "Why can iterators avoid some bounds checks?",
+                    "choices": [
+                        "The compiler can prove the iteration stays in range",
+                        "They never touch slices",
+                        "They disable memory safety",
+                        "They run on another thread"
+                    ],
+                    "correctIndex": 0,
+                    "explanation": "Iterator-based traversal is easier for the optimizer to reason about than manual indexing.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-4-t26",
+                    "prompt": "What does chars() yield for a String?",
+                    "choices": [
+                        "Raw bytes",
+                        "Unicode scalar values",
+                        "Words",
+                        "Lines"
+                    ],
+                    "correctIndex": 1,
+                    "explanation": "chars walks Unicode scalar values, while bytes yields the underlying UTF-8 bytes.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-4-t27",
+                    "prompt": "Which loop is preferred for a known range?",
+                    "choices": [
+                        "loop",
+                        "while",
+                        "for",
+                        "do while"
+                    ],
+                    "correctIndex": 2,
+                    "explanation": "for expresses the range and termination directly, so it is both shorter and safer.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-4-t28",
+                    "prompt": "Which loop expresses an intentional infinite loop most clearly?",
+                    "choices": [
+                        "while true",
+                        "for _ in 0..",
+                        "repeat",
+                        "loop"
+                    ],
+                    "correctIndex": 3,
+                    "explanation": "loop makes the intent explicit and can break with a value.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-4-t29",
+                    "prompt": "What does for x in &vec do?",
+                    "choices": [
+                        "Iterates over shared references to the elements",
+                        "Moves the Vec",
+                        "Copies each element",
+                        "Iterates over indices"
+                    ],
+                    "correctIndex": 0,
+                    "explanation": "Borrowing the Vec keeps ownership with the caller while still visiting every element.",
+                    "xpReward": 15
+                },
+                {
+                    "id": "rust-4-t30",
+                    "prompt": "What does it mean that iterators are lazy?",
+                    "choices": [
+                        "They run in the background",
+                        "Work happens only when consumed",
+                        "They store all items up front",
+                        "They cannot be chained"
+                    ],
+                    "correctIndex": 1,
+                    "explanation": "Chaining adapters builds a pipeline; map and filter execute as items are pulled by a consumer.",
+                    "xpReward": 15
+                }
+            ]
+        }
+    ]
+}

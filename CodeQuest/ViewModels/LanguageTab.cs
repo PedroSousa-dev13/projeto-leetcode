@@ -29,6 +29,7 @@ public partial class LanguageTab : ObservableObject
         CodingLanguage.CSharp => "C#",
         CodingLanguage.Java => "J",
         CodingLanguage.Cpp => "C++",
+        CodingLanguage.Rust => "Rs",
         _ => "?"
     };
 

@@ -48,6 +48,30 @@ if (-not $OutDir) { $OutDir = Join-Path $root ".ui-check" }
 if (-not (Test-Path $Exe)) { throw "exe não encontrado: $Exe (corre 'dotnet build' primeiro)" }
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
 
+# A janela é procurada pelo pid do processo: o shell é recriado quando o tema
+# muda e o elemento apanhado no arranque pode ficar sem handle (a conversão
+# para IntPtr falhava com "cannot convert null" a meio da corrida).
+$script:TargetPid = 0
+function Resolve-Shell($shell) {
+    if ($shell) {
+        try {
+            $handle = $shell.Current.NativeWindowHandle
+            if ($null -ne $handle -and $handle -gt 0) { return $shell }
+        }
+        catch { }
+    }
+    $deadline = (Get-Date).AddSeconds(20)
+    while ((Get-Date) -lt $deadline) {
+        foreach ($candidate in $ae::RootElement.FindAll([System.Windows.Automation.TreeScope]::Children, $All)) {
+            if ($candidate.Current.ProcessId -eq $script:TargetPid -and
+                $candidate.Current.ControlType -eq $WindowType -and
+                $candidate.Current.NativeWindowHandle -gt 0) { return $candidate }
+        }
+        Start-Sleep -Milliseconds 300
+    }
+    throw "a janela principal desapareceu (o processo ainda está vivo?)"
+}
+
 function Elems($shell) { $shell.FindAll([System.Windows.Automation.TreeScope]::Descendants, $All) }
 function FindEl($shell, [scriptblock]$match) {
     foreach ($e in (Elems $shell)) {
@@ -65,28 +89,39 @@ function WaitEl($shell, [scriptblock]$match, $seconds, $what) {
     throw "timeout à espera de: $what"
 }
 function Place($shell, $w, $h) {
-    $handle = [IntPtr]$shell.Current.NativeWindowHandle
+    $shell = Resolve-Shell $shell
+    $handle = [IntPtr][int]$shell.Current.NativeWindowHandle
     [void][CodeQuestUiCheck.Native]::ShowWindow($handle, 9)
     [void][CodeQuestUiCheck.Native]::SetWindowPos($handle, [IntPtr]::Zero, 60, 40, $w, $h, 0x0040)
     [void][CodeQuestUiCheck.Native]::SetForegroundWindow($handle)
-    Start-Sleep -Milliseconds 900
+    # esperar que a janela assuma mesmo o tamanho pedido: a primeira captura
+    # chegou a sair com 199x34 porque o layout ainda nao tinha corrido
+    $deadline = (Get-Date).AddSeconds(8)
+    while ((Get-Date) -lt $deadline) {
+        $rect = $shell.Current.BoundingRectangle
+        if ($rect.Width -ge ($w * 0.95) -and $rect.Height -ge ($h * 0.95)) { break }
+        Start-Sleep -Milliseconds 250
+    }
+    Start-Sleep -Milliseconds 700
 }
 function InvokeEl($element) {
     $element.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
     Start-Sleep -Milliseconds 900
 }
 function Force-Foreground($shell) {
-    $handle = [IntPtr]$shell.Current.NativeWindowHandle
-    if ([CodeQuestUiCheck.Native]::GetForegroundWindow() -eq $handle) { return }
+    $shell = Resolve-Shell $shell
+    $handle = [IntPtr][int]$shell.Current.NativeWindowHandle
+    if ([CodeQuestUiCheck.Native]::GetForegroundWindow() -eq $handle) { return $shell }
     $fg = [CodeQuestUiCheck.Native]::GetWindowThreadProcessId([CodeQuestUiCheck.Native]::GetForegroundWindow(), [IntPtr]::Zero)
     [void][CodeQuestUiCheck.Native]::AttachThreadInput([CodeQuestUiCheck.Native]::GetCurrentThreadId(), $fg, $true)
     [void][CodeQuestUiCheck.Native]::SetWindowPos($handle, [IntPtr]::Zero, 0, 0, 0, 0, 0x0003)
     [void][CodeQuestUiCheck.Native]::SetForegroundWindow($handle)
     [void][CodeQuestUiCheck.Native]::AttachThreadInput([CodeQuestUiCheck.Native]::GetCurrentThreadId(), $fg, $false)
     Start-Sleep -Milliseconds 300
+    return $shell
 }
 function ClickAt($shell, $x, $y) {
-    Force-Foreground $shell
+    $shell = Force-Foreground $shell
     [void][CodeQuestUiCheck.Native]::SetCursorPos([int]$x, [int]$y)
     Start-Sleep -Milliseconds 180
     [CodeQuestUiCheck.Native]::mouse_event(0x0002, 0, 0, 0, 0)
@@ -109,14 +144,20 @@ function ClickCard($shell, $element, [scriptblock]$marker, $seconds = 12) {
     return $false
 }
 function Nav($shell, $pattern) {
+    $shell = Resolve-Shell $shell
     InvokeEl (WaitEl $shell { param($e) $e.Current.ControlType -eq $Btn -and $e.Current.Name -like $pattern } 20 "nav $pattern")
-    Start-Sleep -Milliseconds 700
+    # as páginas entram com fade + translate: medir antes de a animação acabar dá
+    # um eixo diferente do real
+    Start-Sleep -Milliseconds 1500
 }
 function Shot($shell, $name) {
     # trazer a janela para a frente: se outra janela a tapar, o CopyFromScreen
-    # captura o que estiver por cima
-    Force-Foreground $shell
-    Start-Sleep -Milliseconds 250
+    # captura o que estiver por cima. TOPMOST garante-o mesmo com um video em
+    # primeiro plano a roubar o foco.
+    $shell = Force-Foreground $shell
+    $handle = [IntPtr][int]$shell.Current.NativeWindowHandle
+    [void][CodeQuestUiCheck.Native]::SetWindowPos($handle, [IntPtr](-1), 0, 0, 0, 0, 0x0003)
+    Start-Sleep -Milliseconds 400
     $rect = $shell.Current.BoundingRectangle
     $bmp = New-Object System.Drawing.Bitmap([int]$rect.Width, [int]$rect.Height)
     $gfx = [System.Drawing.Graphics]::FromImage($bmp)
@@ -124,6 +165,7 @@ function Shot($shell, $name) {
     $file = Join-Path $OutDir "$name.png"
     $bmp.Save($file, [System.Drawing.Imaging.ImageFormat]::Png)
     $gfx.Dispose(); $bmp.Dispose()
+    [void][CodeQuestUiCheck.Native]::SetWindowPos($handle, [IntPtr](-2), 0, 0, 0, 0, 0x0003)
     Write-Host "  captura $name"
 }
 
@@ -145,6 +187,7 @@ try {
         if (-not $shell) { Start-Sleep -Milliseconds 400 }
     }
     if (-not $shell) { throw "a janela não apareceu" }
+    $script:windowHandle = [IntPtr]$shell.Current.NativeWindowHandle
 
     Place $shell $Width $Height
     Start-Sleep -Milliseconds 600
@@ -171,12 +214,14 @@ try {
         Shot $shell "06-exercises-python"
         $row = FindEl $shell { param($e) $e.Current.ControlType -eq $Text -and $e.Current.Name -like "*Hello, Coder!*" }
         if ($row) {
-            $rect = $row.Current.BoundingRectangle
-            ClickAt $shell ($rect.X + 12) ($rect.Y + 4)
-            Start-Sleep -Seconds 3
-            # marcador específico da página do problema ("First Output" é um nível e
-            # apanharia um filtro por "*output*")
-            if (FindEl $shell { param($e) $e.Current.Name -like "*PROBLEM.md*" }) { Shot $shell "08-problem" }
+            $opened = $false
+            for ($attempt = 0; $attempt -lt 2 -and -not $opened; $attempt++) {
+                $rect = $row.Current.BoundingRectangle
+                ClickAt $shell ($rect.X + 12) ($rect.Y + 4)
+                Start-Sleep -Seconds 3
+                $opened = [bool](FindEl $shell { param($e) $e.Current.Name -like "*PROBLEM.md*" })
+            }
+            if ($opened) { Shot $shell "08-problem" }
             else { $warnings.Add("problema: a vista não abriu") }
         } else { $warnings.Add("problema: linha não encontrada") }
     } else { $warnings.Add("exercícios: cartão da linguagem não abriu") }
@@ -203,7 +248,8 @@ try {
     exit $exit
 }
 catch {
-    Write-Host "FALHOU: $($_.Exception.Message)"
+    $line = $_.InvocationInfo.ScriptLineNumber
+    Write-Host "FALHOU (linha $line): $($_.Exception.Message)"
     exit 1
 }
 finally {

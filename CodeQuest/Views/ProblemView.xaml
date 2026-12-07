@@ -5,8 +5,10 @@
              Background="{DynamicResource CdBg}">
     <!-- paleta Coding/Theory vive em App.xaml para poder ser trocada em bloco (tema claro/escuro) -->
 
-    <!-- margem horizontal igual as restantes vistas (36) para o eixo do conteudo nao mudar -->
-    <Grid Margin="36,28,36,28">
+    <!-- Margem esquerda igual as restantes vistas (36). A direita leva 36 + a gutter da
+         barra de scroll (17), senao esta pagina — que nao vive num ScrollViewer — centra
+         o bloco 9 DIP a direita das outras em janelas largas. O MaxWidth faz o resto. -->
+    <Grid Margin="36,28,53,28" MaxWidth="1040" HorizontalAlignment="Stretch">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />

@@ -78,14 +78,18 @@ def _first_long_line(scores: list[int], start: int, threshold: int) -> int | Non
 def content_edge(path: Path) -> int | None:
     with Image.open(path) as image:
         width, height = image.size
-        y0, y1 = int(height * 0.14), int(height * 0.86)
-        span = y1 - y0
+        # banda onde o conteúdo vive: o cabeçalho ocupa o topo e o fundo costuma
+        # estar vazio. Em janelas altas os cartões ficam curtos em percentagem,
+        # por isso o limite é max(60 px, 25% da banda) e não uma fracção da altura.
+        y0, y1 = int(height * 0.10), int(height * 0.75)
+        band = y1 - y0
         scores = _columns(image, y0, y1)
+        threshold = max(60, int(band * 0.25))
 
         # a sidebar ocupa 232 DIP; em 100-125% de DPI fica em 232-290 px, por isso
         # a busca do conteúdo começa depois de 300 px. (Não se detecta a borda da
         # sidebar: em algumas vistas ela não contrasta com o fundo.)
-        edge = _first_long_line(scores, 300, int(span * 0.45))
+        edge = _first_long_line(scores, 300, threshold)
         # uma "borda" colada ao bordo direito é a barra de scroll, não o conteúdo
         if edge is None or edge > width * 0.9:
             return None

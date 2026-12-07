@@ -73,7 +73,9 @@
 
     <!-- Pagina base: o mesmo ScrollViewer + conteudo em todas as vistas de lista -->
     <Style x:Key="PageScroll" TargetType="ScrollViewer">
-        <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
+        <!-- Visible (e nao Auto): com Auto, uma pagina que nao precisa de scroll perde
+             a gutter da barra e o bloco centrado desliza ~9 DIP em relacao as outras. -->
+        <Setter Property="VerticalScrollBarVisibility" Value="Visible" />
         <Setter Property="Padding" Value="36,32" />
     </Style>
 

@@ -24,7 +24,9 @@
     <SolidColorBrush x:Key="TextBrush" Color="#1B1B18" />
     <SolidColorBrush x:Key="MutedBrush" Color="#5F5E58" />
     <!-- claro o suficiente para texto pequeno: contraste >= 4.5:1 sobre o fundo -->
-    <SolidColorBrush x:Key="FaintBrush" Color="#8F8D85" />
+    <!-- Faint #8F8D85 dava 2,95:1 sobre o fundo de papel: reprovava AA em texto de
+         10-11 px. #6E6C64 da 4,66:1 no fundo e 5,26:1 sobre branco. -->
+    <SolidColorBrush x:Key="FaintBrush" Color="#6E6C64" />
     <SolidColorBrush x:Key="AccentBrush" Color="#B5792A" />
     <SolidColorBrush x:Key="AccentSoftBrush" Color="#F1E3CC" />
     <SolidColorBrush x:Key="AccentHoverBrush" Color="#9C6721" />
@@ -84,7 +86,10 @@
 
     <Style x:Key="PageContent" TargetType="StackPanel">
         <Setter Property="MaxWidth" Value="1040" />
-        <Setter Property="HorizontalAlignment" Value="Center" />
+        <!-- Stretch (e nao Center): a largura passa a ser min(disponivel, 1040), igual em
+             todas as vistas. Com Center, cada pagina encolhia para a largura dos filhos e
+             o eixo esquerdo do conteudo variava ~30 DIP ao navegar. -->
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
     </Style>
 
     <Style x:Key="SectionTitle" TargetType="TextBlock">
@@ -141,6 +146,19 @@
     </Style>
 
     <!-- ===================== Botoes ===================== -->
+    <!-- Anel de foco: os templates proprios nao herdam o visual de foco do sistema.
+         E a unica pista de navegacao por teclado em toda a app. -->
+    <Style x:Key="FocusRing">
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Border BorderBrush="{StaticResource AccentBrush}" BorderThickness="2" CornerRadius="4"
+                            Margin="-3" SnapsToDevicePixels="True" />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <Style x:Key="AccentButton" TargetType="Button">
         <Setter Property="Background" Value="{StaticResource AccentBrush}" />
         <Setter Property="Foreground" Value="{StaticResource OnAccentBrush}" />
@@ -149,6 +167,7 @@
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="Padding" Value="16,8" />
         <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}" />
         <Setter Property="RenderTransformOrigin" Value="0.5,0.5" />
         <Setter Property="RenderTransform">
             <Setter.Value>
@@ -198,6 +217,7 @@
         <Setter Property="FontSize" Value="12" />
         <Setter Property="Padding" Value="10,6" />
         <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
@@ -253,6 +273,7 @@
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="HorizontalContentAlignment" Value="Stretch" />
         <Setter Property="Margin" Value="0,0,0,4" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
@@ -281,6 +302,7 @@
         <Setter Property="Padding" Value="12,10" />
         <Setter Property="Margin" Value="0,1" />
         <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
@@ -396,6 +418,53 @@
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter TargetName="border" Property="Opacity" Value="0.5" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Linha de problema: desliza 2 px no hover, esbatida quando bloqueada -->
+    <Style x:Key="ProblemRowButton" TargetType="Button">
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Margin" Value="0,0,0,4" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}" />
+        <Setter Property="RenderTransformOrigin" Value="0.5,0.5" />
+        <Setter Property="RenderTransform">
+            <Setter.Value>
+                <TranslateTransform Y="0" />
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="row" Background="{StaticResource ElevatedBrush}" CornerRadius="4" Padding="12,9">
+                        <ContentPresenter />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="row" Property="Background" Value="{StaticResource SurfaceHoverBrush}" />
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                                                         To="-2" Duration="0:0:0.1" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                                                         To="0" Duration="0:0:0.1" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="row" Property="Opacity" Value="0.45" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

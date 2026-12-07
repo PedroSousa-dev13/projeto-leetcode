@@ -13,7 +13,9 @@
     <SolidColorBrush x:Key="LineBrush" Color="#DDD8CC" />
     <SolidColorBrush x:Key="TextBrush" Color="#1B1B18" />
     <SolidColorBrush x:Key="MutedBrush" Color="#5F5E58" />
-    <SolidColorBrush x:Key="FaintBrush" Color="#8F8D85" />
+    <!-- Faint #8F8D85 dava 2,95:1 sobre o fundo de papel: reprovava AA em texto de
+         10-11 px. #6E6C64 da 4,66:1 no fundo e 5,26:1 sobre branco. -->
+    <SolidColorBrush x:Key="FaintBrush" Color="#6E6C64" />
     <SolidColorBrush x:Key="AccentBrush" Color="#B5792A" />
     <SolidColorBrush x:Key="AccentSoftBrush" Color="#F1E3CC" />
     <SolidColorBrush x:Key="AccentHoverBrush" Color="#9C6721" />

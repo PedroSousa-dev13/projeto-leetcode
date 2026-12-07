@@ -48,6 +48,11 @@ public partial class HomeViewModel : ObservableObject
 
     public IReadOnlyList<HomeLanguageCard> Languages { get; }
 
+    /// <summary>Nível e XP do cabeçalho (ver <see cref="PlayerXp"/>).</summary>
+    public PlayerXp Player { get; }
+
+    public int CurrentStreak { get; }
+
     public bool HasNextStep => NextStep is not null;
     public bool HasFeaturedAchievement => FeaturedAchievement is not null;
 
@@ -58,6 +63,8 @@ public partial class HomeViewModel : ObservableObject
         var snapshot = progress.Get();
         var allCatalogs = catalog.GetAll();
 
+        Player = PlayerXp.From(snapshot);
+        CurrentStreak = snapshot.CurrentStreak;
         ActiveToday = snapshot.LastActivityDate == DateOnly.FromDateTime(DateTime.Today);
 
         Languages = allCatalogs.Select(content =>

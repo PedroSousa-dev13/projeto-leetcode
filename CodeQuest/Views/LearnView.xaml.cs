@@ -38,7 +38,7 @@ public partial class LearnView : UserControl
     }
 
     /// <summary>Cartão de linguagem clicado (mesmo comportamento da página Exercícios).</summary>
-    private void Language_OnMouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+    private void Language_OnClick(object sender, RoutedEventArgs e)
     {
         if (sender is FrameworkElement { DataContext: LearnLanguageCard card }
             && DataContext is LearnViewModel vm

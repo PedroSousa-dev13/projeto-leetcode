@@ -11,7 +11,15 @@
                  Background="{StaticResource BgBrush}" Foreground="{StaticResource TextBrush}" CaretBrush="{StaticResource AccentBrush}"
                  BorderThickness="0" Padding="8"
                  VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" />
-        <TextBlock x:Name="LoadingLabel" Text="A carregar editor..." HorizontalAlignment="Center" VerticalAlignment="Center"
-                   Foreground="{StaticResource MutedBrush}" Background="Transparent" IsHitTestVisible="False" />
+        <!-- Estado de carregamento: uma barra indeterminada diz "estou a trabalhar",
+             um texto solto num painel vazio parece uma avaria. -->
+        <StackPanel x:Name="LoadingLabel" Width="180" IsHitTestVisible="False"
+                    HorizontalAlignment="Center" VerticalAlignment="Center">
+            <ProgressBar IsIndeterminate="True" Height="3" BorderThickness="0"
+                         Background="{StaticResource LineBrush}" Foreground="{StaticResource AccentBrush}" />
+            <TextBlock Text="A carregar editor..." Margin="0,10,0,0" HorizontalAlignment="Center"
+                       FontFamily="{StaticResource MonoFont}" FontSize="11"
+                       Foreground="{StaticResource MutedBrush}" Background="Transparent" />
+        </StackPanel>
     </Grid>
 </UserControl>

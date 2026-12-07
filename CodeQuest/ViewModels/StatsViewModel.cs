@@ -46,6 +46,9 @@ public partial class StatsViewModel : ObservableObject
 
     public string AchievementsText => $"{Achievements.Count(a => a.Earned)}/{Achievements.Count} badges earned";
 
+    /// <summary>Nível e XP do hero (ver <see cref="PlayerXp"/>).</summary>
+    public PlayerXp Player { get; }
+
     public StatsViewModel(INavigationService navigation, ILevelCatalog catalog, IProgressStore progress, IRuntimeDetector runtime)
     {
         _navigation = navigation;
@@ -54,6 +57,7 @@ public partial class StatsViewModel : ObservableObject
         var snapshot = progress.Get();
         var allCatalogs = catalog.GetAll();
 
+        Player = PlayerXp.From(snapshot);
         PlayerLevel = snapshot.PlayerLevel;
         TotalXp = snapshot.TotalXp;
         CurrentStreak = snapshot.CurrentStreak;

@@ -131,6 +131,7 @@ public partial class MainWindow : Window
         NavLearn.Style = page == AppPage.Learn ? active : normal;
         NavExercises.Style = page is AppPage.Exercises or AppPage.Problem ? active : normal;
         NavQuizzes.Style = page is AppPage.Quizzes or AppPage.Theory ? active : normal;
+        NavStats.Style = page == AppPage.Stats ? active : normal;
 
         MoveNavIndicator(page switch
         {
@@ -138,6 +139,7 @@ public partial class MainWindow : Window
             AppPage.Learn => NavLearn,
             AppPage.Exercises or AppPage.Problem => NavExercises,
             AppPage.Quizzes or AppPage.Theory => NavQuizzes,
+            AppPage.Stats => NavStats,
             _ => null
         });
     }

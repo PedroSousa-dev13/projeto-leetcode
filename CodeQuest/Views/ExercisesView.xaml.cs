@@ -49,7 +49,7 @@ public partial class ExercisesView : UserControl
             });
     }
 
-    private void Language_OnMouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+    private void Language_OnClick(object sender, RoutedEventArgs e)
     {
         if (sender is FrameworkElement { DataContext: ExerciseSection section }
             && DataContext is ExercisesViewModel vm
@@ -59,7 +59,7 @@ public partial class ExercisesView : UserControl
         }
     }
 
-    private void Problem_OnMouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+    private void Problem_OnClick(object sender, RoutedEventArgs e)
     {
         if (sender is FrameworkElement { DataContext: ExerciseItem item, Tag: ExercisesViewModel vm }
             && vm.OpenProblemCommand.CanExecute(item))

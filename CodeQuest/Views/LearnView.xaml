@@ -25,7 +25,7 @@
         <Border Grid.Row="1" Background="{StaticResource BgBrush}" BorderBrush="{StaticResource LineBrush}"
                 BorderThickness="0,0,0,1" Padding="36,6"
                 Visibility="{Binding ShowLesson, Converter={StaticResource BoolToVisibility}}">
-            <StackPanel Orientation="Horizontal" MaxWidth="1040" HorizontalAlignment="Center">
+            <StackPanel Orientation="Horizontal" MaxWidth="1040" HorizontalAlignment="Stretch">
                 <TextBlock Text="NESTA LIÇÃO" Style="{StaticResource LabelText}" Margin="0,0,10,0"
                            VerticalAlignment="Center" />
                 <Button Content="Porquê" Style="{StaticResource FlatButton}" Padding="8,4" Tag="WhyBlock" Click="Toc_OnClick" />
@@ -48,7 +48,19 @@
 
                 <!-- ============ ESCOLHER LINGUAGEM ============ -->
                 <StackPanel Visibility="{Binding ShowLanguages, Converter={StaticResource BoolToVisibility}}">
-                    <ItemsControl ItemsSource="{Binding Cards}">
+                    <ItemsControl ItemsSource="{Binding Cards}" AlternationCount="2">
+                        <!-- gutter simetrico: a coluna da direita nao leva margem a direita,
+                             senao fica 12 px mais estreita que a da esquerda -->
+                        <ItemsControl.ItemContainerStyle>
+                            <Style TargetType="ContentPresenter">
+                                <Setter Property="Margin" Value="0,0,12,12" />
+                                <Style.Triggers>
+                                    <Trigger Property="ItemsControl.AlternationIndex" Value="1">
+                                        <Setter Property="Margin" Value="0,0,0,12" />
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </ItemsControl.ItemContainerStyle>
                         <ItemsControl.ItemsPanel>
                             <ItemsPanelTemplate>
                                 <UniformGrid Columns="2" />
@@ -56,17 +68,18 @@
                         </ItemsControl.ItemsPanel>
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
-                                <Border Style="{StaticResource Card}" Padding="20,18" Margin="0,0,12,12"
-                                        BorderBrush="{Binding AccentColor}" BorderThickness="1"
-                                        Cursor="Hand" MouseLeftButtonUp="Language_OnMouseLeftButtonUp">
+                                <Button Style="{StaticResource CardButton}"
+                                        BorderBrush="{Binding AccentColor}"
+                                        AutomationProperties.Name="{Binding Name}"
+                                        Click="Language_OnClick">
                                     <Grid>
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="Auto" />
                                             <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="40" />
                                         </Grid.ColumnDefinitions>
 
-                                        <Border Grid.Column="0" Width="54" Height="54" CornerRadius="4"
+                                        <Border Grid.Column="0" Width="48" Height="48" CornerRadius="4"
                                                 Background="{StaticResource ElevatedBrush}"
                                                 BorderBrush="{Binding AccentColor}" BorderThickness="1.5"
                                                 VerticalAlignment="Center">
@@ -76,30 +89,27 @@
                                                        HorizontalAlignment="Center" VerticalAlignment="Center" />
                                         </Border>
 
-                                        <StackPanel Grid.Column="1" Margin="14,0,12,0" VerticalAlignment="Center">
+                                        <StackPanel Grid.Column="1" Margin="12,0,10,0" VerticalAlignment="Center">
                                             <TextBlock Text="{Binding Name}" FontSize="20" FontWeight="SemiBold"
                                                        FontFamily="{StaticResource DisplayFont}"
-                                                       Foreground="{StaticResource TextBrush}" />
-                                            <TextBlock Text="{Binding ProgressText}" Style="{StaticResource MutedText}"
-                                                       Margin="0,2,0,0" />
+                                                       Foreground="{StaticResource TextBrush}"
+                                                       TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Text="{Binding ProgressText}" Style="{StaticResource MutedText}" Margin="0,2,0,0"
+                                                       TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
                                         </StackPanel>
 
-                                        <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right">
-                                            <Grid Width="44" Height="44" HorizontalAlignment="Right">
-                                                <controls:ProgressRing Value="{Binding CompletedModules}" Maximum="{Binding TotalModules}"
-                                                                       Thickness="3"
-                                                                       TrackBrush="{StaticResource LineBrush}"
-                                                                       ProgressBrush="{Binding AccentColor}" />
-                                                <TextBlock Text="{Binding CompletedModules}" FontFamily="{StaticResource MonoFont}"
-                                                           FontSize="11" Foreground="{StaticResource TextBrush}"
-                                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                            </Grid>
-                                            <TextBlock Text="{Binding ModulesText}" FontFamily="{StaticResource MonoFont}"
-                                                       FontSize="10" Foreground="{StaticResource FaintBrush}"
-                                                       HorizontalAlignment="Right" Margin="0,4,0,0" />
-                                        </StackPanel>
+                                        <!-- anel sozinho: o rotulo vive na coluna do meio, senao colide -->
+                                        <Grid Grid.Column="2" Width="40" Height="40" VerticalAlignment="Center">
+                                            <controls:ProgressRing Value="{Binding CompletedModules}" Maximum="{Binding TotalModules}"
+                                                                   Thickness="3"
+                                                                   TrackBrush="{StaticResource LineBrush}"
+                                                                   ProgressBrush="{Binding AccentColor}" />
+                                            <TextBlock Text="{Binding CompletedModules}" FontFamily="{StaticResource MonoFont}"
+                                                       FontSize="11" Foreground="{StaticResource TextBrush}"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        </Grid>
                                     </Grid>
-                                </Border>
+                                </Button>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
@@ -191,7 +201,7 @@
 
                 <!-- ============ LIÇÃO ============ -->
                 <StackPanel Visibility="{Binding ShowLesson, Converter={StaticResource BoolToVisibility}}">
-                    <Border Style="{StaticResource Card}" Padding="36,30" MaxWidth="760" HorizontalAlignment="Left">
+                    <Border Style="{StaticResource Card}" Padding="36,30" MaxWidth="720" HorizontalAlignment="Left">
                         <StackPanel>
                             <TextBlock Text="{Binding Lesson.Title}" FontSize="30" FontWeight="SemiBold"
                                        FontFamily="{StaticResource DisplayFont}" Foreground="{StaticResource TextBrush}" />
@@ -365,7 +375,7 @@
         <Border Grid.Row="3" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource LineBrush}"
                 BorderThickness="0,1,0,0" Padding="36,10"
                 Visibility="{Binding ShowLesson, Converter={StaticResource BoolToVisibility}}">
-            <Grid MaxWidth="1040" HorizontalAlignment="Center">
+            <Grid MaxWidth="1040" HorizontalAlignment="Stretch">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />

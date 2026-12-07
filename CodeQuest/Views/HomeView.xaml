@@ -29,13 +29,13 @@
 
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="24,0,0,0">
                     <Grid Width="60" Height="60">
-                        <controls:ProgressRing Value="{Binding DataContext.XpIntoLevel, RelativeSource={RelativeSource AncestorType=Window}}"
-                                               Maximum="{Binding DataContext.XpSpan, RelativeSource={RelativeSource AncestorType=Window}}"
+                        <controls:ProgressRing Value="{Binding Player.IntoLevel}"
+                                               Maximum="{Binding Player.Span}"
                                                Thickness="3"
                                                TrackBrush="{StaticResource LineBrush}"
                                                ProgressBrush="{StaticResource AccentBrush}" />
                         <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                            <TextBlock Text="{Binding DataContext.PlayerLevel, RelativeSource={RelativeSource AncestorType=Window}}"
+                            <TextBlock Text="{Binding Player.Level}"
                                        FontSize="20" FontWeight="Bold" Foreground="{StaticResource AccentBrush}"
                                        HorizontalAlignment="Center" />
                             <TextBlock Text="NÍVEL" FontFamily="{StaticResource MonoFont}" FontSize="8"
@@ -46,13 +46,13 @@
                     <StackPanel Margin="14,0,0,0" VerticalAlignment="Center" Width="220">
                         <TextBlock Text="XP TOTAL" Style="{StaticResource LabelText}" Margin="0,0,0,2" />
                         <StackPanel Orientation="Horizontal">
-                            <controls:AnimatedNumber Value="{Binding DataContext.TotalXp, RelativeSource={RelativeSource AncestorType=Window}}"
+                            <controls:AnimatedNumber Value="{Binding Player.TotalXp}"
                                                      FontFamily="{StaticResource MonoFont}" FontSize="22" FontWeight="SemiBold"
                                                      Foreground="{StaticResource TextBrush}" />
                             <TextBlock Text=" XP" FontFamily="{StaticResource MonoFont}" FontSize="12"
                                        Foreground="{StaticResource MutedBrush}" VerticalAlignment="Bottom" Margin="0,0,0,3" />
                         </StackPanel>
-                        <TextBlock Text="{Binding DataContext.XpProgressText, RelativeSource={RelativeSource AncestorType=Window}}"
+                        <TextBlock Text="{Binding Player.ProgressText}"
                                    Style="{StaticResource MutedText}" FontSize="11" />
                     </StackPanel>
                 </StackPanel>
@@ -217,7 +217,7 @@
             <Border Style="{StaticResource Card}">
                 <StackPanel>
                     <TextBlock Text="ÚLTIMOS 7 DIAS" Style="{StaticResource LabelText}" Margin="0,0,0,8" />
-                    <controls:StreakDots Streak="{Binding DataContext.CurrentStreak, RelativeSource={RelativeSource AncestorType=Window}}"
+                    <controls:StreakDots Streak="{Binding CurrentStreak}"
                                          ActiveToday="{Binding ActiveToday}"
                                          DotBrush="{StaticResource AccentBrush}"
                                          TrackBrush="{StaticResource LineBrush}"

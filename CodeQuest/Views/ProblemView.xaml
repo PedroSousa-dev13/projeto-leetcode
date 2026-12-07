@@ -5,12 +5,13 @@
              Background="{DynamicResource CdBg}">
     <!-- paleta Coding/Theory vive em App.xaml para poder ser trocada em bloco (tema claro/escuro) -->
 
-    <Grid Margin="18,14,18,14">
+    <!-- margem horizontal igual as restantes vistas (36) para o eixo do conteudo nao mudar -->
+    <Grid Margin="36,28,36,28">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
             <RowDefinition Height="10" />
-            <RowDefinition Height="180" />
+            <RowDefinition Height="0.6*" MinHeight="150" />
         </Grid.RowDefinitions>
 
         <!-- Title bar -->
@@ -80,9 +81,9 @@
         <!-- Editor + problem side by side -->
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" MinWidth="340" />
                 <ColumnDefinition Width="14" />
-                <ColumnDefinition Width="380" />
+                <ColumnDefinition Width="0.8*" MinWidth="300" MaxWidth="420" />
             </Grid.ColumnDefinitions>
 
             <!-- Code editor pane: o herói. Ao resolver, a moldura ganha latão. -->
@@ -345,6 +346,23 @@
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
                     </ScrollViewer>
+
+                    <!-- estado vazio: a consola sem resultados e um vazio sem pista -->
+                    <TextBlock Text="Corre o código (Ctrl+Enter) para ver aqui o resultado de cada teste."
+                               HorizontalAlignment="Center" VerticalAlignment="Center"
+                               FontFamily="{StaticResource MonoFont}" FontSize="11"
+                               Foreground="{StaticResource CdMuted}" IsHitTestVisible="False">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Results.Count}" Value="0">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
 
                     <!-- partículas da celebração, dentro do painel da consola -->
                     <Canvas x:Name="ConsoleConfetti" IsHitTestVisible="False" ClipToBounds="True" />

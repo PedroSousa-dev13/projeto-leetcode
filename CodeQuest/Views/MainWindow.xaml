@@ -69,9 +69,12 @@
                                        Foreground="{StaticResource FaintBrush}" Margin="23,2,0,0" />
                         </StackPanel>
                         <Button HorizontalAlignment="Right" VerticalAlignment="Top"
-                                Style="{StaticResource FlatButton}" Padding="6,2"
+                                Style="{StaticResource FlatButton}" Padding="0"
                                 Click="PaletteChip_OnClick" ToolTip="Abrir a command palette">
-                            <TextBlock Text="Ctrl K" FontFamily="{StaticResource MonoFont}" FontSize="10" />
+                            <Border BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="3" Padding="5,1">
+                                <TextBlock Text="Ctrl K" FontFamily="{StaticResource MonoFont}" FontSize="10"
+                                           Foreground="{StaticResource FaintBrush}" />
+                            </Border>
                         </Button>
                     </Grid>
 
@@ -86,6 +89,8 @@
                                     Command="{Binding GoExercisesCommand}" />
                             <Button x:Name="NavQuizzes" Content="Quizzes" Style="{StaticResource NavItem}"
                                     Command="{Binding GoQuizzesCommand}" />
+                            <Button x:Name="NavStats" Content="Estatísticas" Style="{StaticResource NavItem}"
+                                    Command="{Binding GoStatsCommand}" />
                         </StackPanel>
 
                         <!-- indicador que desliza entre os itens da navegação -->

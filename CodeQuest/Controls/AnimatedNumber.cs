@@ -16,6 +16,13 @@ public class AnimatedNumber : TextBlock
         "AnimatedValue", typeof(double), typeof(AnimatedNumber),
         new PropertyMetadata(0d, OnAnimatedValueChanged));
 
+    public AnimatedNumber()
+    {
+        // Sem isto, um valor 0 nunca chega a ser escrito: OnValueChanged só corre
+        // quando o valor muda, e 0 já é o valor por omissão da propriedade.
+        Text = "0";
+    }
+
     public int Value { get => (int)GetValue(ValueProperty); set => SetValue(ValueProperty, value); }
 
     private static void OnValueChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)

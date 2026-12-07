@@ -32,8 +32,8 @@
                     </Grid.ColumnDefinitions>
 
                     <Grid Grid.Column="0" Width="84" Height="84" VerticalAlignment="Center">
-                        <controls:ProgressRing Value="{Binding DataContext.XpIntoLevel, RelativeSource={RelativeSource AncestorType=Window}}"
-                                               Maximum="{Binding DataContext.XpSpan, RelativeSource={RelativeSource AncestorType=Window}}"
+                        <controls:ProgressRing Value="{Binding Player.IntoLevel}"
+                                               Maximum="{Binding Player.Span}"
                                                Thickness="4"
                                                TrackBrush="{StaticResource LineBrush}"
                                                ProgressBrush="{StaticResource AccentBrush}" />
@@ -54,7 +54,7 @@
                             <TextBlock Text=" XP" FontFamily="{StaticResource MonoFont}" FontSize="12"
                                        Foreground="{StaticResource MutedBrush}" VerticalAlignment="Bottom" Margin="0,0,0,4" />
                         </StackPanel>
-                        <TextBlock Text="{Binding DataContext.XpProgressText, RelativeSource={RelativeSource AncestorType=Window}}"
+                        <TextBlock Text="{Binding Player.ProgressText}"
                                    Style="{StaticResource MutedText}" FontSize="11" />
                     </StackPanel>
 
@@ -165,7 +165,8 @@
                                 <Button Command="{Binding DataContext.ChooseAccentCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                         CommandParameter="{Binding Hex}"
                                         Width="34" Height="34" Margin="0,0,8,8"
-                                        ToolTip="{Binding Name}">
+                                        ToolTip="{Binding Name}"
+                                        AutomationProperties.Name="{Binding Name}">
                                     <Button.Template>
                                         <ControlTemplate TargetType="Button">
                                             <Border x:Name="chip" CornerRadius="17" Background="{Binding Preview}"
@@ -173,6 +174,10 @@
                                             <ControlTemplate.Triggers>
                                                 <Trigger Property="IsMouseOver" Value="True">
                                                     <Setter TargetName="chip" Property="BorderBrush" Value="{StaticResource TextBrush}" />
+                                                </Trigger>
+                                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                                    <Setter TargetName="chip" Property="BorderBrush" Value="{StaticResource TextBrush}" />
+                                                    <Setter TargetName="chip" Property="BorderThickness" Value="2" />
                                                 </Trigger>
                                             </ControlTemplate.Triggers>
                                         </ControlTemplate>

@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
@@ -22,16 +23,25 @@ public partial class MainWindow : Window
         _viewModel = viewModel;
         DataContext = viewModel;
 
-        _navigation.Navigated += (_, _) =>
+        // O shell é recriado a cada troca de tema, por isso os handlers saem com a janela
+        // (o serviço de navegação é singleton e acumularia subscritores).
+        EventHandler onNavigated = (_, _) =>
         {
             UpdateActiveNav(_navigation.CurrentPage);
             AnimatePageTransition();
         };
-
-        _viewModel.PropertyChanged += (_, e) =>
+        PropertyChangedEventHandler onViewModelChanged = (_, e) =>
         {
             if (e.PropertyName is nameof(MainViewModel.XpIntoLevel) or nameof(MainViewModel.XpSpan))
                 AnimateXpBar();
+        };
+
+        _navigation.Navigated += onNavigated;
+        _viewModel.PropertyChanged += onViewModelChanged;
+        Closed += (_, _) =>
+        {
+            _navigation.Navigated -= onNavigated;
+            _viewModel.PropertyChanged -= onViewModelChanged;
         };
 
         Loaded += (_, _) =>
@@ -42,12 +52,12 @@ public partial class MainWindow : Window
         };
     }
 
-    /// <summary>Dark chrome, Win11 rounded corners and Mica backdrop when available.</summary>
+    /// <summary>Chrome do SO a condizer com o tema, cantos Win11 e Mica quando disponivel.</summary>
     protected override void OnSourceInitialized(EventArgs e)
     {
         base.OnSourceInitialized(e);
         var handle = new WindowInteropHelper(this).Handle;
-        int dark = 1;
+        int dark = ThemeService.Current.Light ? 0 : 1;
         // 20 on Windows 10 2004+, 19 on older builds
         if (DwmSetWindowAttribute(handle, 20, ref dark, sizeof(int)) != 0)
             DwmSetWindowAttribute(handle, 19, ref dark, sizeof(int));
@@ -65,7 +75,9 @@ public partial class MainWindow : Window
             hasMica = DwmSetWindowAttribute(handle, 1029, ref legacyMica, sizeof(int)) == 0;
         }
 
-        if (!hasMica)
+        // No tema claro o DWM insiste numa barra escura mesmo com dark=0; o chrome
+        // próprio pinta-a com o fundo do tema para não ficar uma faixa preta.
+        if (!hasMica || ThemeService.Current.Light)
             TitleBar.Background = (Brush)FindResource("BgBrush");
     }
 

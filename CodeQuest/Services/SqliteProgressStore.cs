@@ -136,6 +136,44 @@ public class SqliteProgressStore : IProgressStore
         }
     }
 
+    public AppearanceSettings GetAppearance()
+    {
+        lock (_dbLock)
+        {
+            using var conn = Open(_dbPath);
+            using var cmd = conn.CreateCommand();
+            cmd.CommandText = "SELECT key, value FROM settings WHERE key IN ('themeLight', 'accentHex')";
+            var light = false;
+            var hex = AppearanceSettings.DefaultAccentHex;
+            using var reader = cmd.ExecuteReader();
+            while (reader.Read())
+            {
+                if (reader.GetString(0) == "themeLight")
+                {
+                    light = reader.GetString(1) == "1";
+                }
+                else
+                {
+                    hex = reader.GetString(1);
+                }
+            }
+            return AppearanceSettings.Sanitize(new AppearanceSettings(light, hex));
+        }
+    }
+
+    public void SaveAppearance(AppearanceSettings settings)
+    {
+        var clean = AppearanceSettings.Sanitize(settings);
+        lock (_dbLock)
+        {
+            using var conn = Open(_dbPath);
+            using var tx = conn.BeginTransaction();
+            SetSetting(conn, tx, "themeLight", clean.Light ? "1" : "0");
+            SetSetting(conn, tx, "accentHex", clean.AccentHex);
+            tx.Commit();
+        }
+    }
+
     public int RecordSolve(string problemId, int xpReward, DateOnly today)
     {
         lock (_dbLock)

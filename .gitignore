@@ -427,3 +427,8 @@ FodyWeavers.xsd
 
 # Local agent workspace data (not project source)
 .workbuddy-ai/
+
+# Capturas do harness de verificacao de UI (tools/ui-check.ps1)
+.ui-check/
+.ui-check*/
+

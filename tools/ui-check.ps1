@@ -1,0 +1,213 @@
+<#
+    Harness de verificação da interface do CodeQuest.
+
+    Abre a app com uma base de dados descartável, percorre as vistas principais,
+    guarda uma captura de cada uma em .ui-check/ e mede o eixo esquerdo do
+    conteúdo com tools/ui-edges.py.
+
+    Uso:
+        powershell -File tools/ui-check.ps1
+        powershell -File tools/ui-check.ps1 -Width 1240 -Height 820 -KeepOpen
+
+    Requer: app compilada (dotnet build) e Pillow (pip install pillow).
+#>
+[CmdletBinding()]
+param(
+    [string]$Exe = "",
+    [string]$OutDir = "",
+    [int]$Width = 1240,
+    [int]$Height = 820,
+    [switch]$KeepOpen
+)
+
+$ErrorActionPreference = 'Stop'
+Add-Type -AssemblyName UIAutomationClient
+Add-Type -AssemblyName UIAutomationTypes
+Add-Type -AssemblyName System.Drawing
+Add-Type -MemberDefinition @'
+[DllImport("user32.dll")] public static extern bool SetWindowPos(IntPtr h, IntPtr after, int x, int y, int cx, int cy, uint flags);
+[DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
+[DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int cmd);
+[DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
+[DllImport("user32.dll")] public static extern void mouse_event(uint f, uint x, uint y, uint d, int e);
+[DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
+[DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, IntPtr p);
+[DllImport("user32.dll")] public static extern bool AttachThreadInput(uint a, uint b, bool f);
+[DllImport("kernel32.dll")] public static extern uint GetCurrentThreadId();
+'@ -Name Native -Namespace CodeQuestUiCheck
+
+$ae = [System.Windows.Automation.AutomationElement]
+$All = [System.Windows.Automation.Condition]::TrueCondition
+$Btn = [System.Windows.Automation.ControlType]::Button
+$Text = [System.Windows.Automation.ControlType]::Text
+$WindowType = [System.Windows.Automation.ControlType]::Window
+
+$root = Split-Path -Parent $PSScriptRoot
+if (-not $Exe) { $Exe = Join-Path $root "CodeQuest\bin\Debug\net8.0-windows\CodeQuest.exe" }
+if (-not $OutDir) { $OutDir = Join-Path $root ".ui-check" }
+if (-not (Test-Path $Exe)) { throw "exe não encontrado: $Exe (corre 'dotnet build' primeiro)" }
+New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
+
+function Elems($shell) { $shell.FindAll([System.Windows.Automation.TreeScope]::Descendants, $All) }
+function FindEl($shell, [scriptblock]$match) {
+    foreach ($e in (Elems $shell)) {
+        if ($e.Current.BoundingRectangle.Width -gt 2 -and (& $match $e)) { return $e }
+    }
+    return $null
+}
+function WaitEl($shell, [scriptblock]$match, $seconds, $what) {
+    $deadline = (Get-Date).AddSeconds($seconds)
+    while ((Get-Date) -lt $deadline) {
+        $found = FindEl $shell $match
+        if ($found) { return $found }
+        Start-Sleep -Milliseconds 300
+    }
+    throw "timeout à espera de: $what"
+}
+function Place($shell, $w, $h) {
+    $handle = [IntPtr]$shell.Current.NativeWindowHandle
+    [void][CodeQuestUiCheck.Native]::ShowWindow($handle, 9)
+    [void][CodeQuestUiCheck.Native]::SetWindowPos($handle, [IntPtr]::Zero, 60, 40, $w, $h, 0x0040)
+    [void][CodeQuestUiCheck.Native]::SetForegroundWindow($handle)
+    Start-Sleep -Milliseconds 900
+}
+function InvokeEl($element) {
+    $element.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+    Start-Sleep -Milliseconds 900
+}
+function Force-Foreground($shell) {
+    $handle = [IntPtr]$shell.Current.NativeWindowHandle
+    if ([CodeQuestUiCheck.Native]::GetForegroundWindow() -eq $handle) { return }
+    $fg = [CodeQuestUiCheck.Native]::GetWindowThreadProcessId([CodeQuestUiCheck.Native]::GetForegroundWindow(), [IntPtr]::Zero)
+    [void][CodeQuestUiCheck.Native]::AttachThreadInput([CodeQuestUiCheck.Native]::GetCurrentThreadId(), $fg, $true)
+    [void][CodeQuestUiCheck.Native]::SetWindowPos($handle, [IntPtr]::Zero, 0, 0, 0, 0, 0x0003)
+    [void][CodeQuestUiCheck.Native]::SetForegroundWindow($handle)
+    [void][CodeQuestUiCheck.Native]::AttachThreadInput([CodeQuestUiCheck.Native]::GetCurrentThreadId(), $fg, $false)
+    Start-Sleep -Milliseconds 300
+}
+function ClickAt($shell, $x, $y) {
+    Force-Foreground $shell
+    [void][CodeQuestUiCheck.Native]::SetCursorPos([int]$x, [int]$y)
+    Start-Sleep -Milliseconds 180
+    [CodeQuestUiCheck.Native]::mouse_event(0x0002, 0, 0, 0, 0)
+    Start-Sleep -Milliseconds 70
+    [CodeQuestUiCheck.Native]::mouse_event(0x0004, 0, 0, 0, 0)
+    Start-Sleep -Milliseconds 1200
+}
+# Cartões que são Border (sem InvokePattern) precisam de clique físico.
+function ClickCard($shell, $element, [scriptblock]$marker, $seconds = 12) {
+    for ($i = 0; $i -lt 5; $i++) {
+        $rect = $element.Current.BoundingRectangle
+        if ($rect.Width -lt 2) { Start-Sleep -Milliseconds 300; continue }
+        ClickAt $shell ($rect.X + $rect.Width / 2) ($rect.Y + $rect.Height / 2)
+        $deadline = (Get-Date).AddSeconds($seconds)
+        while ((Get-Date) -lt $deadline) {
+            if (FindEl $shell $marker) { return $true }
+            Start-Sleep -Milliseconds 300
+        }
+    }
+    return $false
+}
+function Nav($shell, $pattern) {
+    InvokeEl (WaitEl $shell { param($e) $e.Current.ControlType -eq $Btn -and $e.Current.Name -like $pattern } 20 "nav $pattern")
+    Start-Sleep -Milliseconds 700
+}
+function Shot($shell, $name) {
+    # trazer a janela para a frente: se outra janela a tapar, o CopyFromScreen
+    # captura o que estiver por cima
+    Force-Foreground $shell
+    Start-Sleep -Milliseconds 250
+    $rect = $shell.Current.BoundingRectangle
+    $bmp = New-Object System.Drawing.Bitmap([int]$rect.Width, [int]$rect.Height)
+    $gfx = [System.Drawing.Graphics]::FromImage($bmp)
+    $gfx.CopyFromScreen([int]$rect.X, [int]$rect.Y, 0, 0, $bmp.Size)
+    $file = Join-Path $OutDir "$name.png"
+    $bmp.Save($file, [System.Drawing.Imaging.ImageFormat]::Png)
+    $gfx.Dispose(); $bmp.Dispose()
+    Write-Host "  captura $name"
+}
+
+$warnings = New-Object System.Collections.Generic.List[string]
+$process = $null
+try {
+    $env:CODEQUEST_DATA_DIR = Join-Path $env:TEMP ("cq-ui-check-" + (Get-Random))
+    Get-Process -Name "CodeQuest" -ErrorAction SilentlyContinue | Stop-Process -Force
+    $process = Start-Process -FilePath $Exe -PassThru
+
+    $shell = $null
+    $deadline = (Get-Date).AddSeconds(60)
+    while ((Get-Date) -lt $deadline -and -not $shell) {
+        foreach ($candidate in $ae::RootElement.FindAll([System.Windows.Automation.TreeScope]::Children, $All)) {
+            if ($candidate.Current.ProcessId -eq $process.Id -and $candidate.Current.ControlType -eq $WindowType) {
+                $shell = $candidate; break
+            }
+        }
+        if (-not $shell) { Start-Sleep -Milliseconds 400 }
+    }
+    if (-not $shell) { throw "a janela não apareceu" }
+
+    Place $shell $Width $Height
+    Start-Sleep -Milliseconds 600
+
+    Shot $shell "01-home"
+
+    Nav $shell "*Aprender*"
+    Shot $shell "02-learn-list"
+    $language = FindEl $shell { param($e) $e.Current.Name -ceq "Python" }
+    if ($language -and (ClickCard $shell $language { param($e) $e.Current.Name -like "First Output*" })) {
+        Shot $shell "03-learn-modules"
+        $module = FindEl $shell { param($e) $e.Current.ControlType -eq $Btn -and $e.Current.Name -like "First Output*" }
+        if ($module) {
+            InvokeEl $module
+            Start-Sleep -Seconds 2
+            Shot $shell "04-learn-detail"
+        } else { $warnings.Add("lição: linha do módulo não encontrada") }
+    } else { $warnings.Add("aprender: cartão da linguagem não abriu") }
+
+    Nav $shell "*Exerc*"
+    Shot $shell "05-exercises-picker"
+    $language2 = FindEl $shell { param($e) $e.Current.Name -ceq "Python" }
+    if ($language2 -and (ClickCard $shell $language2 { param($e) $e.Current.Name -like "*Hello, Coder!*" })) {
+        Shot $shell "06-exercises-python"
+        $row = FindEl $shell { param($e) $e.Current.ControlType -eq $Text -and $e.Current.Name -like "*Hello, Coder!*" }
+        if ($row) {
+            $rect = $row.Current.BoundingRectangle
+            ClickAt $shell ($rect.X + 12) ($rect.Y + 4)
+            Start-Sleep -Seconds 3
+            # marcador específico da página do problema ("First Output" é um nível e
+            # apanharia um filtro por "*output*")
+            if (FindEl $shell { param($e) $e.Current.Name -like "*PROBLEM.md*" }) { Shot $shell "08-problem" }
+            else { $warnings.Add("problema: a vista não abriu") }
+        } else { $warnings.Add("problema: linha não encontrada") }
+    } else { $warnings.Add("exercícios: cartão da linguagem não abriu") }
+
+    Nav $shell "*Quizz*"
+    Shot $shell "09-quizzes"
+
+    Nav $shell "*Estat*"
+    Start-Sleep -Seconds 2
+    Shot $shell "11-stats"
+
+    Write-Host ""
+    Write-Host "a medir o eixo do conteúdo..."
+    $python = Get-Command python -ErrorAction SilentlyContinue
+    if (-not $python) { throw "python não encontrado no PATH" }
+    & $python.Source (Join-Path $PSScriptRoot "ui-edges.py") $OutDir
+    $exit = $LASTEXITCODE
+
+    if ($warnings.Count -gt 0) {
+        Write-Host ""
+        Write-Host "avisos:"
+        foreach ($warning in $warnings) { Write-Host "  - $warning" }
+    }
+    exit $exit
+}
+catch {
+    Write-Host "FALHOU: $($_.Exception.Message)"
+    exit 1
+}
+finally {
+    if (-not $KeepOpen) {
+        Get-Process -Name "CodeQuest" -ErrorAction SilentlyContinue | Stop-Process -Force
+    }
+}

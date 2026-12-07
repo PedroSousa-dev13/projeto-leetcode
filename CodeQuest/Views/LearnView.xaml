@@ -360,14 +360,19 @@
             </StackPanel>
         </ScrollViewer>
 
-        <!-- Barra de acao sticky da licao -->
+        <!-- Barra de acao sticky da licao: colunas proprias, senao o grupo da direita
+             (Topo/Modulos) partilha a celula do botao do quiz e tapa-o em janelas estreitas -->
         <Border Grid.Row="3" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource LineBrush}"
                 BorderThickness="0,1,0,0" Padding="36,10"
                 Visibility="{Binding ShowLesson, Converter={StaticResource BoolToVisibility}}">
             <Grid MaxWidth="1040" HorizontalAlignment="Center">
-                <Button Content="Fazer o quiz deste módulo →" Style="{StaticResource AccentButton}"
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Button Grid.Column="0" Content="Fazer o quiz deste módulo →" Style="{StaticResource AccentButton}"
                         HorizontalAlignment="Left" Command="{Binding OpenQuizzesCommand}" />
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
                     <Button Content="↑ Topo" Style="{StaticResource FlatButton}" Click="Top_OnClick" />
                     <Button Content="← Módulos" Style="{StaticResource FlatButton}" Margin="8,0,0,0"
                             Command="{Binding BackToModulesCommand}" />

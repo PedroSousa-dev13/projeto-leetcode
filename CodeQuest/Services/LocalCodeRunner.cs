@@ -137,6 +137,21 @@ public class LocalCodeRunner(IRuntimeDetector detector) : ICodeRunner
                 return new Preparation(new PreparedRun(exe, "", workDir), null);
             }
 
+            case CodingLanguage.Rust:
+            {
+                var file = Path.Combine(workDir, "main.rs");
+                await File.WriteAllTextAsync(file, code, ct);
+                var rustc = detector.GetExecutablePath(language);
+                var exe = Path.Combine(workDir, "main.exe");
+                // Erros e avisos do rustc vão para stderr; o stdout fica livre para o programa.
+                var compile = await ExecuteAsync(
+                    new PreparedRun(rustc, $"--edition 2021 -O {Quote(file)} -o {Quote(exe)}", workDir),
+                    "", CompileTimeoutMs, sandboxed: false, ct);
+                if (compile.ExitCode != 0)
+                    return CompileFailed(compile.StdErr);
+                return new Preparation(new PreparedRun(exe, "", workDir), null);
+            }
+
             default:
                 return new Preparation(null, RunResult.MissingRuntime("Unsupported language."));
         }

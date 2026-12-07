@@ -28,6 +28,7 @@ public class RuntimeDetector : IRuntimeDetector
         CodingLanguage.Java => "O JDK não está instalado ou não está no PATH. Instala um JDK (ex.: Temurin 17+) e confirma que 'javac' e 'java' funcionam no terminal.",
         CodingLanguage.CSharp => "O SDK .NET não está instalado ou não está no PATH. Instala o SDK .NET 8+ de dotnet.microsoft.com e confirma que 'dotnet' funciona no terminal.",
         CodingLanguage.Cpp => "Não foi encontrado um compilador de C++. Instala o MinGW-w64 (g++) ou o Visual Studio com a carga de trabalho 'Desenvolvimento para Desktop com C++', e garante que o compilador está no PATH.",
+        CodingLanguage.Rust => "O compilador Rust não está no PATH. Instala o rustup em rustup.rs e confirma que 'rustc --version' funciona no terminal.",
         _ => "O runtime necessário não está instalado."
     };
 
@@ -37,6 +38,7 @@ public class RuntimeDetector : IRuntimeDetector
         [CodingLanguage.Java] = FindOnPath("javac.exe") ?? FindOnPath("javac"),
         [CodingLanguage.CSharp] = FindOnPath("dotnet.exe") ?? FindOnPath("dotnet"),
         [CodingLanguage.Cpp] = FindOnPath("g++.exe") ?? FindOnPath("g++") ?? FindOnPath("cl.exe") ?? FindOnPath("clang++.exe") ?? FindOnPath("clang++"),
+        [CodingLanguage.Rust] = FindOnPath("rustc.exe") ?? FindOnPath("rustc"),
     };
 
     private static string? FindOnPath(string exe)

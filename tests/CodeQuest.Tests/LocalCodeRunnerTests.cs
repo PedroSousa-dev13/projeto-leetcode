@@ -149,4 +149,38 @@ public class LocalCodeRunnerTests
 
         Assert.Equal(RunStatus.Passed, result.Status);
     }
+
+    [Fact]
+    public async Task Rust_code_is_compiled_with_rustc_and_run()
+    {
+        var detector = new RuntimeDetector();
+        if (!detector.IsAvailable(CodingLanguage.Rust))
+            return; // rustc is optional on the developer machine
+
+        var runner = new LocalCodeRunner(detector);
+        var result = await runner.RunAsync(
+            CodingLanguage.Rust,
+            "fn main() { println!(\"Hello, Coder!\"); }",
+            [Case("", "Hello, Coder!")]);
+
+        Assert.Equal(RunStatus.Passed, result.Status);
+        Assert.True(result.AllPassed);
+    }
+
+    [Fact]
+    public async Task Rust_compile_errors_are_reported_by_the_judge()
+    {
+        var detector = new RuntimeDetector();
+        if (!detector.IsAvailable(CodingLanguage.Rust))
+            return;
+
+        var runner = new LocalCodeRunner(detector);
+        var result = await runner.RunAsync(
+            CodingLanguage.Rust,
+            "fn main() { let x: i32 = \"not a number\"; println!(\"{}\", x); }",
+            [Case("", "")]);
+
+        Assert.Equal(RunStatus.CompileError, result.Status);
+        Assert.Contains("mismatched types", result.ErrorOutput, StringComparison.OrdinalIgnoreCase);
+    }
 }

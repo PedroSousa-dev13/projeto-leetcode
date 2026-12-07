@@ -1,4 +1,4 @@
-using CodeQuest.Models;
+﻿using CodeQuest.Models;
 using CodeQuest.Services;
 using Xunit;
 
@@ -93,11 +93,11 @@ public class AchievementTests
     {
         var stats = AchievementCatalog.Summarize(UserProgress.Empty, Catalogs);
 
-        Assert.Equal(156, stats.ProblemsTotal);
-        Assert.Equal(1440, stats.TheoryTotal);
-        Assert.Equal(48, stats.ModulesTotal);
+        Assert.Equal(168, stats.ProblemsTotal);
+        Assert.Equal(1560, stats.TheoryTotal);
+        Assert.Equal(52, stats.ModulesTotal);
         Assert.Equal(0, stats.ProblemsSolved);
         Assert.Equal(1, stats.PlayerLevel);
-        Assert.Equal("0 / 156", stats.ProblemsText);
+        Assert.Equal("0 / 168", stats.ProblemsText);
     }
 }

@@ -1,11 +1,12 @@
-namespace CodeQuest.Models;
+﻿namespace CodeQuest.Models;
 
 public enum CodingLanguage
 {
     Python,
     Java,
     CSharp,
-    Cpp
+    Cpp,
+    Rust
 }
 
 public static class CodingLanguageExtensions
@@ -16,6 +17,7 @@ public static class CodingLanguageExtensions
         CodingLanguage.Java => "Java",
         CodingLanguage.CSharp => "C#",
         CodingLanguage.Cpp => "C++",
+        CodingLanguage.Rust => "Rust",
         _ => lang.ToString()
     };
 
@@ -25,6 +27,7 @@ public static class CodingLanguageExtensions
         CodingLanguage.Java => "java",
         CodingLanguage.CSharp => "csharp",
         CodingLanguage.Cpp => "cpp",
+        CodingLanguage.Rust => "rust",
         _ => "unknown"
     };
 
@@ -34,6 +37,7 @@ public static class CodingLanguageExtensions
         CodingLanguage.Java => "Main.java",
         CodingLanguage.CSharp => "Program.cs",
         CodingLanguage.Cpp => "main.cpp",
+        CodingLanguage.Rust => "main.rs",
         _ => "main.txt"
     };
 
@@ -49,6 +53,7 @@ public static class CodingLanguageExtensions
         CodingLanguage.Java => "#E76F00",
         CodingLanguage.CSharp => "#68217A",
         CodingLanguage.Cpp => "#00599C",
+        CodingLanguage.Rust => "#DEA584",
         _ => "#0078D7"
     };
 }

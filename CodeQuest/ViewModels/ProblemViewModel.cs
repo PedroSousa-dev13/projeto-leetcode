@@ -96,7 +96,11 @@ public partial class ProblemViewModel : ObservableObject
             {
                 RunStatus.RuntimeMissing => result.ErrorOutput ?? "O runtime desta linguagem não está instalado.",
                 RunStatus.CompileError => "Erro de compilação:\n" + (result.ErrorOutput ?? "(sem saída do compilador)"),
-                RunStatus.RuntimeError => "Erro de execução:\n" + (result.ErrorOutput ?? "(sem saída de erro)"),
+                // O stderr de uma execução falhada já aparece no cartão do teste
+                // (linha "got"/"Error"). Repetir aqui no cabeçalho dava dois outputs.
+                RunStatus.RuntimeError => result.Results.Count > 0
+                    ? "Erro de execução — vê o output abaixo."
+                    : "Erro de execução:\n" + (result.ErrorOutput ?? "(sem saída de erro)"),
                 RunStatus.Timeout => "Tempo esgotado: o teu programa demorou demasiado.",
                 RunStatus.Passed => "Todos os testes passaram!",
                 RunStatus.Failed => BuildFailedMessage(result),

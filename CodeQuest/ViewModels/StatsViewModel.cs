@@ -29,8 +29,18 @@ public partial class StatsViewModel : ObservableObject
     [ObservableProperty] private int _totalXp;
     [ObservableProperty] private int _currentStreak;
 
+    // Aparencia: tema claro/escuro e cor de destaque
+    [ObservableProperty] private bool _lightTheme;
+    [ObservableProperty] private string _accentHex = AppearanceSettings.DefaultAccentHex;
+    [ObservableProperty] private string _appearanceStatus = "";
+
     public ObservableCollection<Achievement> Achievements { get; } = [];
     public ObservableCollection<LanguageCard> Languages { get; } = [];
+
+    /// <summary>Cores oferecidas para o destaque (com o pincel já pronto para o botão).</summary>
+    public record SwatchItem(string Hex, string Name, System.Windows.Media.Brush Preview);
+
+    public ObservableCollection<SwatchItem> AccentSwatches { get; } = [];
 
     public string LockIconPath { get; } = AchievementCatalog.Icon("lock");
 
@@ -48,9 +58,17 @@ public partial class StatsViewModel : ObservableObject
         TotalXp = snapshot.TotalXp;
         CurrentStreak = snapshot.CurrentStreak;
         Statistics = AchievementCatalog.Summarize(snapshot, allCatalogs);
+
+        // aparência guardada
+        var appearance = progress.GetAppearance();
+        LightTheme = appearance.Light;
+        AccentHex = appearance.AccentHex;
+        foreach (var swatch in AppearanceSettings.Swatches)
+        {
+            AccentSwatches.Add(new SwatchItem(swatch.Hex, swatch.Name, BrushFor(swatch.Hex)));
+        }
         foreach (var achievement in AchievementCatalog.Evaluate(snapshot, allCatalogs))
             Achievements.Add(achievement);
-
         var solvedCode = snapshot.SolvedProblemIds;
         var solvedTheory = snapshot.SolvedTheoryIds;
         foreach (var languageCatalog in allCatalogs)
@@ -75,6 +93,49 @@ public partial class StatsViewModel : ObservableObject
 
     [RelayCommand]
     private void Back() => _navigation.NavigateTo(AppPage.Home);
+
+    public string DarkThemeLabel => LightTheme ? "Escuro" : "Escuro ✓";
+
+    public string LightThemeLabel => LightTheme ? "Claro ✓" : "Claro";
+
+    public string CurrentAccentName =>
+        AppearanceSettings.Swatches.FirstOrDefault(s => string.Equals(s.Hex, AccentHex, StringComparison.OrdinalIgnoreCase))?.Name
+        ?? AccentHex;
+
+    private static System.Windows.Media.Brush BrushFor(string hex) =>
+        new System.Windows.Media.SolidColorBrush(
+            System.Windows.Media.Color.FromRgb(
+                System.Convert.ToByte(hex.Substring(1, 2), 16),
+                System.Convert.ToByte(hex.Substring(3, 2), 16),
+                System.Convert.ToByte(hex.Substring(5, 2), 16)));
+
+    [RelayCommand]
+    private void SetDarkTheme() => ApplyTheme(false);
+
+    [RelayCommand]
+    private void SetLightTheme() => ApplyTheme(true);
+
+    [RelayCommand]
+    private void ChooseAccent(string hex)
+    {
+        var settings = new AppearanceSettings(LightTheme, hex);
+        _progress.SaveAppearance(settings);
+        ThemeService.ApplyAndRepaint(settings);
+        AccentHex = hex;
+        OnPropertyChanged(nameof(CurrentAccentName));
+        AppearanceStatus = "Cor de destaque aplicada.";
+    }
+
+    private void ApplyTheme(bool light)
+    {
+        var settings = new AppearanceSettings(light, AccentHex);
+        _progress.SaveAppearance(settings);
+        ThemeService.ApplyAndRepaint(settings);
+        LightTheme = light;
+        OnPropertyChanged(nameof(DarkThemeLabel));
+        OnPropertyChanged(nameof(LightThemeLabel));
+        AppearanceStatus = light ? "Tema claro aplicado." : "Tema escuro aplicado.";
+    }
 
     [RelayCommand]
     private void ExportProgress()

@@ -40,6 +40,12 @@ public interface IProgressStore
     /// <summary>Inserts or updates the attempt for its language + level.</summary>
     void SaveQuizSession(QuizSession session);
 
+    /// <summary>Preferências de aparência (tema e cor de destaque), com valores por omissão.</summary>
+    AppearanceSettings GetAppearance();
+
+    /// <summary>Guarda as preferências de aparência.</summary>
+    void SaveAppearance(AppearanceSettings settings);
+
     /// <summary>Serializes all persisted progress as a portable JSON document.</summary>
     string ExportProgressJson();
 

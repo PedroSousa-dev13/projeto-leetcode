@@ -1,0 +1,130 @@
+using System.IO;
+using System.Linq;
+using CodeQuest.Models;
+using CodeQuest.Services;
+using Xunit;
+
+namespace CodeQuest.Tests;
+
+/// <summary>
+/// Aparência: tema claro/escuro e cor de destque personalizada. As cores
+/// derivadas são matemática pura (testada aqui) e a preferência Persistida na
+/// base de dados, viajando com o backup.
+/// </summary>
+public class AppearanceTests : IDisposable
+{
+    private readonly string _dataDir;
+    private readonly string? _previous;
+
+    public AppearanceTests()
+    {
+        _dataDir = Path.Combine(Path.GetTempPath(), "codequest-tests", Guid.NewGuid().ToString("N"));
+        _previous = Environment.GetEnvironmentVariable("CODEQUEST_DATA_DIR");
+        Environment.SetEnvironmentVariable("CODEQUEST_DATA_DIR", _dataDir);
+    }
+
+    public void Dispose()
+    {
+        Environment.SetEnvironmentVariable("CODEQUEST_DATA_DIR", _previous);
+        try { Directory.Delete(_dataDir, recursive: true); } catch { /* best effort */ }
+    }
+
+    [Fact]
+    public void Defaults_are_dark_theme_with_the_brass_accent()
+    {
+        var settings = AppearanceSettings.Default;
+        Assert.False(settings.Light);
+        Assert.Equal("#E3A857", settings.AccentHex);
+    }
+
+    [Theory]
+    [InlineData("nope")]
+    [InlineData("#GGGGGG")]
+    [InlineData("E3A857")]
+    [InlineData("")]
+    public void Invalid_accent_hex_falls_back_to_brass(string hex)
+    {
+        Assert.Equal("#E3A857", AppearanceSettings.Sanitize(new AppearanceSettings(false, hex)).AccentHex);
+    }
+
+    [Fact]
+    public void Every_swatch_is_a_valid_hex_and_the_list_is_not_empty()
+    {
+        Assert.NotEmpty(AppearanceSettings.Swatches);
+        Assert.All(AppearanceSettings.Swatches, s => Assert.True(AppearanceSettings.IsValidHex(s.Hex)));
+    }
+
+    [Fact]
+    public void Derived_colors_are_valid_hex()
+    {
+        foreach (var swatch in AppearanceSettings.Swatches)
+        {
+            var dark = new AppearanceSettings(false, swatch.Hex);
+            var light = new AppearanceSettings(true, swatch.Hex);
+            Assert.True(AppearanceSettings.IsValidHex(dark.HoverHex), $"{swatch.Name} dark hover");
+            Assert.True(AppearanceSettings.IsValidHex(dark.SoftHex), $"{swatch.Name} dark soft");
+            Assert.True(AppearanceSettings.IsValidHex(light.HoverHex), $"{swatch.Name} light hover");
+            Assert.True(AppearanceSettings.IsValidHex(light.SoftHex), $"{swatch.Name} light soft");
+        }
+    }
+
+    [Fact]
+    public void On_accent_text_flips_with_the_accent_luminance()
+    {
+        // o latão é claro -> texto escuro por cima (como hoje)
+        Assert.Equal("#14110B", new AppearanceSettings(false, "#E3A857").OnAccentHex);
+        // um azul escuro -> texto branco por cima
+        Assert.Equal("#FFFFFF", new AppearanceSettings(false, "#123A6B").OnAccentHex);
+    }
+
+    [Fact]
+    public void Hover_is_lighter_than_the_accent_in_dark_theme_and_darker_in_light()
+    {
+        var dark = new AppearanceSettings(false, "#E3A857");
+        var light = new AppearanceSettings(true, "#E3A857");
+        Assert.True(Lum(dark.HoverHex) > Lum(dark.AccentHex), "hover mais claro no escuro");
+        Assert.True(Lum(light.HoverHex) < Lum(light.AccentHex), "hover mais escuro no claro");
+    }
+
+    [Fact]
+    public void Appearance_round_trips_through_the_store()
+    {
+        var store = new SqliteProgressStore();
+        Assert.Equal(AppearanceSettings.Default, store.GetAppearance());
+
+        var chosen = new AppearanceSettings(true, "#7C9EB2");
+        store.SaveAppearance(chosen);
+        var back = store.GetAppearance();
+        Assert.True(back.Light);
+        Assert.Equal("#7C9EB2", back.AccentHex);
+
+        // uma cor inválida guardada à força volta a cair no latão
+        store.SaveAppearance(new AppearanceSettings(false, "laranja"));
+        Assert.Equal("#E3A857", store.GetAppearance().AccentHex);
+    }
+
+    [Fact]
+    public void Appearance_travels_with_the_progress_backup()
+    {
+        var source = new SqliteProgressStore();
+        source.SaveAppearance(new AppearanceSettings(true, "#D9603B"));
+        var json = source.ExportProgressJson();
+
+        var target = new SqliteProgressStore();
+        target.ImportProgressJson(json);
+        var restored = target.GetAppearance();
+        Assert.True(restored.Light);
+        Assert.Equal("#D9603B", restored.AccentHex);
+    }
+
+    private static double Lum(string hex)
+    {
+        int Ch(int i) => System.Convert.ToInt32(hex.Substring(i, 2), 16);
+        double Lin(int channel)
+        {
+            var c = channel / 255.0;
+            return c <= 0.03928 ? c / 12.92 : System.Math.Pow((c + 0.055) / 1.055, 2.4);
+        }
+        return 0.2126 * Lin(Ch(1)) + 0.7152 * Lin(Ch(3)) + 0.0722 * Lin(Ch(5));
+    }
+}

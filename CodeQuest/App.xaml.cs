@@ -37,8 +37,8 @@ public partial class App : Application
                 services.AddTransient<ProblemViewModel>();
                 services.AddTransient<TheoryViewModel>();
 
-                // Views
-                services.AddSingleton<MainWindow>();
+                // Views (o shell é transiente: a troca de tema recria-o para repintar)
+                services.AddTransient<MainWindow>();
                 services.AddTransient<HomeView>();
                 services.AddTransient<LearnView>();
                 services.AddTransient<ExercisesView>();
@@ -274,9 +274,51 @@ if (e.Args.Contains("--verify"))
             return;
         }
 
+        // Aparência escolhida (tema claro/escuro + cor de destaque) aplicada antes de a
+        // janela existir, para que o chrome e todas as vistas nasçam com ela.
+        ThemeService.Apply(_host.Services.GetRequiredService<IProgressStore>().GetAppearance());
+
         var mainWindow = _host.Services.GetRequiredService<MainWindow>();
         mainWindow.Show();
         base.OnStartup(e);
+    }
+
+    /// <summary>
+    /// Recria o shell depois de trocar de tema ou de cor de destaque.
+    ///
+    /// As vistas e o chrome resolvem os pincéis por <c>StaticResource</c> (e os pincéis
+    /// do dicionário ficam congelados), por isso substituir o dicionário não repinta o
+    /// que já está no ecrã — a janela nova nasce com o tema certo. Mantém a geometria
+    /// e volta à página onde o utilizador estava.
+    /// </summary>
+    public void ReloadShell()
+    {
+        var navigation = _host.Services.GetRequiredService<INavigationService>();
+        var page = navigation.CurrentPage;
+        var previous = MainWindow;
+
+        var next = _host.Services.GetRequiredService<MainWindow>();
+        if (previous is not null && previous.IsLoaded)
+        {
+            next.WindowStartupLocation = WindowStartupLocation.Manual;
+            next.WindowState = previous.WindowState;
+            next.Left = previous.Left;
+            next.Top = previous.Top;
+            next.Width = previous.Width;
+            next.Height = previous.Height;
+        }
+
+        MainWindow = next;
+        next.Show();
+        previous?.Close();
+
+        // A janela nova navega para o Início ao carregar; repor a página depois disso.
+        if (page != AppPage.Home)
+        {
+            next.Dispatcher.BeginInvoke(
+                new Action(() => navigation.NavigateTo(page)),
+                System.Windows.Threading.DispatcherPriority.Loaded);
+        }
     }
 
     protected override async void OnExit(ExitEventArgs e)

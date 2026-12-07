@@ -3,14 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:views="clr-namespace:CodeQuest.Views"
              Background="{DynamicResource CdBg}">
-    <UserControl.Resources>
-        <ResourceDictionary>
-            <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="..\Themes\Coding.xaml" />
-                <ResourceDictionary Source="..\Themes\Converters.xaml" />
-            </ResourceDictionary.MergedDictionaries>
-        </ResourceDictionary>
-    </UserControl.Resources>
+    <!-- paleta Coding/Theory vive em App.xaml para poder ser trocada em bloco (tema claro/escuro) -->
 
     <Grid Margin="18,14,18,14">
         <Grid.RowDefinitions>

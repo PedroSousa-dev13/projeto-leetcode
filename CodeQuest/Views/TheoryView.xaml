@@ -8,14 +8,7 @@
         <KeyBinding Key="Escape" Command="{Binding GoHomeCommand}" />
     </UserControl.InputBindings>
 
-    <UserControl.Resources>
-        <ResourceDictionary>
-            <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="..\Themes\Theory.xaml" />
-                <ResourceDictionary Source="..\Themes\Converters.xaml" />
-            </ResourceDictionary.MergedDictionaries>
-        </ResourceDictionary>
-    </UserControl.Resources>
+    <!-- paleta Coding/Theory vive em App.xaml para poder ser trocada em bloco (tema claro/escuro) -->
 
     <Grid>
         <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="36,28">

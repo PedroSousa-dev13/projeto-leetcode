@@ -99,7 +99,9 @@
                         <Style.Triggers>
                             <DataTrigger Binding="{Binding SuccessVisible}" Value="True">
                                 <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}" />
-                                <Setter Property="BorderThickness" Value="1.5" />
+                                <!-- espessura inteira: 1.5 em DPI fracionario pode deixar
+                                     os lados verticais sem pixels proprios -->
+                                <Setter Property="BorderThickness" Value="2" />
                             </DataTrigger>
                         </Style.Triggers>
                     </Style>

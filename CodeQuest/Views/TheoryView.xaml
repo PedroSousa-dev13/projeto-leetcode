@@ -210,6 +210,21 @@
                             <TextBlock Text="{Binding Explanation}" FontSize="14" Foreground="{StaticResource ThMuted}"
                                        TextWrapping="Wrap" LineHeight="21" Margin="0,0,0,14" />
 
+                            <!-- bonus de sequencia: so aparece quando fecha um marco -->
+                            <TextBlock Text="{Binding ComboText}" FontSize="14" FontWeight="SemiBold"
+                                       Foreground="{StaticResource ThGold}" Margin="0,0,0,14">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Text, RelativeSource={RelativeSource Self}}" Value="">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+
                             <Button Content="Seguinte →" Style="{StaticResource ThGoldButton}"
                                     HorizontalAlignment="Right" Click="Next_OnClick" />
                         </StackPanel>
@@ -261,6 +276,18 @@
                             <Border Background="{StaticResource ThCardAlt}" CornerRadius="10" Padding="18,14" Margin="0,0,0,16">
                                 <StackPanel>
                                     <TextBlock Text="{Binding SessionXpText}" Style="{StaticResource ThTextStyle}" HorizontalAlignment="Center" Margin="0,0,0,4" />
+                            <TextBlock Text="{Binding ComboSummaryText}" HorizontalAlignment="Center" Margin="0,0,0,4">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock" BasedOn="{StaticResource ThTextStyle}">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Text, RelativeSource={RelativeSource Self}}" Value="">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
                                     <TextBlock Text="{Binding CompletionText}" Style="{StaticResource ThTextStyle}" HorizontalAlignment="Center" Margin="0,0,0,4"
                                                FontWeight="SemiBold" />
                                     <TextBlock Text="{Binding BestText}" Style="{StaticResource ThMutedStyle}" HorizontalAlignment="Center" />

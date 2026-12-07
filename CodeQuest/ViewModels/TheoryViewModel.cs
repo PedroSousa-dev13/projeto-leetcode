@@ -41,6 +41,11 @@ public partial class TheoryViewModel : ObservableObject
     [ObservableProperty] private int _completionXp;
     [ObservableProperty] private int _bestCorrect;
 
+    // Combo: respostas certas seguidas dao XP extra; um erro reinicia a sequencia.
+    [ObservableProperty] private int _comboStreak;
+    [ObservableProperty] private int _comboXp;
+    [ObservableProperty] private string _comboText = "";
+
     private readonly HashSet<string> _alreadySolved = [];
     private int _completionBonus;
 
@@ -65,6 +70,9 @@ public partial class TheoryViewModel : ObservableObject
     public string ResultText => $"Acertaste {CorrectCount} de {Questions.Count} perguntas ({CorrectCount * 100.0 / Math.Max(1, Questions.Count):F0}%)";
 
     public string SessionXpText => SessionXp > 0 ? $"+{SessionXp} XP por respostas certas" : "Sem XP novo (já respondidas antes)";
+
+    /// <summary>Linha do resumo para o XP ganho por sequências (0 = escondida).</summary>
+    public string ComboSummaryText => ComboXp > 0 ? $"+{ComboXp} XP em sequências de {ComboRules.Milestone} certas seguidas" : "";
 
     public string CompletionText => CompletionXp > 0
         ? $"Módulo passado! +{CompletionXp} XP de bónus. O nível seguinte ficou desbloqueado."
@@ -97,6 +105,9 @@ public partial class TheoryViewModel : ObservableObject
 
         CorrectCount = 0;
         SessionXp = 0;
+        ComboStreak = 0;
+        ComboXp = 0;
+        ComboText = "";
         Finished = false;
         ModulePassed = false;
         CompletionXp = 0;
@@ -140,6 +151,7 @@ public partial class TheoryViewModel : ObservableObject
         FeedbackVisible = false;
         WasCorrect = false;
         Explanation = "";
+        ComboText = "";
         RefreshCurrent();
     }
 
@@ -179,6 +191,22 @@ public partial class TheoryViewModel : ObservableObject
                 SessionXp += _progress.RecordTheorySolve(
                     Current.Id, Current.XpReward, DateOnly.FromDateTime(DateTime.Today));
             }
+
+            // a cada respostas certas seguidas, um bonus (uma vez por pergunta+marco)
+            ComboStreak++;
+            var comboKey = ComboRules.MilestoneKey(Current.Id, ComboStreak);
+            if (comboKey is not null)
+            {
+                var bonus = _progress.RecordTheorySolve(
+                    comboKey, ComboRules.BonusXp, DateOnly.FromDateTime(DateTime.Today));
+                ComboXp += bonus;
+                SessionXp += bonus;
+                ComboText = ComboRules.MilestoneText(ComboStreak);
+            }
+        }
+        else
+        {
+            ComboStreak = 0;
         }
 
         SaveSession();
@@ -218,6 +246,7 @@ public partial class TheoryViewModel : ObservableObject
 
         OnPropertyChanged(nameof(ResultText));
         OnPropertyChanged(nameof(SessionXpText));
+        OnPropertyChanged(nameof(ComboSummaryText));
         OnPropertyChanged(nameof(CompletionText));
         OnPropertyChanged(nameof(BestText));
     }

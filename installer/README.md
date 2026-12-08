@@ -93,8 +93,13 @@ Três pontos a não esquecer quando se retomar:
    como em falta.
 3. As mensagens de erro estão em pt-PT fixo no serviço, não acompanham o idioma.
 
-Decisão pendente: o instalador deve avisar antes de instalar (lista do que falta
-+ links)? É a opção recomendada e cabe num bloco `[Code]` do `.iss`.
+Decisão pendente: **aba "Ambiente" nas Definições** (proposta de 08/12) em vez de
+aviso no instalador. A app lista o estado de cada toolchain e o utilizador instala
+por ele (abrir a página oficial ou copiar o comando `winget`) — o instalador corre
+uma vez, mas as toolchains mudam depois. Requer duas coisas antes de existir:
+reler o PATH **da máquina** (o do processo é uma cópia do arranque, por isso não
+vê uma toolchain instalada com a app aberta) e um `Refresh()` que descarte o cache
+do `RuntimeDetector`.
 
 ## Assinatura de código
 

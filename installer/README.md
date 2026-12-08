@@ -68,14 +68,33 @@ O workflow `.github/workflows/release.yml` corre os testes, publica, compila o
 instalador, guarda-o como artefacto e cria a release com o `.exe` anexado.
 Também se pode disparar à mão em **Actions → Release → Run workflow**.
 
-## Pré-requisitos do utilizador
+## Pré-requisitos do utilizador (toolchains)
 
-O instalador trata do .NET e verifica o **WebView2** (avisa e oferece o link se
-faltar; sem ele o editor degrada para uma caixa de texto simples).
+O instalador trata do .NET **da app** e verifica o **WebView2** (avisa e oferece
+o link se faltar; sem ele o editor degrada para uma caixa de texto simples).
 
-Os **toolchains das linguagens não vêm no pacote** — o judge invoca `python`,
-`java`, `csc`, `g++` e `rustc` instalados na máquina. A app deteta a ausência e
-mostra "runtime em falta" na lista de exercícios.
+O que **não** vai no pacote são as toolchains que o judge usa para compilar e
+correr o código do utilizador. A app procura-as **no `PATH`**
+(`Services/RuntimeDetector.cs`) e mostra "runtime em falta" quando não as encontra:
+
+| Linguagem | Procura | Instalação |
+|---|---|---|
+| Python | `python.exe`, `python`, `py.exe` | python.org (3.x) |
+| Java | `javac.exe`, `javac` | JDK (Temurin 17+) |
+| C# | `dotnet.exe`, `dotnet` | **SDK** .NET 8+ — o runtime não chega |
+| C++ | `g++`, `cl`, `clang++` | MinGW-w64 ou VS com carga C++ |
+| Rust | `rustc.exe`, `rustc` | rustup |
+
+Três pontos a não esquecer quando se retomar:
+
+1. **C# precisa do SDK, não do runtime.** O pacote é self-contained para *a app
+   arrancar*; o track de C# continua a precisar de `dotnet` no PATH.
+2. **Deteção só por PATH** — uma toolchain instalada mas fora do PATH aparece
+   como em falta.
+3. As mensagens de erro estão em pt-PT fixo no serviço, não acompanham o idioma.
+
+Decisão pendente: o instalador deve avisar antes de instalar (lista do que falta
++ links)? É a opção recomendada e cabe num bloco `[Code]` do `.iss`.
 
 ## Assinatura de código
 

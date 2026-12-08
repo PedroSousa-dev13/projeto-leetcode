@@ -1,0 +1,80 @@
+name: Release
+
+# Gera o instalador e publica-o nas releases do GitHub.
+#   git tag v1.0.0 && git push origin v1.0.0
+# Também se pode correr à mão (Actions > Release > Run workflow) indicando a versão.
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Versão a publicar (ex.: 1.0.0)'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  installer:
+    runs-on: windows-latest
+    timeout-minutes: 40
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configurar .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Determinar versão
+        id: ver
+        shell: pwsh
+        run: |
+          if ($env:GITHUB_REF -like 'refs/tags/v*') {
+            $version = $env:GITHUB_REF -replace '^refs/tags/v', ''
+          } else {
+            $version = '${{ github.event.inputs.version }}'
+          }
+          if (-not $version) { throw 'Versão não determinada.' }
+          "version=$version" >> $env:GITHUB_OUTPUT
+          Write-Host "Versão: $version"
+
+      - name: Testes
+        run: dotnet test tests/CodeQuest.Tests/CodeQuest.Tests.csproj -c Release --logger "console;verbosity=minimal"
+
+      - name: Publicar (self-contained win-x64)
+        run: >
+          dotnet publish CodeQuest/CodeQuest.csproj
+          -p:PublishProfile=win-x64
+          -p:Version=${{ steps.ver.outputs.version }}
+
+      - name: Instalar Inno Setup
+        run: choco install innosetup --no-progress -y
+
+      - name: Compilar instalador
+        shell: pwsh
+        run: ./installer/build.ps1 -Version ${{ steps.ver.outputs.version }} -SkipPublish
+
+      - name: Guardar instalador como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: CodeQuest-${{ steps.ver.outputs.version }}-win-x64-setup
+          path: installer/Output/*.exe
+          if-no-files-found: error
+
+      - name: Publicar na release
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = $env:GITHUB_REF -replace '^refs/tags/', ''
+          $setup = Get-ChildItem installer/Output/*.exe | Select-Object -First 1
+          gh release create $tag $setup.FullName `
+            --title "CodeQuest ${{ steps.ver.outputs.version }}" `
+            --generate-notes `
+            --notes "Instalador para Windows 10/11 (x64). Nao precisa de .NET nem de admin: instala em %LOCALAPPDATA%\Programs\CodeQuest."

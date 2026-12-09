@@ -159,4 +159,17 @@ public partial class LearnViewModel : ObservableObject
 
     [RelayCommand]
     private void OpenQuizzes() => _navigation.NavigateTo(AppPage.Quizzes);
+
+    /// <summary>
+    /// Leva a lição ao sítio onde se pratica o nível. Antes disto, o desafio da lição
+    /// era texto morto: enunciado e saída esperada, sem forma de o correr.
+    /// </summary>
+    [RelayCommand]
+    private void Practise()
+    {
+        if (SelectedLanguage is null)
+            return;
+
+        _navigation.NavigateTo(AppPage.Exercises, new ExercisesNavParam(SelectedLanguage.Language));
+    }
 }

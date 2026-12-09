@@ -17,6 +17,7 @@ param(
     [string]$OutDir = "",
     [int]$Width = 1240,
     [int]$Height = 820,
+    [ValidateSet('', 'en')][string]$Language = '',
     [switch]$KeepOpen
 )
 
@@ -175,6 +176,7 @@ try {
     $env:CODEQUEST_DATA_DIR = Join-Path $env:TEMP ("cq-ui-check-" + (Get-Random))
     Get-Process -Name "CodeQuest" -ErrorAction SilentlyContinue | Stop-Process -Force
     $process = Start-Process -FilePath $Exe -PassThru
+    $script:TargetPid = $process.Id
 
     $shell = $null
     $deadline = (Get-Date).AddSeconds(60)
@@ -187,7 +189,7 @@ try {
         if (-not $shell) { Start-Sleep -Milliseconds 400 }
     }
     if (-not $shell) { throw "a janela não apareceu" }
-    $script:windowHandle = [IntPtr]$shell.Current.NativeWindowHandle
+    $script:TargetPid = $process.Id
 
     Place $shell $Width $Height
     Start-Sleep -Milliseconds 600
@@ -196,8 +198,9 @@ try {
 
     Nav $shell "*Aprender*"
     Shot $shell "02-learn-list"
-    $language = FindEl $shell { param($e) $e.Current.Name -ceq "Python" }
-    if ($language -and (ClickCard $shell $language { param($e) $e.Current.Name -like "First Output*" })) {
+    # $language colidiria com o parametro $Language (PowerShell nao distingue maiusculas)
+    $languageCard = FindEl $shell { param($e) $e.Current.Name -ceq "Python" }
+    if ($languageCard -and (ClickCard $shell $languageCard { param($e) $e.Current.Name -like "First Output*" })) {
         Shot $shell "03-learn-modules"
         $module = FindEl $shell { param($e) $e.Current.ControlType -eq $Btn -and $e.Current.Name -like "First Output*" }
         if ($module) {
@@ -209,8 +212,8 @@ try {
 
     Nav $shell "*Exerc*"
     Shot $shell "05-exercises-picker"
-    $language2 = FindEl $shell { param($e) $e.Current.Name -ceq "Python" }
-    if ($language2 -and (ClickCard $shell $language2 { param($e) $e.Current.Name -like "*Hello, Coder!*" })) {
+    $languageCard2 = FindEl $shell { param($e) $e.Current.Name -ceq "Python" }
+    if ($languageCard2 -and (ClickCard $shell $languageCard2 { param($e) $e.Current.Name -like "*Hello, Coder!*" })) {
         Shot $shell "06-exercises-python"
         $row = FindEl $shell { param($e) $e.Current.ControlType -eq $Text -and $e.Current.Name -like "*Hello, Coder!*" }
         if ($row) {
@@ -218,7 +221,8 @@ try {
             for ($attempt = 0; $attempt -lt 2 -and -not $opened; $attempt++) {
                 $rect = $row.Current.BoundingRectangle
                 ClickAt $shell ($rect.X + 12) ($rect.Y + 4)
-                Start-Sleep -Seconds 3
+                # o WebView2 cria o perfil na primeira utilização: 3s não chegavam
+                Start-Sleep -Seconds 7
                 $opened = [bool](FindEl $shell { param($e) $e.Current.Name -like "*PROBLEM.md*" })
             }
             if ($opened) { Shot $shell "08-problem" }
@@ -229,9 +233,48 @@ try {
     Nav $shell "*Quizz*"
     Shot $shell "09-quizzes"
 
+    # modo frameworks: as mesmas cinco entradas, outras paginas
+    $modeButton = WaitEl $shell { param($e) $e.Current.ControlType -eq $Btn -and $e.Current.Name -eq "Modo frameworks" } 20 "switch frameworks"
+    InvokeEl $modeButton
+    Start-Sleep -Milliseconds 1200
+    Shot $shell "12-fw-home"
+
+    Nav $shell "*Aprender*"
+    $fwCard = FindEl $shell { param($e) $e.Current.Name -ceq "Django" }
+    if ($fwCard -and (ClickCard $shell $fwCard { param($e) $e.Current.Name -like "*Request to response*" })) {
+        $fwModule = FindEl $shell { param($e) $e.Current.ControlType -eq $Btn -and $e.Current.Name -like "*Request to response*" }
+        if ($fwModule) {
+            InvokeEl $fwModule
+            Start-Sleep -Seconds 2
+            Shot $shell "13-fw-learn"
+        } else { $warnings.Add("frameworks: módulo não encontrado") }
+    } else { $warnings.Add("frameworks: cartão não abriu") }
+
+    Nav $shell "*Quizz*"
+    Start-Sleep -Milliseconds 600
+    Shot $shell "14-fw-quizzes"
+
+    Nav $shell "*Exerc*"
+    Start-Sleep -Milliseconds 600
+    Shot $shell "15-fw-exercises"
+
     Nav $shell "*Estat*"
     Start-Sleep -Seconds 2
     Shot $shell "11-stats"
+
+    # troca de idioma a quente (opcional): prova que os bindings de tradução refrescam
+    if ($Language -eq 'en') {
+        $english = FindEl $shell { param($e) $e.Current.ControlType -eq $Btn -and $e.Current.Name -like "English*" }
+        if ($english) {
+            InvokeEl $english
+            Start-Sleep -Milliseconds 800
+            Shot $shell "12-stats-en"
+            # $home é automática e só de leitura: usar outro nome
+            $homeItem = FindEl $shell { param($e) $e.Current.ControlType -eq $Btn -and ($e.Current.Name -like "Home*" -or $e.Current.Name -like "In*cio*") }
+            if ($homeItem) { InvokeEl $homeItem; Start-Sleep -Milliseconds 1500; Shot $shell "13-home-en" }
+            else { $warnings.Add("idioma: item de navegação inicial não encontrado") }
+        } else { $warnings.Add("idioma: botão English não encontrado") }
+    }
 
     Write-Host ""
     Write-Host "a medir o eixo do conteúdo..."

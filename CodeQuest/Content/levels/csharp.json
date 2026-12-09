@@ -2685,15 +2685,15 @@
         },
         {
           "id": "csharp-5-t20",
-          "prompt": "What does \"$\" produce in an interpolated string?",
+          "prompt": "What does $\"Hello, {name}\" produce when name is \"Ada\"?",
           "choices": [
-            "An error",
-            "An empty string",
-            "p",
-            "a"
+            "Hello, Ada",
+            "Hello, {name}",
+            "$Hello, Ada",
+            "Hello, Ada$"
           ],
           "correctIndex": 0,
-          "explanation": "A literal dollar",
+          "explanation": "The $ marks the string as interpolated: every {expression} is replaced by its value, so {name} becomes Ada. It is the same replacement string.Format would do, written inline.",
           "xpReward": 15
         },
         {

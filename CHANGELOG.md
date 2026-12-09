@@ -33,7 +33,8 @@ Primeira versão distribuível. A app corre offline, sem conta e sem servidor.
 ### Linguagens e conteúdo
 
 - **5 linguagens** — Python, C#, Java, C++, Rust — com **196 problemas** e **1 061
-  casos de teste** (mínimo 6 por problema, máximo 7).
+  casos de teste**, até 7 por problema (147 dos 196 têm os 7; os restantes têm menos
+  quando o enunciado não tem entrada, é recursivo ou é introdutório).
 - **C# e C++ só compilam se a toolchain existir**: o judge é offline e usa o
   compilador da máquina. Quando falta, a app diz qual falta e onde a obter.
 - **166 casos ocultos** cuja saída esperada é **derivada em execução** da solução de

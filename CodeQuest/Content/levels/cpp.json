@@ -10420,6 +10420,405 @@
           "xpReward": 15
         }
       ]
+    },
+    {
+      "id": 21,
+      "title": "Spot the Odd One Out",
+      "description": "Um modulo piloto do formato \"qual destas nao e...\": em cada pergunta tres opcoes pertencem ao mesmo grupo e uma nao. Ler as quatro alternativas e o exercicio.",
+      "xpReward": 140,
+      "problems": [],
+      "theory": [
+        {
+          "id": "cpp-21-t1",
+          "prompt": "Which of these is not a linear data structure?",
+          "choices": [
+            "A binary tree",
+            "A stack",
+            "A queue",
+            "A linked list"
+          ],
+          "correctIndex": 0,
+          "explanation": "A tree branches: one node leads to two, so the elements stop forming a single line.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-21-t2",
+          "prompt": "Which of these is not a comparison operator?",
+          "choices": [
+            "==",
+            "=",
+            "<",
+            ">="
+          ],
+          "correctIndex": 1,
+          "explanation": "A single equals sign assigns a value; comparing two values needs the double sign.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-21-t3",
+          "prompt": "Which of these is not a primitive type?",
+          "choices": [
+            "Integer",
+            "Boolean",
+            "Array",
+            "Character"
+          ],
+          "correctIndex": 2,
+          "explanation": "An array is built from primitives and holds several values, which makes it a composite type.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-21-t4",
+          "prompt": "Which of these is not a valid index in an array of five elements?",
+          "choices": [
+            "0",
+            "4",
+            "2",
+            "5"
+          ],
+          "correctIndex": 3,
+          "explanation": "With zero-based indexing the last valid position is four, so five already falls outside.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-21-t5",
+          "prompt": "Which of these is not a property of a stack?",
+          "choices": [
+            "The oldest element leaves first",
+            "The newest element leaves first",
+            "It supports push and pop",
+            "It can be built on an array"
+          ],
+          "correctIndex": 0,
+          "explanation": "A stack removes whatever arrived most recently; serving the oldest first is a queue.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-21-t6",
+          "prompt": "Which of these is not a property of a queue?",
+          "choices": [
+            "The oldest element leaves first",
+            "The newest element leaves first",
+            "It supports enqueue and dequeue",
+            "It can be built on a linked list"
+          ],
+          "correctIndex": 1,
+          "explanation": "A queue serves whoever arrived first, so the newest element waits at the back.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-21-t7",
+          "prompt": "Which of these is not a reason to split code into functions?",
+          "choices": [
+            "It removes duplication",
+            "It gives a name to an idea",
+            "It makes the compiler skip type checks",
+            "It makes testing easier"
+          ],
+          "correctIndex": 2,
+          "explanation": "Splitting code organises it for people; the compiler still checks every type.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-21-t8",
+          "prompt": "Which of these is not a sorting algorithm?",
+          "choices": [
+            "Bubble sort",
+            "Merge sort",
+            "Insertion sort",
+            "Breadth-first search"
+          ],
+          "correctIndex": 3,
+          "explanation": "Breadth-first search walks the edges of a graph and never orders a collection.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-21-t9",
+          "prompt": "Which of these is not a search algorithm?",
+          "choices": [
+            "Selection sort",
+            "Linear search",
+            "Binary search",
+            "Depth-first search"
+          ],
+          "correctIndex": 0,
+          "explanation": "Selection sort arranges values in order; the other three look for one value.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-21-t10",
+          "prompt": "Which of these is not required for binary search to work?",
+          "choices": [
+            "Sorted data",
+            "A linked list",
+            "Random access by index",
+            "A way to compare elements"
+          ],
+          "correctIndex": 1,
+          "explanation": "Binary search has to jump straight to the middle, which an array allows and a list does not.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-21-t11",
+          "prompt": "Which of these is not part of a while loop?",
+          "choices": [
+            "A condition",
+            "A body",
+            "A return value",
+            "A way to end"
+          ],
+          "correctIndex": 2,
+          "explanation": "A loop repeats work until the condition fails; it does not produce a value of its own.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-21-t12",
+          "prompt": "Which of these is not a common cause of an infinite loop?",
+          "choices": [
+            "A condition that never becomes false",
+            "Forgetting to update the counter",
+            "Comparing the wrong variable",
+            "Updating the loop variable inside the body"
+          ],
+          "correctIndex": 3,
+          "explanation": "Updating the variable is exactly what lets the loop finish; the other three keep it running.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-21-t13",
+          "prompt": "Which of these is not a way to handle an error?",
+          "choices": [
+            "Ignoring it and hoping",
+            "Returning an error value",
+            "Raising an exception",
+            "Logging it and stopping"
+          ],
+          "correctIndex": 0,
+          "explanation": "An ignored error still happened; the other three make it visible to someone.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-21-t14",
+          "prompt": "Which of these is not a property of a hash table?",
+          "choices": [
+            "Lookup is constant on average",
+            "Keys are kept in sorted order",
+            "It uses a hash function",
+            "Two keys can collide"
+          ],
+          "correctIndex": 1,
+          "explanation": "A hash table scatters keys by their hash, so keeping them ordered is not part of the deal.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-21-t15",
+          "prompt": "Which of these is not true of a linked list?",
+          "choices": [
+            "Inserting at the front is constant time",
+            "Each node points to the next",
+            "Reading the element at position n is constant time",
+            "It grows without copying everything"
+          ],
+          "correctIndex": 2,
+          "explanation": "Reaching position n means walking n links, which makes access linear.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-21-t16",
+          "prompt": "Which of these is not a graph traversal?",
+          "choices": [
+            "Depth-first search",
+            "Breadth-first search",
+            "A topological sort",
+            "Binary search"
+          ],
+          "correctIndex": 3,
+          "explanation": "Binary search assumes order and halves a range; it never walks an edge.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-21-t17",
+          "prompt": "Which of these is not a growth class?",
+          "choices": [
+            "O(1/n)",
+            "O(1)",
+            "O(n log n)",
+            "O(2^n)"
+          ],
+          "correctIndex": 0,
+          "explanation": "Work cannot shrink as the input grows, so dividing by n is not a class of its own.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-21-t18",
+          "prompt": "Which of these is not true of recursion?",
+          "choices": [
+            "It needs a base case",
+            "It always uses less memory than a loop",
+            "Each call keeps its own state",
+            "It can overflow the stack"
+          ],
+          "correctIndex": 1,
+          "explanation": "Every pending call sits on the stack, so recursion usually costs more memory.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-21-t19",
+          "prompt": "Which of these is not a benefit of a clear variable name?",
+          "choices": [
+            "It explains the intent",
+            "It makes review easier",
+            "It makes the program compile faster",
+            "It reduces the comments needed"
+          ],
+          "correctIndex": 2,
+          "explanation": "Names are read by people; the compiler treats every name the same way.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-21-t20",
+          "prompt": "Which of these is not a test case worth writing?",
+          "choices": [
+            "The empty input",
+            "The largest allowed input",
+            "An input at the boundary",
+            "Only the input that already works"
+          ],
+          "correctIndex": 3,
+          "explanation": "A test that repeats a path already known to pass proves nothing new.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-21-t21",
+          "prompt": "Which of these is not a reason a program crashes?",
+          "choices": [
+            "The code has no comments",
+            "Reading past the end of an array",
+            "Dividing by zero",
+            "Dereferencing a missing value"
+          ],
+          "correctIndex": 0,
+          "explanation": "Comments disappear at compile time, so they cannot make a running program fail.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-21-t22",
+          "prompt": "Which of these is not a boolean operator?",
+          "choices": [
+            "and",
+            "maybe",
+            "or",
+            "not"
+          ],
+          "correctIndex": 1,
+          "explanation": "A boolean operator has to answer true or false, and maybe answers neither.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-21-t23",
+          "prompt": "Which of these is not a string operation?",
+          "choices": [
+            "Taking the length",
+            "Joining two strings",
+            "Rounding to the nearest integer",
+            "Extracting a substring"
+          ],
+          "correctIndex": 2,
+          "explanation": "Rounding turns one number into another and never touches text.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-21-t24",
+          "prompt": "Which of these is not an integer?",
+          "choices": [
+            "-7",
+            "0",
+            "1000000",
+            "3.5"
+          ],
+          "correctIndex": 3,
+          "explanation": "An integer has no fractional part, and 3.5 has one.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-21-t25",
+          "prompt": "Which of these is not a scope?",
+          "choices": [
+            "The colour of the terminal",
+            "A function body",
+            "A loop body",
+            "A block of code"
+          ],
+          "correctIndex": 0,
+          "explanation": "A scope is a region where a name is visible, not a setting of the window.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-21-t26",
+          "prompt": "Which of these is not a way to avoid duplicating code?",
+          "choices": [
+            "Extracting a function",
+            "Pasting the block a second time",
+            "Using a loop",
+            "Passing a parameter"
+          ],
+          "correctIndex": 1,
+          "explanation": "Pasting is the duplication itself; the other three remove it.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-21-t27",
+          "prompt": "Which of these is not a characteristic of a good function?",
+          "choices": [
+            "It has one job",
+            "Its name says what it does",
+            "It does several unrelated things",
+            "It is easy to test"
+          ],
+          "correctIndex": 2,
+          "explanation": "A function with many jobs is hard to name, hard to test and hard to reuse.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-21-t28",
+          "prompt": "Which of these is not a reason to prefer an array over a linked list?",
+          "choices": [
+            "You read by index very often",
+            "You want the values close in memory",
+            "You know the size up front",
+            "You insert in the middle very often"
+          ],
+          "correctIndex": 3,
+          "explanation": "Inserting in the middle shifts elements in an array, which is exactly where a list wins.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-21-t29",
+          "prompt": "Which of these is not a step of the debugging loop?",
+          "choices": [
+            "Guessing until it works",
+            "Reproducing the fault",
+            "Forming a hypothesis",
+            "Confirming the fix"
+          ],
+          "correctIndex": 0,
+          "explanation": "Guessing skips the evidence; the other three are how the evidence gets built.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-21-t30",
+          "prompt": "Which of these is not true about the size of a problem?",
+          "choices": [
+            "Some work does not depend on the input",
+            "Bigger input always means slower code",
+            "Reading the input already costs something",
+            "Doubling the input can double the work"
+          ],
+          "correctIndex": 1,
+          "explanation": "Constant work ignores the input size, so growth is not automatic.",
+          "xpReward": 15
+        }
+      ]
     }
   ]
 }

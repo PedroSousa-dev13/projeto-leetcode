@@ -6279,15 +6279,15 @@
         },
         {
           "id": "cpp-12-t21",
-          "prompt": "What is the difference between an Error and an Exception in Java?",
+          "prompt": "What does catch (...) catch in C++?",
           "choices": [
-            "Error is usually unrecoverable (e.g. StackOverflowError), Exception is not",
-            "They are the same",
-            "Errors are checked",
-            "Exceptions are fatal"
+            "Any exception, without giving access to its object",
+            "Only exceptions derived from std::exception",
+            "It is a placeholder and catches nothing",
+            "Only exceptions declared with noexcept"
           ],
           "correctIndex": 0,
-          "explanation": "Both extend Throwable.",
+          "explanation": "catch (...) is the catch-all: inside it the exception cannot be named, so the block usually ends with a bare throw; to rethrow after handling, use throw;.",
           "xpReward": 15
         },
         {

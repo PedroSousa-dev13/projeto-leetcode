@@ -4266,15 +4266,15 @@
         },
         {
           "id": "java-8-t24",
-          "prompt": "What does the count operator of a C++ std::map return for a key?",
+          "prompt": "How many null keys can a HashMap have?",
           "choices": [
-            "The stored value",
-            "The hash of the key",
-            "The index of the key",
-            "0 or 1 - how many times the key exists"
+            "None - it throws NullPointerException",
+            "Any number of them",
+            "Exactly two",
+            "At most one"
           ],
           "correctIndex": 3,
-          "explanation": "A map has at most one entry per key.",
+          "explanation": "HashMap permits a single null key (and null values); a TreeMap that orders keys by their natural ordering does not allow null keys.",
           "xpReward": 15
         },
         {

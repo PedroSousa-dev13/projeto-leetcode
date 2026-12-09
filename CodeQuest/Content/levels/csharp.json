@@ -4309,15 +4309,15 @@
         },
         {
           "id": "csharp-8-t24",
-          "prompt": "What does the count operator of a C++ std::map return for a key?",
+          "prompt": "Can you store a null key in a Dictionary<T, V>?",
           "choices": [
-            "The stored value",
-            "The hash of the key",
-            "The index of the key",
-            "0 or 1 - how many times the key exists"
+            "Yes, null is just a normal key",
+            "Yes, but only in a SortedDictionary",
+            "No, neither keys nor values may be null",
+            "No - Add and the indexer throw ArgumentNullException"
           ],
           "correctIndex": 3,
-          "explanation": "A map has at most one entry per key.",
+          "explanation": "Dictionary rejects null keys with ArgumentNullException; null values are perfectly fine.",
           "xpReward": 15
         },
         {
@@ -6326,15 +6326,15 @@
         },
         {
           "id": "csharp-12-t21",
-          "prompt": "What is the difference between an Error and an Exception in Java?",
+          "prompt": "Which class does every .NET exception derive from?",
           "choices": [
-            "Error is usually unrecoverable (e.g. StackOverflowError), Exception is not",
-            "They are the same",
-            "Errors are checked",
-            "Exceptions are fatal"
+            "System.Exception",
+            "System.Object",
+            "ApplicationException",
+            "BaseException"
           ],
           "correctIndex": 0,
-          "explanation": "Both extend Throwable.",
+          "explanation": "Every .NET exception derives from System.Exception. ApplicationException was once meant for custom exceptions but adds nothing, so it is no longer recommended.",
           "xpReward": 15
         },
         {

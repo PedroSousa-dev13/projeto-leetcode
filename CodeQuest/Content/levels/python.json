@@ -4309,15 +4309,15 @@
         },
         {
           "id": "python-8-t24",
-          "prompt": "What does the count operator of a C++ std::map return for a key?",
+          "prompt": "d = {'a': 1}\nWhat does d.pop('z', None) return?",
           "choices": [
-            "The stored value",
-            "The hash of the key",
-            "The index of the key",
-            "0 or 1 - how many times the key exists"
+            "It raises KeyError",
+            "It inserts 'z' with the value None",
+            "It deletes 'a' and returns 1",
+            "None"
           ],
           "correctIndex": 3,
-          "explanation": "A map has at most one entry per key.",
+          "explanation": "pop(k, default) returns the default when k is missing instead of raising KeyError, and leaves the dict unchanged.",
           "xpReward": 15
         },
         {
@@ -6326,15 +6326,15 @@
         },
         {
           "id": "python-12-t21",
-          "prompt": "What is the difference between an Error and an Exception in Java?",
+          "prompt": "In Python, which class do almost all catchable exceptions derive from?",
           "choices": [
-            "Error is usually unrecoverable (e.g. StackOverflowError), Exception is not",
-            "They are the same",
-            "Errors are checked",
-            "Exceptions are fatal"
+            "Exception",
+            "BaseException",
+            "StandardError",
+            "RuntimeError"
           ],
           "correctIndex": 0,
-          "explanation": "Both extend Throwable.",
+          "explanation": "Exception is the base of the catchable hierarchy. SystemExit and KeyboardInterrupt sit under BaseException outside it, so 'except Exception' lets them through - the usual rule for a handler.",
           "xpReward": 15
         },
         {

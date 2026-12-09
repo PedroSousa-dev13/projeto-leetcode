@@ -380,8 +380,13 @@
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <Button Grid.Column="0" Content="Fazer o quiz deste módulo →" Style="{StaticResource AccentButton}"
-                        HorizontalAlignment="Left" Command="{Binding OpenQuizzesCommand}" />
+                <StackPanel Grid.Column="0" Orientation="Horizontal">
+                    <Button Content="Praticar os problemas do nível →" Style="{StaticResource AccentButton}"
+                            Command="{Binding PractiseCommand}"
+                            AutomationProperties.Name="Praticar os problemas do nível" />
+                    <Button Content="Fazer o quiz deste módulo" Style="{StaticResource FlatButton}"
+                            Margin="8,0,0,0" Command="{Binding OpenQuizzesCommand}" />
+                </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
                     <Button Content="↑ Topo" Style="{StaticResource FlatButton}" Click="Top_OnClick" />
                     <Button Content="← Módulos" Style="{StaticResource FlatButton}" Margin="8,0,0,0"

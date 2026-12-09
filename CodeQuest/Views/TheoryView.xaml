@@ -288,7 +288,7 @@
                             </Border>
 
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                                <Button Content="← Voltar aos quizzes" Style="{StaticResource ThGoldButton}"
+                                <Button Content="{Binding BackLabel}" Style="{StaticResource ThGoldButton}"
                                         Command="{Binding BackCommand}" />
                                 <Button Style="{StaticResource ThFlat}" Margin="8,0,0,0"
                                         Command="{Binding GoHomeCommand}">

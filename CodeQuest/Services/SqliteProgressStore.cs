@@ -19,12 +19,7 @@ public class SqliteProgressStore : IProgressStore
 
     public SqliteProgressStore()
     {
-        var configuredDir = Environment.GetEnvironmentVariable("CODEQUEST_DATA_DIR");
-        var dir = string.IsNullOrWhiteSpace(configuredDir)
-            ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "CodeQuest")
-            : Path.GetFullPath(configuredDir);
-        Directory.CreateDirectory(dir);
-        _dbPath = Path.Combine(dir, "progress.db");
+        _dbPath = Path.Combine(AppPaths.DataDirectory, "progress.db");
 
         lock (_dbLock)
         {
@@ -142,22 +137,27 @@ public class SqliteProgressStore : IProgressStore
         {
             using var conn = Open(_dbPath);
             using var cmd = conn.CreateCommand();
-            cmd.CommandText = "SELECT key, value FROM settings WHERE key IN ('themeLight', 'accentHex')";
+            cmd.CommandText = "SELECT key, value FROM settings WHERE key IN ('themeLight', 'accentHex', 'language')";
             var light = false;
             var hex = AppearanceSettings.DefaultAccentHex;
+            var language = "pt";
             using var reader = cmd.ExecuteReader();
             while (reader.Read())
             {
-                if (reader.GetString(0) == "themeLight")
+                switch (reader.GetString(0))
                 {
-                    light = reader.GetString(1) == "1";
-                }
-                else
-                {
-                    hex = reader.GetString(1);
+                    case "themeLight":
+                        light = reader.GetString(1) == "1";
+                        break;
+                    case "accentHex":
+                        hex = reader.GetString(1);
+                        break;
+                    case "language":
+                        language = reader.GetString(1);
+                        break;
                 }
             }
-            return AppearanceSettings.Sanitize(new AppearanceSettings(light, hex));
+            return AppearanceSettings.Sanitize(new AppearanceSettings(light, hex) { Language = language });
         }
     }
 
@@ -170,6 +170,30 @@ public class SqliteProgressStore : IProgressStore
             using var tx = conn.BeginTransaction();
             SetSetting(conn, tx, "themeLight", clean.Light ? "1" : "0");
             SetSetting(conn, tx, "accentHex", clean.AccentHex);
+            SetSetting(conn, tx, "language", clean.AppLanguage.ToSetting());
+            tx.Commit();
+        }
+    }
+
+    public NavMode GetNavMode()
+    {
+        lock (_dbLock)
+        {
+            using var conn = Open(_dbPath);
+            var raw = GetSetting(conn, null, "navMode");
+            return string.Equals(raw, "frameworks", StringComparison.OrdinalIgnoreCase)
+                ? NavMode.Frameworks
+                : NavMode.Languages;
+        }
+    }
+
+    public void SaveNavMode(NavMode mode)
+    {
+        lock (_dbLock)
+        {
+            using var conn = Open(_dbPath);
+            using var tx = conn.BeginTransaction();
+            SetSetting(conn, tx, "navMode", mode == NavMode.Frameworks ? "frameworks" : "languages");
             tx.Commit();
         }
     }

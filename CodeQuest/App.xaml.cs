@@ -22,8 +22,12 @@ public partial class App : Application
                 // Services
                 services.AddSingleton<ILevelCatalog, LevelCatalog>();
                 services.AddSingleton<ILessonCatalog, LessonCatalog>();
+                services.AddSingleton<IFrameworkCatalog, FrameworkCatalog>();
+                services.AddSingleton<IFrameworkExerciseCatalog, FrameworkExerciseCatalog>();
                 services.AddSingleton<IRuntimeDetector, RuntimeDetector>();
                 services.AddSingleton<ICodeRunner, LocalCodeRunner>();
+                services.AddSingleton<ITestCaseResolver, TestCaseResolver>();
+                services.AddSingleton<ISqlRunner, SqlRunner>();
                 services.AddSingleton<IProgressStore, SqliteProgressStore>();
                 services.AddSingleton<INavigationService, NavigationService>();
 
@@ -34,8 +38,13 @@ public partial class App : Application
                 services.AddTransient<ExercisesViewModel>();
                 services.AddTransient<StatsViewModel>();
                 services.AddTransient<QuizzesViewModel>();
+                services.AddTransient<FrameworksViewModel>();
+                services.AddTransient<FrameworkHomeViewModel>();
+                services.AddTransient<FrameworkQuizzesViewModel>();
+                services.AddTransient<FrameworkExercisesViewModel>();
                 services.AddTransient<ProblemViewModel>();
                 services.AddTransient<TheoryViewModel>();
+                services.AddTransient<SettingsViewModel>();
 
                 // Views (o shell é transiente: a troca de tema recria-o para repintar)
                 services.AddTransient<MainWindow>();
@@ -44,8 +53,13 @@ public partial class App : Application
                 services.AddTransient<ExercisesView>();
                 services.AddTransient<StatsView>();
                 services.AddTransient<QuizzesView>();
+                services.AddTransient<FrameworksView>();
+                services.AddTransient<FrameworkHomeView>();
+                services.AddTransient<FrameworkQuizzesView>();
+                services.AddTransient<FrameworkExercisesView>();
                 services.AddTransient<ProblemView>();
                 services.AddTransient<TheoryView>();
+                services.AddTransient<SettingsView>();
             })
             .Build();
     }
@@ -69,9 +83,10 @@ public partial class App : Application
 if (e.Args.Contains("--verify"))
         {
             var runner = _host.Services.GetRequiredService<ICodeRunner>();
+            var resolver = _host.Services.GetRequiredService<ITestCaseResolver>();
             var catalog = _host.Services.GetRequiredService<ILevelCatalog>();
             var report = new System.Text.StringBuilder();
-            int pass = 0, fail = 0, skipped = 0, noReference = 0;
+            int pass = 0, fail = 0, skipped = 0, noReference = 0, hiddenProblems = 0;
 
             foreach (var lang in Enum.GetValues<Models.CodingLanguage>())
             {
@@ -86,7 +101,20 @@ if (e.Args.Contains("--verify"))
                             continue;
                         }
 
-                        var result = await runner.RunAsync(lang, problem.ReferenceSolution, problem.TestCases);
+                        if (problem.HiddenCaseCount > 0)
+                            hiddenProblems++;
+
+                        // Hidden cases have no expectation in the JSON: derive it from the
+                        // reference solution first, exactly as the app does before judging.
+                        var cases = await resolver.ResolveAsync(lang, problem);
+                        if (cases.Any(c => c.NeedsDerivation))
+                        {
+                            fail++;
+                            report.AppendLine($"FAIL {problem.Id} [{lang.Slug()}] hidden case without a derived expectation");
+                            continue;
+                        }
+
+                        var result = await runner.RunAsync(lang, problem.ReferenceSolution, cases);
                         if (result.Status == Models.RunStatus.RuntimeMissing)
                         {
                             skipped++;
@@ -107,7 +135,7 @@ if (e.Args.Contains("--verify"))
                 }
             }
 
-            report.Insert(0, $"VERIFY pass={pass} fail={fail} skipped(no runtime)={skipped} no-reference={noReference}{Environment.NewLine}");
+            report.Insert(0, $"VERIFY pass={pass} fail={fail} skipped(no runtime)={skipped} no-reference={noReference} hidden={hiddenProblems}{Environment.NewLine}");
             File.WriteAllText(Path.Combine(Path.GetTempPath(), "codequest-verify-result.txt"), report.ToString());
             Shutdown(0);
             return;
@@ -122,22 +150,25 @@ if (e.Args.Contains("--verify"))
             Environment.SetEnvironmentVariable("CODEQUEST_DATA_DIR", sandbox);
 
             var runner = _host.Services.GetRequiredService<ICodeRunner>();
+            var caseResolver = _host.Services.GetRequiredService<ITestCaseResolver>();
             var report = new System.Text.StringBuilder();
 
             // 1. Starter code is intentionally wrong -> must be judged Failed.
             var catalog = _host.Services.GetRequiredService<ILevelCatalog>();
             var problem = catalog.Get(Models.CodingLanguage.Python).Levels[0].Problems[0];
-            var wrong = await runner.RunAsync(Models.CodingLanguage.Python, problem.StarterCode, problem.TestCases);
+            var pyCases = await caseResolver.ResolveAsync(Models.CodingLanguage.Python, problem);
+            var wrong = await runner.RunAsync(Models.CodingLanguage.Python, problem.StarterCode, pyCases);
             report.AppendLine($"python-starter: status={wrong.Status} allPassed={wrong.AllPassed} (expect Failed)");
 
             // 2. Correct solution -> must be judged Passed.
-            var right = await runner.RunAsync(Models.CodingLanguage.Python, "print(\"Hello, Coder!\")", problem.TestCases);
+            var right = await runner.RunAsync(Models.CodingLanguage.Python, "print(\"Hello, Coder!\")", pyCases);
             report.AppendLine($"python-correct: status={right.Status} allPassed={right.AllPassed} (expect Passed)");
 
             // 3. C# pipeline (builds a temp project, runs it) when dotnet is available.
             var csCatalog = _host.Services.GetRequiredService<ILevelCatalog>();
             var csProblem = csCatalog.Get(Models.CodingLanguage.CSharp).Levels[0].Problems[0];
-            var cs = await runner.RunAsync(Models.CodingLanguage.CSharp, "Console.WriteLine(\"Hello, Coder!\");", csProblem.TestCases);
+            var csCases = await caseResolver.ResolveAsync(Models.CodingLanguage.CSharp, csProblem);
+            var cs = await runner.RunAsync(Models.CodingLanguage.CSharp, "Console.WriteLine(\"Hello, Coder!\");", csCases);
             report.AppendLine($"csharp-correct: status={cs.Status} allPassed={cs.AllPassed} (expect Passed)");
 
             // 4. Theory pipeline: first answer earns XP, a repeat earns none.
@@ -214,6 +245,32 @@ if (e.Args.Contains("--verify"))
             }
             report.AppendLine("theory consistency: OK (0 issues)");
 
+            // 5c. Debugging tasks: the starter must be wrong and the reference must be right.
+            // Without this, a Fix task whose bug does not actually change the output would
+            // teach nothing and pass silently.
+            int fixChecked = 0;
+            var fixBroken = new List<string>();
+            foreach (var lang in Enum.GetValues<Models.CodingLanguage>())
+            {
+                var cat = _host.Services.GetRequiredService<ILevelCatalog>().Get(lang);
+                foreach (var level in cat.Levels)
+                {
+                    foreach (var fix in level.Problems.Where(p => p.Kind == Models.ProblemKind.Fix))
+                    {
+                        var cases = await caseResolver.ResolveAsync(lang, fix);
+                        var starter = await runner.RunAsync(lang, fix.StarterCode, cases);
+                        var reference = await runner.RunAsync(lang, fix.ReferenceSolution!, cases);
+                        fixChecked++;
+                        if (starter.AllPassed)
+                            fixBroken.Add($"starter-passes:{fix.Id}[{lang.Slug()}]");
+                        if (!reference.AllPassed)
+                            fixBroken.Add($"reference-fails:{fix.Id}[{lang.Slug()}]");
+                    }
+                }
+            }
+            report.AppendLine($"fix tasks: checked={fixChecked} broken={fixBroken.Count} (expect broken=0)"
+                              + (fixBroken.Count > 0 ? " :: " + string.Join(", ", fixBroken) : ""));
+
             // 6. Pass rule: 80% passes and unlocks; below 80% fails.
             var pyLevel = theoryCatalog.Get(Models.CodingLanguage.Python).Levels[0];
             var pass = theoryStore.RecordTheorySession("python", pyLevel.Id, 24, 30, pyLevel.XpReward, DateOnly.FromDateTime(DateTime.Today));
@@ -231,6 +288,63 @@ if (e.Args.Contains("--verify"))
 
             File.WriteAllText(Path.Combine(Path.GetTempPath(), "codequest-selftest.txt"), report.ToString());
             Shutdown(0);
+            return;
+        }
+
+        // Editor gate: "CodeQuest --editor-check" proves the Monaco editor loads and
+        // accepts text, without a human looking at the window. The release depends on
+        // it: a package whose editor sits on "A carregar editor..." is not shippable.
+        if (e.Args.Contains("--editor-check"))
+        {
+            ThemeService.Apply(_host.Services.GetRequiredService<IProgressStore>().GetAppearance());
+
+            var report = new System.Text.StringBuilder();
+            var editor = new Views.CodeEditor();
+            var probe = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+            editor.EditorReady += (_, _) => probe.TrySetResult(true);
+            editor.EditorFailed += (_, reason) => { report.AppendLine($"FAIL {reason}"); probe.TrySetResult(false); };
+
+            var window = new Window
+            {
+                Title = "CodeQuest editor check",
+                Width = 900,
+                Height = 560,
+                ShowInTaskbar = false,
+                WindowStartupLocation = WindowStartupLocation.CenterScreen,
+                Content = editor
+            };
+            window.Show();
+
+            var finished = await Task.WhenAny(probe.Task, Task.Delay(TimeSpan.FromSeconds(40)));
+            bool ok = finished == probe.Task && probe.Task.Result;
+
+            if (ok)
+            {
+                // A página responder não chega: o Monaco tem de existir e aceitar texto,
+                // senão o "ready" seria apenas um documento vazio a dizer que sim.
+                editor.Text = "print(42)";
+                editor.EditorLanguage = "python";
+                await Task.Delay(400);
+                var value = await editor.EvaluateAsync("editor ? editor.getValue() : null");
+                var language = await editor.EvaluateAsync("editor && editor.getModel() ? editor.getModel().getLanguageId() : null");
+                report.AppendLine($"monaco: value={value} language={language}");
+                ok = value?.Contains("print(42)") == true && language?.Contains("python") == true;
+            }
+            else if (finished != probe.Task)
+            {
+                report.AppendLine("FAIL editor check timed out after 40s");
+            }
+
+            report.AppendLine($"result={(ok ? "OK" : "FAIL")}");
+            foreach (var line in editor.Diagnostics)
+                report.AppendLine("  " + line);
+
+            File.WriteAllText(Path.Combine(Path.GetTempPath(), "codequest-editor-check.txt"), report.ToString());
+            window.Close();
+            // O Main gerado pelo WPF devolve void, por isso Shutdown(código) perde-se:
+            // o código de saída tem de ir por Environment.ExitCode para o CI o ver.
+            Environment.ExitCode = ok ? 0 : 1;
+            Shutdown(ok ? 0 : 1);
             return;
         }
 

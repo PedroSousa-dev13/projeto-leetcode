@@ -88,6 +88,10 @@ public partial class ExercisesViewModel : ObservableObject
     [RelayCommand]
     private void SelectLanguage(ExerciseSection section) => Selected = section;
 
+    /// <summary>Opens straight on one language (used when a lesson sends the player to practise).</summary>
+    public void OpenLanguage(CodingLanguage language) =>
+        Selected = Sections.FirstOrDefault(s => s.Language == language);
+
     [RelayCommand]
     private void Back() => Selected = null;
 

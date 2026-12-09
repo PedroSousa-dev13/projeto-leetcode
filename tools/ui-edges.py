@@ -32,6 +32,10 @@ VIEWS = [
     ("08-problem", "Problema"),
     ("09-quizzes", "Quizzes"),
     ("11-stats", "Estatísticas"),
+    ("12-fw-home", "FW Início"),
+    ("13-fw-learn", "FW Aprender"),
+    ("14-fw-quizzes", "FW Quizzes"),
+    ("15-fw-exercises", "FW Exercícios"),
 ]
 
 TOLERANCE_PX = 2

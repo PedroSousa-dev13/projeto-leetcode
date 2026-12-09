@@ -41,6 +41,9 @@ public partial class TheoryViewModel : ObservableObject
     [ObservableProperty] private int _completionXp;
     [ObservableProperty] private int _bestCorrect;
 
+    /// <summary>Label of the "back" button: quizzes and frameworks open the same engine.</summary>
+    [ObservableProperty] private string _backLabel = "← Voltar aos quizzes";
+
     // Combo: respostas certas seguidas dao XP extra; um erro reinicia a sequencia.
     [ObservableProperty] private int _comboStreak;
     [ObservableProperty] private int _comboXp;
@@ -48,6 +51,21 @@ public partial class TheoryViewModel : ObservableObject
 
     private readonly HashSet<string> _alreadySolved = [];
     private int _completionBonus;
+
+    /// <summary>
+    /// Progress key of the current module: a language slug for the Quizzes tab, a
+    /// framework id for the Frameworks tab. The store treats both as opaque strings.
+    /// </summary>
+    private string _trackKey = "";
+
+    /// <summary>Where "back" returns to - Quizzes or Frameworks.</summary>
+    private AppPage _backPage = AppPage.Quizzes;
+
+    /// <summary>
+    /// Only language quizzes are resumable: a QuizSession carries a CodingLanguage,
+    /// and a framework is not one. Framework attempts are simply not saved mid-way.
+    /// </summary>
+    private bool _resumable = true;
 
     /// <summary>Correct answers needed to pass (80%).</summary>
     public int NeededCorrect => (int)Math.Ceiling(Questions.Count * UserProgress.TheoryPassThreshold);
@@ -97,6 +115,38 @@ public partial class TheoryViewModel : ObservableObject
         Language = language;
         LevelId = levelId;
         Title = $"{levelTitle} — Theory";
+        _trackKey = language.Slug();
+        _backPage = AppPage.Quizzes;
+        _resumable = true;
+        BackLabel = "← Voltar aos quizzes";
+        Start(completionBonus, questions);
+    }
+
+    /// <summary>
+    /// Starts a quiz that is not tied to a runnable language: a framework module.
+    /// The key is the framework id, so progress and XP work exactly like a language module.
+    /// </summary>
+    public void LoadTrack(
+        string trackKey,
+        int levelId,
+        string title,
+        int completionBonus,
+        IReadOnlyList<TheoryQuestion> questions,
+        AppPage backPage)
+    {
+        LevelId = levelId;
+        Title = title;
+        _trackKey = trackKey;
+        _backPage = backPage;
+        _resumable = false;
+        BackLabel = backPage is AppPage.FrameworkQuizzes or AppPage.FrameworkLearn
+            ? "← Voltar aos frameworks"
+            : "← Voltar aos quizzes";
+        Start(completionBonus, questions);
+    }
+
+    private void Start(int completionBonus, IReadOnlyList<TheoryQuestion> questions)
+    {
         // Embaralha as opções de cada pergunta: a resposta certa não fica sempre na mesma posição.
         Questions = new ObservableCollection<TheoryQuestion>(questions.Select(ShuffleChoices));
         _completionBonus = completionBonus;
@@ -116,8 +166,11 @@ public partial class TheoryViewModel : ObservableObject
         ResetQuestion();
 
         // resume an unfinished attempt at this module (saved by a previous session)
+        if (!_resumable)
+            return;
+
         var saved = _progress.GetLastQuizSession();
-        if (saved is not null && !saved.Finished && saved.Language == language && saved.LevelId == levelId
+        if (saved is not null && !saved.Finished && saved.Language == Language && saved.LevelId == LevelId
             && Questions.Count > 0 && (saved.CurrentIndex > 0 || saved.CorrectCount > 0))
         {
             CurrentIndex = Math.Clamp(saved.CurrentIndex, 0, Questions.Count - 1);
@@ -141,9 +194,14 @@ public partial class TheoryViewModel : ObservableObject
     }
 
     /// <summary>Persists the attempt so it can be resumed (and summarised on the Home page).</summary>
-    private void SaveSession(bool finished = false, bool passed = false) =>
+    private void SaveSession(bool finished = false, bool passed = false)
+    {
+        if (!_resumable)
+            return;
+
         _progress.SaveQuizSession(new QuizSession(
             Language, LevelId, CurrentIndex, CorrectCount, SessionXp, finished, passed, DateTimeOffset.Now));
+    }
 
     private void ResetQuestion()
     {
@@ -234,7 +292,7 @@ public partial class TheoryViewModel : ObservableObject
 
         // Quiz finished: record the session and apply the 80% pass rule.
         var outcome = _progress.RecordTheorySession(
-            Language.Slug(), LevelId, CorrectCount, Questions.Count, _completionBonus,
+            _trackKey, LevelId, CorrectCount, Questions.Count, _completionBonus,
             DateOnly.FromDateTime(DateTime.Today));
 
         ModulePassed = outcome.Passed;
@@ -263,7 +321,7 @@ public partial class TheoryViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private void Back() => _navigation.NavigateTo(AppPage.Quizzes);
+    private void Back() => _navigation.NavigateTo(_backPage);
 
     [RelayCommand]
     private void GoHome() => _navigation.NavigateTo(AppPage.Home);

@@ -16,10 +16,11 @@ public record QuizItem(
     int Total,
     int CorrectNeeded,
     int CompletionBonus,
-    IReadOnlyList<TheoryQuestion> Questions)
+    IReadOnlyList<TheoryQuestion> Questions,
+    string BlockedText = "")
 {
     public string StatusText => !Unlocked
-        ? "Bloqueado - completa o nível anterior"
+        ? BlockedText
         : Passed ? "✔ Passado" : $"{Answered}/{Total} respondidas · passar exige {CorrectNeeded}/{Total}";
 
     public string ProgressText => $"{Answered}/{Total}";
@@ -53,13 +54,14 @@ public partial class QuizzesViewModel : ObservableObject
                 l.Id,
                 $"Nível {l.Id} · {l.Title}",
                 l.Description,
-                l.Unlocked,
+                l.QuizUnlocked,
                 l.ModulePassed,
                 l.TheorySolvedCount,
                 l.TheoryQuestions.Count,
                 (int)Math.Ceiling(l.TheoryQuestions.Count * UserProgress.TheoryPassThreshold),
                 l.XpReward,
-                l.TheoryQuestions)).ToList();
+                l.TheoryQuestions,
+                BlockedText(l))).ToList();
 
             return new QuizSection(
                 content.Language,
@@ -75,6 +77,14 @@ public partial class QuizzesViewModel : ObservableObject
 
     /// <summary>One entry per language, shown as cards on the picker screen.</summary>
     public IReadOnlyList<QuizSection> Sections { get; }
+
+    /// <summary>
+    /// Why a module is closed. The two reasons are different problems for the player:
+    /// the previous level is unfinished, or this level has not been practised enough yet.
+    /// </summary>
+    private static string BlockedText(LevelProgress level) => !level.Unlocked
+        ? "Bloqueado - completa o nível anterior"
+        : $"Bloqueado - resolve {level.RequiredForQuiz} problemas do nível ({level.SolvedCount}/{level.RequiredForQuiz})";
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ShowDetail))]

@@ -54,6 +54,14 @@
     <FontFamily x:Key="BodyFont">Segoe UI Variable Text, Segoe UI</FontFamily>
     <FontFamily x:Key="MonoFont">Cascadia Mono, Consolas</FontFamily>
 
+    <!-- Miniaturas das tecnologias: transparentes, com leitura suave em tamanhos pequenos. -->
+    <Style x:Key="TechnologyIcon" TargetType="Image">
+        <Setter Property="Stretch" Value="Uniform" />
+        <Setter Property="UseLayoutRounding" Value="True" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="RenderOptions.BitmapScalingMode" Value="HighQuality" />
+    </Style>
+
     <!-- Escala: 32 / 24 / 18 / 15 / 13 / 11 -->
     <Style x:Key="HeroTitle" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />

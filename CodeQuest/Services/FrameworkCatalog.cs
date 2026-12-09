@@ -44,7 +44,7 @@ public class FrameworkCatalog : IFrameworkCatalog
         return dto.Frameworks.Select(f => new Framework(
             f.Id,
             f.Name,
-            f.Icon,
+            TechnologyIconCatalog.ForFramework(f.Id),
             f.AccentColor,
             f.Language,
             f.Tagline,

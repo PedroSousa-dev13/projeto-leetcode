@@ -28,7 +28,8 @@ Regras práticas:
 
 ## [Unreleased] — alvo 1.2.0
 
-Ficou **depois** da tag `v1.1.0`, por isso não está no instalador de 1.1.0.
+Fecha o que ficou de fora da 1.1.0: a tradução das últimas cinco vistas e o piloto do
+formato de pergunta. Compatível com o progresso anterior — nenhum id mudou.
 
 ### Conteúdo
 
@@ -48,6 +49,11 @@ Ficou **depois** da tag `v1.1.0`, por isso não está no instalador de 1.1.0.
 - As mensagens do `ProblemViewModel` (estado da execução, celebração, falhas por
   caso) e do `SettingsViewModel` (resumo e hora da verificação) também passaram
   para a tabela.
+- **Miniaturas geradas por IA para todas as tecnologias:** 5 linguagens e 11
+  frameworks, em PNG transparente de 256 px. Substituem os monogramas nos
+  selectores e cabeçalhos de Exercícios, Quizzes, Aprender e Frameworks, na Home,
+  nas Estatísticas e no separador do editor. `TechnologyIconCatalog` centraliza os
+  caminhos e um teste garante que nenhuma tecnologia fica sem imagem.
 
 ## [1.1.0] — 2026-12-09
 

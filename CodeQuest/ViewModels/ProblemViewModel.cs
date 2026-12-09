@@ -36,7 +36,9 @@ public partial class ProblemViewModel : ObservableObject
         _catalog = catalog;
     }
 
-    [ObservableProperty] private CodingLanguage _language;
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(EditorIconPath))]
+    private CodingLanguage _language;
     [ObservableProperty] private string _languageTitle = "";
     [ObservableProperty] private bool _alreadySolved;
 
@@ -44,6 +46,11 @@ public partial class ProblemViewModel : ObservableObject
     public string Description => _problem.Description;
     public string XpText => $"{_problem.XpReward} XP";
     public string EditorTabTitle => _sqlMode ? "query.sql" : Language.FileName();
+
+    /// <summary>Thumbnail shown in the editor tab; SQL exercises use the PostgreSQL track.</summary>
+    public string EditorIconPath => _sqlMode
+        ? TechnologyIconCatalog.ForFramework("postgresql")
+        : TechnologyIconCatalog.ForLanguage(Language);
 
     /// <summary>Monaco language for this problem - SQL exercises are not tied to a CodingLanguage.</summary>
     public string EditorLanguageName => _sqlMode ? "sql" : Language.Slug();
@@ -110,6 +117,7 @@ public partial class ProblemViewModel : ObservableObject
         OnPropertyChanged(nameof(TaskIntro));
         OnPropertyChanged(nameof(EditorTabTitle));
         OnPropertyChanged(nameof(EditorLanguageName));
+        OnPropertyChanged(nameof(EditorIconPath));
     }
 
     /// <summary>Opens a SQL exercise: the editor uses SQL and the judge is SQLite in-process.</summary>
@@ -143,6 +151,7 @@ public partial class ProblemViewModel : ObservableObject
         OnPropertyChanged(nameof(TaskIntro));
         OnPropertyChanged(nameof(EditorTabTitle));
         OnPropertyChanged(nameof(EditorLanguageName));
+        OnPropertyChanged(nameof(EditorIconPath));
     }
 
     [RelayCommand]

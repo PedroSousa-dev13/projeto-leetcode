@@ -1,4 +1,5 @@
 using CodeQuest.Models;
+using CodeQuest.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace CodeQuest.ViewModels;
@@ -18,20 +19,12 @@ public partial class LanguageTab : ObservableObject
     public string Name { get; }
     public string AccentColor { get; }
 
-    /// <summary>Short monogram drawn inside the coloured tile (a stand-in for a logo).</summary>
+    /// <summary>Path of the bundled technology thumbnail shown beside the language name.</summary>
     public string Icon { get; }
 
     [ObservableProperty] private bool _isSelected;
 
-    public static string IconFor(CodingLanguage language) => language switch
-    {
-        CodingLanguage.Python => "Py",
-        CodingLanguage.CSharp => "C#",
-        CodingLanguage.Java => "J",
-        CodingLanguage.Cpp => "C++",
-        CodingLanguage.Rust => "Rs",
-        _ => "?"
-    };
+    public static string IconFor(CodingLanguage language) => TechnologyIconCatalog.ForLanguage(language);
 
     public static LanguageTab From(CodingLanguage language) =>
         new(language, language.DisplayName(), language.AccentColor(), IconFor(language));

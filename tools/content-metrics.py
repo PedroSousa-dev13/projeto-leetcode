@@ -123,7 +123,13 @@ def main() -> None:
     print(f"palavras de leitura por modulo . media {st.mean(reading) * len(reading) / len(modules):.0f}")
     print(f"modulos sem um excerto de codigo {no_code}/{len(modules)}")
     print(f"explicacao mediana ............. {st.median([len(q['explanation'].split()) for q in questions]):.0f}p")
-    print(f"exercicios executaveis ......... 0 (por decisao de arquitetura)")
+    fw_ex = json.loads((CONTENT / "framework-exercises.json").read_text(encoding="utf-8"))["tracks"]
+    exs = [p for t in fw_ex for p in t["problems"]]
+    by_lang: dict[str, int] = {}
+    for t in fw_ex:
+        by_lang[t["language"]] = by_lang.get(t["language"], 0) + len(t["problems"])
+    print(f"exercicios executaveis ......... {len(exs)} em {len(fw_ex)} tracks "
+          f"({', '.join(f'{lang} {n}' for lang, n in sorted(by_lang.items()))})")
 
 
 if __name__ == "__main__":

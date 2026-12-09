@@ -1,7 +1,8 @@
 <UserControl x:Class="CodeQuest.Views.FrameworkHomeView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:controls="clr-namespace:CodeQuest.Controls">
+             xmlns:controls="clr-namespace:CodeQuest.Controls"
+             xmlns:loc="clr-namespace:CodeQuest.Localization">
     <ScrollViewer Style="{StaticResource PageScroll}">
         <StackPanel Style="{StaticResource PageContent}">
             <TextBlock Text="Frameworks" Style="{StaticResource PageTitle}" />
@@ -10,9 +11,9 @@
             <TextBlock Text="{Binding HeadlineText}" Style="{StaticResource SectionTitle}" Margin="0,0,0,20" />
 
             <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
-                <Button Content="Aprender" Style="{StaticResource AccentButton}" Command="{Binding OpenLearnCommand}" />
-                <Button Content="Quizzes" Style="{StaticResource FlatButton}" Margin="8,0,0,0" Command="{Binding OpenQuizzesCommand}" />
-                <Button Content="Exercícios" Style="{StaticResource FlatButton}" Margin="4,0,0,0" Command="{Binding OpenExercisesCommand}" />
+                <Button Content="{loc:Tr ShellNavLearn}" Style="{StaticResource AccentButton}" Command="{Binding OpenLearnCommand}" />
+                <Button Content="{loc:Tr ShellNavQuizzes}" Style="{StaticResource FlatButton}" Margin="8,0,0,0" Command="{Binding OpenQuizzesCommand}" />
+                <Button Content="{loc:Tr ShellNavExercises}" Style="{StaticResource FlatButton}" Margin="4,0,0,0" Command="{Binding OpenExercisesCommand}" />
             </StackPanel>
 
             <ItemsControl ItemsSource="{Binding Cards}" AlternationCount="2">

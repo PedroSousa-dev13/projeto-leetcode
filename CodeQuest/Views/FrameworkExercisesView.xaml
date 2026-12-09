@@ -1,7 +1,8 @@
 <UserControl x:Class="CodeQuest.Views.FrameworkExercisesView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:controls="clr-namespace:CodeQuest.Controls">
+             xmlns:controls="clr-namespace:CodeQuest.Controls"
+             xmlns:loc="clr-namespace:CodeQuest.Localization">
     <ScrollViewer Style="{StaticResource PageScroll}">
         <StackPanel Style="{StaticResource PageContent}">
             <TextBlock Text="Exercícios de frameworks" Style="{StaticResource PageTitle}" />
@@ -184,9 +185,8 @@
                                                        FontSize="11" TextTrimming="CharacterEllipsis" Margin="0,0,12,0" />
 
                                             <Border Grid.Column="2" Style="{StaticResource Badge}" VerticalAlignment="Center">
-                                                <TextBlock Text="{Binding Problem.XpReward, StringFormat='{}{0} XP'}"
-                                                           FontFamily="{StaticResource MonoFont}" FontSize="10"
-                                                           Foreground="{StaticResource MutedBrush}" />
+                                                <TextBlock FontFamily="{StaticResource MonoFont}" FontSize="10"
+                                                           Foreground="{StaticResource MutedBrush}"><Run Text="{Binding Problem.XpReward, Mode=OneWay}" /><Run Text=" " /><Run Text="{loc:Tr CommonXp}" /></TextBlock>
                                             </Border>
 
                                             <Path Grid.Column="3" Margin="12,0,0,0" VerticalAlignment="Center"

@@ -1,7 +1,8 @@
 <UserControl x:Class="CodeQuest.Views.FrameworkQuizzesView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:controls="clr-namespace:CodeQuest.Controls">
+             xmlns:controls="clr-namespace:CodeQuest.Controls"
+             xmlns:loc="clr-namespace:CodeQuest.Localization">
     <ScrollViewer Style="{StaticResource PageScroll}">
         <StackPanel Style="{StaticResource PageContent}">
             <TextBlock Text="Quizzes de frameworks" Style="{StaticResource PageTitle}" />
@@ -105,8 +106,7 @@
                             </StackPanel>
 
                             <Border Grid.Column="1" Style="{StaticResource Badge}" VerticalAlignment="Center">
-                                <TextBlock Text="{Binding Selected.TotalModules, StringFormat='{}{0} módulos'}"
-                                           FontSize="11" Foreground="{StaticResource MutedBrush}" />
+                                <TextBlock FontSize="11" Foreground="{StaticResource MutedBrush}"><Run Text="{Binding Selected.TotalModules, Mode=OneWay}" /><Run Text=" " /><Run Text="{loc:Tr CommonModules}" /></TextBlock>
                             </Border>
                         </Grid>
 

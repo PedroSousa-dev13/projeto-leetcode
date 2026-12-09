@@ -44,15 +44,24 @@ public static class AchievementCatalog
     public static string Icon(string id) =>
         Path.Combine(AppContext.BaseDirectory, "Assets", "badges", $"{id}.png");
 
-    public static ProgressStatistics Summarize(UserProgress progress, IReadOnlyList<LanguageCatalog> catalogs) =>
+    /// <summary>
+    /// Totals for a set of language catalogs. The extra counts let a page aggregate a second
+    /// world (the framework exercises, questions and modules) without duplicating this logic.
+    /// </summary>
+    public static ProgressStatistics Summarize(
+        UserProgress progress,
+        IReadOnlyList<LanguageCatalog> catalogs,
+        int extraProblems = 0,
+        int extraTheory = 0,
+        int extraModules = 0) =>
         new(
             progress.TotalXp,
             progress.PlayerLevel,
             progress.CurrentStreak,
             progress.SolvedProblemIds.Count,
-            catalogs.SelectMany(c => c.Levels).Sum(l => l.Problems.Count),
+            catalogs.SelectMany(c => c.Levels).Sum(l => l.Problems.Count) + extraProblems,
             progress.SolvedTheoryIds.Count,
-            catalogs.SelectMany(c => c.Levels).Sum(l => l.TheoryQuestions.Count),
+            catalogs.SelectMany(c => c.Levels).Sum(l => l.TheoryQuestions.Count) + extraTheory,
             progress.PassedModules.Count,
-            catalogs.Sum(c => c.Levels.Count));
+            catalogs.Sum(c => c.Levels.Count) + extraModules);
 }

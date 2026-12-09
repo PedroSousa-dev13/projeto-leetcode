@@ -1,0 +1,109 @@
+using CodeQuest.Models;
+using CodeQuest.Services;
+using Xunit;
+
+namespace CodeQuest.Tests;
+
+/// <summary>
+/// The Frameworks tab is content-driven: these tests keep the bundled
+/// frameworks.json honest (unique ids, four real choices, reading that teaches
+/// something) and prove the progress keys do not collide with the languages.
+/// </summary>
+public class FrameworkCatalogTests
+{
+    private static FrameworkCatalog Catalog() => new();
+
+    [Fact]
+    public void All_tracks_load_with_two_modules_each()
+    {
+        var all = Catalog().GetAll();
+
+        Assert.Equal(11, all.Count);
+        Assert.All(all, framework =>
+        {
+            Assert.Equal(2, framework.Modules.Count);
+            Assert.Equal(16, framework.AllQuestions.Count());
+        });
+        Assert.Equal(176, all.Sum(f => f.AllQuestions.Count()));
+    }
+
+    [Fact]
+    public void Every_question_has_four_distinct_choices_and_a_real_explanation()
+    {
+        foreach (var framework in Catalog().GetAll())
+        {
+            foreach (var question in framework.AllQuestions)
+            {
+                Assert.Equal(4, question.Choices.Count);
+                Assert.Equal(4, question.Choices.Distinct(StringComparer.OrdinalIgnoreCase).Count());
+                Assert.InRange(question.CorrectIndex, 0, 3);
+                Assert.False(string.IsNullOrWhiteSpace(question.Explanation));
+                Assert.True(question.Explanation.Length > 40,
+                    $"{question.Id}: explanation too short to teach anything");
+                Assert.True(question.XpReward > 0, $"{question.Id}: no XP reward");
+            }
+        }
+    }
+
+    [Fact]
+    public void Question_ids_are_unique_across_tracks()
+    {
+        var ids = Catalog().GetAll().SelectMany(f => f.AllQuestions).Select(q => q.Id).ToList();
+
+        Assert.Equal(ids.Count, ids.Distinct(StringComparer.OrdinalIgnoreCase).Count());
+    }
+
+    [Fact]
+    public void Framework_ids_do_not_collide_with_language_slugs()
+    {
+        var languageSlugs = Enum.GetValues<CodingLanguage>().Select(l => l.Slug()).ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var framework in Catalog().GetAll())
+            Assert.DoesNotContain(framework.Id, languageSlugs);
+    }
+
+    [Fact]
+    public void Every_module_has_reading_and_a_descriptive_title()
+    {
+        foreach (var framework in Catalog().GetAll())
+        {
+            Assert.False(string.IsNullOrWhiteSpace(framework.Name));
+            Assert.False(string.IsNullOrWhiteSpace(framework.Tagline));
+            Assert.Matches("^#[0-9A-Fa-f]{6}$", framework.AccentColor);
+
+            foreach (var module in framework.Modules)
+            {
+                Assert.True(module.Reading.Count >= 4, $"{module.Id}: too little reading");
+                Assert.All(module.Reading, line => Assert.False(string.IsNullOrWhiteSpace(line)));
+                Assert.False(string.IsNullOrWhiteSpace(module.Title));
+                Assert.False(string.IsNullOrWhiteSpace(module.Description));
+                Assert.True(module.Number > 0, "modules must be numbered for the progress key");
+            }
+        }
+    }
+
+    [Fact]
+    public void Modules_are_numbered_from_one_in_file_order()
+    {
+        foreach (var framework in Catalog().GetAll())
+            Assert.Equal(Enumerable.Range(1, framework.Modules.Count), framework.Modules.Select(m => m.Number));
+    }
+
+    [Fact]
+    public void Find_is_case_insensitive_and_null_for_unknown_ids()
+    {
+        var catalog = Catalog();
+
+        Assert.Equal("django", catalog.Find("DJANGO")?.Id);
+        Assert.Null(catalog.Find("nope"));
+    }
+
+    [Fact]
+    public void A_missing_file_yields_an_empty_catalog_instead_of_crashing()
+    {
+        var catalog = new FrameworkCatalog(Path.Combine(Path.GetTempPath(), "cq-missing-" + Guid.NewGuid() + ".json"));
+
+        Assert.Empty(catalog.GetAll());
+        Assert.Null(catalog.Find("django"));
+    }
+}

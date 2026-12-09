@@ -1,9 +1,9 @@
 # Instalador
 
-> **Estado: preparado, NÃO publicado.** O projeto ainda não está completo, por isso
-> a distribuição standalone está parada por decisão de 2026-12-08. O que está aqui
-> foi escrito e testado (publish, instalação, desinstalação), mas **nenhuma release
-> foi publicada**. Antes de retomar, ver os bloqueios no fim deste ficheiro.
+> **Estado: 1.0.0 compilada e verificada localmente, ainda NÃO publicada.** O
+> `CodeQuest-1.0.0-win-x64-setup.exe` (50,5 MB) compila com o `ISCC` e leva o
+> conteúdo atual; falta a tag `v1.0.0` e o `git push` para o workflow publicar.
+> Histórico de decisões e o que já foi testado: ver o fim deste ficheiro.
 
 Empacotamento do CodeQuest para Windows 10/11 (x64), pronto a publicar nas
 releases do GitHub.
@@ -15,9 +15,11 @@ Só o que é do projeto:
 | Incluído | Notas |
 |---|---|
 | `CodeQuest.exe` + runtime .NET 8 | self-contained: quem instala não precisa de .NET |
-| `Content/levels/*.json` | 168 problemas |
+| `Content/levels/*.json` | 196 problemas |
 | `Content/lessons/lessons.json` | lições |
-| `Content/frameworks.json` | trilhos de framework |
+| `Content/frameworks.json` | trilhos de framework (11) |
+| `Content/framework-exercises.json` | exercícios de framework (35) |
+| `Content/sql/schema.sql` | base SQLite dos exercícios de consulta |
 | `Assets/badges`, `Assets/editor` | badges e Monaco (14 MB) |
 | `Assets/app.ico` | ícone da app e do instalador |
 
@@ -68,38 +70,38 @@ O workflow `.github/workflows/release.yml` corre os testes, publica, compila o
 instalador, guarda-o como artefacto e cria a release com o `.exe` anexado.
 Também se pode disparar à mão em **Actions → Release → Run workflow**.
 
+A **política de versão (SemVer)** está escrita no `CHANGELOG.md` da raiz: a versão
+nasce da tag, conteúdo novo é MINOR, e o que obriga a MAJOR é o progresso guardado
+deixar de ser legível. Não há número escrito à mão no `csproj`.
+
 ## Pré-requisitos do utilizador (toolchains)
 
 O instalador trata do .NET **da app** e verifica o **WebView2** (avisa e oferece
 o link se faltar; sem ele o editor degrada para uma caixa de texto simples).
 
 O que **não** vai no pacote são as toolchains que o judge usa para compilar e
-correr o código do utilizador. A app procura-as **no `PATH`**
-(`Services/RuntimeDetector.cs`) e mostra "runtime em falta" quando não as encontra:
+correr o código do utilizador. A app procura-as no `PATH` **do processo**, nas
+chaves `HKCU`/`HKLM\Environment` e nas pastas de instalação conhecidas
+(`Services/RuntimeDetector.cs`), e mostra "runtime em falta" quando não as encontra:
 
 | Linguagem | Procura | Instalação |
 |---|---|---|
 | Python | `python.exe`, `python`, `py.exe` | python.org (3.x) |
-| Java | `javac.exe`, `javac` | JDK (Temurin 17+) |
+| Java | `javac.exe`, `javac` (+ `JAVA_HOME`) | JDK (Temurin 17+) |
 | C# | `dotnet.exe`, `dotnet` | **SDK** .NET 8+ — o runtime não chega |
 | C++ | `g++`, `cl`, `clang++` | MinGW-w64 ou VS com carga C++ |
 | Rust | `rustc.exe`, `rustc` | rustup |
 
-Três pontos a não esquecer quando se retomar:
+Dois pontos a não esquecer:
 
 1. **C# precisa do SDK, não do runtime.** O pacote é self-contained para *a app
    arrancar*; o track de C# continua a precisar de `dotnet` no PATH.
-2. **Deteção só por PATH** — uma toolchain instalada mas fora do PATH aparece
-   como em falta.
-3. As mensagens de erro estão em pt-PT fixo no serviço, não acompanham o idioma.
+2. As mensagens de erro das toolchains continuam em pt-PT fixo no serviço, não
+   acompanham o idioma da interface.
 
-Decisão pendente: **aba "Ambiente" nas Definições** (proposta de 08/12) em vez de
-aviso no instalador. A app lista o estado de cada toolchain e o utilizador instala
-por ele (abrir a página oficial ou copiar o comando `winget`) — o instalador corre
-uma vez, mas as toolchains mudam depois. Requer duas coisas antes de existir:
-reler o PATH **da máquina** (o do processo é uma cópia do arranque, por isso não
-vê uma toolchain instalada com a app aberta) e um `Refresh()` que descarte o cache
-do `RuntimeDetector`.
+A **aba "Ambiente" nas Definições** (que substituiu a ideia de avisar no instalador)
+já existe: lista o estado das cinco toolchains, o caminho encontrado, o link oficial
+e um "Verificar outra vez" que relê o PATH **da máquina** sem reiniciar a app.
 
 ## Assinatura de código
 
@@ -108,19 +110,29 @@ O instalador não está assinado. Sem certificado, o Windows SmartScreen mostra
 mesmo assim). Para eliminar o aviso é preciso um certificado de assinatura de
 código e `SignTool` configurado no Inno Setup.
 
-## Bloqueios para retomar
+## Estado da release
 
-1. **O editor não sai de "A carregar editor…"** em nenhum build (Debug ou
-   publicado). É anterior a este trabalho e não é do empacotamento. Sem editor
-   não se publica.
-2. **Cache do WebView2 ao lado do executável** — numa instalação em
-   `Program Files` falharia. A correção está preparada em
-   `Services/AppPaths.cs` (`WebView2Directory`); a via suportada no WPF é
-   `WebView2.CreationProperties.UserDataFolder`. Tentada e revertida por não
-   ser verificável com o editor avariado.
-3. **`release.yml` nunca correu** — falta a primeira tag `v*` para validar o
-   caminho completo.
-4. **Sem assinatura de código** (ver acima).
-5. **Toolchains não vão no pacote** (`python`, `java`, `csc`, `g++`, `rustc`).
-6. **Conteúdo ainda em movimento** (frameworks, localização pt/en).
-7. **Política de versão** por fixar (SemVer + eventual `CHANGELOG`).
+O que **está fechado** (2026-12-09):
+
+1. ~~O editor não sai de "A carregar editor…"~~ — fechado. A causa era o **sandbox do
+   Chromium não arrancar nesta máquina/sessão** (o renderer morria ~30 ms após a
+   navegação). O `CodeEditor` repete uma vez sem sandbox do renderer e o
+   `CodeQuest --editor-check` prova-o em Debug **e** no build publicado.
+2. ~~Cache do WebView2 ao lado do executável~~ — fechado. O ambiente passa a ser
+   criado com `AppPaths.WebView2Directory`.
+3. ~~Política de versão~~ — fechada. SemVer no `CHANGELOG.md`; a versão vem da tag.
+4. ~~`release.yml` nunca correu~~ — **o caminho local está validado**: publish
+   self-contained (169 MB) + `ISCC` → `CodeQuest-1.0.0-win-x64-setup.exe` (50,5 MB).
+   Falta a primeira tag `v*` **empurrada** para o workflow correr.
+
+O que **fica em aberto**:
+
+1. **Publicar**: criar a tag `v1.0.0` e fazer `git push origin v1.0.0` (decisão de
+   quem mantém o repositório — a tag local já existe, o push não foi feito).
+2. **Ciclo instalar→desinstalar** desta versão: foi validado em 08/12 com o conteúdo
+   antigo; com o editor corrigido vale a pena repetir
+   (`/VERYSILENT /SUPPRESSMSGBOXES /NORESTART` → arrancar → desinstalar).
+3. **Sem assinatura de código** — o SmartScreen avisa no primeiro arranque.
+4. **Toolchains não vão no pacote** (ver a secção acima).
+5. **Conteúdo ainda em movimento** — o currículo de estruturas de dados/algoritmos e
+   a localização das vistas restantes são trabalho de 1.1 (aditivo, não bloqueia).

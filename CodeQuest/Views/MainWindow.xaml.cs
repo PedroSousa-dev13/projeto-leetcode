@@ -27,7 +27,7 @@ public partial class MainWindow : Window
         // (o serviço de navegação é singleton e acumularia subscritores).
         EventHandler onNavigated = (_, _) =>
         {
-            UpdateActiveNav(_navigation.CurrentPage);
+            UpdateActiveNav(_navigation.ActiveSlot);
             AnimatePageTransition();
         };
         PropertyChangedEventHandler onViewModelChanged = (_, e) =>
@@ -47,7 +47,8 @@ public partial class MainWindow : Window
         Loaded += (_, _) =>
         {
             _navigation.Initialize(MainFrame);
-            _navigation.NavigateTo(AppPage.Home);
+            // o modo ja foi lido do progresso: abrir a home desse modo, nao sempre a das linguagens
+            _navigation.NavigateToSlot(NavSlot.Home);
             AnimateXpBar();
         };
     }
@@ -122,25 +123,26 @@ public partial class MainWindow : Window
     }
 
     /// <summary>Highlights the sidebar entry that matches the page on screen.</summary>
-    private void UpdateActiveNav(AppPage page)
+    private void UpdateActiveNav(NavSlot slot)
     {
         var normal = (Style)FindResource("NavItem");
         var active = (Style)FindResource("NavItemActive");
 
-        NavHome.Style = page == AppPage.Home ? active : normal;
-        NavLearn.Style = page == AppPage.Learn ? active : normal;
-        NavExercises.Style = page is AppPage.Exercises or AppPage.Problem ? active : normal;
-        NavQuizzes.Style = page is AppPage.Quizzes or AppPage.Theory ? active : normal;
-        NavStats.Style = page == AppPage.Stats ? active : normal;
+        NavHome.Style = slot == NavSlot.Home ? active : normal;
+        NavLearn.Style = slot == NavSlot.Learn ? active : normal;
+        NavExercises.Style = slot == NavSlot.Exercises ? active : normal;
+        NavQuizzes.Style = slot == NavSlot.Quizzes ? active : normal;
+        NavStats.Style = slot == NavSlot.Stats ? active : normal;
+        NavSettings.Style = slot == NavSlot.Settings ? active : normal;
 
-        MoveNavIndicator(page switch
+        MoveNavIndicator(slot switch
         {
-            AppPage.Home => NavHome,
-            AppPage.Learn => NavLearn,
-            AppPage.Exercises or AppPage.Problem => NavExercises,
-            AppPage.Quizzes or AppPage.Theory => NavQuizzes,
-            AppPage.Stats => NavStats,
-            _ => null
+            NavSlot.Home => NavHome,
+            NavSlot.Learn => NavLearn,
+            NavSlot.Exercises => NavExercises,
+            NavSlot.Quizzes => NavQuizzes,
+            NavSlot.Settings => NavSettings,
+            _ => NavStats
         });
     }
 
@@ -167,41 +169,50 @@ public partial class MainWindow : Window
     }
 
     private void HeaderLogo_OnMouseLeftButtonUp(object sender, MouseButtonEventArgs e) =>
-        _navigation.NavigateTo(AppPage.Home);
+        _navigation.NavigateToSlot(NavSlot.Home);
 
     // ===================== Command palette (Ctrl+K) =====================
 
-    private sealed record PaletteCommand(string Label, AppPage Page);
+    private sealed record PaletteCommand(string Label, NavSlot Slot);
 
+    /// <summary>Os comandos abrem a entrada do modo ativo - nao uma pagina fixa.</summary>
     private static readonly PaletteCommand[] PaletteCommands =
     [
-        new("Início", AppPage.Home),
-        new("Aprender", AppPage.Learn),
-        new("Exercícios", AppPage.Exercises),
-        new("Quizzes", AppPage.Quizzes),
-        new("Estatísticas", AppPage.Stats),
+        new("Início", NavSlot.Home),
+        new("Aprender", NavSlot.Learn),
+        new("Exercícios", NavSlot.Exercises),
+        new("Quizzes", NavSlot.Quizzes),
+        new("Estatísticas", NavSlot.Stats),
     ];
 
     private bool IsPaletteOpen => PaletteOverlay.Visibility == Visibility.Visible;
 
     private void Window_OnPreviewKeyDown(object sender, KeyEventArgs e)
     {
-        // Alt+1..4: navegação sem rato
+        // Alt+1..5: navegação sem rato; Alt+M troca Linguagens/Frameworks
         if (Keyboard.Modifiers == ModifierKeys.Alt)
         {
             var key = e.Key == Key.System ? e.SystemKey : e.Key;
-            AppPage? page = key switch
+            if (key == Key.M)
             {
-                Key.D1 or Key.NumPad1 => AppPage.Home,
-                Key.D2 or Key.NumPad2 => AppPage.Learn,
-                Key.D3 or Key.NumPad3 => AppPage.Exercises,
-                Key.D4 or Key.NumPad4 => AppPage.Quizzes,
+                _viewModel.ToggleModeCommand.Execute(null);
+                e.Handled = true;
+                return;
+            }
+
+            NavSlot? slot = key switch
+            {
+                Key.D1 or Key.NumPad1 => NavSlot.Home,
+                Key.D2 or Key.NumPad2 => NavSlot.Learn,
+                Key.D3 or Key.NumPad3 => NavSlot.Exercises,
+                Key.D4 or Key.NumPad4 => NavSlot.Quizzes,
+                Key.D5 or Key.NumPad5 => NavSlot.Stats,
                 _ => null
             };
 
-            if (page is not null)
+            if (slot is not null)
             {
-                _navigation.NavigateTo(page.Value);
+                _navigation.NavigateToSlot(slot.Value);
                 e.Handled = true;
                 return;
             }
@@ -279,7 +290,7 @@ public partial class MainWindow : Window
         if (PaletteList.SelectedItem is not PaletteCommand command)
             return;
         ClosePalette();
-        _navigation.NavigateTo(command.Page);
+        _navigation.NavigateToSlot(command.Slot);
     }
 
     private void PaletteInput_OnTextChanged(object sender, TextChangedEventArgs e) => RefreshPalette(PaletteInput.Text);

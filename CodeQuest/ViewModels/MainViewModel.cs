@@ -1,7 +1,7 @@
 using CodeQuest.Models;
+using CodeQuest.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using CodeQuest.Services;
 
 namespace CodeQuest.ViewModels;
 
@@ -15,8 +15,10 @@ public partial class MainViewModel : ObservableObject
         _navigation = navigation;
         _progress = progress;
         _navigation.Navigated += (_, _) => Refresh();
+        _navigation.ModeChanged += (_, _) => RefreshMode();
         _progress.ProgressChanged += (_, _) => Refresh();
         Refresh();
+        RefreshMode();
     }
 
     [ObservableProperty] private int _totalXp;
@@ -30,20 +32,45 @@ public partial class MainViewModel : ObservableObject
     [ObservableProperty] private bool _levelUpVisible;
     [ObservableProperty] private int _levelUpLevel;
 
-    [RelayCommand]
-    private void GoHome() => _navigation.NavigateTo(AppPage.Home);
+    /// <summary>The switch under the logo: which world the sidebar lists.</summary>
+    [ObservableProperty] private NavMode _mode;
+
+    /// <summary>True when the switch is ON (frameworks).</summary>
+    public bool FrameworksOn => Mode == NavMode.Frameworks;
+
+    partial void OnModeChanged(NavMode value) => OnPropertyChanged(nameof(FrameworksOn));
 
     [RelayCommand]
-    private void GoLearn() => _navigation.NavigateTo(AppPage.Learn);
+    private void SetLanguages() => _navigation.SetMode(NavMode.Languages);
 
     [RelayCommand]
-    private void GoStats() => _navigation.NavigateTo(AppPage.Stats);
+    private void SetFrameworks() => _navigation.SetMode(NavMode.Frameworks);
+
+    /// <summary>Toggles the switch: the same control reports both states.</summary>
+    [RelayCommand]
+    private void ToggleMode() =>
+        _navigation.SetMode(Mode == NavMode.Languages ? NavMode.Frameworks : NavMode.Languages);
+
+    // Os cinco botoes da sidebar: cada um abre a pagina do modo ativo.
+    [RelayCommand]
+    private void GoHome() => _navigation.NavigateToSlot(NavSlot.Home);
 
     [RelayCommand]
-    private void GoExercises() => _navigation.NavigateTo(AppPage.Exercises);
+    private void GoLearn() => _navigation.NavigateToSlot(NavSlot.Learn);
 
     [RelayCommand]
-    private void GoQuizzes() => _navigation.NavigateTo(AppPage.Quizzes);
+    private void GoExercises() => _navigation.NavigateToSlot(NavSlot.Exercises);
+
+    [RelayCommand]
+    private void GoQuizzes() => _navigation.NavigateToSlot(NavSlot.Quizzes);
+
+    [RelayCommand]
+    private void GoStats() => _navigation.NavigateToSlot(NavSlot.Stats);
+
+    [RelayCommand]
+    private void GoSettings() => _navigation.NavigateToSlot(NavSlot.Settings);
+
+    private void RefreshMode() => Mode = _navigation.Mode;
 
     internal void Refresh()
     {

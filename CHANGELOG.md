@@ -1,0 +1,76 @@
+# Changelog
+
+Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-PT/1.1.0/);
+o projeto segue [SemVer](https://semver.org/lang/pt/) — ver "Política de versão" abaixo.
+
+## Política de versão
+
+A versão **nasce da tag** (`vX.Y.Z`). Não há número escrito à mão no `csproj`: o
+workflow de release passa `-p:Version=<tag sem o v>` ao `dotnet publish`, e é isso
+que fica no `CodeQuest.exe` e no instalador.
+
+| Incremento | Quando | Exemplos |
+|---|---|---|
+| **MAJOR** (`2.0.0`) | O progresso guardado deixa de ser legível — muda o esquema da base, ou um id de nível/problema muda de forma que invalide o que o jogador já resolveu | renomear `python-3-2` para outro id sem migração |
+| **MINOR** (`1.1.0`) | Conteúdo ou funcionalidade nova, compatível com o progresso existente | um módulo novo, uma linguagem nova, uma página nova |
+| **PATCH** (`1.0.1`) | Só correções, sem conteúdo novo | um caso de teste errado, um crash, um texto |
+
+Regras práticas:
+
+- **Conteúdo novo é MINOR**, mesmo que seja muito (7 módulos de estruturas de dados
+  num só lote continuam a ser `1.1.0`, não `2.0.0`).
+- **Progresso é o contrato.** Antes de subir MAJOR, confirmar que
+  `--export-progress` de uma versão antiga ainda entra na nova.
+- **Pré-lançamentos** usam `1.0.0-rc.1`; a tag é `v1.0.0-rc.1` e o workflow trata-a
+  como qualquer outra (o `gh release create` marca-a como pré-release por ter hífen).
+- **Uma tag publicada não se move.** Se sair algo errado, publica-se `1.0.1`; não se
+  reescreve `v1.0.0` (quem já descarregou ficaria com outra coisa).
+
+## [1.0.0] — 2026-12-09
+
+Primeira versão distribuível. A app corre offline, sem conta e sem servidor.
+
+### Linguagens e conteúdo
+
+- **5 linguagens** — Python, C#, Java, C++, Rust — com **196 problemas** e **1 061
+  casos de teste** (mínimo 6 por problema, máximo 7).
+- **C# e C++ só compilam se a toolchain existir**: o judge é offline e usa o
+  compilador da máquina. Quando falta, a app diz qual falta e onde a obter.
+- **166 casos ocultos** cuja saída esperada é **derivada em execução** da solução de
+  referência, em vez de ficar escrita no JSON: copiar a saída do enunciado deixa de
+  passar, porque o caso que decide não está à vista.
+- **13 tarefas de depuração** (`ProblemKind.Fix`): o código de partida está errado de
+  propósito e o objetivo é encontrar o defeito. O `--selftest` verifica que o código
+  de partida falha mesmo e que a referência passa.
+- **Nível de Complexidade & Big-O** nas 5 linguagens (30 questões + 3 problemas).
+- **1 710 questões de teoria** (30 por módulo, quatro posições de resposta usadas,
+  sem distratores "nenhuma das anteriores").
+- **Conclusão com crédito parcial:** 60% dos problemas **e** a tarefa de depuração
+  resolvida. A app diz o que falta em vez de só recusar.
+
+### Frameworks e SQL
+
+- **11 trilhos de framework, 22 módulos, 176 questões** (Django, FastAPI, React,
+  Spring, ASP.NET, Qt, entre outros).
+- **35 exercícios executáveis** (99 casos) e um **projeto guiado** passo-a-passo no
+  trilho PostgreSQL.
+- **SQL a sério:** as consultas correm contra uma base SQLite `:memory:` recriada por
+  caso, a partir de `Content/sql/schema.sql`.
+
+### Interface
+
+- Editor **Monaco** embutido (realce, sugestões, `Ctrl+Enter` para correr), com
+  alternativa em caixa de texto quando o WebView2 não está disponível.
+- **Definições → Ambiente**: estado das cinco toolchains, caminho encontrado, botão
+  "Verificar outra vez" (relê o PATH do registo sem reiniciar) e link oficial.
+- Tema claro/escuro, cor de destaque e idioma **pt/en** persistidos.
+- Eixo do conteúdo estável: **14 vistas a 0 px** de dispersão (medido por
+  `tools/ui-check.ps1` + `tools/ui-edges.py`).
+
+### Distribuição
+
+- Instalador **por utilizador** (`%LOCALAPPDATA%\Programs\CodeQuest`), sem admin,
+  **self-contained** (não pede .NET), com verificação do WebView2.
+- **Desinstalar não apaga o progresso** (`%APPDATA%\CodeQuest`).
+- **Não assinado**: o SmartScreen avisa no primeiro arranque (Mais informações →
+  Executar mesmo assim).

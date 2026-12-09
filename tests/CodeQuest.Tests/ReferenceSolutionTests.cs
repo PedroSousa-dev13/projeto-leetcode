@@ -9,10 +9,12 @@ namespace CodeQuest.Tests;
 /// the same check the "--verify" mode performs, now available inside the suite.
 /// Languages without a local runtime are skipped (reported, not failed).
 ///
-/// É o teste que domina a duração da suite: 316 problemas x 5 linguagens x 2
-/// execucoes (derivacao da expectativa + verificacao). Fica marcado como "Slow"
-/// para o ciclo local poder saltá-lo com
-/// <c>dotnet test --filter "Category!=Slow"</c> — o CI corre tudo.
+/// É o teste que domina a duração da suite: 316 problemas x 5 linguagens. As
+/// expectativas dos casos ocultos passam por <see cref="DerivedExpectationCache"/>:
+/// a derivacao (que corria a referencia uma segunda vez) fica em ficheiro e só
+/// volta a correr quando o conteudo muda. Fica marcado como "Slow" para o ciclo
+/// local poder saltá-lo com <c>dotnet test --filter "Category!=Slow"</c> — o CI
+/// corre tudo.
 /// </summary>
 [Trait("Category", "Slow")]
 public class ReferenceSolutionTests
@@ -22,7 +24,7 @@ public class ReferenceSolutionTests
     {
         var detector = new RuntimeDetector();
         var runner = new LocalCodeRunner(detector);
-        var resolver = new TestCaseResolver(runner);
+        var resolver = new DerivedExpectationCache(new TestCaseResolver(runner));
         var catalog = new LevelCatalog();
 
         int passed = 0, skipped = 0;

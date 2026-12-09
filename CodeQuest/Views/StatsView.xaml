@@ -1,7 +1,8 @@
 ﻿<UserControl x:Class="CodeQuest.Views.StatsView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:controls="clr-namespace:CodeQuest.Controls">
+             xmlns:controls="clr-namespace:CodeQuest.Controls"
+             xmlns:loc="clr-namespace:CodeQuest.Localization">
     <ScrollViewer Style="{StaticResource PageScroll}">
         <StackPanel Style="{StaticResource PageContent}">
 
@@ -129,7 +130,7 @@
             </Grid>
 
             <!-- Aparencia: tema e cor de destaque -->
-            <TextBlock Text="APARÊNCIA" Style="{StaticResource EyebrowText}" Margin="0,12,0,10" />
+            <TextBlock Text="{loc:Tr StatsAppearance}" Style="{StaticResource EyebrowText}" Margin="0,12,0,10" />
             <Border Style="{StaticResource Card}" Padding="20,18" Margin="0,0,0,16">
                 <StackPanel>
                     <Grid>
@@ -138,8 +139,8 @@
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <StackPanel Grid.Column="0">
-                            <TextBlock Text="Tema" FontWeight="SemiBold" FontSize="14" Foreground="{StaticResource TextBrush}" />
-                            <TextBlock Text="O claro tem as mesmas secções, com fundos de papel." Style="{StaticResource MutedText}"
+                            <TextBlock Text="{loc:Tr StatsTheme}" FontWeight="SemiBold" FontSize="14" Foreground="{StaticResource TextBrush}" />
+                            <TextBlock Text="{loc:Tr StatsThemeHint}" Style="{StaticResource MutedText}"
                                        FontSize="11" Margin="0,2,0,0" />
                         </StackPanel>
                         <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
@@ -150,10 +151,10 @@
                         </StackPanel>
                     </Grid>
 
-                    <TextBlock Text="Cor de destaque" FontWeight="SemiBold" FontSize="14"
+                    <TextBlock Text="{loc:Tr StatsAccent}" FontWeight="SemiBold" FontSize="14"
                                Foreground="{StaticResource TextBrush}" Margin="0,18,0,2" />
-                    <TextBlock Text="{Binding CurrentAccentName, StringFormat='Atual: {0}'}"
-                               Style="{StaticResource MutedText}" FontSize="11" Margin="0,0,0,10" />
+                    <TextBlock Text="{Binding AccentText}" Style="{StaticResource MutedText}"
+                               FontSize="11" Margin="0,0,0,10" />
                     <ItemsControl ItemsSource="{Binding AccentSwatches}">
                         <ItemsControl.ItemsPanel>
                             <ItemsPanelTemplate>
@@ -186,6 +187,25 @@
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
+                    <Grid Margin="0,18,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="{loc:Tr StatsLanguage}" FontWeight="SemiBold" FontSize="14"
+                                       Foreground="{StaticResource TextBrush}" />
+                            <TextBlock Text="{loc:Tr StatsLanguageHint}" Style="{StaticResource MutedText}"
+                                       FontSize="11" Margin="0,2,0,0" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button Content="{Binding PortugueseLabel}" Style="{StaticResource FlatButton}"
+                                    Command="{Binding SetPortugueseCommand}" />
+                            <Button Content="{Binding EnglishLabel}" Style="{StaticResource FlatButton}" Margin="8,0,0,0"
+                                    Command="{Binding SetEnglishCommand}" />
+                        </StackPanel>
+                    </Grid>
+
                     <TextBlock Text="{Binding AppearanceStatus}" Style="{StaticResource MutedText}" FontSize="11" Margin="0,8,0,0" />
                 </StackPanel>
             </Border>
@@ -270,6 +290,55 @@
                                 <TextBlock Grid.Row="1" Text="{Binding ProgressText}" FontFamily="{StaticResource MonoFont}"
                                            FontSize="9" Foreground="{StaticResource FaintBrush}"
                                            HorizontalAlignment="Center" Margin="0,0,0,4" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <!-- Frameworks (a pagina e comum aos dois modos e agrega tudo) -->
+            <TextBlock Text="FRAMEWORKS" Style="{StaticResource EyebrowText}" Margin="0,12,0,10" />
+            <ItemsControl ItemsSource="{Binding Frameworks}" Margin="0,0,0,8">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Columns="2" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource Card}" Margin="0,0,12,12"
+                                BorderBrush="{Binding AccentColor}" BorderThickness="1">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0" Width="34" Height="34" CornerRadius="4"
+                                        Background="{StaticResource ElevatedBrush}"
+                                        BorderBrush="{Binding AccentColor}" BorderThickness="1.5"
+                                        VerticalAlignment="Center" Margin="0,0,12,0">
+                                    <TextBlock Text="{Binding Icon}" FontFamily="{StaticResource MonoFont}"
+                                               FontWeight="Bold" FontSize="11" Foreground="{Binding AccentColor}"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <StackPanel Grid.Column="1" Margin="0,0,12,0" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Name}" FontFamily="{StaticResource MonoFont}"
+                                               FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
+                                    <TextBlock Text="{Binding StatusText}" Style="{StaticResource MutedText}" FontSize="11"
+                                               Margin="0,2,0,0" TextWrapping="Wrap" />
+                                    <ProgressBar Style="{StaticResource SlimProgress}" Margin="0,10,0,0"
+                                                 Maximum="{Binding TotalModules}" Value="{Binding PassedModules}" />
+                                </StackPanel>
+                                <Grid Grid.Column="2" Width="44" Height="44" VerticalAlignment="Center">
+                                    <controls:ProgressRing Value="{Binding SolvedExercises}" Maximum="{Binding TotalExercises}"
+                                                           Thickness="3"
+                                                           TrackBrush="{StaticResource LineBrush}"
+                                                           ProgressBrush="{Binding AccentColor}" />
+                                    <TextBlock Text="{Binding SolvedExercises}" FontFamily="{StaticResource MonoFont}"
+                                               FontSize="11" Foreground="{StaticResource TextBrush}"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Grid>
                             </Grid>
                         </Border>
                     </DataTemplate>

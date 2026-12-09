@@ -27,6 +27,9 @@ public static class ThemeService
     public static void Apply(AppearanceSettings settings)
     {
         Current = settings;
+        // O idioma viaja nas mesmas preferências: aplicá-lo aqui garante que arranca
+        // antes de a primeira vista ser construída (e sobrevive a trocas de tema).
+        Localization.LocalizationService.Set(settings.AppLanguage);
 
         var app = Application.Current;
         if (app is null)

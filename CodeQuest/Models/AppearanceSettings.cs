@@ -17,6 +17,11 @@ public sealed partial record AppearanceSettings(bool Light, string AccentHex)
     /// <summary>O latão original da app.</summary>
     public const string DefaultAccentHex = "#E3A857";
 
+    /// <summary>Idioma da interface: "pt" (por omissão) ou "en".</summary>
+    public string Language { get; init; } = "pt";
+
+    public AppLanguage AppLanguage => AppLanguageExtensions.FromSetting(Language);
+
     public static AppearanceSettings Default => new(false, DefaultAccentHex);
 
     public static IReadOnlyList<Swatch> Swatches { get; } = new[]
@@ -36,7 +41,10 @@ public sealed partial record AppearanceSettings(bool Light, string AccentHex)
 
     /// <summary>Normaliza uma preferência vinda da base de dados (cor inválida cai no latão).</summary>
     public static AppearanceSettings Sanitize(AppearanceSettings settings) =>
-        new(settings.Light, IsValidHex(settings.AccentHex) ? settings.AccentHex : DefaultAccentHex);
+        new(settings.Light, IsValidHex(settings.AccentHex) ? settings.AccentHex : DefaultAccentHex)
+        {
+            Language = settings.AppLanguage.ToSetting(),
+        };
 
     /// <summary>Cor do estado "hover": mais clara no escuro, mais escura no claro.</summary>
     public string HoverHex => Blend(AccentHex, Light ? "#000000" : "#FFFFFF", 0.12);

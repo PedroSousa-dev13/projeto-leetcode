@@ -6,8 +6,8 @@
         <StackPanel Style="{StaticResource PageContent}">
             <StackPanel Visibility="{Binding ShowDetail, Converter={StaticResource InverseBoolToVisibility}}">
                 <TextBlock Text="Quizzes" Style="{StaticResource PageTitle}" />
-                <TextBlock Text="30 perguntas por módulo. Passa com 80% para desbloquear o nível seguinte."
-                           Style="{StaticResource MutedText}" Margin="0,0,0,24" />
+                <TextBlock Text="O quiz abre depois de resolveres os problemas do nível. 30 perguntas por módulo; passa com 80% para desbloquear o nível seguinte."
+                           Style="{StaticResource MutedText}" Margin="0,0,0,24" TextWrapping="Wrap" />
             </StackPanel>
 
             <!-- ============ ESCOLHER LINGUAGEM ============ -->
@@ -25,7 +25,8 @@
                     </ItemsControl.ItemContainerStyle>
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
-                            <UniformGrid Columns="2" />
+                            <!-- centra a ultima linha: com 5 linguagens o 5.º cartao ficava encostado à esquerda -->
+                            <controls:CenteredUniformGrid Columns="2" />
                         </ItemsPanelTemplate>
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>

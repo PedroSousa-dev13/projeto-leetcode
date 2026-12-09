@@ -262,6 +262,13 @@ try {
     Start-Sleep -Seconds 2
     Shot $shell "11-stats"
 
+    # Definições/Ambiente: a página nasceu depois deste harness e tem de entrar no
+    # eixo como as outras (o rótulo muda com o idioma).
+    $settingsPattern = if ($Language -eq 'en') { "*Settings*" } else { "*Defini*" }
+    Nav $shell $settingsPattern
+    Start-Sleep -Milliseconds 800
+    Shot $shell "16-settings"
+
     # troca de idioma a quente (opcional): prova que os bindings de tradução refrescam
     if ($Language -eq 'en') {
         $english = FindEl $shell { param($e) $e.Current.ControlType -eq $Btn -and $e.Current.Name -like "English*" }

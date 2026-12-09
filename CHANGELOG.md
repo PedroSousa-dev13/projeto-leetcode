@@ -26,6 +26,29 @@ Regras práticas:
 - **Uma tag publicada não se move.** Se sair algo errado, publica-se `1.0.1`; não se
   reescreve `v1.0.0` (quem já descarregou ficaria com outra coisa).
 
+## [Unreleased] — alvo 1.2.0
+
+Ficou **depois** da tag `v1.1.0`, por isso não está no instalador de 1.1.0.
+
+### Conteúdo
+
+- **Módulo piloto do formato "qual destas não é…"** (`Spot the Odd One Out`): 30
+  perguntas em que três opções pertencem ao mesmo grupo e uma não. É o eixo 5 do
+  plano de prática — a camada que exige conteúdo — testado num só módulo antes de
+  alargar às restantes 2 910. Sem problemas: mede o formato da pergunta, não
+  acrescenta tarefas de código.
+- Catálogo: 21 níveis por linguagem (13 em Rust), **2 910 questões de teoria**. Os
+  301 problemas não mudam.
+
+### Interface
+
+- **As cinco vistas que faltavam passam a acompanhar o idioma**: Problema, Teoria,
+  Frameworks, Definições e o editor. As chaves vão de 50 para **148**, simétricas
+  entre pt e en, e um teste garante que nenhuma volta a ter texto fixo.
+- As mensagens do `ProblemViewModel` (estado da execução, celebração, falhas por
+  caso) e do `SettingsViewModel` (resumo e hora da verificação) também passaram
+  para a tabela.
+
 ## [1.1.0] — 2026-12-09
 
 Conteúdo novo e interface bilingue. Compatível com o progresso de 1.0.0: nenhum

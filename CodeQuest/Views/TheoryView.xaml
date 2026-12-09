@@ -31,13 +31,30 @@
                                 ToolTip="Ligar/desligar som" AutomationProperties.Name="Som" />
                     </Grid>
 
-                    <!-- Progresso: barra segmentada (30 marcos) + contador -->
+                    <!-- Progresso: barra segmentada (30 marcos) + contador por bloco.
+                         A barra conta só a primeira passagem; as revisitas são recapitulação. -->
                     <TextBlock Text="{Binding ProgressText}" Style="{StaticResource ThMutedStyle}" Margin="0,0,0,8" />
-                    <controls:SegmentedProgress Height="8" Margin="0,0,0,16"
-                                                Maximum="{Binding Questions.Count}" Value="{Binding CurrentIndex}"
+                    <controls:SegmentedProgress Height="8" Margin="0,0,0,12"
+                                                Maximum="{Binding Questions.Count}" Value="{Binding SegmentProgress}"
                                                 Gap="3"
                                                 SegmentBrush="{StaticResource ThGold}"
                                                 TrackBrush="{StaticResource ThCard}" />
+
+                    <!-- Linha de enquadramento: abre cada bloco e avisa da revisita -->
+                    <TextBlock Text="{Binding ContextLine}" FontSize="13" FontStyle="Italic"
+                               Foreground="{StaticResource ThMuted}" TextAlignment="Center"
+                               TextWrapping="Wrap" Margin="0,0,0,14">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Visibility" Value="Visible" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Text, RelativeSource={RelativeSource Self}}" Value="">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
 
                     <!-- Question card -->
                     <Border x:Name="QuestionCard" Style="{StaticResource ThCardStyle}">
@@ -181,14 +198,12 @@
                                         </Style>
                                     </Path.Style>
                                 </Path>
-                                <TextBlock FontSize="18" FontWeight="Bold" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding FeedbackHeadline}" FontSize="18" FontWeight="Bold" VerticalAlignment="Center">
                                     <TextBlock.Style>
                                         <Style TargetType="TextBlock">
-                                            <Setter Property="Text" Value="Certo!" />
                                             <Setter Property="Foreground" Value="{StaticResource ThPass}" />
                                             <Style.Triggers>
                                                 <DataTrigger Binding="{Binding WasCorrect}" Value="False">
-                                                    <Setter Property="Text" Value="Não foi dessa vez" />
                                                     <Setter Property="Foreground" Value="{StaticResource ThFail}" />
                                                 </DataTrigger>
                                             </Style.Triggers>
@@ -220,6 +235,31 @@
 
                             <Button Content="Seguinte →" Style="{StaticResource ThGoldButton}"
                                     HorizontalAlignment="Right" Click="Next_OnClick" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Micro-resumo que fecha cada bloco: acertos, revisões e tempo -->
+                    <Border Margin="0,0,0,8" CornerRadius="10" BorderThickness="1" Padding="20,16"
+                            Background="{StaticResource ThCardAlt}" BorderBrush="{StaticResource ThGold}"
+                            Visibility="{Binding BlockSummaryVisible, Converter={StaticResource BoolToVisibility}}">
+                        <StackPanel>
+                            <TextBlock Text="{Binding BlockSummaryText}" FontSize="16" FontWeight="SemiBold"
+                                       Foreground="{StaticResource ThText}" TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding BlockRevisitText}" FontSize="14"
+                                       Foreground="{StaticResource ThMuted}" TextWrapping="Wrap" Margin="0,6,0,0">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Text, RelativeSource={RelativeSource Self}}" Value="">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                            <Button Content="{Binding NextLabel}" Style="{StaticResource ThGoldButton}"
+                                    HorizontalAlignment="Right" Margin="0,14,0,0" Click="Next_OnClick" />
                         </StackPanel>
                     </Border>
 

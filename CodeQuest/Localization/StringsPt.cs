@@ -12,6 +12,12 @@ public static class StringsPt
             ["CommonModules"] = "módulos",
             ["CommonBackToLanguages"] = "← Todas as linguagens",
             ["CommonRuntimeMissing"] = "runtime em falta",
+            ["RuntimeMissingPython"] = "O Python não está instalado ou não está no PATH. Instala o Python 3 de python.org e confirma que 'python' funciona no terminal.",
+            ["RuntimeMissingJava"] = "O JDK não está instalado ou não está no PATH. Instala um JDK (ex.: Temurin 17+) e confirma que 'javac' e 'java' funcionam no terminal.",
+            ["RuntimeMissingCSharp"] = "O SDK .NET não está instalado ou não está no PATH. Instala o SDK .NET 8+ de dotnet.microsoft.com e confirma que 'dotnet' funciona no terminal.",
+            ["RuntimeMissingCpp"] = "Não foi encontrado um compilador de C++. Instala o MinGW-w64 (g++) ou o Visual Studio com a carga de trabalho 'Desenvolvimento para Desktop com C++', e garante que o compilador está no PATH.",
+            ["RuntimeMissingRust"] = "O compilador Rust não está no PATH. Instala o rustup em rustup.rs e confirma que 'rustc --version' funciona no terminal.",
+            ["RuntimeMissingGeneric"] = "O runtime necessário não está instalado.",
 
             // ---- shell ----
             ["ShellTagline"] = "aprende a programar a jogar",
@@ -63,5 +69,20 @@ public static class StringsPt
             ["StatsLanguageApplied"] = "Idioma aplicado.",
             ["StatsThemeLightApplied"] = "Tema claro aplicado.",
             ["StatsThemeDarkApplied"] = "Tema escuro aplicado.",
+
+            // ---- quiz: ritmo por blocos e revisita ----
+            ["QuizBlockProgress"] = "Bloco {0} · {1}/{2}",
+            ["QuizRevisitProgress"] = "Bloco {0} · revisão {1}/{2}",
+            ["QuizBlock1"] = "Aquecimento",
+            ["QuizBlock2"] = "Aplicação",
+            ["QuizBlock3"] = "Fecho",
+            ["QuizBlockIntro1"] = "Vamos aquecer: sem pressa, só para entrar no ritmo.",
+            ["QuizBlockIntro2"] = "Agora prevê o resultado sem correr o código.",
+            ["QuizBlockIntro3"] = "Fecha com o que ficou: estas últimas contam para a média.",
+            ["QuizBlockSummary"] = "Bloco {0} fechado: {1} de {2} certas em {3} s.",
+            ["QuizRevisitResult"] = "{0} de {1} revisões corrigidas.",
+            ["QuizRevisitIntro"] = "Estas voltaram porque falhaste — segunda chance, sem XP.",
+            ["QuizWrongTone"] = "Não — e é aqui que muita gente tropeça.",
+            ["QuizCorrectTone"] = "Certo!",
         };
 }

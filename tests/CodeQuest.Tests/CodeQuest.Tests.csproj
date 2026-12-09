@@ -27,6 +27,12 @@
     <None Include="..\..\CodeQuest\Content\levels\*.json" Link="Content/levels/%(Filename)%(Extension)">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
+    <None Include="..\..\CodeQuest\Content\frameworks.json" Link="Content/frameworks.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="..\..\CodeQuest\Assets\technologies\*.png" Link="Assets/technologies/%(Filename)%(Extension)">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
 
 </Project>

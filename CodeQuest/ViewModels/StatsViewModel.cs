@@ -29,7 +29,10 @@ public record LanguageCard(
     int SolvedCount,
     int TotalProblems,
     int SolvedTheoryCount,
-    int TotalTheoryCount);
+    int TotalTheoryCount)
+{
+    public string Icon => TechnologyIconCatalog.ForLanguage(Language);
+}
 
 /// <summary>The "Estatísticas" window: player summary, progress, badges, languages and backup.</summary>
 public partial class StatsViewModel : ObservableObject

@@ -318,9 +318,8 @@
                                         Background="{StaticResource ElevatedBrush}"
                                         BorderBrush="{Binding AccentColor}" BorderThickness="1.5"
                                         VerticalAlignment="Center" Margin="0,0,12,0">
-                                    <TextBlock Text="{Binding Icon}" FontFamily="{StaticResource MonoFont}"
-                                               FontWeight="Bold" FontSize="11" Foreground="{Binding AccentColor}"
-                                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    <Image Style="{StaticResource TechnologyIcon}" Source="{Binding Icon}"
+                                           Width="22" Height="22" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                 </Border>
                                 <StackPanel Grid.Column="1" Margin="0,0,12,0" VerticalAlignment="Center">
                                     <TextBlock Text="{Binding Name}" FontFamily="{StaticResource MonoFont}"
@@ -368,10 +367,18 @@
                                 BorderBrush="{Binding AccentColor}" BorderThickness="1">
                             <Grid>
                                 <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
-                                <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                                <Border Grid.Column="0" Width="34" Height="34" CornerRadius="4"
+                                        Background="{StaticResource ElevatedBrush}"
+                                        BorderBrush="{Binding AccentColor}" BorderThickness="1.5"
+                                        VerticalAlignment="Center" Margin="0,0,12,0">
+                                    <Image Style="{StaticResource TechnologyIcon}" Source="{Binding Icon}"
+                                           Width="22" Height="22" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <StackPanel Grid.Column="1" Margin="0,0,12,0">
                                     <TextBlock Text="{Binding Name}" FontFamily="{StaticResource MonoFont}"
                                                FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
                                     <TextBlock Text="{Binding StatusText}" Style="{StaticResource MutedText}" FontSize="11"
@@ -379,7 +386,7 @@
                                     <ProgressBar Style="{StaticResource SlimProgress}" Margin="0,10,0,0"
                                                  Maximum="{Binding TotalTheoryCount}" Value="{Binding SolvedTheoryCount}" />
                                 </StackPanel>
-                                <Grid Grid.Column="1" Width="44" Height="44" VerticalAlignment="Center">
+                                <Grid Grid.Column="2" Width="44" Height="44" VerticalAlignment="Center">
                                     <controls:ProgressRing Value="{Binding SolvedCount}" Maximum="{Binding TotalProblems}"
                                                            Thickness="3"
                                                            TrackBrush="{StaticResource LineBrush}"

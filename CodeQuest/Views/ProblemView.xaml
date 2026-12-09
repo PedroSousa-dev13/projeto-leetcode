@@ -107,28 +107,9 @@
                     <Border DockPanel.Dock="Top" Background="{StaticResource CdPanelAlt}" CornerRadius="8,8,0,0" Padding="12,6">
                         <Grid>
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                <!-- ponto da linguagem -->
-                                <Ellipse Width="8" Height="8" VerticalAlignment="Center" Margin="0,0,8,0">
-                                    <Ellipse.Style>
-                                        <Style TargetType="Ellipse">
-                                            <Setter Property="Fill" Value="{StaticResource CdMuted}" />
-                                            <Style.Triggers>
-                                                <DataTrigger Binding="{Binding Language}" Value="Python">
-                                                    <Setter Property="Fill" Value="{StaticResource LangPythonBrush}" />
-                                                </DataTrigger>
-                                                <DataTrigger Binding="{Binding Language}" Value="Java">
-                                                    <Setter Property="Fill" Value="{StaticResource LangJavaBrush}" />
-                                                </DataTrigger>
-                                                <DataTrigger Binding="{Binding Language}" Value="CSharp">
-                                                    <Setter Property="Fill" Value="{StaticResource LangCSharpBrush}" />
-                                                </DataTrigger>
-                                                <DataTrigger Binding="{Binding Language}" Value="Cpp">
-                                                    <Setter Property="Fill" Value="{StaticResource LangCppBrush}" />
-                                                </DataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </Ellipse.Style>
-                                </Ellipse>
+                                <!-- miniatura da linguagem (PostgreSQL nos exercicios SQL) -->
+                                <Image Style="{StaticResource TechnologyIcon}" Source="{Binding EditorIconPath}"
+                                       Width="18" Height="18" VerticalAlignment="Center" Margin="0,0,8,0" />
                                 <TextBlock Text="{Binding EditorTabTitle}" Style="{StaticResource CdChipText}"
                                            Foreground="{StaticResource CdText}" VerticalAlignment="Center" />
 

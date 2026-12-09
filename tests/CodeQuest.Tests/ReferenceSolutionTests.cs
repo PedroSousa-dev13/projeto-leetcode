@@ -8,7 +8,13 @@ namespace CodeQuest.Tests;
 /// Runs every problem's bundled reference solution against its own test cases -
 /// the same check the "--verify" mode performs, now available inside the suite.
 /// Languages without a local runtime are skipped (reported, not failed).
+///
+/// É o teste que domina a duração da suite: 301 problemas x 5 linguagens x 2
+/// execucoes (derivacao da expectativa + verificacao). Fica marcado como "Slow"
+/// para o ciclo local poder saltá-lo com
+/// <c>dotnet test --filter "Category!=Slow"</c> — o CI corre tudo.
 /// </summary>
+[Trait("Category", "Slow")]
 public class ReferenceSolutionTests
 {
     [Fact]

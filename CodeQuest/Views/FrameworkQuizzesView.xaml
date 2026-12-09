@@ -45,10 +45,8 @@
                                             Background="{StaticResource ElevatedBrush}"
                                             BorderBrush="{Binding AccentColor}" BorderThickness="1.5"
                                             VerticalAlignment="Center">
-                                        <TextBlock Text="{Binding Icon}" FontFamily="{StaticResource MonoFont}"
-                                                   FontWeight="Bold" FontSize="16"
-                                                   Foreground="{Binding AccentColor}"
-                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        <Image Style="{StaticResource TechnologyIcon}" Source="{Binding Icon}"
+                                               Width="32" Height="32" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                     </Border>
 
                                     <StackPanel Grid.Column="1" Margin="12,0,10,0" VerticalAlignment="Center">
@@ -93,9 +91,8 @@
                             <StackPanel Grid.Column="0" Orientation="Horizontal">
                                 <Border Width="46" Height="46" CornerRadius="4" Background="{StaticResource AccentSoftBrush}"
                                         BorderBrush="{Binding Selected.AccentColor}" BorderThickness="1.5">
-                                    <TextBlock Text="{Binding Selected.Icon}" Foreground="{Binding Selected.AccentColor}"
-                                               FontFamily="{StaticResource MonoFont}" FontWeight="Bold" FontSize="14"
-                                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    <Image Style="{StaticResource TechnologyIcon}" Source="{Binding Selected.Icon}"
+                                           Width="30" Height="30" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                 </Border>
                                 <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
                                     <TextBlock Text="{Binding Selected.Name}" FontSize="22" FontWeight="SemiBold"

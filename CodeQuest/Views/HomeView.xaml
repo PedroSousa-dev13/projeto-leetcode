@@ -72,9 +72,8 @@
                         <Border Grid.Column="0" Width="52" Height="52" CornerRadius="4"
                                 Background="{StaticResource AccentSoftBrush}" BorderBrush="{StaticResource AccentBrush}"
                                 BorderThickness="1" VerticalAlignment="Center">
-                            <TextBlock Text="{Binding LastQuiz.Icon}" Foreground="{StaticResource AccentBrush}"
-                                       FontFamily="{StaticResource MonoFont}" FontWeight="Bold" FontSize="16"
-                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            <Image Style="{StaticResource TechnologyIcon}" Source="{Binding LastQuiz.Icon}"
+                                   Width="34" Height="34" HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Border>
 
                         <StackPanel Grid.Column="1" Margin="16,0,12,0" VerticalAlignment="Center">
@@ -245,9 +244,8 @@
                                 CommandParameter="{Binding}">
                             <StackPanel>
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{Binding Icon}" FontFamily="{StaticResource MonoFont}"
-                                               FontWeight="Bold" FontSize="13" Foreground="{Binding AccentColor}"
-                                               VerticalAlignment="Center" Margin="0,0,8,0" />
+                                    <Image Style="{StaticResource TechnologyIcon}" Source="{Binding Icon}"
+                                           Width="22" Height="22" VerticalAlignment="Center" Margin="0,0,8,0" />
                                     <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="SemiBold"
                                                Foreground="{StaticResource TextBrush}" VerticalAlignment="Center" />
                                 </StackPanel>

@@ -11347,6 +11347,531 @@
           "xpReward": 15
         }
       ]
+    },
+    {
+      "id": 23,
+      "title": "Debugging & Tests",
+      "description": "More time goes into fixing code than writing it. This level teaches the method - reproduce, isolate, hypothesise, confirm - and the tests that keep a fix in place. Every problem is a defect to find: the starter compiles and runs, but it is wrong.",
+      "xpReward": 140,
+      "problems": [
+        {
+          "id": "csharp-23-1",
+          "title": "Fix the Count Up",
+          "description": "This loop should print every number from 1 to n, inclusive, but the last value never appears. Find the defect and repair it without changing what the loop prints.",
+          "starterCode": "int n = int.Parse(Console.ReadLine());\nfor (int i = 1; i < n; i++) Console.WriteLine(i);\n",
+          "xpReward": 40,
+          "kind": "fix",
+          "testCases": [
+            {
+              "input": "3\n",
+              "expectedOutput": "1\n2\n3\n"
+            },
+            {
+              "input": "1\n",
+              "expectedOutput": "1\n"
+            },
+            {
+              "input": "5\n",
+              "expectedOutput": "1\n2\n3\n4\n5\n"
+            },
+            {
+              "input": "0\n",
+              "expectedOutput": ""
+            },
+            {
+              "input": "-1\n",
+              "expectedOutput": ""
+            },
+            {
+              "input": "100\n",
+              "expectedOutput": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n32\n33\n34\n35\n36\n37\n38\n39\n40\n41\n42\n43\n44\n45\n46\n47\n48\n49\n50\n51\n52\n53\n54\n55\n56\n57\n58\n59\n60\n61\n62\n63\n64\n65\n66\n67\n68\n69\n70\n71\n72\n73\n74\n75\n76\n77\n78\n79\n80\n81\n82\n83\n84\n85\n86\n87\n88\n89\n90\n91\n92\n93\n94\n95\n96\n97\n98\n99\n100\n"
+            },
+            {
+              "input": "1000\n",
+              "hidden": true
+            }
+          ],
+          "hints": [
+            "Look closely at where the range or the loop condition ends.",
+            "An inclusive bound needs <= or ..=; the exclusive form stops one value early."
+          ],
+          "referenceSolution": "int n = int.Parse(Console.ReadLine());\nfor (int i = 1; i <= n; i++) Console.WriteLine(i);"
+        },
+        {
+          "id": "csharp-23-2",
+          "title": "Fix Even or Odd",
+          "description": "The labels are swapped: even numbers are reported as odd and the other way round. Repair the condition so every number gets its true label.",
+          "starterCode": "int n = int.Parse(Console.ReadLine());\nConsole.WriteLine(n % 2 == 1 ? \"Even\" : \"Odd\");\n",
+          "xpReward": 40,
+          "kind": "fix",
+          "testCases": [
+            {
+              "input": "8\n",
+              "expectedOutput": "Even\n"
+            },
+            {
+              "input": "13\n",
+              "expectedOutput": "Odd\n"
+            },
+            {
+              "input": "0\n",
+              "expectedOutput": "Even\n"
+            },
+            {
+              "input": "1\n",
+              "expectedOutput": "Odd\n"
+            },
+            {
+              "input": "-1\n",
+              "expectedOutput": "Odd\n"
+            },
+            {
+              "input": "100\n",
+              "expectedOutput": "Even\n"
+            },
+            {
+              "input": "1000\n",
+              "hidden": true
+            }
+          ],
+          "hints": [
+            "What does the remainder of an even number equal?",
+            "Check which comparison the Even branch uses."
+          ],
+          "referenceSolution": "int n = int.Parse(Console.ReadLine());\nConsole.WriteLine(n % 2 == 0 ? \"Even\" : \"Odd\");"
+        },
+        {
+          "id": "csharp-23-3",
+          "title": "Fix the Biggest of the Line",
+          "description": "The program reports 0 whenever every number on the line is negative. Repair the accumulator so it starts below every possible input.",
+          "starterCode": "var parts = Console.ReadLine().Split();\nint best = 0;\nforeach (var part in parts)\n{\n    int v = int.Parse(part);\n    if (v > best) best = v;\n}\nConsole.WriteLine(best);\n",
+          "xpReward": 50,
+          "kind": "fix",
+          "testCases": [
+            {
+              "input": "10 20 30\n",
+              "expectedOutput": "30\n"
+            },
+            {
+              "input": "-5 -1 -9\n",
+              "expectedOutput": "-1\n"
+            },
+            {
+              "input": "0 0 0\n",
+              "expectedOutput": "0\n"
+            },
+            {
+              "input": "1 2 3\n",
+              "expectedOutput": "3\n"
+            },
+            {
+              "input": "-1 -1 -1\n",
+              "expectedOutput": "-1\n"
+            },
+            {
+              "input": "1000 1000 1000\n",
+              "expectedOutput": "1000\n"
+            }
+          ],
+          "hints": [
+            "What value does the accumulator start at?",
+            "A maximum needs a starting point below every input."
+          ],
+          "referenceSolution": "Console.WriteLine(Console.ReadLine().Split().Select(int.Parse).Max());"
+        }
+      ],
+      "theory": [
+        {
+          "id": "csharp-23-t1",
+          "prompt": "What is the first step when a program gives the wrong answer?",
+          "choices": [
+            "Reproduce the failure with the smallest input that still fails",
+            "Rewrite the program from scratch",
+            "Change code at random until the output looks right",
+            "Ask someone else to run the program for you"
+          ],
+          "correctIndex": 0,
+          "explanation": "A small failing input makes the defect visible and keeps every later step cheap.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-23-t2",
+          "prompt": "What does it mean to isolate a defect?",
+          "choices": [
+            "Delete the parts of the program that look suspicious",
+            "Narrow down the part of the program where the wrong value appears",
+            "Run the program on a bigger input to see the pattern",
+            "Move the suspicious code to another file"
+          ],
+          "correctIndex": 1,
+          "explanation": "Isolating turns a whole program into a few lines worth reading closely.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-23-t3",
+          "prompt": "What is a hypothesis in debugging?",
+          "choices": [
+            "A guess with no way to check it",
+            "The first error message the program prints",
+            "A named suspect: the specific line or assumption believed to be wrong",
+            "A rewritten version of the program"
+          ],
+          "correctIndex": 2,
+          "explanation": "A hypothesis can be tested; a vague feeling cannot.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-23-t4",
+          "prompt": "What confirms a hypothesis about a defect?",
+          "choices": [
+            "The program compiles without warnings",
+            "The output changed after any edit",
+            "A colleague agrees the code reads well",
+            "A printout or a test that shows the suspect value is indeed wrong"
+          ],
+          "correctIndex": 3,
+          "explanation": "Confirmation means seeing the wrong value, not just any change in behaviour.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-23-t5",
+          "prompt": "Why fix one defect at a time?",
+          "choices": [
+            "Two changes at once hide which one actually fixed the failure",
+            "The compiler only accepts one edit per run",
+            "Fixes interfere with each other in memory",
+            "It is faster to edit many lines at once"
+          ],
+          "correctIndex": 0,
+          "explanation": "If everything changes together, a new failure has no obvious cause.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-23-t6",
+          "prompt": "After a fix passes, what should you check before moving on?",
+          "choices": [
+            "That the program is shorter than before",
+            "That the cases which already passed still pass",
+            "That the fix works on inputs it never saw",
+            "That the comments describe the change"
+          ],
+          "correctIndex": 1,
+          "explanation": "A fix that breaks a working case has moved the defect, not removed it.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-23-t7",
+          "prompt": "What is a regression?",
+          "choices": [
+            "A case that fails for the first time",
+            "A case with unusually large input",
+            "A case that used to pass and fails after a change",
+            "A test that runs slower than expected"
+          ],
+          "correctIndex": 2,
+          "explanation": "Regression means going backwards: the change cost something that already worked.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-23-t8",
+          "prompt": "Why keep tests for defects you already fixed?",
+          "choices": [
+            "They make the program run faster",
+            "They replace the need to read the code",
+            "They are required by the compiler",
+            "They stop the same defect from coming back unnoticed"
+          ],
+          "correctIndex": 3,
+          "explanation": "A fixed defect that returns is caught the moment the test runs again.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-23-t9",
+          "prompt": "What does a stack trace show?",
+          "choices": [
+            "The chain of calls that led to the failure, innermost first",
+            "Every line the program executed, in order",
+            "The values of all variables at the end",
+            "The line where the program started"
+          ],
+          "correctIndex": 0,
+          "explanation": "Reading it bottom-up tells the story; the top frame is where it broke.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-23-t10",
+          "prompt": "Which frame of a stack trace usually names the defect?",
+          "choices": [
+            "The bottom frame, where the entry point is",
+            "The topmost frame in your own code",
+            "Any frame coming from a library",
+            "The frame with the largest line number"
+          ],
+          "correctIndex": 1,
+          "explanation": "The topmost frame is the deepest point reached; the defect sits at the boundary with the libraries.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-23-t11",
+          "prompt": "What is an assertion in a test?",
+          "choices": [
+            "A message printed when the test passes",
+            "A comment describing the expected value",
+            "A statement that must hold, or the test fails",
+            "A variable that holds the test input"
+          ],
+          "correctIndex": 2,
+          "explanation": "The assertion is the test: everything around it is arrangement.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-23-t12",
+          "prompt": "What does arrange, act, assert describe?",
+          "choices": [
+            "Write the code, compile it, ship it",
+            "Read the input, print it, exit",
+            "Plan the work, code the work, review the work",
+            "Set up the input, run the code, check the result"
+          ],
+          "correctIndex": 3,
+          "explanation": "The three phases keep a test short and readable from top to bottom.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-23-t13",
+          "prompt": "What makes a good unit test?",
+          "choices": [
+            "It checks one behaviour and fails for one reason",
+            "It runs every function in the program",
+            "It uses the largest input available",
+            "It depends on the order the tests run in"
+          ],
+          "correctIndex": 0,
+          "explanation": "A test that checks one thing points straight at the defect when it fails.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-23-t14",
+          "prompt": "What does a failing test tell you before you read any code?",
+          "choices": [
+            "The program will crash for the user",
+            "Something that used to work changed, or a new case is wrong",
+            "The compiler rejected the build",
+            "The test itself is outdated"
+          ],
+          "correctIndex": 1,
+          "explanation": "The failure is a fact about behaviour; the cause still has to be found.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-23-t15",
+          "prompt": "Why test boundary values like 0, 1 and the last element?",
+          "choices": [
+            "They are the easiest values to type",
+            "The judge only uses boundaries",
+            "Defects cluster where a range or a loop turns a corner",
+            "Boundary values run faster than other values"
+          ],
+          "correctIndex": 2,
+          "explanation": "Off-by-one and empty-range defects live exactly at those corners.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-23-t16",
+          "prompt": "What is the empty input case?",
+          "choices": [
+            "An input made only of zeroes",
+            "An input with a single item",
+            "An input that ends without a newline",
+            "The input with no items, where a loop body never runs"
+          ],
+          "correctIndex": 3,
+          "explanation": "Code that assumes one item often breaks precisely when there are none.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-23-t17",
+          "prompt": "What does print debugging add that reading the code does not?",
+          "choices": [
+            "The actual values at a chosen moment of the run",
+            "A permanent record of every failure",
+            "A guarantee the bug is in that function",
+            "The correct answer for the failing input"
+          ],
+          "correctIndex": 0,
+          "explanation": "Reading shows what should happen; printing shows what does happen.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-23-t18",
+          "prompt": "When is a debugger better than prints?",
+          "choices": [
+            "When the bug is a wrong final answer",
+            "When you need to stop and inspect many values without editing the code",
+            "When the program reads standard input",
+            "When the program never compiles"
+          ],
+          "correctIndex": 1,
+          "explanation": "A breakpoint inspects without touching the program; prints need an edit and a rerun.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-23-t19",
+          "prompt": "What is the rubber duck technique?",
+          "choices": [
+            "Deleting code until the program is small enough to read",
+            "Asking a colleague to fix the bug",
+            "Explaining the code out loud, line by line, to an inanimate listener",
+            "Running the program with different inputs"
+          ],
+          "correctIndex": 2,
+          "explanation": "Explaining forces the assumptions into words, and the contradiction becomes audible.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-23-t20",
+          "prompt": "What is bisection when debugging?",
+          "choices": [
+            "Running the program twice and comparing outputs",
+            "Sorting the test cases by size",
+            "Deleting every comment and blank line",
+            "Cutting the program or the input in half to find the half that fails"
+          ],
+          "correctIndex": 3,
+          "explanation": "Each half-step discards half of the remaining suspects.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-23-t21",
+          "prompt": "A program works for small inputs and fails for large ones. What is the first suspect?",
+          "choices": [
+            "Assumptions about size: fixed buffers, overflow, or quadratic loops",
+            "The input parser, which is wrong for every size",
+            "The output format, which the judge rejects",
+            "The compiler, which optimises large runs differently"
+          ],
+          "correctIndex": 0,
+          "explanation": "Behaviour that changes with scale points at limits, not at logic.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-23-t22",
+          "prompt": "What does it mean to check your assumptions?",
+          "choices": [
+            "Read the documentation again",
+            "Verify the values you believed were true, with a printout or a test",
+            "Rename the variables to clearer names",
+            "Add comments to the suspicious lines"
+          ],
+          "correctIndex": 1,
+          "explanation": "Most defects live in a belief nobody tested: the input arrives, the list is not empty.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-23-t23",
+          "prompt": "What is a minimal failing example?",
+          "choices": [
+            "The first input that ever failed",
+            "An input copied from the statement",
+            "The smallest input that still produces the wrong output",
+            "The largest input the program accepts"
+          ],
+          "correctIndex": 2,
+          "explanation": "Smaller is better: fewer values to trace and a faster rerun.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-23-t24",
+          "prompt": "Why does a defect often appear far from its cause?",
+          "choices": [
+            "Functions run in a random order",
+            "The compiler moves code between functions",
+            "Printing changes where errors appear",
+            "The wrong value travels through calls until something finally breaks"
+          ],
+          "correctIndex": 3,
+          "explanation": "The stack trace is long because the journey of the bad value was long.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-23-t25",
+          "prompt": "What should you do when a fix makes the failure smaller but not gone?",
+          "choices": [
+            "Treat it as progress and isolate what remains",
+            "Revert the change, since it did not help",
+            "Change something else at random",
+            "Declare the program fixed"
+          ],
+          "correctIndex": 0,
+          "explanation": "A smaller failure is a narrower failure; keep narrowing.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-23-t26",
+          "prompt": "What is the role of a unit test as documentation?",
+          "choices": [
+            "It replaces the need for comments entirely",
+            "It shows, in runnable form, how the code is meant to be used",
+            "It explains the algorithm to the compiler",
+            "It records the author and the date"
+          ],
+          "correctIndex": 1,
+          "explanation": "A test is an example that cannot go stale silently: it fails when the code drifts.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-23-t27",
+          "prompt": "What does a red test mean in the red-green cycle?",
+          "choices": [
+            "A test that fails because of a syntax error",
+            "A test that fails only on the judge machine",
+            "A test written first that fails because the feature does not exist yet",
+            "A test that was disabled deliberately"
+          ],
+          "correctIndex": 2,
+          "explanation": "Red proves the test can fail; green proves the code satisfies it.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-23-t28",
+          "prompt": "Why write the failing test before the fix, when a bug is reported?",
+          "choices": [
+            "It is faster than reading the code",
+            "The test runner rejects fixes without tests",
+            "The judge requires a test first",
+            "The failing test proves you understood the report"
+          ],
+          "correctIndex": 3,
+          "explanation": "A test that fails for the reported reason captures the defect exactly.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-23-t29",
+          "prompt": "What is flakiness in a test?",
+          "choices": [
+            "The same code and input sometimes pass and sometimes fail",
+            "A test that always fails immediately",
+            "A test that runs longer each time",
+            "A test with a very long name"
+          ],
+          "correctIndex": 0,
+          "explanation": "Flaky tests usually touch time, order, or randomness; a deterministic test does not.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-23-t30",
+          "prompt": "What is the final step of the debugging method, after confirm?",
+          "choices": [
+            "Delete the prints and close the file",
+            "Make the regression test permanent and rerun everything",
+            "Rewrite the fixed function more cleanly",
+            "Move on to the next defect at once"
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson is kept by the test; without it the same defect can walk back in.",
+          "xpReward": 15
+        }
+      ]
     }
   ]
 }

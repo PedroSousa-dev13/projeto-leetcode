@@ -1,3 +1,4 @@
+using CodeQuest.Localization;
 using CodeQuest.Models;
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -175,7 +176,7 @@ public partial class ProblemViewModel : ObservableObject
 
             StatusMessage = result.Status switch
             {
-                RunStatus.RuntimeMissing => result.ErrorOutput ?? "O runtime desta linguagem não está instalado.",
+                RunStatus.RuntimeMissing => result.ErrorOutput ?? LocalizationService.T("RuntimeMissingGeneric"),
                 RunStatus.CompileError => "Erro de compilação:\n" + (result.ErrorOutput ?? "(sem saída do compilador)"),
                 // O stderr de uma execução falhada já aparece no cartão do teste
                 // (linha "got"/"Error"). Repetir aqui no cabeçalho dava dois outputs.

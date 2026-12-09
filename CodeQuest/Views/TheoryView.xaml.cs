@@ -94,16 +94,33 @@ public partial class TheoryView : UserControl
 
     private void Next_OnClick(object sender, RoutedEventArgs e)
     {
-        if (DataContext is TheoryViewModel vm && vm.FeedbackVisible)
+        if (DataContext is TheoryViewModel vm && (vm.FeedbackVisible || vm.BlockSummaryVisible))
             AnimateQuestionOut(() => vm.NextCommand.Execute(null));
     }
 
     private void TheoryView_OnPreviewKeyDown(object sender, KeyEventArgs e)
     {
-        if (e.Key != Key.Enter || DataContext is not TheoryViewModel vm || !vm.FeedbackVisible)
+        if (DataContext is not TheoryViewModel vm)
             return;
 
-        AnimateQuestionOut(() => vm.NextCommand.Execute(null));
+        // Enter avança depois de respondido (ou depois do micro-resumo do bloco).
+        if (e.Key == Key.Enter && (vm.FeedbackVisible || vm.BlockSummaryVisible))
+        {
+            AnimateQuestionOut(() => vm.NextCommand.Execute(null));
+            e.Handled = true;
+            return;
+        }
+
+        // 1-4 respondem sem largar o teclado.
+        var digit = (int)e.Key - (int)Key.D1;
+        if (digit is < 0 or > 3 || vm.FeedbackVisible || vm.BlockSummaryVisible)
+            return;
+
+        var choices = vm.Current?.Choices;
+        if (choices is null || digit >= choices.Count)
+            return;
+
+        vm.SelectChoiceCommand.Execute(choices[digit]);
         e.Handled = true;
     }
 

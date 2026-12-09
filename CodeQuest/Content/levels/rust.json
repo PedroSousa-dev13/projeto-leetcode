@@ -2628,6 +2628,3520 @@
           "xpReward": 15
         }
       ]
+    },
+    {
+      "id": 6,
+      "title": "Stacks",
+      "description": "A stack only ever touches its top, and that single rule solves bracket matching, postfix arithmetic and the next-greater problem in one pass.",
+      "xpReward": 140,
+      "problems": [
+        {
+          "id": "ps-6-1",
+          "title": "Balanced Brackets",
+          "description": "Read one string made only of the characters ()[]{} and decide whether every bracket is closed by the matching kind, in the right order. Print yes when the string is balanced and no otherwise. A stack is the natural tool: an opening bracket waits on top until its closing partner arrives.",
+          "starterCode": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let s = input.split_whitespace().next().unwrap_or(\"\");\n    // TODO: use a stack to check the brackets\n    println!(\"?\");\n}\n",
+          "xpReward": 30,
+          "testCases": [
+            {
+              "input": "()[]{}\n",
+              "expectedOutput": "yes\n"
+            },
+            {
+              "input": "(]\n",
+              "expectedOutput": "no\n"
+            },
+            {
+              "input": "([{}])\n",
+              "expectedOutput": "yes\n"
+            },
+            {
+              "input": "((()))\n",
+              "expectedOutput": "yes\n"
+            },
+            {
+              "input": "())(()\n",
+              "hidden": true
+            }
+          ],
+          "hints": [
+            "Push every opening bracket; a closing bracket must match the element on top.",
+            "The string is balanced only if the stack is empty at the end as well."
+          ],
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let s = input.split_whitespace().next().unwrap_or(\"\");\n    let mut stack: Vec<char> = Vec::new();\n    let mut ok = true;\n    for ch in s.chars() {\n        if ch == '(' || ch == '[' || ch == '{' {\n            stack.push(ch);\n        } else {\n            match stack.pop() {\n                Some(top) if (ch == ')' && top == '(')\n                    || (ch == ']' && top == '[')\n                    || (ch == '}' && top == '{') => {}\n                _ => { ok = false; break; }\n            }\n        }\n    }\n    if !stack.is_empty() { ok = false; }\n    println!(\"{}\", if ok { \"yes\" } else { \"no\" });\n}\n"
+        },
+        {
+          "id": "ps-6-2",
+          "title": "Next Greater Element",
+          "description": "Read n followed by n integers. For each position print the first value to its right that is strictly greater, or -1 when there is none. Print the answers on one line separated by single spaces. Scanning with a stack of still-unanswered positions does this in one pass.",
+          "starterCode": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let values: Vec<i64> = it.take(n).map(|v| v.parse().unwrap()).collect();\n    // TODO: fill in the next greater element for each position\n    let parts: Vec<String> = values.iter().map(|_| \"-1\".to_string()).collect();\n    println!(\"{}\", parts.join(\" \"));\n}\n",
+          "xpReward": 30,
+          "testCases": [
+            {
+              "input": "5\n2 1 2 4 3\n",
+              "expectedOutput": "4 2 4 -1 -1\n"
+            },
+            {
+              "input": "1\n7\n",
+              "expectedOutput": "-1\n"
+            },
+            {
+              "input": "3\n3 2 1\n",
+              "expectedOutput": "-1 -1 -1\n"
+            },
+            {
+              "input": "4\n1 3 2 4\n",
+              "expectedOutput": "3 4 4 -1\n"
+            },
+            {
+              "input": "6\n5 4 3 2 1 6\n",
+              "hidden": true
+            }
+          ],
+          "hints": [
+            "Keep the positions that are still waiting for a greater value, in decreasing value order.",
+            "When the current value is greater than the top, it answers that position; pop and repeat."
+          ],
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let values: Vec<i64> = it.take(n).map(|v| v.parse().unwrap()).collect();\n    let mut result = vec![-1i64; n];\n    let mut stack: Vec<usize> = Vec::new();\n    for i in 0..n {\n        while let Some(&top) = stack.last() {\n            if values[top] < values[i] {\n                result[top] = values[i];\n                stack.pop();\n            } else {\n                break;\n            }\n        }\n        stack.push(i);\n    }\n    let parts: Vec<String> = result.iter().map(|v| v.to_string()).collect();\n    println!(\"{}\", parts.join(\" \"));\n}\n"
+        },
+        {
+          "id": "ps-6-3",
+          "title": "Evaluate Postfix",
+          "description": "Read n followed by n tokens forming a postfix expression: integers and the operators +, - and *. Print the integer result. Every operator applies to the two most recent values, so a stack of operands evaluates the whole expression in one left-to-right pass.",
+          "starterCode": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let tokens: Vec<String> = it.take(n).map(|v| v.to_string()).collect();\n    // TODO: evaluate the postfix expression with a stack\n    println!(\"0\");\n}\n",
+          "xpReward": 30,
+          "testCases": [
+            {
+              "input": "3\n3 4 +\n",
+              "expectedOutput": "7\n"
+            },
+            {
+              "input": "3\n2 3 -\n",
+              "expectedOutput": "-1\n"
+            },
+            {
+              "input": "3\n6 7 *\n",
+              "expectedOutput": "42\n"
+            },
+            {
+              "input": "5\n5 1 2 + *\n",
+              "expectedOutput": "15\n"
+            },
+            {
+              "input": "7\n9 3 4 * 2 - +\n",
+              "hidden": true
+            }
+          ],
+          "hints": [
+            "Numbers are pushed; an operator pops two values, computes, and pushes the result back.",
+            "The second value popped is the left operand: order matters for subtraction."
+          ],
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let mut stack: Vec<i64> = Vec::new();\n    for _ in 0..n {\n        let token = it.next().unwrap().to_string();\n        match token.as_str() {\n            \"+\" | \"-\" | \"*\" => {\n                let b = stack.pop().unwrap();\n                let a = stack.pop().unwrap();\n                let value = match token.as_str() {\n                    \"+\" => a + b,\n                    \"-\" => a - b,\n                    _ => a * b,\n                };\n                stack.push(value);\n            }\n            other => stack.push(other.parse().unwrap()),\n        }\n    }\n    println!(\"{}\", stack.pop().unwrap());\n}\n"
+        }
+      ],
+      "theory": [
+        {
+          "id": "ps-6-t1",
+          "prompt": "Which end of a stack do push and pop operate on?",
+          "choices": [
+            "The top, the end written most recently",
+            "The bottom, where the first element sits",
+            "Either end, whichever the caller picks",
+            "The element in the middle"
+          ],
+          "correctIndex": 0,
+          "explanation": "A stack only ever touches its top, which is why the newest element is the first one to leave.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-6-t2",
+          "prompt": "In what order does a stack hand elements back?",
+          "choices": [
+            "First in, first out",
+            "Last in, first out",
+            "Smallest value first",
+            "The order they were inserted"
+          ],
+          "correctIndex": 1,
+          "explanation": "Push places an element on top and pop removes from the top, so the most recent arrival leaves first.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-6-t3",
+          "prompt": "What must code do before calling pop on a stack?",
+          "choices": [
+            "Sort the stack",
+            "Copy the whole stack",
+            "Check that the stack is not empty",
+            "Nothing, pop is always safe"
+          ],
+          "correctIndex": 2,
+          "explanation": "Popping an empty stack is an underflow: the operation has no element to return.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-6-t4",
+          "prompt": "What is the cost of push and pop on a stack backed by a dynamic array?",
+          "choices": [
+            "O(n) every time",
+            "O(log n)",
+            "O(n log n)",
+            "O(1) amortised"
+          ],
+          "correctIndex": 3,
+          "explanation": "Each push is constant work, and the rare resize is paid for across the pushes that caused it.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-6-t5",
+          "prompt": "Which structure fits checking that brackets are balanced?",
+          "choices": [
+            "A stack",
+            "A queue",
+            "A sorted list",
+            "A hash set"
+          ],
+          "correctIndex": 0,
+          "explanation": "Every closing bracket must match the most recent opening one, which is exactly the last element pushed.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-6-t6",
+          "prompt": "What does peek do on a stack?",
+          "choices": [
+            "Removes the top element",
+            "Returns the top element without removing it",
+            "Returns the bottom element",
+            "Empties the stack"
+          ],
+          "correctIndex": 1,
+          "explanation": "Peek exists so code can inspect the top while leaving the stack unchanged.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-6-t7",
+          "prompt": "In an array-backed stack, what does the index of the top element also tell you?",
+          "choices": [
+            "How much memory the array reserved",
+            "The largest value stored",
+            "How many elements the stack currently holds",
+            "How many pushes ever happened"
+          ],
+          "correctIndex": 2,
+          "explanation": "The top index is the count minus one, so it doubles as the size of the stack.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-6-t8",
+          "prompt": "What happens to the elements under the top when you push?",
+          "choices": [
+            "They move down one slot",
+            "They are re-sorted",
+            "They are discarded",
+            "They stay exactly where they are"
+          ],
+          "correctIndex": 3,
+          "explanation": "A push only writes a new top; everything already stored keeps its position and order.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-6-t9",
+          "prompt": "Why does a recursive function grow the call stack?",
+          "choices": [
+            "Each call keeps its own frame until it returns",
+            "Each call copies the previous result",
+            "Recursion allocates a new thread",
+            "The compiler stores calls in a file"
+          ],
+          "correctIndex": 0,
+          "explanation": "A frame holds the local state of one call, so nested calls pile up until they unwind.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-6-t10",
+          "prompt": "What is a stack overflow?",
+          "choices": [
+            "Popping from an empty stack",
+            "Pushing beyond the space reserved for the stack",
+            "A stack that holds strings",
+            "Two stacks sharing memory"
+          ],
+          "correctIndex": 1,
+          "explanation": "The stack has a fixed region; exceeding it is a fatal error rather than a recoverable one.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-6-t11",
+          "prompt": "Which traversal uses an explicit stack to avoid recursion?",
+          "choices": [
+            "Breadth-first search",
+            "Binary search",
+            "Depth-first search",
+            "Merge sort"
+          ],
+          "correctIndex": 2,
+          "explanation": "DFS dives as deep as it can and needs to remember the way back, which is a last-in-first-out job.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-6-t12",
+          "prompt": "What is the value of the postfix expression 3 4 +?",
+          "choices": [
+            "12",
+            "34",
+            "1",
+            "7"
+          ],
+          "correctIndex": 3,
+          "explanation": "Postfix applies the operator to the two values before it, so 3 and 4 are added.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-6-t13",
+          "prompt": "Why is postfix easier to evaluate than infix?",
+          "choices": [
+            "It needs no operator precedence rules",
+            "It uses fewer numbers",
+            "It never needs a stack",
+            "It only works with integers"
+          ],
+          "correctIndex": 0,
+          "explanation": "The order of operations is already encoded in the token sequence, so one left-to-right pass is enough.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-6-t14",
+          "prompt": "What does a linked-list-backed stack do on push?",
+          "choices": [
+            "Adds a node at the tail",
+            "Adds a node at the head",
+            "Rebuilds the whole list",
+            "Inserts in sorted order"
+          ],
+          "correctIndex": 1,
+          "explanation": "The head is the top, so inserting there keeps push constant time.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-6-t15",
+          "prompt": "When is a stack the wrong choice?",
+          "choices": [
+            "When the newest item matters most",
+            "When order must be undone",
+            "When items must be served in arrival order",
+            "When nesting must be tracked"
+          ],
+          "correctIndex": 2,
+          "explanation": "Serving in arrival order is first-in, first-out, which is the queue contract.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-6-t16",
+          "prompt": "How many elements can a stack hold?",
+          "choices": [
+            "Exactly 100",
+            "Only as many as its type allows",
+            "One at a time",
+            "As many as the memory allocated to it allows"
+          ],
+          "correctIndex": 3,
+          "explanation": "The limit is capacity, not a fixed count: an array stack resizes and a linked stack grows per node.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-6-t17",
+          "prompt": "Which everyday object behaves like a stack?",
+          "choices": [
+            "A pile of plates",
+            "A queue at a till",
+            "A bookshelf sorted by author",
+            "A round table"
+          ],
+          "correctIndex": 0,
+          "explanation": "You take the plate on top, which is the last one placed there.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-6-t18",
+          "prompt": "Why is a stack the natural fit for undo?",
+          "choices": [
+            "Actions are undone alphabetically",
+            "The most recent action is the first to undo",
+            "Undo must be random",
+            "The oldest action is the most important"
+          ],
+          "correctIndex": 1,
+          "explanation": "Undo walks backwards through history, and backwards through history is a stack.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-6-t19",
+          "prompt": "What does amortised O(1) mean for a stack that grows by doubling?",
+          "choices": [
+            "Every push is guaranteed to be free",
+            "The stack never resizes",
+            "Occasional resizes average out to constant cost per push",
+            "Pushes become slower over time"
+          ],
+          "correctIndex": 2,
+          "explanation": "Doubling copies n elements once, and that cost is spread over the n pushes it enables.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-6-t20",
+          "prompt": "What is the minimal set of operations a stack must offer?",
+          "choices": [
+            "Push, pop, and a search by value",
+            "Push, pop, and iteration from the bottom",
+            "Insert and remove at any position",
+            "Push, pop, and a way to inspect the top"
+          ],
+          "correctIndex": 3,
+          "explanation": "Everything else is built on those three; searching is not part of the contract.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-6-t21",
+          "prompt": "You push 1, 2 and 3, then pop twice. What remains on the stack?",
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "Nothing"
+          ],
+          "correctIndex": 0,
+          "explanation": "Popping removes 3 and then 2, so the first element pushed is what is left.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-6-t22",
+          "prompt": "What is a monotonic stack used for?",
+          "choices": [
+            "Sorting an array in place",
+            "Finding next greater or smaller elements in linear time",
+            "Storing values in sorted order forever",
+            "Reversing a linked list"
+          ],
+          "correctIndex": 1,
+          "explanation": "Candidates that can no longer win are popped, so each element enters and leaves once.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-6-t23",
+          "prompt": "Why does backtracking suit a stack?",
+          "choices": [
+            "Decisions are independent of each other",
+            "Backtracking never revisits a state",
+            "The last decision made is the first to be undone",
+            "It avoids storing any state"
+          ],
+          "correctIndex": 2,
+          "explanation": "Exploring and retreating mirrors push and pop, so the most recent choice is the one reverted.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-6-t24",
+          "prompt": "Which of these is not a stack operation?",
+          "choices": [
+            "Push",
+            "Pop",
+            "Peek",
+            "Enqueue"
+          ],
+          "correctIndex": 3,
+          "explanation": "Enqueue belongs to a queue: it adds at the back rather than the top.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-6-t25",
+          "prompt": "What is the difference between a stack and the call stack?",
+          "choices": [
+            "The call stack is the runtime's own record of active calls",
+            "They are the same object",
+            "A stack holds only numbers",
+            "The call stack is stored on disk"
+          ],
+          "correctIndex": 0,
+          "explanation": "One is a data structure you build, the other is maintained by the runtime for function calls.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-6-t26",
+          "prompt": "How does a stack help convert infix to postfix?",
+          "choices": [
+            "It stores the numbers in order",
+            "It holds operators until precedence allows them out",
+            "It sorts the operators alphabetically",
+            "It removes all parentheses first"
+          ],
+          "correctIndex": 1,
+          "explanation": "Operators wait on the stack while higher-precedence work is emitted ahead of them.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-6-t27",
+          "prompt": "What is the space cost of a stack holding n elements?",
+          "choices": [
+            "O(1)",
+            "O(log n)",
+            "O(n)",
+            "O(n^2)"
+          ],
+          "correctIndex": 2,
+          "explanation": "Each element occupies one slot, so memory grows in proportion to how many are stored.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-6-t28",
+          "prompt": "What should code do when a pop is requested and the stack is empty?",
+          "choices": [
+            "Return zero silently",
+            "Return the last value ever popped",
+            "Grow the stack",
+            "Report or handle the underflow instead of returning garbage"
+          ],
+          "correctIndex": 3,
+          "explanation": "An empty stack has no top, so the caller must be told rather than given a made-up value.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-6-t29",
+          "prompt": "Which problem is naturally solved by pushing and popping along a scan?",
+          "choices": [
+            "Matching each element with the nearest previous one that satisfies a condition",
+            "Sorting the input",
+            "Computing every pair of elements",
+            "Finding the median"
+          ],
+          "correctIndex": 0,
+          "explanation": "Keeping the unresolved candidates on a stack finds the nearest match in a single pass.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-6-t30",
+          "prompt": "Why does a stack make a good choice for nested structures?",
+          "choices": [
+            "Nesting is always two levels deep",
+            "Nesting opens and closes in last-in, first-out order",
+            "Nested items are unordered",
+            "It flattens the structure"
+          ],
+          "correctIndex": 1,
+          "explanation": "The innermost structure closes first, which is precisely the top of the stack.",
+          "xpReward": 15
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Queues",
+      "description": "Arrivals join the back and leave through the front. That one rule drives buffers, schedulers and the level-by-level visit that makes breadth-first search correct.",
+      "xpReward": 140,
+      "problems": [
+        {
+          "id": "ps-7-1",
+          "title": "Queue Operations",
+          "description": "Read n followed by n operations. Each operation is either push X, which puts X at the back, or pop, which removes the element at the front. For every pop print the value removed, or empty when there is nothing to remove. Print each answer on its own line.",
+          "starterCode": "use std::collections::VecDeque;\nuse std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let mut queue: VecDeque<i64> = VecDeque::new();\n    // TODO: run the operations and print each popped value\n}\n",
+          "xpReward": 30,
+          "testCases": [
+            {
+              "input": "5\npush 1\npush 2\npop\npop\npop\n",
+              "expectedOutput": "1\n2\nempty\n"
+            },
+            {
+              "input": "3\npop\npush 9\npop\n",
+              "expectedOutput": "empty\n9\n"
+            },
+            {
+              "input": "4\npush 5\npush 6\npush 7\npop\n",
+              "expectedOutput": "5\n"
+            },
+            {
+              "input": "6\npush 1\npop\npush 2\npop\npush 3\npop\n",
+              "expectedOutput": "1\n2\n3\n"
+            },
+            {
+              "input": "7\npush 10\npush 20\npop\npush 30\npop\npop\npop\n",
+              "hidden": true
+            }
+          ],
+          "hints": [
+            "A pop with no elements must print empty instead of failing.",
+            "push is followed by its value, so the reader must consume two tokens."
+          ],
+          "referenceSolution": "use std::collections::VecDeque;\nuse std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let mut queue: VecDeque<i64> = VecDeque::new();\n    let mut out: Vec<String> = Vec::new();\n    for _ in 0..n {\n        let op = it.next().unwrap().to_string();\n        if op == \"push\" {\n            queue.push_back(it.next().unwrap().parse().unwrap());\n        } else {\n            out.push(match queue.pop_front() {\n                Some(v) => v.to_string(),\n                None => \"empty\".to_string(),\n            });\n        }\n    }\n    println!(\"{}\", out.join(\"\\n\"));\n}\n"
+        },
+        {
+          "id": "ps-7-2",
+          "title": "Hot Potato",
+          "description": "Read n, then k, then n names. The names stand in a circle and every k-th one is eliminated, starting the count at the first name. Print the last name remaining. Passing the potato is a queue rotation: move k-1 names to the back, then remove the one at the front.",
+          "starterCode": "use std::collections::VecDeque;\nuse std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let k: usize = it.next().unwrap().parse().unwrap();\n    let mut queue: VecDeque<String> = (0..n).map(|_| it.next().unwrap().to_string()).collect();\n    // TODO: rotate and eliminate until one name is left\n    println!(\"?\");\n}\n",
+          "xpReward": 30,
+          "testCases": [
+            {
+              "input": "3 2\nana bruno carla\n",
+              "expectedOutput": "carla\n"
+            },
+            {
+              "input": "1 5\nso\n",
+              "expectedOutput": "so\n"
+            },
+            {
+              "input": "2 3\na b\n",
+              "expectedOutput": "b\n"
+            },
+            {
+              "input": "5 3\na b c d e\n",
+              "expectedOutput": "d\n"
+            },
+            {
+              "input": "4 2\nw x y z\n",
+              "hidden": true
+            }
+          ],
+          "hints": [
+            "Rotating k-1 times and then removing the front gives the same elimination order as counting.",
+            "Stop when a single name is left; that name is the answer."
+          ],
+          "referenceSolution": "use std::collections::VecDeque;\nuse std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let k: usize = it.next().unwrap().parse().unwrap();\n    let mut queue: VecDeque<String> = (0..n).map(|_| it.next().unwrap().to_string()).collect();\n    while queue.len() > 1 {\n        for _ in 0..k - 1 {\n            if let Some(front) = queue.pop_front() {\n                queue.push_back(front);\n            }\n        }\n        queue.pop_front();\n    }\n    println!(\"{}\", queue.front().unwrap());\n}\n"
+        },
+        {
+          "id": "ps-7-3",
+          "title": "First Unique Character",
+          "description": "Read one word and print the first character that appears exactly once in it, or a single dash when every character repeats. Counting is the queue-friendly part: a first pass tallies occurrences, a second pass takes the first character whose tally is one.",
+          "starterCode": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let word = input.split_whitespace().next().unwrap_or(\"\");\n    // TODO: find the first character that appears exactly once\n    println!(\"-\");\n}\n",
+          "xpReward": 30,
+          "testCases": [
+            {
+              "input": "aabbc\n",
+              "expectedOutput": "c\n"
+            },
+            {
+              "input": "abcabd\n",
+              "expectedOutput": "c\n"
+            },
+            {
+              "input": "aabb\n",
+              "expectedOutput": "-\n"
+            },
+            {
+              "input": "zzz\n",
+              "expectedOutput": "-\n"
+            },
+            {
+              "input": "aabbccddeeffg\n",
+              "hidden": true
+            }
+          ],
+          "hints": [
+            "Two passes are enough: count, then look for the first character with a count of one.",
+            "When nothing is unique, the answer is a single dash."
+          ],
+          "referenceSolution": "use std::collections::HashMap;\nuse std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let word = input.split_whitespace().next().unwrap_or(\"\");\n    let mut counts: HashMap<char, usize> = HashMap::new();\n    for ch in word.chars() {\n        *counts.entry(ch).or_insert(0) += 1;\n    }\n    let mut answer = '-';\n    for ch in word.chars() {\n        if counts[&ch] == 1 {\n            answer = ch;\n            break;\n        }\n    }\n    println!(\"{}\", answer);\n}\n"
+        }
+      ],
+      "theory": [
+        {
+          "id": "ps-7-t1",
+          "prompt": "In what order does a queue hand elements back?",
+          "choices": [
+            "First in, first out",
+            "Last in, first out",
+            "Largest value first",
+            "Random order"
+          ],
+          "correctIndex": 0,
+          "explanation": "Elements leave through the front in the same order they arrived at the back.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-7-t2",
+          "prompt": "Where does an enqueue put the new element?",
+          "choices": [
+            "At the front of the queue",
+            "At the back of the queue",
+            "In sorted position",
+            "Wherever there is space"
+          ],
+          "correctIndex": 1,
+          "explanation": "Arrivals join the back so that older elements keep their place at the front.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-7-t3",
+          "prompt": "What does dequeue do?",
+          "choices": [
+            "Removes the element at the back",
+            "Returns the back element without removing it",
+            "Removes and returns the element at the front",
+            "Empties the whole queue"
+          ],
+          "correctIndex": 2,
+          "explanation": "The front is the oldest element, so removing it preserves arrival order.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-7-t4",
+          "prompt": "Which algorithm relies on a queue to visit level by level?",
+          "choices": [
+            "Depth-first search",
+            "Binary search",
+            "Quicksort",
+            "Breadth-first search"
+          ],
+          "correctIndex": 3,
+          "explanation": "BFS discovers neighbours in rings, and a first-in-first-out queue keeps those rings in order.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-7-t5",
+          "prompt": "What is a circular buffer used for?",
+          "choices": [
+            "Reusing a fixed array as a queue without shifting elements",
+            "Storing elements in sorted order",
+            "Avoiding all memory allocation",
+            "Keeping a stack of recent calls"
+          ],
+          "correctIndex": 0,
+          "explanation": "Two indices wrap around the array, so the front moves without any element being copied.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-7-t6",
+          "prompt": "What is the cost of enqueue and dequeue in a well-implemented queue?",
+          "choices": [
+            "O(n)",
+            "O(1)",
+            "O(log n)",
+            "O(n^2)"
+          ],
+          "correctIndex": 1,
+          "explanation": "Both ends are tracked directly, so neither operation depends on how many elements are stored.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-7-t7",
+          "prompt": "Why is removing from the front of an array-based queue expensive?",
+          "choices": [
+            "The array must be sorted again",
+            "The front element is the largest",
+            "Every remaining element has to shift one position",
+            "Arrays cannot store duplicates"
+          ],
+          "correctIndex": 2,
+          "explanation": "Shifting n elements turns a constant operation into linear work, which is why circular buffers exist.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-7-t8",
+          "prompt": "What is a deque?",
+          "choices": [
+            "A queue with two priorities",
+            "Two separate queues joined together",
+            "A queue that stores only integers",
+            "A queue that allows insertion and removal at both ends"
+          ],
+          "correctIndex": 3,
+          "explanation": "Double-ended queue: both the front and the back accept pushes and pops.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-7-t9",
+          "prompt": "How does a priority queue differ from an ordinary queue?",
+          "choices": [
+            "The next element is chosen by priority, not by arrival",
+            "It stores more elements",
+            "It never blocks",
+            "It is always faster"
+          ],
+          "correctIndex": 0,
+          "explanation": "An ordinary queue is first-in, first-out; a priority queue serves the highest-priority element regardless of age.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-7-t10",
+          "prompt": "What does the front operation do?",
+          "choices": [
+            "Removes the oldest element",
+            "Returns the oldest element without removing it",
+            "Returns the newest element",
+            "Reverses the queue"
+          ],
+          "correctIndex": 1,
+          "explanation": "Inspection is separate from removal, exactly like peek on a stack.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-7-t11",
+          "prompt": "Which real-world system behaves like a queue?",
+          "choices": [
+            "A pile of plates",
+            "A sorted bookshelf",
+            "A checkout line",
+            "A set of keys"
+          ],
+          "correctIndex": 2,
+          "explanation": "Whoever arrived first is served first, which is the queue contract.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-7-t12",
+          "prompt": "What should dequeue do when the queue is empty?",
+          "choices": [
+            "Return zero",
+            "Return the last element removed",
+            "Block forever without a way out",
+            "Report or handle the underflow"
+          ],
+          "correctIndex": 3,
+          "explanation": "There is no front element, so the caller must be told rather than handed a made-up value.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-7-t13",
+          "prompt": "What is the space cost of a queue holding n elements?",
+          "choices": [
+            "O(n)",
+            "O(1)",
+            "O(log n)",
+            "O(n^2)"
+          ],
+          "correctIndex": 0,
+          "explanation": "Each element occupies one slot, so memory grows with the number stored.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-7-t14",
+          "prompt": "Why does a breadth-first search find the shortest path in an unweighted graph?",
+          "choices": [
+            "It sorts the edges by weight",
+            "It visits nodes in order of distance from the start",
+            "It tries every path at once",
+            "It visits the farthest nodes first"
+          ],
+          "correctIndex": 1,
+          "explanation": "Because the queue releases nearer nodes first, the first time a node is reached it is by a shortest route.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-7-t15",
+          "prompt": "What happens to an element's position when a new element is enqueued?",
+          "choices": [
+            "It moves one step forward",
+            "It is re-sorted",
+            "It keeps its place and waits",
+            "It is removed"
+          ],
+          "correctIndex": 2,
+          "explanation": "Enqueue only touches the back, so everything already waiting is untouched.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-7-t16",
+          "prompt": "What is a blocking queue used for?",
+          "choices": [
+            "Sorting elements as they arrive",
+            "Storing values without any limit",
+            "Replacing a stack",
+            "Coordinating producers and consumers that run at different speeds"
+          ],
+          "correctIndex": 3,
+          "explanation": "When the queue is full or empty, the caller waits instead of failing, which paces the two sides.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-7-t17",
+          "prompt": "Which structure would you use to simulate a printer that handles jobs in order?",
+          "choices": [
+            "A queue",
+            "A stack",
+            "A heap",
+            "A hash table"
+          ],
+          "correctIndex": 0,
+          "explanation": "Jobs are printed in the order they were submitted, which is first-in, first-out.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-7-t18",
+          "prompt": "What is the difference between a queue and a stack in one sentence?",
+          "choices": [
+            "A queue is faster than a stack",
+            "A queue removes the oldest element, a stack the newest",
+            "A stack stores only numbers",
+            "They are the same structure"
+          ],
+          "correctIndex": 1,
+          "explanation": "The removal end is the whole difference: front for a queue, top for a stack.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-7-t19",
+          "prompt": "Why does a sliding-window maximum use a deque?",
+          "choices": [
+            "It needs sorted storage",
+            "It must store every value forever",
+            "It keeps candidates at both ends, dropping the useless ones",
+            "It avoids comparisons"
+          ],
+          "correctIndex": 2,
+          "explanation": "New values enter at the back and expired values leave at the front, so the maximum stays at one end.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-7-t20",
+          "prompt": "What is a queue's head also called?",
+          "choices": [
+            "The top",
+            "The root",
+            "The tail",
+            "The front"
+          ],
+          "correctIndex": 3,
+          "explanation": "The front is where elements leave; the back, or tail, is where they arrive.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-7-t21",
+          "prompt": "What does it mean that a queue is a fair structure?",
+          "choices": [
+            "Every element waits for the same amount of turns",
+            "It uses the least memory",
+            "It never rejects an element",
+            "It sorts by value"
+          ],
+          "correctIndex": 0,
+          "explanation": "Arrival order is respected, so no element is served ahead of one that has waited longer.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-7-t22",
+          "prompt": "When is a queue a poor fit?",
+          "choices": [
+            "When order of arrival matters",
+            "When the most recent item must be handled first",
+            "When work must be buffered",
+            "When levels must be visited in order"
+          ],
+          "correctIndex": 1,
+          "explanation": "Handling the newest first is last-in, first-out, which is what a stack provides.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-7-t23",
+          "prompt": "How many elements does dequeue change?",
+          "choices": [
+            "Every remaining element moves",
+            "Nothing, it only reads",
+            "One: the element at the front is removed",
+            "Two: front and back"
+          ],
+          "correctIndex": 2,
+          "explanation": "A proper queue removes one element; shifting the rest is the array implementation's mistake.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-7-t24",
+          "prompt": "What is the result of enqueueing 1, 2, 3 and then dequeueing twice?",
+          "choices": [
+            "The values 3 and 2, in that order",
+            "The value 3 twice",
+            "Nothing, the queue is empty",
+            "The values 1 and 2, in that order"
+          ],
+          "correctIndex": 3,
+          "explanation": "First in, first out: the oldest two elements are the ones that leave.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-7-t25",
+          "prompt": "Why does a task scheduler often use a queue?",
+          "choices": [
+            "Tasks should run in the order they were submitted",
+            "Tasks must run by priority only",
+            "Tasks must run in reverse order",
+            "Tasks must never wait"
+          ],
+          "correctIndex": 0,
+          "explanation": "A fair first-come, first-served policy is exactly the queue discipline.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-7-t26",
+          "prompt": "What does it mean when a queue is bounded?",
+          "choices": [
+            "It can only store numbers",
+            "It has a maximum number of elements",
+            "It is stored on disk",
+            "It has no front"
+          ],
+          "correctIndex": 1,
+          "explanation": "A bounded queue must decide what to do when full: reject the new element or make the caller wait.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-7-t27",
+          "prompt": "Which operation reads the back of the queue?",
+          "choices": [
+            "Removing the last element added",
+            "Removing the first element added",
+            "Inspecting the last element added, without removing it",
+            "Sorting the queue"
+          ],
+          "correctIndex": 2,
+          "explanation": "The back is the most recent arrival, and inspecting it leaves the queue unchanged.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-7-t28",
+          "prompt": "What is the main advantage of a linked list queue over an array queue?",
+          "choices": [
+            "It uses less memory per element",
+            "It keeps elements sorted",
+            "It allows random access",
+            "Removing from the front needs no shifting"
+          ],
+          "correctIndex": 3,
+          "explanation": "A linked list simply moves the head pointer, while an array must move every remaining element.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-7-t29",
+          "prompt": "What does a queue guarantee about two elements enqueued in order?",
+          "choices": [
+            "The first one is dequeued first",
+            "The larger one is dequeued first",
+            "The newer one is dequeued first",
+            "Their order is undefined"
+          ],
+          "correctIndex": 0,
+          "explanation": "That ordering guarantee is the defining property of a queue.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-7-t30",
+          "prompt": "Why can a queue be used to buffer input that arrives faster than it is processed?",
+          "choices": [
+            "It discards the extra input",
+            "It holds the arrivals in order until the consumer catches up",
+            "It speeds up the producer",
+            "It sorts the input by size"
+          ],
+          "correctIndex": 1,
+          "explanation": "The queue absorbs the burst, and the consumer drains it in the original order.",
+          "xpReward": 15
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Trees",
+      "description": "One root, no cycles, and every node reached by a single path. Height, leaves and the in-order walk are the three questions that make the shape of a tree visible.",
+      "xpReward": 140,
+      "problems": [
+        {
+          "id": "ps-8-1",
+          "title": "Tree Height",
+          "description": "Read n followed by n values describing a binary tree in level order, where -1 marks a missing child. Print the height: the number of nodes on the longest path from the root down to a leaf. A single node has height 1. Build the tree once, then recurse into both children.",
+          "starterCode": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let values: Vec<i64> = it.take(n).map(|v| v.parse().unwrap()).collect();\n    // TODO: build the tree, then compute its height\n    println!(\"0\");\n}\n",
+          "xpReward": 30,
+          "testCases": [
+            {
+              "input": "7\n1 2 3 4 5 -1 6\n",
+              "expectedOutput": "3\n"
+            },
+            {
+              "input": "1\n5\n",
+              "expectedOutput": "1\n"
+            },
+            {
+              "input": "3\n1 2 -1\n",
+              "expectedOutput": "2\n"
+            },
+            {
+              "input": "5\n10 5 15 3 7\n",
+              "expectedOutput": "3\n"
+            },
+            {
+              "input": "7\n4 2 6 1 3 5 7\n",
+              "hidden": true
+            }
+          ],
+          "hints": [
+            "Attach children in pairs as you walk the level-order values with a queue.",
+            "The height of a missing child is 0, so a leaf is 1 plus two zeros."
+          ],
+          "referenceSolution": "use std::collections::VecDeque;\nuse std::io::{self, Read};\n\nfn height(node: i64, left: &Vec<i64>, right: &Vec<i64>) -> i64 {\n    if node == -1 {\n        return 0;\n    }\n    let index = node as usize;\n    let l = height(left[index], left, right);\n    let r = height(right[index], left, right);\n    1 + l.max(r)\n}\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let values: Vec<i64> = it.take(n).map(|v| v.parse().unwrap()).collect();\n    let mut left = vec![-1i64; n];\n    let mut right = vec![-1i64; n];\n    let mut queue: VecDeque<i64> = VecDeque::new();\n    queue.push_back(0);\n    let mut count: i64 = 1;\n    let mut i = 1usize;\n    while let Some(node) = queue.pop_front() {\n        if i >= n { break; }\n        if values[i] != -1 {\n            left[node as usize] = count;\n            queue.push_back(count);\n            count += 1;\n        }\n        i += 1;\n        if i >= n { break; }\n        if values[i] != -1 {\n            right[node as usize] = count;\n            queue.push_back(count);\n            count += 1;\n        }\n        i += 1;\n    }\n    println!(\"{}\", height(0, &left, &right));\n}\n"
+        },
+        {
+          "id": "ps-8-2",
+          "title": "Count Leaves",
+          "description": "Read the same level-order description of a binary tree, with -1 marking a missing child, and print how many leaves it has. A leaf is a node with no children at all, so both of its slots are missing.",
+          "starterCode": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let values: Vec<i64> = it.take(n).map(|v| v.parse().unwrap()).collect();\n    // TODO: build the tree, then count the leaves\n    println!(\"0\");\n}\n",
+          "xpReward": 30,
+          "testCases": [
+            {
+              "input": "7\n1 2 3 4 5 -1 6\n",
+              "expectedOutput": "3\n"
+            },
+            {
+              "input": "1\n5\n",
+              "expectedOutput": "1\n"
+            },
+            {
+              "input": "3\n1 2 -1\n",
+              "expectedOutput": "1\n"
+            },
+            {
+              "input": "5\n10 5 15 3 7\n",
+              "expectedOutput": "3\n"
+            },
+            {
+              "input": "7\n4 2 6 1 3 5 7\n",
+              "hidden": true
+            }
+          ],
+          "hints": [
+            "Build the tree exactly as in Tree Height: a queue hands out the next free child slot.",
+            "A node counts as a leaf only when both child slots are empty."
+          ],
+          "referenceSolution": "use std::collections::VecDeque;\nuse std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let values: Vec<i64> = it.take(n).map(|v| v.parse().unwrap()).collect();\n    let mut left = vec![-1i64; n];\n    let mut right = vec![-1i64; n];\n    let mut queue: VecDeque<i64> = VecDeque::new();\n    queue.push_back(0);\n    let mut count: i64 = 1;\n    let mut i = 1usize;\n    while let Some(node) = queue.pop_front() {\n        if i >= n { break; }\n        if values[i] != -1 {\n            left[node as usize] = count;\n            queue.push_back(count);\n            count += 1;\n        }\n        i += 1;\n        if i >= n { break; }\n        if values[i] != -1 {\n            right[node as usize] = count;\n            queue.push_back(count);\n            count += 1;\n        }\n        i += 1;\n    }\n    let mut leaves = 0;\n    for node in 0..count as usize {\n        if left[node] == -1 && right[node] == -1 {\n            leaves += 1;\n        }\n    }\n    println!(\"{}\", leaves);\n}\n"
+        },
+        {
+          "id": "ps-8-3",
+          "title": "In-order Traversal",
+          "description": "Read the level-order description of a binary tree and print its in-order traversal: left subtree, then the node, then the right subtree, separated by single spaces. An explicit stack walks the tree without recursion: go left as far as possible, visit, then turn right.",
+          "starterCode": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let values: Vec<i64> = it.take(n).map(|v| v.parse().unwrap()).collect();\n    // TODO: build the tree, then print the in-order traversal\n    println!();\n}\n",
+          "xpReward": 30,
+          "testCases": [
+            {
+              "input": "7\n1 2 3 4 5 -1 6\n",
+              "expectedOutput": "4 2 5 1 3 -1\n"
+            },
+            {
+              "input": "1\n5\n",
+              "expectedOutput": "5\n"
+            },
+            {
+              "input": "3\n1 2 -1\n",
+              "expectedOutput": "2 1\n"
+            },
+            {
+              "input": "5\n10 5 15 3 7\n",
+              "expectedOutput": "3 5 7 10 15\n"
+            },
+            {
+              "input": "7\n4 2 6 1 3 5 7\n",
+              "hidden": true
+            }
+          ],
+          "hints": [
+            "Push every node while descending left; when there is nothing left, pop and print.",
+            "After printing a node, continue from its right child."
+          ],
+          "referenceSolution": "use std::collections::VecDeque;\nuse std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let values: Vec<i64> = it.take(n).map(|v| v.parse().unwrap()).collect();\n    let mut left = vec![-1i64; n];\n    let mut right = vec![-1i64; n];\n    let mut queue: VecDeque<i64> = VecDeque::new();\n    queue.push_back(0);\n    let mut count: i64 = 1;\n    let mut i = 1usize;\n    while let Some(node) = queue.pop_front() {\n        if i >= n { break; }\n        if values[i] != -1 {\n            left[node as usize] = count;\n            queue.push_back(count);\n            count += 1;\n        }\n        i += 1;\n        if i >= n { break; }\n        if values[i] != -1 {\n            right[node as usize] = count;\n            queue.push_back(count);\n            count += 1;\n        }\n        i += 1;\n    }\n    let mut stack: Vec<i64> = Vec::new();\n    let mut out: Vec<String> = Vec::new();\n    let mut current: i64 = 0;\n    while !stack.is_empty() || current != -1 {\n        while current != -1 {\n            stack.push(current);\n            current = left[current as usize];\n        }\n        current = stack.pop().unwrap();\n        out.push(values[current as usize].to_string());\n        current = right[current as usize];\n    }\n    println!(\"{}\", out.join(\" \"));\n}\n"
+        }
+      ],
+      "theory": [
+        {
+          "id": "ps-8-t1",
+          "prompt": "What is the root of a tree?",
+          "choices": [
+            "The single node that has no parent",
+            "The node with the largest value",
+            "Any node with two children",
+            "The leftmost leaf"
+          ],
+          "correctIndex": 0,
+          "explanation": "Every other node descends from the root, which is why it is the entry point of the structure.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-8-t2",
+          "prompt": "What is a leaf?",
+          "choices": [
+            "A node with one child",
+            "A node with no children",
+            "The root of the tree",
+            "Any node at the last level"
+          ],
+          "correctIndex": 1,
+          "explanation": "Leaves terminate the branches: nothing hangs below them.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-8-t3",
+          "prompt": "What does the height of a tree measure?",
+          "choices": [
+            "How many nodes the tree has",
+            "How many leaves it has",
+            "The number of nodes on the longest path from root to leaf",
+            "The widest level"
+          ],
+          "correctIndex": 2,
+          "explanation": "Height follows one path down, so it counts levels rather than the whole population.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-8-t4",
+          "prompt": "What does the depth of a node measure?",
+          "choices": [
+            "The number of children it has",
+            "The number of nodes below it",
+            "Its value",
+            "The number of edges from the root to that node"
+          ],
+          "correctIndex": 3,
+          "explanation": "Depth is measured upwards towards the root, and the root itself has depth zero.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-8-t5",
+          "prompt": "In a binary tree, how many children can a node have?",
+          "choices": [
+            "At most two",
+            "Exactly two",
+            "At most three",
+            "Any number"
+          ],
+          "correctIndex": 0,
+          "explanation": "Binary only limits the children to a left and a right slot; fewer is allowed.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-8-t6",
+          "prompt": "Which traversal visits left subtree, then node, then right subtree?",
+          "choices": [
+            "Pre-order",
+            "In-order",
+            "Post-order",
+            "Level-order"
+          ],
+          "correctIndex": 1,
+          "explanation": "In-order puts the node between its subtrees, which is what makes it useful on search trees.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-8-t7",
+          "prompt": "What does an in-order traversal of a binary search tree produce?",
+          "choices": [
+            "The values in insertion order",
+            "The values by level",
+            "The values in ascending order",
+            "The values in descending order"
+          ],
+          "correctIndex": 2,
+          "explanation": "The search-tree property puts smaller values left and larger right, so in-order reads them sorted.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-8-t8",
+          "prompt": "Which traversal visits a node before its children?",
+          "choices": [
+            "In-order",
+            "Post-order",
+            "Level-order",
+            "Pre-order"
+          ],
+          "correctIndex": 3,
+          "explanation": "Pre-order is the natural order for copying a tree, because a parent is created before its children.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-8-t9",
+          "prompt": "Which traversal visits both subtrees before the node?",
+          "choices": [
+            "Post-order",
+            "Pre-order",
+            "In-order",
+            "Level-order"
+          ],
+          "correctIndex": 0,
+          "explanation": "Post-order is used to free or evaluate children before touching the parent.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-8-t10",
+          "prompt": "How is a level-order traversal implemented?",
+          "choices": [
+            "With a stack",
+            "With a queue",
+            "With a hash set",
+            "With recursion only"
+          ],
+          "correctIndex": 1,
+          "explanation": "A queue releases nodes in the order they were discovered, which is exactly level by level.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-8-t11",
+          "prompt": "What is the cost of visiting every node of a tree with n nodes?",
+          "choices": [
+            "O(1)",
+            "O(log n)",
+            "O(n)",
+            "O(n^2)"
+          ],
+          "correctIndex": 2,
+          "explanation": "Each node is entered once, so the work is proportional to the number of nodes.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-8-t12",
+          "prompt": "What is the cost of a lookup in a balanced binary search tree?",
+          "choices": [
+            "O(1)",
+            "O(n)",
+            "O(n log n)",
+            "O(log n)"
+          ],
+          "correctIndex": 3,
+          "explanation": "Each comparison discards roughly half of the remaining nodes, so the depth is logarithmic.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-8-t13",
+          "prompt": "What is the worst case for a lookup in an unbalanced binary search tree?",
+          "choices": [
+            "O(n), when the tree degenerates into a chain",
+            "O(1), because it is a tree",
+            "O(log n), always",
+            "O(n^2)"
+          ],
+          "correctIndex": 0,
+          "explanation": "If every node has a single child, the structure behaves like a linked list.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-8-t14",
+          "prompt": "What property defines a binary search tree?",
+          "choices": [
+            "Every node has two children",
+            "Left descendants are smaller and right descendants are larger than the node",
+            "All leaves are at the same level",
+            "The root holds the smallest value"
+          ],
+          "correctIndex": 1,
+          "explanation": "That ordering is the invariant every search, insert and delete relies on.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-8-t15",
+          "prompt": "What is a complete binary tree?",
+          "choices": [
+            "Every node has two children",
+            "All leaves have the same depth",
+            "Every level is full except possibly the last, which fills from the left",
+            "Every level is full"
+          ],
+          "correctIndex": 2,
+          "explanation": "Completeness is what allows an array to store the tree without gaps.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-8-t16",
+          "prompt": "How is a complete binary tree stored in an array?",
+          "choices": [
+            "Children of index i sit at i+1 and i+2",
+            "Nodes are stored in sorted order",
+            "It cannot be stored in an array",
+            "Children of index i sit at 2i+1 and 2i+2"
+          ],
+          "correctIndex": 3,
+          "explanation": "That arithmetic is why heaps can live in a plain array with no pointers.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-8-t17",
+          "prompt": "What is a balanced tree?",
+          "choices": [
+            "One whose left and right subtrees stay within a bounded height difference",
+            "One with an equal number of nodes on each side",
+            "One where every node has two children",
+            "One with an even number of nodes"
+          ],
+          "correctIndex": 0,
+          "explanation": "Balance keeps the height logarithmic, which is what preserves fast lookups.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-8-t18",
+          "prompt": "What is the parent of the node at index i in an array-backed heap?",
+          "choices": [
+            "Index i-1",
+            "Index (i-1)/2",
+            "Index 2i",
+            "Index i/2+1"
+          ],
+          "correctIndex": 1,
+          "explanation": "The inverse of the children formula walks back up the tree.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-8-t19",
+          "prompt": "What does a tree have that a graph may not?",
+          "choices": [
+            "More than one edge",
+            "Any number of nodes",
+            "A single root and no cycles",
+            "Weighted edges"
+          ],
+          "correctIndex": 2,
+          "explanation": "A tree is a connected acyclic graph with one distinguished entry point.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-8-t20",
+          "prompt": "How many edges does a tree with n nodes have?",
+          "choices": [
+            "n",
+            "n+1",
+            "2n",
+            "n-1"
+          ],
+          "correctIndex": 3,
+          "explanation": "Every node except the root is attached by exactly one edge.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-8-t21",
+          "prompt": "Why does a recursive traversal use stack space?",
+          "choices": [
+            "Each pending subtree keeps a frame until it is finished",
+            "It copies the tree first",
+            "Recursion always uses a queue",
+            "The compiler stores it on disk"
+          ],
+          "correctIndex": 0,
+          "explanation": "The call stack holds the way back, so its depth follows the height of the tree.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-8-t22",
+          "prompt": "What happens when you insert into a binary search tree?",
+          "choices": [
+            "It always becomes the new root",
+            "The new value descends left or right until an empty slot is found",
+            "It is appended to the last level",
+            "The tree is rebuilt"
+          ],
+          "correctIndex": 1,
+          "explanation": "Insertion follows the same comparisons as search and stops at the first empty child.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-8-t23",
+          "prompt": "What are the three cases when deleting a node with two children?",
+          "choices": [
+            "Delete both children as well",
+            "Move the whole subtree up one level",
+            "Replace its value with the successor or predecessor, then delete that node",
+            "Deleting is impossible"
+          ],
+          "correctIndex": 2,
+          "explanation": "Copying the in-order successor keeps the ordering intact and reduces the problem to an easier case.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-8-t24",
+          "prompt": "Which node comes next in-order after a node with a right subtree?",
+          "choices": [
+            "Its parent",
+            "Its left child",
+            "The root",
+            "The leftmost node of that right subtree"
+          ],
+          "correctIndex": 3,
+          "explanation": "In-order visits the right subtree before returning upwards, and the leftmost node there is the smallest larger value.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-8-t25",
+          "prompt": "What is a full binary tree?",
+          "choices": [
+            "Every node has either zero or two children",
+            "Every level is full",
+            "Every node has two children",
+            "All leaves are at the same depth"
+          ],
+          "correctIndex": 0,
+          "explanation": "Full describes the children count, not the shape of the levels.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-8-t26",
+          "prompt": "Why is a tree a good structure for a file system?",
+          "choices": [
+            "Files are always sorted",
+            "Directories nest, and each item has exactly one parent",
+            "It avoids all recursion",
+            "It stores files in memory"
+          ],
+          "correctIndex": 1,
+          "explanation": "Nesting with a single parent is precisely the tree shape.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-8-t27",
+          "prompt": "What does the lowest common ancestor of two nodes mean?",
+          "choices": [
+            "The root of the tree",
+            "The node with the smallest value",
+            "The deepest node that has both as descendants",
+            "The first node found by level order"
+          ],
+          "correctIndex": 2,
+          "explanation": "It is the meeting point of the two paths back to the root.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-8-t28",
+          "prompt": "Which traversal would you use to serialise a tree so it can be rebuilt?",
+          "choices": [
+            "In-order alone",
+            "Level-order without markers",
+            "Any traversal without markers",
+            "Pre-order with explicit markers for missing children"
+          ],
+          "correctIndex": 3,
+          "explanation": "Recording the parent before its children, plus the gaps, is enough to reconstruct the exact shape.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-8-t29",
+          "prompt": "What is the difference between a tree and a linked list?",
+          "choices": [
+            "A tree node may have several children, a list node has one successor",
+            "A tree stores more data",
+            "A list cannot be recursive",
+            "A tree has no root"
+          ],
+          "correctIndex": 0,
+          "explanation": "A list is the degenerate case of a tree where every node has a single child.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-8-t30",
+          "prompt": "Why does an in-order traversal of a tree with duplicate keys need a tie rule?",
+          "choices": [
+            "Duplicates are forbidden in trees",
+            "Without a rule, equal keys may sit on either side and order is no longer guaranteed",
+            "It changes the height",
+            "It removes the duplicates"
+          ],
+          "correctIndex": 1,
+          "explanation": "The search-tree property needs a consistent decision for equal values, usually left or right only.",
+          "xpReward": 15
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Graphs",
+      "description": "Vertices joined by edges, with or without direction. Degree counting, connected components and cycle detection are the three questions every graph tool starts from.",
+      "xpReward": 140,
+      "problems": [
+        {
+          "id": "ps-9-1",
+          "title": "Vertex Degrees",
+          "description": "Read n, then m, then m pairs of vertices describing an undirected graph with vertices numbered from 1 to n. Print the degree of every vertex, in order from 1 to n, separated by single spaces. Each edge adds one to both of its endpoints.",
+          "starterCode": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let m: usize = it.next().unwrap().parse().unwrap();\n    let mut degrees = vec![0i64; n + 1];\n    // TODO: read the m edges and count the degree of each vertex\n    let parts: Vec<String> = (1..=n).map(|i| degrees[i].to_string()).collect();\n    println!(\"{}\", parts.join(\" \"));\n}\n",
+          "xpReward": 30,
+          "testCases": [
+            {
+              "input": "3 2\n1 2\n2 3\n",
+              "expectedOutput": "1 2 1\n"
+            },
+            {
+              "input": "4 3\n1 2\n3 4\n2 3\n",
+              "expectedOutput": "1 2 2 1\n"
+            },
+            {
+              "input": "4 4\n1 2\n2 3\n3 4\n4 1\n",
+              "expectedOutput": "2 2 2 2\n"
+            },
+            {
+              "input": "5 0\n",
+              "expectedOutput": "0 0 0 0 0\n"
+            },
+            {
+              "input": "6 5\n1 2\n2 3\n3 1\n4 5\n5 6\n",
+              "hidden": true
+            }
+          ],
+          "hints": [
+            "An undirected edge touches two vertices, so increment both counters.",
+            "A graph with no edges still has n vertices, all with degree zero."
+          ],
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let m: usize = it.next().unwrap().parse().unwrap();\n    let mut degrees = vec![0i64; n + 1];\n    for _ in 0..m {\n        let a: usize = it.next().unwrap().parse().unwrap();\n        let b: usize = it.next().unwrap().parse().unwrap();\n        degrees[a] += 1;\n        degrees[b] += 1;\n    }\n    let parts: Vec<String> = (1..=n).map(|i| degrees[i].to_string()).collect();\n    println!(\"{}\", parts.join(\" \"));\n}\n"
+        },
+        {
+          "id": "ps-9-2",
+          "title": "Connected Components",
+          "description": "Read n, m and the m edges of an undirected graph, then print how many connected components it has. Union-find is the shortest route: start with n separate sets and merge the endpoints of every edge, decreasing the count each time two different sets join.",
+          "starterCode": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let m: usize = it.next().unwrap().parse().unwrap();\n    let mut parent: Vec<usize> = (0..=n).collect();\n    // TODO: union the endpoints of every edge and count the remaining components\n    println!(\"{}\", n);\n}\n",
+          "xpReward": 30,
+          "testCases": [
+            {
+              "input": "3 2\n1 2\n2 3\n",
+              "expectedOutput": "1\n"
+            },
+            {
+              "input": "4 3\n1 2\n3 4\n2 3\n",
+              "expectedOutput": "1\n"
+            },
+            {
+              "input": "4 4\n1 2\n2 3\n3 4\n4 1\n",
+              "expectedOutput": "1\n"
+            },
+            {
+              "input": "5 0\n",
+              "expectedOutput": "5\n"
+            },
+            {
+              "input": "6 5\n1 2\n2 3\n3 1\n4 5\n5 6\n",
+              "hidden": true
+            }
+          ],
+          "hints": [
+            "Begin with the answer equal to n, one component per vertex.",
+            "An edge only reduces the count when its endpoints were in different sets."
+          ],
+          "referenceSolution": "use std::io::{self, Read};\n\nfn find(parent: &mut Vec<usize>, mut x: usize) -> usize {\n    while parent[x] != x {\n        parent[x] = parent[parent[x]];\n        x = parent[x];\n    }\n    x\n}\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let m: usize = it.next().unwrap().parse().unwrap();\n    let mut parent: Vec<usize> = (0..=n).collect();\n    let mut components = n as i64;\n    for _ in 0..m {\n        let a: usize = it.next().unwrap().parse().unwrap();\n        let b: usize = it.next().unwrap().parse().unwrap();\n        let ra = find(&mut parent, a);\n        let rb = find(&mut parent, b);\n        if ra != rb {\n            parent[ra] = rb;\n            components -= 1;\n        }\n    }\n    println!(\"{}\", components);\n}\n"
+        },
+        {
+          "id": "ps-9-3",
+          "title": "Cycle Detection",
+          "description": "Read n, m and the m edges of an undirected graph and print yes when the graph contains a cycle, or no when it is a forest. While adding edges with union-find, an edge whose two endpoints already share a set is exactly the edge that closes a cycle.",
+          "starterCode": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let m: usize = it.next().unwrap().parse().unwrap();\n    let mut parent: Vec<usize> = (0..=n).collect();\n    // TODO: detect whether any edge closes a cycle\n    println!(\"no\");\n}\n",
+          "xpReward": 30,
+          "testCases": [
+            {
+              "input": "3 2\n1 2\n2 3\n",
+              "expectedOutput": "no\n"
+            },
+            {
+              "input": "4 3\n1 2\n3 4\n2 3\n",
+              "expectedOutput": "no\n"
+            },
+            {
+              "input": "4 4\n1 2\n2 3\n3 4\n4 1\n",
+              "expectedOutput": "yes\n"
+            },
+            {
+              "input": "5 0\n",
+              "expectedOutput": "no\n"
+            },
+            {
+              "input": "6 5\n1 2\n2 3\n3 1\n4 5\n5 6\n",
+              "hidden": true
+            }
+          ],
+          "hints": [
+            "Only edges that join two different sets keep the graph acyclic.",
+            "A graph with no edges is a forest, so the answer is no."
+          ],
+          "referenceSolution": "use std::io::{self, Read};\n\nfn find(parent: &mut Vec<usize>, mut x: usize) -> usize {\n    while parent[x] != x {\n        parent[x] = parent[parent[x]];\n        x = parent[x];\n    }\n    x\n}\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let m: usize = it.next().unwrap().parse().unwrap();\n    let mut parent: Vec<usize> = (0..=n).collect();\n    let mut cycle = false;\n    for _ in 0..m {\n        let a: usize = it.next().unwrap().parse().unwrap();\n        let b: usize = it.next().unwrap().parse().unwrap();\n        let ra = find(&mut parent, a);\n        let rb = find(&mut parent, b);\n        if ra == rb {\n            cycle = true;\n        } else {\n            parent[ra] = rb;\n        }\n    }\n    println!(\"{}\", if cycle { \"yes\" } else { \"no\" });\n}\n"
+        }
+      ],
+      "theory": [
+        {
+          "id": "ps-9-t1",
+          "prompt": "What is a vertex in a graph?",
+          "choices": [
+            "One of the objects the graph is about",
+            "A connection between two objects",
+            "The weight of a connection",
+            "The number of edges"
+          ],
+          "correctIndex": 0,
+          "explanation": "Vertices are the entities; edges are the relationships between them.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-9-t2",
+          "prompt": "What is an edge in a graph?",
+          "choices": [
+            "A vertex with no neighbours",
+            "A connection between two vertices",
+            "The size of the graph",
+            "A cycle of length one"
+          ],
+          "correctIndex": 1,
+          "explanation": "An edge records that two vertices are related, and it may carry a weight.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-9-t3",
+          "prompt": "What is the degree of a vertex in an undirected graph?",
+          "choices": [
+            "How many vertices the graph has",
+            "Its distance from vertex one",
+            "How many edges touch it",
+            "How many cycles it belongs to"
+          ],
+          "correctIndex": 2,
+          "explanation": "Every incident edge adds one to the degree, and a self-loop adds two.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-9-t4",
+          "prompt": "What is a path in a graph?",
+          "choices": [
+            "Any set of vertices",
+            "A cycle with a repeated vertex",
+            "A single edge",
+            "A sequence of vertices where each consecutive pair is joined by an edge"
+          ],
+          "correctIndex": 3,
+          "explanation": "A path walks from one vertex to another without jumping between unconnected vertices.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-9-t5",
+          "prompt": "When is a graph connected?",
+          "choices": [
+            "When every vertex can be reached from every other vertex",
+            "When every vertex has the same degree",
+            "When it has no cycles",
+            "When it has more edges than vertices"
+          ],
+          "correctIndex": 0,
+          "explanation": "Connectivity is about reachability, not about how many edges exist.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-9-t6",
+          "prompt": "What is a cycle?",
+          "choices": [
+            "Any closed shape drawn on screen",
+            "A path that starts and ends at the same vertex without repeating edges",
+            "Two edges with the same weight",
+            "A vertex with degree two"
+          ],
+          "correctIndex": 1,
+          "explanation": "Returning to the start closes the walk, which is what makes it a cycle.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-9-t7",
+          "prompt": "Which representation answers whether two vertices are adjacent in O(1)?",
+          "choices": [
+            "An adjacency list",
+            "An edge list",
+            "An adjacency matrix",
+            "A union-find structure"
+          ],
+          "correctIndex": 2,
+          "explanation": "The matrix stores a cell per pair, so the answer is a single lookup at the cost of O(n^2) space.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-9-t8",
+          "prompt": "When is an adjacency list a better choice than a matrix?",
+          "choices": [
+            "When the graph is complete",
+            "When every vertex has degree n-1",
+            "When lookups must be O(1)",
+            "When the graph is sparse"
+          ],
+          "correctIndex": 3,
+          "explanation": "A list stores only the edges that exist, so a sparse graph costs O(n+m) instead of O(n^2).",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-9-t9",
+          "prompt": "What does a directed graph add over an undirected one?",
+          "choices": [
+            "Edges have a direction, so adjacency is not symmetric",
+            "Edges carry weights",
+            "Vertices carry labels",
+            "Cycles become impossible"
+          ],
+          "correctIndex": 0,
+          "explanation": "Going from a to b does not imply going from b to a, which is why in-degree and out-degree differ.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-9-t10",
+          "prompt": "What is the in-degree of a vertex in a directed graph?",
+          "choices": [
+            "The number of edges leaving it",
+            "The number of edges arriving at it",
+            "Its total degree divided by two",
+            "The number of vertices it can reach"
+          ],
+          "correctIndex": 1,
+          "explanation": "In-degree counts arrivals; out-degree counts departures.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-9-t11",
+          "prompt": "What is a topological order?",
+          "choices": [
+            "The order vertices were inserted",
+            "The order of increasing degree",
+            "A linear order where every edge points forward",
+            "Any order of the vertices"
+          ],
+          "correctIndex": 2,
+          "explanation": "It exists only for directed acyclic graphs, and it is what build systems rely on.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-9-t12",
+          "prompt": "Which structure detects a cycle in an undirected graph while adding edges?",
+          "choices": [
+            "A stack",
+            "A hash set of vertices",
+            "A sorted list of edges",
+            "Union-find"
+          ],
+          "correctIndex": 3,
+          "explanation": "An edge whose two endpoints already share a set closes a cycle.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-9-t13",
+          "prompt": "What does union-find support efficiently?",
+          "choices": [
+            "Merging sets and asking which set an element belongs to",
+            "Sorting vertices by degree",
+            "Finding the shortest path",
+            "Storing edge weights"
+          ],
+          "correctIndex": 0,
+          "explanation": "Path compression and union by rank keep both operations almost constant.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-9-t14",
+          "prompt": "How many edges does a connected undirected graph need at minimum to have no cycle?",
+          "choices": [
+            "n",
+            "n-1",
+            "n+1",
+            "2n"
+          ],
+          "correctIndex": 1,
+          "explanation": "Fewer than n-1 leaves it disconnected, and n-1 with no cycle is exactly a tree.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-9-t15",
+          "prompt": "What is a spanning tree?",
+          "choices": [
+            "A tree that contains every possible edge",
+            "The shortest path between two vertices",
+            "A subset of edges that connects every vertex without cycles",
+            "A cycle that visits every vertex"
+          ],
+          "correctIndex": 2,
+          "explanation": "It keeps the graph connected using the smallest possible set of edges.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-9-t16",
+          "prompt": "Which algorithm finds shortest paths from one source in a graph without weights?",
+          "choices": [
+            "Depth-first search",
+            "Binary search",
+            "Union-find",
+            "Breadth-first search"
+          ],
+          "correctIndex": 3,
+          "explanation": "Visiting in order of distance makes the first arrival the shortest one.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-9-t17",
+          "prompt": "Why does Dijkstra need non-negative weights?",
+          "choices": [
+            "A negative edge could make a longer path cheaper after it was already settled",
+            "It cannot store negative numbers",
+            "It sorts edges by weight",
+            "It uses a stack"
+          ],
+          "correctIndex": 0,
+          "explanation": "The algorithm finalises a vertex when it is popped, which is only safe if no later detour can undercut it.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-9-t18",
+          "prompt": "What does a self-loop contribute to the degree of its vertex?",
+          "choices": [
+            "One",
+            "Two, because it counts as both ends",
+            "Zero",
+            "It is not allowed"
+          ],
+          "correctIndex": 1,
+          "explanation": "The edge leaves and arrives at the same vertex, so both ends touch it.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-9-t19",
+          "prompt": "What is a bipartite graph?",
+          "choices": [
+            "One with exactly two cycles",
+            "One with two connected components",
+            "One whose vertices split into two groups with edges only between groups",
+            "One where every vertex has degree two"
+          ],
+          "correctIndex": 2,
+          "explanation": "Two-colouring succeeds exactly when no odd cycle exists.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-9-t20",
+          "prompt": "What is the space cost of an adjacency list for a graph with n vertices and m edges?",
+          "choices": [
+            "O(n^2) always",
+            "O(m^2)",
+            "O(1)",
+            "O(n+m)"
+          ],
+          "correctIndex": 3,
+          "explanation": "One entry per vertex plus two entries per undirected edge, so it follows the size of the data.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-9-t21",
+          "prompt": "What is the space cost of an adjacency matrix?",
+          "choices": [
+            "O(n^2)",
+            "O(n+m)",
+            "O(m)",
+            "O(n)"
+          ],
+          "correctIndex": 0,
+          "explanation": "Every pair of vertices gets a cell whether or not an edge exists.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-9-t22",
+          "prompt": "What is the cost of breadth-first search on a graph with n vertices and m edges?",
+          "choices": [
+            "O(n^2) always",
+            "O(n+m)",
+            "O(log n)",
+            "O(m log n)"
+          ],
+          "correctIndex": 1,
+          "explanation": "Each vertex is queued once and each edge is examined at most twice.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-9-t23",
+          "prompt": "What is a strongly connected component?",
+          "choices": [
+            "A component with no edges",
+            "A component with a single vertex",
+            "A maximal set of vertices where each can reach every other",
+            "A set of vertices with the same degree"
+          ],
+          "correctIndex": 2,
+          "explanation": "Reachability has to work in both directions, not just from one starting point.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-9-t24",
+          "prompt": "What is a DAG?",
+          "choices": [
+            "A graph where every vertex has degree two",
+            "An undirected graph that is connected",
+            "A graph with exactly one cycle",
+            "A directed graph with no cycles"
+          ],
+          "correctIndex": 3,
+          "explanation": "The absence of cycles is what allows a topological order to exist.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-9-t25",
+          "prompt": "Why is a graph with n vertices and more than n-1 edges guaranteed to have a cycle?",
+          "choices": [
+            "A cycle-free connected graph can only afford n-1 edges",
+            "Extra edges must be parallel",
+            "Vertices run out of labels",
+            "The degree sum would be too small"
+          ],
+          "correctIndex": 0,
+          "explanation": "Starting from a spanning tree, any further edge must connect two vertices already joined.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-9-t26",
+          "prompt": "What does it mean for a graph to be dense?",
+          "choices": [
+            "It has no isolated vertices",
+            "It has close to the maximum possible number of edges",
+            "Every vertex has the same degree",
+            "It contains many cycles"
+          ],
+          "correctIndex": 1,
+          "explanation": "Density compares the edge count with the n(n-1)/2 an undirected graph could hold.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-9-t27",
+          "prompt": "How can a vertex with no edges be described?",
+          "choices": [
+            "It is a cycle of length zero",
+            "It has degree one",
+            "It is isolated and forms its own component",
+            "It cannot exist in a graph"
+          ],
+          "correctIndex": 2,
+          "explanation": "Nothing connects it, so it is reachable from nothing else.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-9-t28",
+          "prompt": "What does a weighted edge represent?",
+          "choices": [
+            "A second connection between the same vertices",
+            "The number of times the edge is used",
+            "The degree of the vertex",
+            "A cost, distance or capacity attached to the connection"
+          ],
+          "correctIndex": 3,
+          "explanation": "The weight turns a structural question into an optimisation question.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-9-t29",
+          "prompt": "Which traversal naturally detects whether a graph is bipartite?",
+          "choices": [
+            "Breadth-first search that colours each level alternately",
+            "Depth-first search without colours",
+            "Union-find",
+            "Topological sort"
+          ],
+          "correctIndex": 0,
+          "explanation": "Neighbours must receive the opposite colour, and a conflict means an odd cycle exists.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-9-t30",
+          "prompt": "What does it mean that two vertices are in different connected components?",
+          "choices": [
+            "They have different degrees",
+            "No path joins them",
+            "They are both isolated",
+            "They belong to different graphs"
+          ],
+          "correctIndex": 1,
+          "explanation": "Components are the groups that can reach each other, so different components cannot.",
+          "xpReward": 15
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Heaps",
+      "description": "A complete tree with one rule: no parent is larger than its children. That is enough for priority queues, the k largest values and an in-place sort.",
+      "xpReward": 140,
+      "problems": [
+        {
+          "id": "ps-10-1",
+          "title": "K-th Largest",
+          "description": "Read n and k, then n integers. Print the k-th largest value, counting duplicates as separate positions. A min-heap of size k does it in one pass: push each value, and whenever the heap grows past k, drop its smallest element.",
+          "starterCode": "use std::cmp::Reverse;\nuse std::collections::BinaryHeap;\nuse std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let k: usize = it.next().unwrap().parse().unwrap();\n    let mut heap: BinaryHeap<Reverse<i64>> = BinaryHeap::new();\n    // TODO: keep only the k largest values in a min-heap\n    println!(\"0\");\n}\n",
+          "xpReward": 30,
+          "testCases": [
+            {
+              "input": "5 2\n3 1 4 1 5\n",
+              "expectedOutput": "4\n"
+            },
+            {
+              "input": "1 1\n7\n",
+              "expectedOutput": "7\n"
+            },
+            {
+              "input": "6 3\n10 20 30 40 50 60\n",
+              "expectedOutput": "40\n"
+            },
+            {
+              "input": "4 4\n4 3 2 1\n",
+              "expectedOutput": "1\n"
+            },
+            {
+              "input": "5 1\n1 2 3 4 5\n",
+              "hidden": true
+            }
+          ],
+          "hints": [
+            "After the scan the heap holds the k largest values, and its root is the smallest of them.",
+            "A min-heap is the right choice here even though the question asks for the largest."
+          ],
+          "referenceSolution": "use std::cmp::Reverse;\nuse std::collections::BinaryHeap;\nuse std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let k: usize = it.next().unwrap().parse().unwrap();\n    let mut heap: BinaryHeap<Reverse<i64>> = BinaryHeap::new();\n    for _ in 0..n {\n        let value: i64 = it.next().unwrap().parse().unwrap();\n        heap.push(Reverse(value));\n        if heap.len() > k {\n            heap.pop();\n        }\n    }\n    println!(\"{}\", heap.peek().unwrap().0);\n}\n"
+        },
+        {
+          "id": "ps-10-2",
+          "title": "Is It a Min-Heap?",
+          "description": "Read n followed by n integers stored in array order. Print yes when the array satisfies the min-heap property, meaning every parent is smaller than or equal to both of its children, and no otherwise. Only indices with children need checking.",
+          "starterCode": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let values: Vec<i64> = it.take(n).map(|v| v.parse().unwrap()).collect();\n    // TODO: check every parent against its children\n    println!(\"no\");\n}\n",
+          "xpReward": 30,
+          "testCases": [
+            {
+              "input": "5\n3 1 4 1 5\n",
+              "expectedOutput": "no\n"
+            },
+            {
+              "input": "1\n7\n",
+              "expectedOutput": "yes\n"
+            },
+            {
+              "input": "6\n10 20 30 40 50 60\n",
+              "expectedOutput": "yes\n"
+            },
+            {
+              "input": "4\n4 3 2 1\n",
+              "expectedOutput": "no\n"
+            },
+            {
+              "input": "5\n1 2 3 4 5\n",
+              "hidden": true
+            }
+          ],
+          "hints": [
+            "For each index i, the children are 2i+1 and 2i+2, and they only exist while below n.",
+            "One violation is enough to answer no."
+          ],
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let values: Vec<i64> = it.take(n).map(|v| v.parse().unwrap()).collect();\n    let mut ok = true;\n    for i in 0..n {\n        let left = 2 * i + 1;\n        let right = 2 * i + 2;\n        if left < n && values[left] < values[i] { ok = false; break; }\n        if right < n && values[right] < values[i] { ok = false; break; }\n    }\n    println!(\"{}\", if ok { \"yes\" } else { \"no\" });\n}\n"
+        },
+        {
+          "id": "ps-10-3",
+          "title": "Heap Sort",
+          "description": "Read n followed by n integers and print them in ascending order separated by single spaces, using heapsort. First turn the array into a max-heap by sifting down from the last parent, then repeatedly swap the root to the end and shrink the heap by one.",
+          "starterCode": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let values: Vec<i64> = it.take(n).map(|v| v.parse().unwrap()).collect();\n    // TODO: heapsort the array, then print it\n    let parts: Vec<String> = values.iter().map(|v| v.to_string()).collect();\n    println!(\"{}\", parts.join(\" \"));\n}\n",
+          "xpReward": 30,
+          "testCases": [
+            {
+              "input": "5\n3 1 4 1 5\n",
+              "expectedOutput": "1 1 3 4 5\n"
+            },
+            {
+              "input": "1\n7\n",
+              "expectedOutput": "7\n"
+            },
+            {
+              "input": "6\n10 20 30 40 50 60\n",
+              "expectedOutput": "10 20 30 40 50 60\n"
+            },
+            {
+              "input": "4\n4 3 2 1\n",
+              "expectedOutput": "1 2 3 4\n"
+            },
+            {
+              "input": "5\n1 2 3 4 5\n",
+              "hidden": true
+            }
+          ],
+          "hints": [
+            "Sift down starting at index (n-2)/2 and walking back to zero.",
+            "After each swap the sorted part grows at the end, and the heap part shrinks."
+          ],
+          "referenceSolution": "use std::io::{self, Read};\n\nfn sift(values: &mut Vec<i64>, start: usize, end: usize) {\n    let mut root = start;\n    while 2 * root + 1 <= end {\n        let mut child = 2 * root + 1;\n        if child + 1 <= end && values[child] < values[child + 1] {\n            child += 1;\n        }\n        if values[root] < values[child] {\n            values.swap(root, child);\n            root = child;\n        } else {\n            return;\n        }\n    }\n}\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let mut values: Vec<i64> = it.take(n).map(|v| v.parse().unwrap()).collect();\n    if n > 1 {\n        let mut start = (n - 2) / 2;\n        loop {\n            sift(&mut values, start, n - 1);\n            if start == 0 { break; }\n            start -= 1;\n        }\n    }\n    let mut end = n;\n    while end > 1 {\n        end -= 1;\n        values.swap(0, end);\n        if end > 0 {\n            sift(&mut values, 0, end - 1);\n        }\n    }\n    let parts: Vec<String> = values.iter().map(|v| v.to_string()).collect();\n    println!(\"{}\", parts.join(\" \"));\n}\n"
+        }
+      ],
+      "theory": [
+        {
+          "id": "ps-10-t1",
+          "prompt": "What property must every node satisfy in a min-heap?",
+          "choices": [
+            "It is smaller than or equal to both of its children",
+            "It is smaller than its parent only",
+            "It is larger than both of its children",
+            "It is equal to its sibling"
+          ],
+          "correctIndex": 0,
+          "explanation": "The parent is never larger than a child, which puts the smallest value at the root.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-10-t2",
+          "prompt": "Where does the smallest value live in a min-heap?",
+          "choices": [
+            "In the last leaf",
+            "At the root",
+            "In the leftmost leaf",
+            "Anywhere on the last level"
+          ],
+          "correctIndex": 1,
+          "explanation": "Every path from the root only grows, so the root holds the minimum.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-10-t3",
+          "prompt": "What shape must a heap have?",
+          "choices": [
+            "A full binary tree",
+            "A balanced search tree",
+            "A complete binary tree",
+            "Any binary tree"
+          ],
+          "correctIndex": 2,
+          "explanation": "Completeness is what allows the heap to live in a plain array with no gaps.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-10-t4",
+          "prompt": "How do you find the left child of index i in an array-backed heap?",
+          "choices": [
+            "Index 2i",
+            "Index i+1",
+            "Index i/2",
+            "Index 2i+1"
+          ],
+          "correctIndex": 3,
+          "explanation": "The array layout of a complete tree gives the children at 2i+1 and 2i+2.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-10-t5",
+          "prompt": "How do you find the parent of index i in an array-backed heap?",
+          "choices": [
+            "Index (i-1)/2",
+            "Index i-1",
+            "Index i/2+1",
+            "Index 2i"
+          ],
+          "correctIndex": 0,
+          "explanation": "That is the inverse of the children formula, so it walks back towards the root.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-10-t6",
+          "prompt": "What is the cost of inserting into a heap of n elements?",
+          "choices": [
+            "O(1)",
+            "O(log n)",
+            "O(n)",
+            "O(n log n)"
+          ],
+          "correctIndex": 1,
+          "explanation": "The new element bubbles up one level per step, and the height is logarithmic.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-10-t7",
+          "prompt": "What is the cost of removing the root of a heap?",
+          "choices": [
+            "O(1)",
+            "O(n)",
+            "O(log n)",
+            "O(n^2)"
+          ],
+          "correctIndex": 2,
+          "explanation": "The last element moves to the root and sifts down, again one level per step.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-10-t8",
+          "prompt": "What is the cost of building a heap from n unsorted values?",
+          "choices": [
+            "O(n log n)",
+            "O(log n)",
+            "O(n^2)",
+            "O(n)"
+          ],
+          "correctIndex": 3,
+          "explanation": "Sifting down from the middle towards the root does less work at the bottom, and the total is linear.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-10-t9",
+          "prompt": "Which of these does a heap not guarantee?",
+          "choices": [
+            "A fully sorted array",
+            "The minimum at the root",
+            "A complete tree shape",
+            "Logarithmic insertion"
+          ],
+          "correctIndex": 0,
+          "explanation": "Only the parent-child relation holds; siblings and cousins may be in any order.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-10-t10",
+          "prompt": "What is a heap used for in a priority queue?",
+          "choices": [
+            "Storing elements in sorted order",
+            "Returning the highest-priority element without scanning everything",
+            "Keeping insertion order",
+            "Avoiding comparisons"
+          ],
+          "correctIndex": 1,
+          "explanation": "The root always holds the best candidate, so each extraction is logarithmic instead of linear.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-10-t11",
+          "prompt": "What is the difference between a min-heap and a max-heap?",
+          "choices": [
+            "The tree shape",
+            "The array layout",
+            "The comparison direction between parent and children",
+            "The number of children"
+          ],
+          "correctIndex": 2,
+          "explanation": "One keeps the smallest at the root, the other the largest; everything else is identical.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-10-t12",
+          "prompt": "What is sift-up used for?",
+          "choices": [
+            "Removing the root",
+            "Sorting the whole array",
+            "Searching for a value",
+            "Restoring the heap property after inserting at the end"
+          ],
+          "correctIndex": 3,
+          "explanation": "The new element is at the bottom and climbs until its parent is no larger.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-10-t13",
+          "prompt": "What is sift-down used for?",
+          "choices": [
+            "Restoring the heap property after the root is replaced",
+            "Inserting a new element",
+            "Building the array",
+            "Counting the elements"
+          ],
+          "correctIndex": 0,
+          "explanation": "The element at the root swaps with its smaller child until both children are larger.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-10-t14",
+          "prompt": "What is the first step of heapsort?",
+          "choices": [
+            "Sorting the array",
+            "Rearranging the array into a heap",
+            "Reversing the array",
+            "Splitting the array in half"
+          ],
+          "correctIndex": 1,
+          "explanation": "Once the array is a heap, repeatedly moving the root to the end produces sorted output.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-10-t15",
+          "prompt": "What is the cost of heapsort in the worst case?",
+          "choices": [
+            "O(n)",
+            "O(n^2)",
+            "O(n log n)",
+            "O(log n)"
+          ],
+          "correctIndex": 2,
+          "explanation": "Building is linear and each of the n removals costs a logarithmic sift-down.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-10-t16",
+          "prompt": "Is heapsort stable?",
+          "choices": [
+            "Yes, always",
+            "Only for integers",
+            "Only when the input is sorted",
+            "No, equal elements may change relative order"
+          ],
+          "correctIndex": 3,
+          "explanation": "Long-distance swaps move equal elements past each other, which breaks stability.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-10-t17",
+          "prompt": "Why is a heap a good structure for finding the k largest elements?",
+          "choices": [
+            "A heap of size k keeps only the best candidates",
+            "It sorts the entire input first",
+            "It stores every element twice",
+            "It avoids comparisons"
+          ],
+          "correctIndex": 0,
+          "explanation": "Each new value is compared with the smallest kept, so the memory stays at k.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-10-t18",
+          "prompt": "What kind of heap finds the k largest elements in one pass?",
+          "choices": [
+            "A max-heap of size k",
+            "A min-heap of size k",
+            "A sorted array of size n",
+            "A stack of size k"
+          ],
+          "correctIndex": 1,
+          "explanation": "The root is the weakest of the current best k, which is exactly the one to replace.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-10-t19",
+          "prompt": "What does the root of a min-heap of size k hold when scanning for the k largest?",
+          "choices": [
+            "The largest of the k best values",
+            "The most recent value",
+            "The smallest of the k best values seen so far",
+            "The first value"
+          ],
+          "correctIndex": 2,
+          "explanation": "That weakest value is the only one worth evicting when a larger value arrives.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-10-t20",
+          "prompt": "In an array-backed heap, where are the leaves?",
+          "choices": [
+            "In the first half of the array",
+            "Only at index n-1",
+            "Scattered across the array",
+            "In the second half of the array, from index n/2 onwards"
+          ],
+          "correctIndex": 3,
+          "explanation": "Nodes past the midpoint have no children, which is why building starts there.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-10-t21",
+          "prompt": "What happens if you remove an element from the middle of a heap?",
+          "choices": [
+            "The structure has to be repaired from that position",
+            "Nothing, heaps allow it",
+            "The heap becomes sorted",
+            "The heap is destroyed permanently"
+          ],
+          "correctIndex": 0,
+          "explanation": "Both the path up and the path down may need fixing, so it is rarely worth it.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-10-t22",
+          "prompt": "What is the difference between a heap and a binary search tree?",
+          "choices": [
+            "A heap cannot store integers",
+            "A heap orders parents against children, a search tree orders whole subtrees",
+            "A search tree is always complete",
+            "A heap has three children per node"
+          ],
+          "correctIndex": 1,
+          "explanation": "The heap's weaker invariant is enough for a priority queue and cheaper to maintain.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-10-t23",
+          "prompt": "Which real system relies on a heap?",
+          "choices": [
+            "A first-in, first-out print queue",
+            "A stack of browser history",
+            "A task scheduler that always runs the highest-priority job",
+            "A hash table of users"
+          ],
+          "correctIndex": 2,
+          "explanation": "Picking the best element repeatedly is exactly what a heap is built for.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-10-t24",
+          "prompt": "What does the array representation of a heap avoid?",
+          "choices": [
+            "Storing the values",
+            "Comparing values",
+            "Any arithmetic on indices",
+            "Storing pointers between nodes"
+          ],
+          "correctIndex": 3,
+          "explanation": "The index arithmetic encodes the parent and child links, so no extra memory is needed.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-10-t25",
+          "prompt": "What is the cost of peeking at the minimum of a min-heap?",
+          "choices": [
+            "O(1)",
+            "O(log n)",
+            "O(n)",
+            "O(n log n)"
+          ],
+          "correctIndex": 0,
+          "explanation": "The minimum sits at index zero, so reading it needs no work at all.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-10-t26",
+          "prompt": "Why does building a heap start from the last parent rather than the root?",
+          "choices": [
+            "The root is empty at that point",
+            "Leaves are already valid heaps and the sift-downs at the bottom are cheap",
+            "It sorts the array on the way",
+            "It avoids using recursion"
+          ],
+          "correctIndex": 1,
+          "explanation": "Working backwards guarantees that both subtrees are already heaps when a node is fixed.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-10-t27",
+          "prompt": "What happens when two values in a heap are equal?",
+          "choices": [
+            "The heap is invalid",
+            "They must be swapped",
+            "The heap property still holds, so no swap is required",
+            "One of them is removed"
+          ],
+          "correctIndex": 2,
+          "explanation": "The property uses less-than-or-equal, so equality never violates it.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-10-t28",
+          "prompt": "What does a heap guarantee about the second smallest value in a min-heap?",
+          "choices": [
+            "It is at index two",
+            "It is the last element",
+            "It is the leftmost leaf",
+            "It is one of the root's children"
+          ],
+          "correctIndex": 3,
+          "explanation": "Only the two children are directly comparable to the root, so the runner-up must be one of them.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-10-t29",
+          "prompt": "What is the space cost of a heap holding n elements?",
+          "choices": [
+            "O(n)",
+            "O(1)",
+            "O(log n)",
+            "O(n log n)"
+          ],
+          "correctIndex": 0,
+          "explanation": "One slot per element, with no pointers or auxiliary structures.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-10-t30",
+          "prompt": "Why does heapsort use a max-heap to sort ascending?",
+          "choices": [
+            "It keeps the array stable",
+            "It moves the largest value to the end of the array each round",
+            "It avoids sift-down",
+            "It needs a sorted input"
+          ],
+          "correctIndex": 1,
+          "explanation": "Placing the maximum at the shrinking end builds the sorted array from the back.",
+          "xpReward": 15
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "title": "BFS and DFS",
+      "description": "Two orders of exploration decide everything else: breadth-first grows in layers and finds shortest paths, depth-first dives and remembers the way back.",
+      "xpReward": 140,
+      "problems": [
+        {
+          "id": "ps-11-1",
+          "title": "Grid Distance",
+          "description": "Read rows, columns, then the grid as rows*columns numbers where 0 is walkable and 1 is a wall, then two cell coordinates: the start and the target, both zero-based. Print the number of moves needed to go from start to target, moving up, down, left or right, or -1 when no path exists. Every move costs the same, so breadth-first search gives the shortest distance.",
+          "starterCode": "use std::collections::VecDeque;\nuse std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let rows: usize = it.next().unwrap().parse().unwrap();\n    let cols: usize = it.next().unwrap().parse().unwrap();\n    let grid: Vec<i64> = (0..rows * cols).map(|_| it.next().unwrap().parse().unwrap()).collect();\n    let sr: usize = it.next().unwrap().parse().unwrap();\n    let sc0: usize = it.next().unwrap().parse().unwrap();\n    let tr: usize = it.next().unwrap().parse().unwrap();\n    let tc: usize = it.next().unwrap().parse().unwrap();\n    // TODO: breadth-first search from the start cell to the target\n    println!(\"-1\");\n}\n",
+          "xpReward": 30,
+          "testCases": [
+            {
+              "input": "3 3\n0 0 0\n0 1 0\n0 0 0\n0 0 2 2\n",
+              "expectedOutput": "4\n"
+            },
+            {
+              "input": "2 2\n0 0\n0 0\n0 0 1 1\n",
+              "expectedOutput": "2\n"
+            },
+            {
+              "input": "2 2\n0 1\n1 0\n0 0 1 1\n",
+              "expectedOutput": "-1\n"
+            },
+            {
+              "input": "1 1\n0\n0 0 0 0\n",
+              "expectedOutput": "0\n"
+            },
+            {
+              "input": "3 4\n0 0 1 0\n1 0 1 0\n0 0 0 0\n0 0 2 3\n",
+              "hidden": true
+            }
+          ],
+          "hints": [
+            "Seed the queue with the start and store the distance of each cell as you discover it.",
+            "A cell is discovered once; revisiting it can never improve the distance."
+          ],
+          "referenceSolution": "use std::collections::VecDeque;\nuse std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let rows: usize = it.next().unwrap().parse().unwrap();\n    let cols: usize = it.next().unwrap().parse().unwrap();\n    let grid: Vec<i64> = (0..rows * cols).map(|_| it.next().unwrap().parse().unwrap()).collect();\n    let sr: usize = it.next().unwrap().parse().unwrap();\n    let sc0: usize = it.next().unwrap().parse().unwrap();\n    let tr: usize = it.next().unwrap().parse().unwrap();\n    let tc: usize = it.next().unwrap().parse().unwrap();\n    let mut distance = vec![vec![-1i64; cols]; rows];\n    let dr: [i64; 4] = [1, -1, 0, 0];\n    let dc: [i64; 4] = [0, 0, 1, -1];\n    if grid[sr * cols + sc0] == 0 {\n        distance[sr][sc0] = 0;\n        let mut queue: VecDeque<(usize, usize)> = VecDeque::new();\n        queue.push_back((sr, sc0));\n        while let Some((r, c)) = queue.pop_front() {\n            for d in 0..4 {\n                let nr = r as i64 + dr[d];\n                let nc = c as i64 + dc[d];\n                if nr >= 0 && nc >= 0 && (nr as usize) < rows && (nc as usize) < cols {\n                    let (nr, nc) = (nr as usize, nc as usize);\n                    if grid[nr * cols + nc] == 0 && distance[nr][nc] == -1 {\n                        distance[nr][nc] = distance[r][c] + 1;\n                        queue.push_back((nr, nc));\n                    }\n                }\n            }\n        }\n    }\n    println!(\"{}\", distance[tr][tc]);\n}\n"
+        },
+        {
+          "id": "ps-11-2",
+          "title": "Islands",
+          "description": "Read rows, columns and a grid of 0 and 1, then print how many islands of 1 it contains. Two cells belong to the same island when they are adjacent horizontally or vertically, never diagonally. Every time an unvisited 1 is found, flood fill it and count one island.",
+          "starterCode": "use std::collections::VecDeque;\nuse std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let rows: usize = it.next().unwrap().parse().unwrap();\n    let cols: usize = it.next().unwrap().parse().unwrap();\n    let grid: Vec<i64> = (0..rows * cols).map(|_| it.next().unwrap().parse().unwrap()).collect();\n    // TODO: count the four-connected groups of ones\n    println!(\"0\");\n}\n",
+          "xpReward": 30,
+          "testCases": [
+            {
+              "input": "3 3\n1 1 0\n1 0 0\n0 0 1\n",
+              "expectedOutput": "2\n"
+            },
+            {
+              "input": "1 1\n1\n",
+              "expectedOutput": "1\n"
+            },
+            {
+              "input": "2 2\n0 0\n0 0\n",
+              "expectedOutput": "0\n"
+            },
+            {
+              "input": "3 3\n1 1 1\n1 1 1\n1 1 1\n",
+              "expectedOutput": "1\n"
+            },
+            {
+              "input": "3 4\n1 0 1 0\n0 1 0 1\n1 0 1 0\n",
+              "hidden": true
+            }
+          ],
+          "hints": [
+            "A flood fill is a traversal that only moves into cells holding a 1.",
+            "Mark cells as soon as they are queued so they are not counted twice."
+          ],
+          "referenceSolution": "use std::collections::VecDeque;\nuse std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let rows: usize = it.next().unwrap().parse().unwrap();\n    let cols: usize = it.next().unwrap().parse().unwrap();\n    let grid: Vec<i64> = (0..rows * cols).map(|_| it.next().unwrap().parse().unwrap()).collect();\n    let mut seen = vec![false; rows * cols];\n    let dr: [i64; 4] = [1, -1, 0, 0];\n    let dc: [i64; 4] = [0, 0, 1, -1];\n    let mut islands = 0;\n    for start in 0..rows * cols {\n        if grid[start] != 1 || seen[start] { continue; }\n        islands += 1;\n        seen[start] = true;\n        let mut queue: VecDeque<usize> = VecDeque::new();\n        queue.push_back(start);\n        while let Some(cell) = queue.pop_front() {\n            let r = (cell / cols) as i64;\n            let c = (cell % cols) as i64;\n            for d in 0..4 {\n                let nr = r + dr[d];\n                let nc = c + dc[d];\n                if nr < 0 || nc < 0 || nr as usize >= rows || nc as usize >= cols { continue; }\n                let next = nr as usize * cols + nc as usize;\n                if grid[next] == 1 && !seen[next] {\n                    seen[next] = true;\n                    queue.push_back(next);\n                }\n            }\n        }\n    }\n    println!(\"{}\", islands);\n}\n"
+        },
+        {
+          "id": "ps-11-3",
+          "title": "DFS Order",
+          "description": "Read n, m, then m directed edges of a graph with vertices numbered from 1 to n, and finally a starting vertex. Print the depth-first preorder from that vertex, visiting neighbours in ascending order, separated by single spaces. Push neighbours in reverse order onto a stack so the smallest one is explored first.",
+          "starterCode": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let m: usize = it.next().unwrap().parse().unwrap();\n    let mut adj: Vec<Vec<usize>> = vec![Vec::new(); n + 1];\n    // TODO: read the edges, sort the neighbours and walk depth-first from the start\n    println!();\n}\n",
+          "xpReward": 30,
+          "testCases": [
+            {
+              "input": "4 4\n1 2\n1 3\n2 4\n3 4\n1\n",
+              "expectedOutput": "1 2 4 3\n"
+            },
+            {
+              "input": "1 0\n1\n",
+              "expectedOutput": "1\n"
+            },
+            {
+              "input": "3 2\n1 2\n2 3\n1\n",
+              "expectedOutput": "1 2 3\n"
+            },
+            {
+              "input": "4 3\n1 2\n1 3\n1 4\n1\n",
+              "expectedOutput": "1 2 3 4\n"
+            },
+            {
+              "input": "5 4\n2 3\n2 4\n3 5\n1 2\n1\n",
+              "hidden": true
+            }
+          ],
+          "hints": [
+            "Sort each adjacency list before pushing, then push in reverse so the smallest pops first.",
+            "Mark a vertex as visited when it is popped, and skip it if it was already visited."
+          ],
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let m: usize = it.next().unwrap().parse().unwrap();\n    let mut adj: Vec<Vec<usize>> = vec![Vec::new(); n + 1];\n    for _ in 0..m {\n        let a: usize = it.next().unwrap().parse().unwrap();\n        let b: usize = it.next().unwrap().parse().unwrap();\n        adj[a].push(b);\n    }\n    let start: usize = it.next().unwrap().parse().unwrap();\n    for neighbours in adj.iter_mut() {\n        neighbours.sort();\n    }\n    let mut seen = vec![false; n + 1];\n    let mut stack: Vec<usize> = vec![start];\n    let mut order: Vec<String> = Vec::new();\n    while let Some(node) = stack.pop() {\n        if seen[node] { continue; }\n        seen[node] = true;\n        order.push(node.to_string());\n        for &next in adj[node].iter().rev() {\n            if !seen[next] {\n                stack.push(next);\n            }\n        }\n    }\n    println!(\"{}\", order.join(\" \"));\n}\n"
+        }
+      ],
+      "theory": [
+        {
+          "id": "ps-11-t1",
+          "prompt": "Which data structure drives a breadth-first search?",
+          "choices": [
+            "A queue",
+            "A stack",
+            "A hash set",
+            "A sorted array"
+          ],
+          "correctIndex": 0,
+          "explanation": "BFS releases vertices in the order they were discovered, which is first-in, first-out.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-11-t2",
+          "prompt": "Which data structure drives an iterative depth-first search?",
+          "choices": [
+            "A queue",
+            "A stack",
+            "A heap",
+            "A hash map"
+          ],
+          "correctIndex": 1,
+          "explanation": "DFS must resume from the most recently discovered vertex, which is the top of a stack.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-11-t3",
+          "prompt": "What does BFS compute on an unweighted graph?",
+          "choices": [
+            "The shortest path by weight",
+            "The minimum spanning tree",
+            "The shortest path in number of edges from the start",
+            "The number of cycles"
+          ],
+          "correctIndex": 2,
+          "explanation": "Visiting by distance means the first arrival at a vertex uses the fewest edges.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-11-t4",
+          "prompt": "Why must a traversal mark vertices as visited?",
+          "choices": [
+            "To sort the vertices",
+            "To save memory",
+            "To avoid using a queue",
+            "Without it, cycles make the search loop forever"
+          ],
+          "correctIndex": 3,
+          "explanation": "A cycle would return to an already discovered vertex and repeat the same work.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-11-t5",
+          "prompt": "What is the cost of BFS on a graph with n vertices and m edges?",
+          "choices": [
+            "O(n+m)",
+            "O(n^2) always",
+            "O(log n)",
+            "O(m log n)"
+          ],
+          "correctIndex": 0,
+          "explanation": "Each vertex is queued once and each edge is examined a constant number of times.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-11-t6",
+          "prompt": "What is the cost of DFS on a graph with n vertices and m edges?",
+          "choices": [
+            "O(n^2) always",
+            "O(n+m)",
+            "O(n)",
+            "O(m log n)"
+          ],
+          "correctIndex": 1,
+          "explanation": "The same argument as BFS holds: every vertex and every edge is touched a bounded number of times.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-11-t7",
+          "prompt": "What is the main memory difference between BFS and DFS?",
+          "choices": [
+            "DFS needs more memory than BFS",
+            "Both need O(n^2)",
+            "BFS can hold a whole frontier, DFS holds a path",
+            "Neither stores anything"
+          ],
+          "correctIndex": 2,
+          "explanation": "The BFS queue grows with the width of the graph, while the DFS stack grows with its depth.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-11-t8",
+          "prompt": "Which traversal finds the shortest path in a grid of equal-cost moves?",
+          "choices": [
+            "Depth-first search",
+            "Binary search",
+            "Heap sort",
+            "Breadth-first search"
+          ],
+          "correctIndex": 3,
+          "explanation": "Every move costs the same, so expanding by layers finds the shortest route first.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-11-t9",
+          "prompt": "What is flood fill?",
+          "choices": [
+            "A traversal that spreads through connected cells of the same kind",
+            "A sort of the grid",
+            "A search for the largest value",
+            "A way to draw rectangles"
+          ],
+          "correctIndex": 0,
+          "explanation": "It is a BFS or DFS over a grid, marking cells as it reaches them.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-11-t10",
+          "prompt": "How many connected components does a grid of ones and zeroes have if you count four-neighbour adjacency?",
+          "choices": [
+            "One per one in the grid",
+            "As many as the separate groups of adjacent ones",
+            "Always one",
+            "Always zero"
+          ],
+          "correctIndex": 1,
+          "explanation": "Diagonal ones are not connected under four-neighbour adjacency, so each group counts once.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-11-t11",
+          "prompt": "Why does DFS suit cycle detection in a directed graph?",
+          "choices": [
+            "It sorts the edges",
+            "It finds shortest paths",
+            "A back edge to a vertex still on the recursion path closes a cycle",
+            "It never revisits a vertex"
+          ],
+          "correctIndex": 2,
+          "explanation": "Only an edge pointing at an ancestor in the current path proves a cycle.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-11-t12",
+          "prompt": "What is a topological sort produced by DFS?",
+          "choices": [
+            "The order in which vertices are discovered",
+            "The order of increasing degree",
+            "The order of the queue",
+            "The reverse of the order in which vertices finish"
+          ],
+          "correctIndex": 3,
+          "explanation": "A vertex finishes only after everything reachable from it, so reversing the finish order respects the edges.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-11-t13",
+          "prompt": "What does multi-source BFS compute?",
+          "choices": [
+            "The distance to the nearest source for every vertex",
+            "The distance to a single source",
+            "The number of sources",
+            "The longest path"
+          ],
+          "correctIndex": 0,
+          "explanation": "Seeding the queue with every source at once makes the search expand from all of them together.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-11-t14",
+          "prompt": "What happens to a recursive DFS on a very deep graph?",
+          "choices": [
+            "It silently skips vertices",
+            "It can exhaust the call stack",
+            "It becomes breadth-first",
+            "It uses less memory"
+          ],
+          "correctIndex": 1,
+          "explanation": "Each level keeps a frame, so depth is limited by the stack size rather than by memory in general.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-11-t15",
+          "prompt": "What is the difference between a visited set and a queue in BFS?",
+          "choices": [
+            "They store the same thing",
+            "The set holds edges only",
+            "The set remembers everything seen, the queue holds what is still pending",
+            "The queue stores distances"
+          ],
+          "correctIndex": 2,
+          "explanation": "A vertex enters the queue once and stays in the set forever, which is what prevents repeats.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-11-t16",
+          "prompt": "Which traversal would you use to list all files under a directory?",
+          "choices": [
+            "Breadth-first search",
+            "Binary search",
+            "Heap sort",
+            "Depth-first search"
+          ],
+          "correctIndex": 3,
+          "explanation": "Entering a directory fully before moving to its sibling is a depth-first walk.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-11-t17",
+          "prompt": "What does it mean that BFS explores in layers?",
+          "choices": [
+            "All vertices at distance d are visited before any at distance d+1",
+            "It sorts the vertices by value",
+            "It visits random vertices",
+            "It revisits the start"
+          ],
+          "correctIndex": 0,
+          "explanation": "The queue keeps the current layer ahead of the next one, which is why distances come out ordered.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-11-t18",
+          "prompt": "What is a frontier in a traversal?",
+          "choices": [
+            "The start vertex only",
+            "The set of discovered vertices whose neighbours are not all processed",
+            "The visited set",
+            "The number of edges"
+          ],
+          "correctIndex": 1,
+          "explanation": "The frontier is what the queue or stack is currently holding.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-11-t19",
+          "prompt": "When is BFS a poor choice?",
+          "choices": [
+            "When edges have equal cost",
+            "When the shortest path matters",
+            "When the graph is very wide and memory is limited",
+            "When the graph is a tree"
+          ],
+          "correctIndex": 2,
+          "explanation": "A wide frontier can hold a large fraction of the graph at once.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-11-t20",
+          "prompt": "What does a DFS preorder record?",
+          "choices": [
+            "Each vertex when it finishes",
+            "Only the leaves",
+            "Only the start",
+            "Each vertex at the moment it is first visited"
+          ],
+          "correctIndex": 3,
+          "explanation": "Preorder is the discovery order, which is why it is used to serialise and rebuild structures.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-11-t21",
+          "prompt": "How does DFS detect a cycle in an undirected graph?",
+          "choices": [
+            "It finds an already visited neighbour that is not the parent",
+            "It counts the edges",
+            "It sorts the adjacency lists",
+            "It uses a queue"
+          ],
+          "correctIndex": 0,
+          "explanation": "In an undirected graph every edge returns to its parent, so any other visited neighbour closes a cycle.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-11-t22",
+          "prompt": "What does BFS return when the target is unreachable?",
+          "choices": [
+            "Zero",
+            "No path, usually reported as -1 or infinity",
+            "The number of vertices",
+            "The start again"
+          ],
+          "correctIndex": 1,
+          "explanation": "The search exhausts the reachable component and never touches the target.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-11-t23",
+          "prompt": "Why does a grid traversal need bounds checks?",
+          "choices": [
+            "Grids are always square",
+            "Cells are stored unordered",
+            "Neighbours outside the grid do not exist",
+            "It avoids using a queue"
+          ],
+          "correctIndex": 2,
+          "explanation": "Without the check the search would read cells that were never allocated.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-11-t24",
+          "prompt": "What is the space cost of the visited set in a graph with n vertices?",
+          "choices": [
+            "O(1)",
+            "O(m)",
+            "O(n^2)",
+            "O(n)"
+          ],
+          "correctIndex": 3,
+          "explanation": "One flag per vertex is enough to remember whether it was reached.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-11-t25",
+          "prompt": "Which traversal is better for finding the nearest exit in a maze?",
+          "choices": [
+            "Breadth-first search",
+            "Depth-first search",
+            "Topological sort",
+            "Union-find"
+          ],
+          "correctIndex": 0,
+          "explanation": "The nearest exit is a shortest-path question, which is what BFS answers.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-11-t26",
+          "prompt": "What happens if you use a stack instead of a queue in BFS code?",
+          "choices": [
+            "It becomes faster",
+            "The traversal becomes depth-first",
+            "It stops working",
+            "It sorts the vertices"
+          ],
+          "correctIndex": 1,
+          "explanation": "The container decides the order of expansion, so swapping it changes the algorithm.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-11-t27",
+          "prompt": "What does a DFS postorder record?",
+          "choices": [
+            "Each vertex when first seen",
+            "Only the start",
+            "Each vertex once its whole neighbourhood is finished",
+            "Only the frontier"
+          ],
+          "correctIndex": 2,
+          "explanation": "Postorder is what makes topological sorting and dependency resolution work.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-11-t28",
+          "prompt": "Why is BFS used to test whether a graph is bipartite?",
+          "choices": [
+            "It sorts the vertices",
+            "It counts the edges",
+            "It finds the longest path",
+            "It colours each layer alternately and checks for conflicts"
+          ],
+          "correctIndex": 3,
+          "explanation": "Neighbours must get the opposite colour, and a clash means an odd cycle.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-11-t29",
+          "prompt": "What is the difference between a tree traversal and a graph traversal?",
+          "choices": [
+            "A graph needs a visited set, a tree does not",
+            "A tree needs a queue",
+            "A graph has no root",
+            "A tree cannot be traversed iteratively"
+          ],
+          "correctIndex": 0,
+          "explanation": "Trees have no cycles and a unique path, so returning to a node is impossible.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-11-t30",
+          "prompt": "What is the cost of a traversal that visits every cell of an r by c grid?",
+          "choices": [
+            "O(r+c)",
+            "O(r*c)",
+            "O(1)",
+            "O((r*c)^2)"
+          ],
+          "correctIndex": 1,
+          "explanation": "Each cell is entered once and has a constant number of neighbours.",
+          "xpReward": 15
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Dynamic Programming",
+      "description": "Solve each subproblem once and remember the answer. Stairs, coin change and the longest increasing subsequence are the same idea wearing three different coats.",
+      "xpReward": 140,
+      "problems": [
+        {
+          "id": "ps-12-1",
+          "title": "Climbing Stairs",
+          "description": "Read n, the number of steps, and print how many different ways there are to reach the top when each move climbs one or two steps. The number of ways to reach step i is the sum of the ways to reach steps i-1 and i-2, so two running values are enough.",
+          "starterCode": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let n: i64 = input.split_whitespace().next().unwrap().parse().unwrap();\n    // TODO: count the ways with two running values\n    println!(\"0\");\n}\n",
+          "xpReward": 30,
+          "testCases": [
+            {
+              "input": "1\n",
+              "expectedOutput": "1\n"
+            },
+            {
+              "input": "2\n",
+              "expectedOutput": "2\n"
+            },
+            {
+              "input": "3\n",
+              "expectedOutput": "3\n"
+            },
+            {
+              "input": "5\n",
+              "expectedOutput": "8\n"
+            },
+            {
+              "input": "10\n",
+              "hidden": true
+            }
+          ],
+          "hints": [
+            "One step has one way and two steps have two ways; those are the base cases.",
+            "You only need the last two values, not the whole table."
+          ],
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let n: i64 = input.split_whitespace().next().unwrap().parse().unwrap();\n    if n <= 2 {\n        println!(\"{}\", n);\n        return;\n    }\n    let mut previous: i64 = 1;\n    let mut current: i64 = 2;\n    for _ in 3..=n {\n        let next = previous + current;\n        previous = current;\n        current = next;\n    }\n    println!(\"{}\", current);\n}\n"
+        },
+        {
+          "id": "ps-12-2",
+          "title": "Coin Change",
+          "description": "Read an amount, then k, then k coin values. Print the fewest coins whose values add up to the amount exactly, or -1 when no combination reaches it. Build a table where each cell is the best answer for that amount, extending it with every coin.",
+          "starterCode": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let amount: usize = it.next().unwrap().parse().unwrap();\n    let k: usize = it.next().unwrap().parse().unwrap();\n    let coins: Vec<usize> = (0..k).map(|_| it.next().unwrap().parse().unwrap()).collect();\n    // TODO: fill the table of best answers per amount\n    println!(\"-1\");\n}\n",
+          "xpReward": 30,
+          "testCases": [
+            {
+              "input": "11 3\n1 2 5\n",
+              "expectedOutput": "3\n"
+            },
+            {
+              "input": "3 1\n2\n",
+              "expectedOutput": "-1\n"
+            },
+            {
+              "input": "0 1\n1\n",
+              "expectedOutput": "0\n"
+            },
+            {
+              "input": "7 3\n2 4 6\n",
+              "expectedOutput": "-1\n"
+            },
+            {
+              "input": "27 3\n1 5 10\n",
+              "hidden": true
+            }
+          ],
+          "hints": [
+            "The answer for amount zero is zero coins; every other amount starts unreachable.",
+            "For each amount, try every coin that fits and keep the smallest count plus one."
+          ],
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let amount: usize = it.next().unwrap().parse().unwrap();\n    let k: usize = it.next().unwrap().parse().unwrap();\n    let coins: Vec<usize> = (0..k).map(|_| it.next().unwrap().parse().unwrap()).collect();\n    let infinity = amount + 1;\n    let mut best = vec![infinity; amount + 1];\n    best[0] = 0;\n    for value in 1..=amount {\n        for &coin in coins.iter() {\n            if coin <= value && best[value - coin] + 1 < best[value] {\n                best[value] = best[value - coin] + 1;\n            }\n        }\n    }\n    println!(\"{}\", if best[amount] == infinity { -1 } else { best[amount] as i64 });\n}\n"
+        },
+        {
+          "id": "ps-12-3",
+          "title": "Longest Increasing Subsequence",
+          "description": "Read n followed by n integers and print the length of the longest strictly increasing subsequence, counting elements in their original order but not necessarily next to each other. The state is the length of the best subsequence ending at each position.",
+          "starterCode": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let values: Vec<i64> = it.take(n).map(|v| v.parse().unwrap()).collect();\n    // TODO: fill the table of best lengths ending at each position\n    println!(\"0\");\n}\n",
+          "xpReward": 30,
+          "testCases": [
+            {
+              "input": "5\n1 3 2 4 5\n",
+              "expectedOutput": "4\n"
+            },
+            {
+              "input": "4\n4 3 2 1\n",
+              "expectedOutput": "1\n"
+            },
+            {
+              "input": "1\n7\n",
+              "expectedOutput": "1\n"
+            },
+            {
+              "input": "6\n10 9 2 5 3 7\n",
+              "expectedOutput": "3\n"
+            },
+            {
+              "input": "8\n1 2 3 4 5 6 7 8\n",
+              "hidden": true
+            }
+          ],
+          "hints": [
+            "For each position, look back at every earlier position holding a smaller value.",
+            "The answer is the largest value in the table, not the value in the last cell."
+          ],
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let values: Vec<i64> = it.take(n).map(|v| v.parse().unwrap()).collect();\n    let mut best = vec![1i64; n];\n    let mut answer: i64 = 1;\n    for i in 0..n {\n        for j in 0..i {\n            if values[j] < values[i] && best[j] + 1 > best[i] {\n                best[i] = best[j] + 1;\n            }\n        }\n        answer = answer.max(best[i]);\n    }\n    println!(\"{}\", answer);\n}\n"
+        }
+      ],
+      "theory": [
+        {
+          "id": "ps-12-t1",
+          "prompt": "What two properties make a problem suitable for dynamic programming?",
+          "choices": [
+            "Overlapping subproblems and optimal substructure",
+            "A single answer and no recursion",
+            "Sorted input and no duplicates",
+            "A graph and a queue"
+          ],
+          "correctIndex": 0,
+          "explanation": "Solving each subproblem once only pays off when subproblems repeat, and the optimum must be built from optima.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-12-t2",
+          "prompt": "What does overlapping subproblems mean?",
+          "choices": [
+            "The input has repeated values",
+            "The same smaller problem is needed more than once",
+            "Two answers are equally good",
+            "The problem has no base case"
+          ],
+          "correctIndex": 1,
+          "explanation": "Caching the answer turns repeated work into a lookup.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-12-t3",
+          "prompt": "What does optimal substructure mean?",
+          "choices": [
+            "The input must be sorted",
+            "Every subproblem has the same size",
+            "An optimal solution is built from optimal solutions of its subproblems",
+            "Only one solution exists"
+          ],
+          "correctIndex": 2,
+          "explanation": "It is what justifies reusing a subproblem's best answer inside the larger one.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-12-t4",
+          "prompt": "What is memoisation?",
+          "choices": [
+            "Sorting the input first",
+            "Rewriting recursion as a loop",
+            "Storing every possible input",
+            "Caching results of a recursive function as they are computed"
+          ],
+          "correctIndex": 3,
+          "explanation": "Top-down dynamic programming keeps the recursion and adds a cache keyed by the subproblem.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-12-t5",
+          "prompt": "What is tabulation?",
+          "choices": [
+            "Filling a table bottom-up, starting from the base cases",
+            "Caching a recursive function",
+            "Sorting the states",
+            "Trying every permutation"
+          ],
+          "correctIndex": 0,
+          "explanation": "Bottom-up dynamic programming computes each state once in an order where its dependencies already exist.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-12-t6",
+          "prompt": "What is the difference between memoisation and tabulation in memory use?",
+          "choices": [
+            "Tabulation always uses less memory",
+            "Memoisation may store only the states actually reached",
+            "They use exactly the same memory",
+            "Memoisation stores nothing"
+          ],
+          "correctIndex": 1,
+          "explanation": "A table allocates every state, while a cache allocates only the ones the recursion visits.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-12-t7",
+          "prompt": "What is the base case of the climbing-stairs recurrence?",
+          "choices": [
+            "Zero ways for one step",
+            "One way for every step",
+            "One way for one step and two ways for two steps",
+            "Two ways for every step"
+          ],
+          "correctIndex": 2,
+          "explanation": "Those are the smallest inputs, and the recurrence builds everything above them.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-12-t8",
+          "prompt": "How many ways are there to climb three steps taking one or two at a time?",
+          "choices": [
+            "Two",
+            "Four",
+            "Five",
+            "Three"
+          ],
+          "correctIndex": 3,
+          "explanation": "The paths are 1+1+1, 1+2 and 2+1, which is why the count follows the Fibonacci pattern.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-12-t9",
+          "prompt": "What does the coin-change problem ask for when it minimises the number of coins?",
+          "choices": [
+            "The fewest coins whose values add up to the amount",
+            "The largest coin that fits",
+            "The number of distinct coins",
+            "The coins in sorted order"
+          ],
+          "correctIndex": 0,
+          "explanation": "Each state is an amount, and the answer for an amount is one more than the best answer for amount minus a coin.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-12-t10",
+          "prompt": "Why does a greedy choice fail for arbitrary coin systems?",
+          "choices": [
+            "Greedy is always correct",
+            "Taking the largest coin first can leave an amount that needs many small coins",
+            "Greedy uses too much memory",
+            "Coins must be sorted"
+          ],
+          "correctIndex": 1,
+          "explanation": "With coins 1, 3 and 4, making 6 greedily gives 4+1+1 while 3+3 uses two coins.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-12-t11",
+          "prompt": "What is the state in the longest increasing subsequence problem?",
+          "choices": [
+            "The largest value seen so far",
+            "The number of elements",
+            "The length of the longest increasing subsequence ending at each position",
+            "The position of the maximum"
+          ],
+          "correctIndex": 2,
+          "explanation": "Ending at a position makes the recurrence local: extend any shorter subsequence with a smaller last value.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-12-t12",
+          "prompt": "What is the cost of the simple quadratic solution for the longest increasing subsequence?",
+          "choices": [
+            "O(n)",
+            "O(n log n)",
+            "O(2^n)",
+            "O(n^2)"
+          ],
+          "correctIndex": 3,
+          "explanation": "Each position is compared with every earlier position, which is the double loop.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-12-t13",
+          "prompt": "Which structure improves the longest increasing subsequence to O(n log n)?",
+          "choices": [
+            "A sorted array of the smallest possible tail values, searched with binary search",
+            "A queue of values",
+            "A hash set of values",
+            "A stack of indices"
+          ],
+          "correctIndex": 0,
+          "explanation": "Keeping the smallest tail for each length lets each new value be placed with a binary search.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-12-t14",
+          "prompt": "What does the knapsack problem choose between?",
+          "choices": [
+            "Sorting items by weight",
+            "Taking an item for its value or leaving it behind for its weight",
+            "Splitting items into halves",
+            "Removing the heaviest item"
+          ],
+          "correctIndex": 1,
+          "explanation": "Each item is a decision, and the state is the remaining capacity.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-12-t15",
+          "prompt": "What is the difference between the 0/1 knapsack and the fractional one?",
+          "choices": [
+            "They are the same problem",
+            "The 0/1 version allows duplicates",
+            "The fractional version may take part of an item, so a greedy choice is optimal there",
+            "The fractional version forbids weights"
+          ],
+          "correctIndex": 2,
+          "explanation": "Taking fractions removes the conflict that makes the 0/1 version need dynamic programming.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-12-t16",
+          "prompt": "What does the edit-distance table measure?",
+          "choices": [
+            "The number of common letters",
+            "The length difference",
+            "The alphabet size",
+            "The fewest insertions, deletions and substitutions turning one string into another"
+          ],
+          "correctIndex": 3,
+          "explanation": "Each cell is the best of three neighbouring operations plus the cost of the current pair.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-12-t17",
+          "prompt": "What does the first row of an edit-distance table represent?",
+          "choices": [
+            "Turning an empty prefix into prefixes of the target, which costs one insertion each",
+            "Turning the whole string into nothing",
+            "The common prefix length",
+            "The alphabet order"
+          ],
+          "correctIndex": 0,
+          "explanation": "The base cases encode how many operations are needed to build a prefix from nothing.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-12-t18",
+          "prompt": "Why is the order of evaluation important in tabulation?",
+          "choices": [
+            "It makes the code shorter",
+            "A state can only be computed after the states it depends on",
+            "It avoids all memory use",
+            "It allows parallel threads"
+          ],
+          "correctIndex": 1,
+          "explanation": "Reading an unfilled cell would silently use a placeholder instead of the real answer.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-12-t19",
+          "prompt": "What does space optimisation do in a dynamic programming table?",
+          "choices": [
+            "Stores every state twice",
+            "Removes the base cases",
+            "Keeps only the rows or columns the next step needs",
+            "Sorts the table"
+          ],
+          "correctIndex": 2,
+          "explanation": "When a row only depends on the previous one, older rows can be discarded.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-12-t20",
+          "prompt": "What is the cost of computing Fibonacci numbers with memoisation?",
+          "choices": [
+            "O(2^n)",
+            "O(log n)",
+            "O(n^2)",
+            "O(n)"
+          ],
+          "correctIndex": 3,
+          "explanation": "Each value is computed once and reused, which removes the exponential branching of naive recursion.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-12-t21",
+          "prompt": "What is the cost of naive recursive Fibonacci without memoisation?",
+          "choices": [
+            "O(2^n)",
+            "O(n)",
+            "O(n log n)",
+            "O(1)"
+          ],
+          "correctIndex": 0,
+          "explanation": "Each call branches into two more, so the same values are recomputed over and over.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-12-t22",
+          "prompt": "What is the difference between dynamic programming and divide and conquer?",
+          "choices": [
+            "Divide and conquer never recurses",
+            "Dynamic programming reuses overlapping subproblems, divide and conquer does not",
+            "Dynamic programming cannot be recursive",
+            "They are the same technique"
+          ],
+          "correctIndex": 1,
+          "explanation": "Mergesort's halves are independent; a DP state is shared between branches.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-12-t23",
+          "prompt": "What is the state in the climbing-stairs problem?",
+          "choices": [
+            "The number of steps taken",
+            "The largest jump",
+            "The number of ways to reach each step",
+            "The parity of the step"
+          ],
+          "correctIndex": 2,
+          "explanation": "Ways to reach step i is the sum of the ways to reach the two steps below it.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-12-t24",
+          "prompt": "Why does a DP table for coin change start with zero coins for amount zero?",
+          "choices": [
+            "Zero is the largest value",
+            "The table must start at one",
+            "Coins cannot make zero",
+            "An amount of zero needs no coins, which anchors every later value"
+          ],
+          "correctIndex": 3,
+          "explanation": "Without that base case every later cell would inherit a meaningless value.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-12-t25",
+          "prompt": "What does it mean when a DP state is unreachable?",
+          "choices": [
+            "Its value stays at the initial sentinel, such as infinity",
+            "It is computed as zero",
+            "It is removed from the table",
+            "It becomes the answer"
+          ],
+          "correctIndex": 0,
+          "explanation": "The sentinel signals that no combination of choices reaches that state.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-12-t26",
+          "prompt": "How many states does the 0/1 knapsack table have?",
+          "choices": [
+            "One per item",
+            "One per item and capacity pair",
+            "One per capacity",
+            "One per pair of items"
+          ],
+          "correctIndex": 1,
+          "explanation": "Each item adds a row and each capacity a column, so the table is items times capacity.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-12-t27",
+          "prompt": "What is the cost of the knapsack table?",
+          "choices": [
+            "O(items + capacity)",
+            "O(items^2)",
+            "O(items * capacity)",
+            "O(capacity)"
+          ],
+          "correctIndex": 2,
+          "explanation": "Every cell is filled once with constant work, and there is one cell per item and capacity pair.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-12-t28",
+          "prompt": "Why does a recurrence need a well-defined order of states?",
+          "choices": [
+            "States must be sorted by value",
+            "It avoids using memory",
+            "It removes the base case",
+            "Otherwise it is unclear whether a value is final or still a placeholder"
+          ],
+          "correctIndex": 3,
+          "explanation": "A defined order is what turns a mathematical recurrence into a correct algorithm.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-12-t29",
+          "prompt": "What does it mean to reconstruct the solution from a DP table?",
+          "choices": [
+            "Walk back through the decisions that produced the final value",
+            "Sort the table",
+            "Copy the last row",
+            "Delete the table"
+          ],
+          "correctIndex": 0,
+          "explanation": "The stored values say how good each state is; the choices say how it was reached.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-12-t30",
+          "prompt": "Why must the capacity loop run downwards when the 0/1 knapsack is compressed to one row?",
+          "choices": [
+            "So the row stays sorted",
+            "So the same item is never taken twice in one pass",
+            "So the base case is reached first",
+            "So memory grows with capacity"
+          ],
+          "correctIndex": 1,
+          "explanation": "Running upwards would read a cell already rewritten in this pass, which quietly turns the problem into the fractional one.",
+          "xpReward": 15
+        }
+      ]
     }
   ]
 }

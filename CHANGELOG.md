@@ -26,10 +26,11 @@ Regras práticas:
 - **Uma tag publicada não se move.** Se sair algo errado, publica-se `1.0.1`; não se
   reescreve `v1.0.0` (quem já descarregou ficaria com outra coisa).
 
-## [Unreleased] — alvo 1.2.0
+## [1.2.0] — 2026-12-09
 
-Fecha o que ficou de fora da 1.1.0: a tradução das últimas cinco vistas e o piloto do
-formato de pergunta. Compatível com o progresso anterior — nenhum id mudou.
+Fecha o que ficou de fora da 1.1.0: a tradução das últimas cinco vistas, o piloto do
+formato de pergunta e as miniaturas das tecnologias. Compatível com o progresso
+anterior — nenhum id mudou.
 
 ### Conteúdo
 

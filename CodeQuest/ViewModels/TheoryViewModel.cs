@@ -105,7 +105,8 @@ public partial class TheoryViewModel : ObservableObject
     /// <summary>Correct answers needed to pass (80%).</summary>
     public int NeededCorrect => (int)Math.Ceiling(Questions.Count * UserProgress.TheoryPassThreshold);
 
-    public string PassRuleText => $"Responde certo a pelo menos {NeededCorrect} de {Questions.Count} perguntas ({UserProgress.TheoryPassThreshold:P0}) para passares este módulo.";
+    public string PassRuleText => LocalizationService.Format(
+        "TheoryPassRule", NeededCorrect, Questions.Count, UserProgress.TheoryPassThreshold.ToString("P0"));
 
     private Step? CurrentStep =>
         CurrentIndex >= 0 && CurrentIndex < _steps.Count ? _steps[CurrentIndex] : null;
@@ -130,7 +131,7 @@ public partial class TheoryViewModel : ObservableObject
         {
             var step = CurrentStep;
             if (step is null)
-                return Questions.Count == 0 ? "Ainda não há perguntas neste módulo." : "";
+                return Questions.Count == 0 ? LocalizationService.T("TheoryNoQuestions") : "";
 
             if (step.IsRevisit)
             {
@@ -190,24 +191,32 @@ public partial class TheoryViewModel : ObservableObject
 
     public bool IsLastQuestion => _steps.Count > 0 && CurrentIndex == _steps.Count - 1;
 
-    public string ResultText => $"Acertaste {CorrectCount} de {Questions.Count} perguntas ({CorrectCount * 100.0 / Math.Max(1, Questions.Count):F0}%)";
+    public string ResultText => LocalizationService.Format(
+        "TheoryResult", CorrectCount, Questions.Count,
+        (CorrectCount * 100.0 / Math.Max(1, Questions.Count)).ToString("F0") + "%");
 
-    public string SessionXpText => SessionXp > 0 ? $"+{SessionXp} XP por respostas certas" : "Sem XP novo (já respondidas antes)";
+    public string SessionXpText => SessionXp > 0
+        ? LocalizationService.Format("TheorySessionXp", SessionXp)
+        : LocalizationService.T("TheoryNoNewXp");
 
     /// <summary>Linha do resumo para o XP ganho por sequências (0 = escondida).</summary>
-    public string ComboSummaryText => ComboXp > 0 ? $"+{ComboXp} XP em sequências de {ComboRules.Milestone} certas seguidas" : "";
+    public string ComboSummaryText => ComboXp > 0
+        ? LocalizationService.Format("TheoryComboSummary", ComboXp, ComboRules.Milestone)
+        : "";
 
     public string CompletionText => CompletionXp > 0
-        ? $"Módulo passado! +{CompletionXp} XP de bónus. O nível seguinte ficou desbloqueado."
-        : "Módulo já passado antes, por isso sem XP de bónus desta vez.";
+        ? LocalizationService.Format("TheoryCompletion", CompletionXp)
+        : LocalizationService.T("TheoryCompletionAgain");
 
-    public string NextLabel => IsLastQuestion ? "Terminar →" : "Seguinte →";
+    public string NextLabel => LocalizationService.T(IsLastQuestion ? "TheoryFinish" : "TheoryNext");
 
     public string ResultEmoji => ModulePassed ? "🏆" : "💪";
 
-    public string ResultHeadline => ModulePassed ? "Módulo passado!" : "Ainda não — tenta outra vez";
+    public string ResultHeadline => LocalizationService.T(ModulePassed ? "TheoryResultPassed" : "TheoryResultFailed");
 
-    public string BestText => BestCorrect > 0 ? $"O teu melhor resultado aqui é {BestCorrect}/{Questions.Count}." : "";
+    public string BestText => BestCorrect > 0
+        ? LocalizationService.Format("TheoryBest", BestCorrect, Questions.Count)
+        : "";
 
     partial void OnCurrentIndexChanged(int value)
     {
@@ -223,7 +232,7 @@ public partial class TheoryViewModel : ObservableObject
         _trackKey = language.Slug();
         _backPage = AppPage.Quizzes;
         _resumable = true;
-        BackLabel = "← Voltar aos quizzes";
+        BackLabel = LocalizationService.T("TheoryBackQuizzes");
         Start(completionBonus, questions);
     }
 
@@ -244,9 +253,9 @@ public partial class TheoryViewModel : ObservableObject
         _trackKey = trackKey;
         _backPage = backPage;
         _resumable = false;
-        BackLabel = backPage is AppPage.FrameworkQuizzes or AppPage.FrameworkLearn
-            ? "← Voltar aos frameworks"
-            : "← Voltar aos quizzes";
+        BackLabel = LocalizationService.T(backPage is AppPage.FrameworkQuizzes or AppPage.FrameworkLearn
+            ? "TheoryBackFrameworks"
+            : "TheoryBackQuizzes");
         Start(completionBonus, questions);
     }
 

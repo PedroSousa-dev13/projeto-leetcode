@@ -61,16 +61,14 @@ public partial class ProblemViewModel : ObservableObject
     /// <summary>True on a debugging task: the starter code runs but is wrong, and must be repaired.</summary>
     public bool IsFixTask => _problem.Kind == ProblemKind.Fix;
 
-    public string KindBadgeText => IsFixTask ? "DEPURAR" : "";
+    public string KindBadgeText => IsFixTask ? LocalizationService.T("ProblemDebugBadge") : "";
 
-    public string TaskIntro => IsFixTask
-        ? "O código abaixo compila e corre, mas está errado. Lê-o, encontra o defeito e corrige-o."
-        : "Escreve a tua solução e prime Run.";
+    public string TaskIntro => LocalizationService.T(IsFixTask ? "ProblemIntroFix" : "ProblemIntroWrite");
 
     [ObservableProperty] private string _code = "";
 
     [ObservableProperty] private bool _isRunning;
-    [ObservableProperty] private string _statusMessage = "Escreve a tua solução e prime Run.";
+    [ObservableProperty] private string _statusMessage = LocalizationService.T("ProblemIntroWrite");
     [ObservableProperty] private bool _isSolved;
     [ObservableProperty] private bool _showHints;
 
@@ -131,7 +129,7 @@ public partial class ProblemViewModel : ObservableObject
         SuccessXpText = "";
         NextHintText = "";
         Results.Clear();
-        StatusMessage = "Escreve a tua consulta e prime Run.";
+        StatusMessage = LocalizationService.T("ProblemIntroSql");
 
         OnPropertyChanged(nameof(Title));
         OnPropertyChanged(nameof(Description));
@@ -157,7 +155,7 @@ public partial class ProblemViewModel : ObservableObject
         IsSolved = false;
         SuccessVisible = false;
         Results.Clear();
-        StatusMessage = "A correr o teu código...";
+        StatusMessage = LocalizationService.T("ProblemStatusRunning");
 
         try
         {
@@ -177,16 +175,18 @@ public partial class ProblemViewModel : ObservableObject
             StatusMessage = result.Status switch
             {
                 RunStatus.RuntimeMissing => result.ErrorOutput ?? LocalizationService.T("RuntimeMissingGeneric"),
-                RunStatus.CompileError => "Erro de compilação:\n" + (result.ErrorOutput ?? "(sem saída do compilador)"),
+                RunStatus.CompileError => LocalizationService.T("ProblemStatusCompileError") + "\n"
+                    + (result.ErrorOutput ?? LocalizationService.T("ProblemStatusNoCompilerOutput")),
                 // O stderr de uma execução falhada já aparece no cartão do teste
                 // (linha "got"/"Error"). Repetir aqui no cabeçalho dava dois outputs.
                 RunStatus.RuntimeError => result.Results.Count > 0
-                    ? "Erro de execução — vê o output abaixo."
-                    : "Erro de execução:\n" + (result.ErrorOutput ?? "(sem saída de erro)"),
-                RunStatus.Timeout => "Tempo esgotado: o teu programa demorou demasiado.",
-                RunStatus.Passed => "Todos os testes passaram!",
+                    ? LocalizationService.T("ProblemStatusRuntimeError")
+                    : LocalizationService.T("ProblemStatusRuntimeErrorDetail") + "\n"
+                      + (result.ErrorOutput ?? LocalizationService.T("ProblemStatusNoErrorOutput")),
+                RunStatus.Timeout => LocalizationService.T("ProblemStatusTimeout"),
+                RunStatus.Passed => LocalizationService.T("ProblemStatusPassed"),
                 RunStatus.Failed => BuildFailedMessage(result),
-                _ => "Concluído."
+                _ => LocalizationService.T("ProblemStatusDone")
             };
 
             if (result.AllPassed)
@@ -194,12 +194,12 @@ public partial class ProblemViewModel : ObservableObject
                 var earned = _progress.RecordSolve(_problem.Id, _problem.XpReward, DateOnly.FromDateTime(DateTime.Today));
                 if (earned > 0)
                 {
-                    StatusMessage = $"Resolvido! +{earned} XP. Bom trabalho!";
+                    StatusMessage = LocalizationService.Format("ProblemStatusSolvedXp", earned);
                     IsSolved = true;
                 }
                 else if (AlreadySolved)
                 {
-                    StatusMessage = "Resolvido outra vez (XP já ganho).";
+                    StatusMessage = LocalizationService.T("ProblemStatusSolvedAgain");
                 }
 
                 PrepareSuccessPopup(earned);
@@ -207,7 +207,7 @@ public partial class ProblemViewModel : ObservableObject
         }
         catch (Exception ex)
         {
-            StatusMessage = $"Erro inesperado: {ex.Message}";
+            StatusMessage = LocalizationService.Format("ProblemStatusUnexpected", ex.Message);
         }
         finally
         {
@@ -219,8 +219,8 @@ public partial class ProblemViewModel : ObservableObject
     private void PrepareSuccessPopup(int earned)
     {
         SuccessXpText = earned > 0
-            ? $"+{earned} XP ganho."
-            : "Já tinhas resolvido este problema, por isso não houve XP novo.";
+            ? LocalizationService.Format("ProblemSuccessXp", earned)
+            : LocalizationService.T("ProblemCelebrationAgain");
 
         var levels = ProgressOverview.BuildLevels(_catalog.Get(Language), _progress.Get());
         var flat = levels.SelectMany(l => l.Problems).ToList();
@@ -230,8 +230,8 @@ public partial class ProblemViewModel : ObservableObject
             : null;
 
         NextHintText = _nextProblem is not null
-            ? $"Clica para abrir: {_nextProblem.Title} →"
-            : "Clica para voltar aos exercícios →";
+            ? LocalizationService.Format("ProblemCelebrationNext", _nextProblem.Title)
+            : LocalizationService.T("ProblemCelebrationBack");
         SuccessVisible = true;
     }
 
@@ -257,20 +257,25 @@ public partial class ProblemViewModel : ObservableObject
         }
 
         if (failedIndex < 0)
-            return "Os testes falharam.";
+            return LocalizationService.T("ProblemTestsFailed");
 
         var first = result.Results[failedIndex];
+        var inputLabel = LocalizationService.T("ProblemInputLabel");
+        var outputLabel = LocalizationService.T("ProblemYourOutputLabel");
 
         // A hidden case must never print its expectation: that is the whole point of hiding it.
         if (first.TestCase.Hidden)
         {
-            return $"Falhou no teste {failedIndex + 1} de {result.Results.Count} (caso oculto).\n\n" +
-                   $"Entrada:\n{first.TestCase.Input}\n\nA tua saída:\n{first.ActualOutput}\n\n" +
-                   "A saída esperada deste caso não é mostrada.";
+            return LocalizationService.Format("ProblemFailedAt", failedIndex + 1, result.Results.Count)
+                   + "\n\n" + inputLabel + "\n" + first.TestCase.Input
+                   + "\n\n" + outputLabel + "\n" + first.ActualOutput
+                   + "\n\n" + LocalizationService.T("ProblemHiddenNoExpectation");
         }
 
-        return $"Falhou no teste {failedIndex + 1} de {result.Results.Count}.\n\n" +
-               $"Entrada:\n{first.TestCase.Input}\n\nEsperado:\n{first.TestCase.ExpectedOutput}\n\nA tua saída:\n{first.ActualOutput}";
+        return LocalizationService.Format("ProblemFailedAtPlain", failedIndex + 1, result.Results.Count)
+               + "\n\n" + inputLabel + "\n" + first.TestCase.Input
+               + "\n\n" + LocalizationService.T("ProblemExpectedLabel") + "\n" + first.TestCase.ExpectedOutput
+               + "\n\n" + outputLabel + "\n" + first.ActualOutput;
     }
 
     [RelayCommand]

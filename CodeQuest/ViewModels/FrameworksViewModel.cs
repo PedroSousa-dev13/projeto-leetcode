@@ -1,3 +1,4 @@
+using CodeQuest.Localization;
 using CodeQuest.Models;
 using CodeQuest.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -14,10 +15,10 @@ public record FrameworkModuleItem(
     int Answered,
     int Total)
 {
-    public string Title => $"Módulo {Module.Number} · {Module.Title}";
+    public string Title => LocalizationService.Format("FrameworksModuleTitle", Module.Number, Module.Title);
 
     public string StatusText => !Unlocked
-        ? "Bloqueado - passa o módulo anterior"
+        ? LocalizationService.T("FrameworksLocked")
         : Passed
             ? "✔ Passado"
             : $"{Answered}/{Total} respondidas · passar exige {CorrectNeeded}/{Total}";

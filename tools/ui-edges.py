@@ -36,6 +36,7 @@ VIEWS = [
     ("13-fw-learn", "FW Aprender"),
     ("14-fw-quizzes", "FW Quizzes"),
     ("15-fw-exercises", "FW Exercícios"),
+    ("16-settings", "Definições"),
 ]
 
 TOLERANCE_PX = 2

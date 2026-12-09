@@ -43,13 +43,28 @@ nível, problema ou id existente mudou de forma, e nada foi renomeado.
   C++ passam de 13 para **20 níveis**; Rust de 5 para **12**.
 - A mudança é **estritamente aditiva**: só há inserções nos ficheiros de conteúdo.
 
+### Quiz de teoria
+
+- **As 30 perguntas por módulo mantêm-se** — muda a forma como são feitas. As
+  variantes que o conteúdo traz encostadas (cinco "Hello, X" seguidas) passam a ser
+  **intercaladas por família**, para a mesma ideia não aparecer duas vezes em série:
+  de 9–16 pares adjacentes por módulo para **0 em todos os 92**.
+- **Três blocos por módulo** (Aquecimento / Aplicação / Fecho), cada um com um
+  micro-resumo de acertos, revisões e tempo; o combo reinicia em cada bloco.
+- **As perguntas erradas voltam uma vez** no fim do bloco, com as opções
+  reembaralhadas e sem XP. Só a primeira resposta conta para a nota, por isso a regra
+  dos 80% continua a ser sobre 30.
+- Teclas **1–4** respondem sem largar o teclado.
+
 ### Interface
 
-- **As 50 chaves de tradução passam de 3 para 9 vistas.** Antes só o Início, o shell
-  e as Estatísticas mudavam de idioma; agora também Aprender, Exercícios, Quizzes e
-  as três vistas de frameworks.
+- **As chaves de tradução (50 → 68) passam de 3 para 9 vistas.** Antes só o Início,
+  o shell e as Estatísticas mudavam de idioma; agora também Aprender, Exercícios,
+  Quizzes e as três vistas de frameworks.
 - Quatro chaves que existiam mas não eram usadas em lado nenhum ficaram ligadas: o
   botão de voltar, a etiqueta de runtime em falta, o XP e a contagem de módulos.
+- **A mensagem de "runtime em falta" acompanha o idioma.** Era texto fixo em pt-PT
+  dentro do serviço; passou a vir da tabela de tradução, com uma chave por linguagem.
 - **As vistas que continuam em português** (Problema, Teoria, Frameworks,
   Definições, editor) não têm chave correspondente no dicionário — traduzi-las exige
   chaves novas, não a ligação das existentes.

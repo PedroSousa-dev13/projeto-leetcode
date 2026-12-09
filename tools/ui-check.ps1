@@ -263,23 +263,55 @@ try {
     Shot $shell "11-stats"
 
     # Definições/Ambiente: a página nasceu depois deste harness e tem de entrar no
-    # eixo como as outras (o rótulo muda com o idioma).
+    # eixo como as outras (o rótulo muda com o idioma). A app arranca sempre em
+    # português porque o perfil é descartável; a troca para inglês só acontece
+    # mais abaixo, por isso aqui aceitam-se os dois rótulos.
     $settingsPattern = if ($Language -eq 'en') { "*Settings*" } else { "*Defini*" }
-    Nav $shell $settingsPattern
+    $settingsNav = FindEl $shell { param($e) $e.Current.ControlType -eq $Btn -and $e.Current.Name -like $settingsPattern }
+    if (-not $settingsNav) {
+        $fallback = if ($Language -eq 'en') { "*Defini*" } else { "*Settings*" }
+        $settingsNav = FindEl $shell { param($e) $e.Current.ControlType -eq $Btn -and $e.Current.Name -like $fallback }
+    }
+    if (-not $settingsNav) { throw "navegação: Definições/Settings não encontrado" }
+    InvokeEl $settingsNav
     Start-Sleep -Milliseconds 800
     Shot $shell "16-settings"
 
-    # troca de idioma a quente (opcional): prova que os bindings de tradução refrescam
+    # troca de idioma a quente (opcional): prova que os bindings de tradução
+    # refrescam. A secção de idioma vive nas Estatísticas, por isso volta-se lá
+    # depois de fotografar as Definições (que estão em português, como no arranque).
     if ($Language -eq 'en') {
+        Nav $shell "*Estat*"
+        Start-Sleep -Milliseconds 600
         $english = FindEl $shell { param($e) $e.Current.ControlType -eq $Btn -and $e.Current.Name -like "English*" }
         if ($english) {
             InvokeEl $english
-            Start-Sleep -Milliseconds 800
+            Start-Sleep -Milliseconds 900
             Shot $shell "12-stats-en"
             # $home é automática e só de leitura: usar outro nome
             $homeItem = FindEl $shell { param($e) $e.Current.ControlType -eq $Btn -and ($e.Current.Name -like "Home*" -or $e.Current.Name -like "In*cio*") }
             if ($homeItem) { InvokeEl $homeItem; Start-Sleep -Milliseconds 1500; Shot $shell "13-home-en" }
             else { $warnings.Add("idioma: item de navegação inicial não encontrado") }
+
+            # as vistas que ganharam chaves de tradução nesta iteração: se alguma
+            # mostrasse o nome da chave, aparecia aqui. O separador Linguagens/
+            # Frameworks continua com o rótulo em português, por isso procura-se
+            # pelo nome que ele tem de facto.
+            # AutomationProperties.Name ("Modo linguagens") sobrepõe-se ao Content,
+            # por isso é por aí que se procura o separador.
+            $languagesTab = FindEl $shell { param($e) $e.Current.ControlType -eq $Btn -and ($e.Current.Name -like "*linguagens*" -or $e.Current.Name -like "Languages*") }
+            if ($languagesTab) { InvokeEl $languagesTab; Start-Sleep -Milliseconds 700 }
+            else { $warnings.Add("idioma: separador Linguagens não encontrado") }
+
+            Nav $shell "*Exercises*"
+            Start-Sleep -Milliseconds 900
+            Shot $shell "17-exercises-en"
+            Nav $shell "*Quizzes*"
+            Start-Sleep -Milliseconds 900
+            Shot $shell "18-quizzes-en"
+            Nav $shell "*Learn*"
+            Start-Sleep -Milliseconds 900
+            Shot $shell "19-learn-en"
         } else { $warnings.Add("idioma: botão English não encontrado") }
     }
 

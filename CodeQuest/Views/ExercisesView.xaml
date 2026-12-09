@@ -1,11 +1,12 @@
 <UserControl x:Class="CodeQuest.Views.ExercisesView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:controls="clr-namespace:CodeQuest.Controls">
+             xmlns:controls="clr-namespace:CodeQuest.Controls"
+             xmlns:loc="clr-namespace:CodeQuest.Localization">
     <ScrollViewer Style="{StaticResource PageScroll}">
         <StackPanel Style="{StaticResource PageContent}">
             <StackPanel Visibility="{Binding ShowDetail, Converter={StaticResource InverseBoolToVisibility}}">
-                <TextBlock Text="Exercícios" Style="{StaticResource PageTitle}" />
+                <TextBlock Text="{loc:Tr ShellNavExercises}" Style="{StaticResource PageTitle}" />
                 <TextBlock Text="Escolhe uma linguagem para veres os problemas de código, agrupados por nível. Um nível desbloqueia quando o anterior está completo."
                            Style="{StaticResource MutedText}" Margin="0,0,0,24" />
             </StackPanel>
@@ -65,7 +66,7 @@
                                                 <StackPanel Orientation="Horizontal">
                                                     <Path Data="{StaticResource IconWarning}" Fill="{StaticResource WarningBrush}"
                                                           Width="9" Height="9" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,4,0" />
-                                                    <TextBlock Text="runtime em falta" FontSize="10" Foreground="{StaticResource WarningBrush}" />
+                                                    <TextBlock Text="{loc:Tr CommonRuntimeMissing}" FontSize="10" Foreground="{StaticResource WarningBrush}" />
                                                 </StackPanel>
                                             </Border>
                                         </StackPanel>
@@ -94,7 +95,7 @@
 
             <!-- ============ 02 - NÍVEIS DA LINGUAGEM ESCOLHIDA ============ -->
             <StackPanel Visibility="{Binding ShowDetail, Converter={StaticResource BoolToVisibility}}">
-                <Button Content="← Todas as linguagens" Style="{StaticResource FlatButton}"
+                <Button Content="{loc:Tr CommonBackToLanguages}" Style="{StaticResource FlatButton}"
                         HorizontalAlignment="Left" Margin="0,0,0,16"
                         Command="{Binding BackCommand}" />
 
@@ -129,7 +130,7 @@
                                     <StackPanel Orientation="Horizontal">
                                         <Path Data="{StaticResource IconWarning}" Fill="{StaticResource WarningBrush}"
                                               Width="10" Height="10" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,4,0" />
-                                        <TextBlock Text="runtime em falta" FontSize="11" Foreground="{StaticResource WarningBrush}" />
+                                        <TextBlock Text="{loc:Tr CommonRuntimeMissing}" FontSize="11" Foreground="{StaticResource WarningBrush}" />
                                     </StackPanel>
                                 </Border>
                             </StackPanel>
@@ -203,8 +204,8 @@
                                                             </StackPanel>
 
                                                             <Border Grid.Column="2" VerticalAlignment="Center" Style="{StaticResource Badge}">
-                                                                <TextBlock Text="{Binding Problem.XpReward, StringFormat='{}{0} XP'}" FontFamily="{StaticResource MonoFont}"
-                                                                           FontSize="11" Foreground="{StaticResource AccentBrush}" />
+                                                                <TextBlock FontFamily="{StaticResource MonoFont}"
+                                                                           FontSize="11" Foreground="{StaticResource AccentBrush}"><Run Text="{Binding Problem.XpReward, Mode=OneWay}" /><Run Text=" " /><Run Text="{loc:Tr CommonXp}" /></TextBlock>
                                                             </Border>
                                                             <Path Grid.Column="3" Margin="10,0,0,0" VerticalAlignment="Center"
                                                                   Width="13" Height="13" Stretch="Uniform"
@@ -232,7 +233,7 @@
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
 
-                        <Button Content="← Todas as linguagens" Style="{StaticResource FlatButton}"
+                        <Button Content="{loc:Tr CommonBackToLanguages}" Style="{StaticResource FlatButton}"
                                 HorizontalAlignment="Left" Margin="0,10,0,0"
                                 Command="{Binding BackCommand}" />
                     </StackPanel>

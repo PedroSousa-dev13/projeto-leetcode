@@ -1,6 +1,7 @@
 <UserControl x:Class="CodeQuest.Views.CodeEditor"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="clr-namespace:CodeQuest.Localization"
              xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf">
     <Grid>
         <!-- Visível desde o início: um WebView2 colapsado não cria a janela nativa e
@@ -23,7 +24,7 @@
                         HorizontalAlignment="Center" VerticalAlignment="Center">
                 <ProgressBar IsIndeterminate="True" Height="3" BorderThickness="0"
                              Background="{StaticResource LineBrush}" Foreground="{StaticResource AccentBrush}" />
-                <TextBlock Text="A carregar editor..." Margin="0,10,0,0" HorizontalAlignment="Center"
+                <TextBlock Text="{loc:Tr EditorLoading}" Margin="0,10,0,0" HorizontalAlignment="Center"
                            FontFamily="{StaticResource MonoFont}" FontSize="11"
                            Foreground="{StaticResource MutedBrush}" Background="Transparent" />
             </StackPanel>

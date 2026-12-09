@@ -1,3 +1,4 @@
+using CodeQuest.Localization;
 using CodeQuest.Models;
 using CodeQuest.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -21,7 +22,7 @@ public record FrameworkHomeCard(
     public string ModulesText => $"{PassedModules}/{TotalModules} módulos";
 
     public string ExercisesText => TotalExercises == 0
-        ? "sem exercícios"
+        ? LocalizationService.T("FrameworksNoExercises")
         : $"{SolvedExercises}/{TotalExercises} exercícios";
 
     public int ProgressValue => TotalModules == 0 ? 0 : PassedModules;
@@ -53,8 +54,8 @@ public partial class FrameworkHomeViewModel : ObservableObject
 
             var nextModule = framework.Modules.FirstOrDefault(m => !progress.IsModulePassed(framework.Id, m.Number));
             string next = nextModule is null
-                ? "Tudo passado neste framework"
-                : $"A seguir: módulo {nextModule.Number} · {nextModule.Title}";
+                ? LocalizationService.T("FrameworksAllPassed")
+                : LocalizationService.Format("FrameworksNext", nextModule.Number, nextModule.Title);
 
             return new FrameworkHomeCard(
                 framework.Id,

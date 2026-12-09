@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using System.Diagnostics;
+using CodeQuest.Localization;
 using CodeQuest.Models;
 using CodeQuest.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -49,7 +50,7 @@ public partial class SettingsViewModel : ObservableObject
 
             Toolchains.Add(new ToolchainRow(
                 language.DisplayName(),
-                found ? "Encontrado" : "Em falta",
+                LocalizationService.T(found ? "SettingsFound" : "SettingsMissing"),
                 found,
                 found ? path : _detector.GetMissingRuntimeMessage(language),
                 InstallUrlFor(language),
@@ -57,8 +58,8 @@ public partial class SettingsViewModel : ObservableObject
         }
 
         var available = Toolchains.Count(t => t.Available);
-        Summary = $"{available} de {Toolchains.Count} toolchains encontradas.";
-        LastChecked = $"Verificado às {DateTime.Now:HH:mm:ss}.";
+        Summary = LocalizationService.Format("SettingsSummary", available, Toolchains.Count);
+        LastChecked = LocalizationService.Format("SettingsLastChecked", DateTime.Now.ToString("HH:mm:ss"));
     }
 
     [RelayCommand]

@@ -312,6 +312,10 @@ try {
             Nav $shell "*Learn*"
             Start-Sleep -Milliseconds 900
             Shot $shell "19-learn-en"
+            # Definições depois da troca: prova que a vista acompanha o idioma
+            Nav $shell "*Settings*"
+            Start-Sleep -Milliseconds 900
+            Shot $shell "22-settings-en"
         } else { $warnings.Add("idioma: botão English não encontrado") }
     }
 

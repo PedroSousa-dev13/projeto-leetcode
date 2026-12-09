@@ -46,6 +46,12 @@ public interface IProgressStore
     /// <summary>Guarda as preferências de aparência.</summary>
     void SaveAppearance(AppearanceSettings settings);
 
+    /// <summary>O modo da sidebar (linguagens ou frameworks) escolhido na sessão anterior.</summary>
+    NavMode GetNavMode();
+
+    /// <summary>Guarda o modo da sidebar para o próximo arranque.</summary>
+    void SaveNavMode(NavMode mode);
+
     /// <summary>Serializes all persisted progress as a portable JSON document.</summary>
     string ExportProgressJson();
 

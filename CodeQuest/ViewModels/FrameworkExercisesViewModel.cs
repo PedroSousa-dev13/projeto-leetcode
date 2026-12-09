@@ -1,0 +1,130 @@
+using CodeQuest.Models;
+using CodeQuest.Services;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+
+namespace CodeQuest.ViewModels;
+
+public record FrameworkExerciseItem(CodingLanguage Language, Problem Problem, bool Solved, bool IsSql);
+
+/// <summary>One step of the guided project, with its completion state.</summary>
+public record GuidedStepItem(int Number, string Title, string Goal, bool Solved);
+
+/// <summary>The project header: what it builds, and how far along the player is.</summary>
+public record GuidedProjectItem(
+    string Title,
+    string Summary,
+    string ProgressText,
+    int SolvedSteps,
+    int TotalSteps,
+    IReadOnlyList<GuidedStepItem> Steps);
+
+public record FrameworkExerciseSection(
+    string Id,
+    string Name,
+    string Icon,
+    string AccentColor,
+    string LanguageName,
+    bool RuntimeAvailable,
+    string ProgressText,
+    int SolvedCount,
+    int TotalProblems,
+    IReadOnlyList<FrameworkExerciseItem> Problems,
+    GuidedProjectItem? Project = null)
+{
+    public bool HasProblems => Problems.Count > 0;
+
+    public bool HasProject => Project is not null;
+}
+
+/// <summary>
+/// The "Exercícios" page of the frameworks mode: the same shape as the language
+/// exercises, but each problem practises the mechanism of one framework and runs
+/// on the same judge.
+/// </summary>
+public partial class FrameworkExercisesViewModel : ObservableObject
+{
+    private readonly INavigationService _navigation;
+
+    public FrameworkExercisesViewModel(
+        INavigationService navigation,
+        IFrameworkCatalog frameworks,
+        IFrameworkExerciseCatalog exercises,
+        IProgressStore progress,
+        IRuntimeDetector runtime)
+    {
+        _navigation = navigation;
+
+        Sections = frameworks.GetAll().Select(framework =>
+        {
+            var track = exercises.Find(framework.Id);
+            var items = (track?.Problems ?? [])
+                .Select(p => new FrameworkExerciseItem(
+                    track!.Language, p, progress.IsSolved(p.Id), track.IsSql))
+                .ToList();
+            int solved = items.Count(i => i.Solved);
+            bool available = track is null || runtime.IsAvailable(track.Language);
+
+            var project = BuildProject(track, progress);
+
+            return new FrameworkExerciseSection(
+                framework.Id,
+                framework.Name,
+                framework.Icon,
+                framework.AccentColor,
+                framework.Language,
+                available,
+                items.Count == 0
+                    ? $"{framework.Language} · ainda sem exercícios executáveis"
+                    : $"{framework.Language} · {solved}/{items.Count} resolvidos",
+                solved,
+                items.Count,
+                items,
+                project);
+        }).ToList();
+    }
+
+    /// <summary>Turns the project metadata into rows, resolving each step's completion.</summary>
+    private static GuidedProjectItem? BuildProject(FrameworkExerciseTrack? track, IProgressStore progress)
+    {
+        if (track?.Project is null)
+            return null;
+
+        var steps = track.Project.Steps
+            .Select((s, i) => new GuidedStepItem(i + 1, s.Title, s.Goal, progress.IsSolved(s.ProblemId)))
+            .ToList();
+
+        var done = steps.Count(s => s.Solved);
+        return new GuidedProjectItem(
+            track.Project.Title,
+            track.Project.Summary,
+            $"{done} de {steps.Count} passos verificados",
+            done,
+            steps.Count,
+            steps);
+    }
+
+    public IReadOnlyList<FrameworkExerciseSection> Sections { get; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowDetail))]
+    [NotifyPropertyChangedFor(nameof(ShowPicker))]
+    private FrameworkExerciseSection? _selected;
+
+    public bool ShowDetail => Selected is not null;
+    public bool ShowPicker => Selected is null;
+
+    [RelayCommand]
+    private void SelectFramework(FrameworkExerciseSection section) => Selected = section;
+
+    [RelayCommand]
+    private void Back() => Selected = null;
+
+    [RelayCommand]
+    private void OpenProblem(FrameworkExerciseItem item)
+    {
+        _navigation.NavigateTo(AppPage.Problem, item.IsSql
+            ? new SqlProblemNavParam(item.Problem)
+            : new ProblemNavParam(item.Language, item.Problem));
+    }
+}

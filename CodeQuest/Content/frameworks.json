@@ -1,0 +1,2710 @@
+{
+  "frameworks": [
+    {
+      "id": "django",
+      "name": "Django",
+      "icon": "Dj",
+      "accentColor": "#0C4B33",
+      "language": "Python",
+      "tagline": "The batteries-included web framework: ORM, admin and templates in one box.",
+      "modules": [
+        {
+          "id": "django-m1",
+          "title": "Request to response",
+          "description": "Follow one HTTP request through the URLconf, the view and the template.",
+          "reading": [
+            "Django calls its pattern MTV: Model (data), Template (HTML) and View (the function that decides what to answer). It is MVC with different names - Django's 'view' is the controller.",
+            "urls.py is the URLconf: a list of path() entries that map a URL pattern to a view function. Nothing else in the framework decides which code runs for a URL.",
+            "A view receives the HttpRequest and returns an HttpResponse. render() is a shortcut that loads a template, fills it with a context dictionary and returns that HttpResponse for you.",
+            "Path converters such as <int:pk> match a segment and convert it: the view then receives pk as a real int, not as text.",
+            "Every app you create must be listed in INSTALLED_APPS in settings.py, otherwise Django never loads its models, templates or admin registrations."
+          ],
+          "questions": [
+            {
+              "id": "django-m1-q1",
+              "prompt": "What is the job of urls.py (the URLconf)?",
+              "choices": [
+                "Map URL patterns to the view that answers them",
+                "Store the database connection settings",
+                "Define the HTML layout shared by all pages",
+                "Compile the Python files before the server starts"
+              ],
+              "correctIndex": 0,
+              "explanation": "The URLconf is only a routing table: for each incoming path Django finds the first matching pattern and calls the view attached to it.",
+              "xpReward": 15
+            },
+            {
+              "id": "django-m1-q2",
+              "prompt": "A view function must return...",
+              "choices": [
+                "An HttpResponse (or a subclass of it)",
+                "A dictionary with the data for the page",
+                "A string with the HTML",
+                "Nothing - Django reads the template by itself"
+              ],
+              "correctIndex": 0,
+              "explanation": "A view always returns an HttpResponse object. A plain string is not enough; render() builds the HttpResponse for you.",
+              "xpReward": 15
+            },
+            {
+              "id": "django-m1-q3",
+              "prompt": "With path(\"articles/<int:pk>/\", views.detail), what does the view receive?",
+              "choices": [
+                "The keyword argument pk already converted to int",
+                "The whole URL as a string",
+                "pk as a string, because URL segments are always text",
+                "A dictionary with every query parameter"
+              ],
+              "correctIndex": 0,
+              "explanation": "The <int:pk> converter matches only digits and hands the view an int, so no manual casting is needed.",
+              "xpReward": 15
+            },
+            {
+              "id": "django-m1-q4",
+              "prompt": "What does render(request, \"home.html\", {\"name\": \"Ana\"}) do?",
+              "choices": [
+                "Renders the template with the context and returns an HttpResponse",
+                "Sends home.html to the browser without touching it",
+                "Redirects the browser to /home.html",
+                "Saves the context in the session for the next request"
+              ],
+              "correctIndex": 0,
+              "explanation": "render() combines a template with a context dictionary and wraps the result in an HttpResponse that the view returns.",
+              "xpReward": 15
+            },
+            {
+              "id": "django-m1-q5",
+              "prompt": "Where do you register a new app so Django loads its models and templates?",
+              "choices": [
+                "INSTALLED_APPS in settings.py",
+                "The urls.py of the project",
+                "The __init__.py of the app",
+                "models.py, next to the first model"
+              ],
+              "correctIndex": 0,
+              "explanation": "INSTALLED_APPS is the list of active apps. An app missing from it is invisible: no models, no templates, no admin.",
+              "xpReward": 15
+            },
+            {
+              "id": "django-m1-q6",
+              "prompt": "In Django's MTV, what does the M stand for?",
+              "choices": [
+                "Model - the data layer",
+                "Middleware - the request pipeline",
+                "Module - the Python package",
+                "Migration - the schema history"
+              ],
+              "correctIndex": 0,
+              "explanation": "MTV is Model, Template, View. The model is the data layer, exactly like the M in MVC.",
+              "xpReward": 15
+            },
+            {
+              "id": "django-m1-q7",
+              "prompt": "What does {% for item in items %} do in a template?",
+              "choices": [
+                "Repeats the block once per element of items",
+                "Filters items by a condition",
+                "Includes another template file",
+                "Prints the word items"
+              ],
+              "correctIndex": 0,
+              "explanation": "{% for %} is a template tag that loops over the sequence and repeats its body for each element.",
+              "xpReward": 15
+            },
+            {
+              "id": "django-m1-q8",
+              "prompt": "Which shortcut raises a 404 when the object does not exist?",
+              "choices": [
+                "get_object_or_404",
+                "HttpResponseNotFound",
+                "objects.get_or_none",
+                "render_404"
+              ],
+              "correctIndex": 0,
+              "explanation": "get_object_or_404(Model, pk=pk) either returns the object or raises Http404, which Django turns into a 404 page.",
+              "xpReward": 15
+            }
+          ]
+        },
+        {
+          "id": "django-m2",
+          "title": "Models, migrations and admin",
+          "description": "Describe the schema in Python, evolve it with migrations and get a free back office.",
+          "reading": [
+            "A model is a Python class that subclasses models.Model; each attribute becomes a column and the class becomes a table.",
+            "makemigrations writes a migration file describing the change; migrate applies those files to the database. They are two different steps on purpose: the files are versioned in git.",
+            "ForeignKey links two tables. on_delete decides what happens to the children when the parent is deleted - CASCADE deletes them too, PROTECT refuses the delete.",
+            "The admin is generated from your models: admin.site.register(Book) is enough to get list, search and edit screens, and __str__ decides how each row is labelled.",
+            "QuerySets are lazy: Book.objects.filter(...) builds a query but only hits the database when the result is iterated or sliced."
+          ],
+          "questions": [
+            {
+              "id": "django-m2-q1",
+              "prompt": "What is the difference between makemigrations and migrate?",
+              "choices": [
+                "makemigrations writes the migration files; migrate applies them to the database",
+                "makemigrations applies the changes; migrate writes the files",
+                "They are two names for the same command",
+                "makemigrations is for production, migrate is for development"
+              ],
+              "correctIndex": 0,
+              "explanation": "makemigrations turns model changes into versioned files; migrate executes those files against the database.",
+              "xpReward": 15
+            },
+            {
+              "id": "django-m2-q2",
+              "prompt": "Why does models.CharField require max_length?",
+              "choices": [
+                "It becomes the VARCHAR length of the column",
+                "It limits how many characters the admin may type",
+                "It is optional and only used for documentation",
+                "It sets the default value of the field"
+              ],
+              "correctIndex": 0,
+              "explanation": "CharField maps to VARCHAR, and SQL requires a maximum length for it, so Django forces you to state it.",
+              "xpReward": 15
+            },
+            {
+              "id": "django-m2-q3",
+              "prompt": "What does ForeignKey(..., on_delete=models.CASCADE) do?",
+              "choices": [
+                "Deleting the parent deletes the children that point to it",
+                "Deleting the parent is refused while children exist",
+                "Deleting the parent sets the child column to NULL",
+                "Deleting a child deletes the parent"
+              ],
+              "correctIndex": 0,
+              "explanation": "CASCADE propagates the delete to the dependent rows. PROTECT would refuse it and SET_NULL would clear the reference.",
+              "xpReward": 15
+            },
+            {
+              "id": "django-m2-q4",
+              "prompt": "What is __str__ used for in a model?",
+              "choices": [
+                "The human-readable text of an instance, shown in the admin and the shell",
+                "The SQL that creates the table",
+                "The URL of the object's detail page",
+                "The JSON representation used by the API"
+              ],
+              "correctIndex": 0,
+              "explanation": "__str__ returns the label of the object. Without it the admin shows 'Book object (3)', which tells nobody anything.",
+              "xpReward": 15
+            },
+            {
+              "id": "django-m2-q5",
+              "prompt": "How do you make a model editable in the Django admin?",
+              "choices": [
+                "Register it with admin.site.register(Model)",
+                "Add @admin to the class",
+                "Set admin = True in Meta",
+                "Create a template called admin.html"
+              ],
+              "correctIndex": 0,
+              "explanation": "The admin only shows registered models. admin.site.register(Book) generates the screens from the model fields.",
+              "xpReward": 15
+            },
+            {
+              "id": "django-m2-q6",
+              "prompt": "What does Book.objects.filter(year=2020) return?",
+              "choices": [
+                "A lazy QuerySet, evaluated only when used",
+                "A list with every book",
+                "A single Book instance",
+                "The number of matching rows"
+              ],
+              "correctIndex": 0,
+              "explanation": "filter() returns a QuerySet: the SQL runs when you iterate, slice or convert it, which is why chaining is cheap.",
+              "xpReward": 15
+            },
+            {
+              "id": "django-m2-q7",
+              "prompt": "What does related_name do on a ForeignKey?",
+              "choices": [
+                "Sets the attribute used to go from the parent to its children",
+                "Renames the database column",
+                "Defines the label shown in the admin",
+                "Chooses the on_delete behaviour"
+              ],
+              "correctIndex": 0,
+              "explanation": "related_name is the reverse accessor: with related_name='books', author.books.all() returns the children.",
+              "xpReward": 15
+            },
+            {
+              "id": "django-m2-q8",
+              "prompt": "What does Meta: ordering = [\"-created_at\"] mean?",
+              "choices": [
+                "Queries are sorted newest first by default",
+                "The table is created with a descending index only",
+                "created_at cannot be changed after creation",
+                "The admin hides the created_at column"
+              ],
+              "correctIndex": 0,
+              "explanation": "Meta.ordering is the default sort of every QuerySet of that model; the minus sign means descending.",
+              "xpReward": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fastapi",
+      "name": "FastAPI",
+      "icon": "Fa",
+      "accentColor": "#05998B",
+      "language": "Python",
+      "tagline": "Type hints become validation, serialisation and documentation.",
+      "modules": [
+        {
+          "id": "fastapi-m1",
+          "title": "Endpoints and Pydantic",
+          "description": "Declare a route with type hints and get validation, docs and JSON for free.",
+          "reading": [
+            "A route is a decorator over a function: @app.get(\"/items/{item_id}\"). The function signature is the contract - FastAPI reads the annotations and builds validation from them.",
+            "A parameter that appears in the path is a path parameter. Annotating it as int makes FastAPI convert it and reject anything that is not a number with a 422.",
+            "A parameter annotated with a Pydantic model is the request body: the JSON is parsed, validated and handed to you as an object with typed attributes.",
+            "response_model declares what leaves the API. It filters the output, so internal fields such as a password hash never leak.",
+            "Swagger UI is generated from the same annotations and served at /docs; /redoc serves an alternative page. No extra work, no stale documentation."
+          ],
+          "questions": [
+            {
+              "id": "fastapi-m1-q1",
+              "prompt": "What happens when item_id: int receives the text \"abc\"?",
+              "choices": [
+                "FastAPI answers 422 with the validation error",
+                "The view runs with the string \"abc\"",
+                "FastAPI answers 500 because the conversion failed",
+                "The request is redirected to /docs"
+              ],
+              "correctIndex": 0,
+              "explanation": "The annotation is the validation rule: a value that cannot be converted to int is rejected with 422 Unprocessable Entity.",
+              "xpReward": 15
+            },
+            {
+              "id": "fastapi-m1-q2",
+              "prompt": "How do you declare a JSON request body?",
+              "choices": [
+                "Annotate a parameter with a Pydantic model",
+                "Read request.json() by hand inside the function",
+                "Add @body to the function",
+                "Pass the body as a query parameter"
+              ],
+              "correctIndex": 0,
+              "explanation": "A parameter whose type is a BaseModel is the body: FastAPI parses, validates and constructs the object before calling you.",
+              "xpReward": 15
+            },
+            {
+              "id": "fastapi-m1-q3",
+              "prompt": "Where is the interactive documentation served by default?",
+              "choices": [
+                "/docs",
+                "/api",
+                "/swagger",
+                "/openapi.html"
+              ],
+              "correctIndex": 0,
+              "explanation": "Swagger UI lives at /docs and the raw OpenAPI schema at /openapi.json.",
+              "xpReward": 15
+            },
+            {
+              "id": "fastapi-m1-q4",
+              "prompt": "What does response_model=Item do?",
+              "choices": [
+                "Serialises and filters the response to the fields of Item",
+                "Validates only the incoming request",
+                "Creates the database table for Item",
+                "Renames the endpoint to Item"
+              ],
+              "correctIndex": 0,
+              "explanation": "response_model shapes the output: extra attributes are dropped and the schema is documented.",
+              "xpReward": 15
+            },
+            {
+              "id": "fastapi-m1-q5",
+              "prompt": "What does q: str | None = None in a signature mean?",
+              "choices": [
+                "An optional query parameter that defaults to None",
+                "A required path parameter",
+                "A request body field",
+                "A header called q"
+              ],
+              "correctIndex": 0,
+              "explanation": "A scalar parameter that is not in the path and has a default becomes a query parameter, optional because the default is None.",
+              "xpReward": 15
+            },
+            {
+              "id": "fastapi-m1-q6",
+              "prompt": "Which status code means the payload failed validation?",
+              "choices": [
+                "422",
+                "400",
+                "404",
+                "500"
+              ],
+              "correctIndex": 0,
+              "explanation": "422 Unprocessable Entity is FastAPI's answer when the request is well-formed JSON but does not satisfy the declared types.",
+              "xpReward": 15
+            },
+            {
+              "id": "fastapi-m1-q7",
+              "prompt": "What is the point of async def in a route?",
+              "choices": [
+                "It frees the event loop while awaiting IO, so other requests proceed",
+                "It runs the function on a new thread per request",
+                "It makes the function run faster in the CPU",
+                "It is required by FastAPI"
+              ],
+              "correctIndex": 0,
+              "explanation": "async lets the server serve other requests while this one waits for the database or the network. Blocking calls inside async def block everyone.",
+              "xpReward": 15
+            },
+            {
+              "id": "fastapi-m1-q8",
+              "prompt": "How do you return a 404 from inside a route?",
+              "choices": [
+                "raise HTTPException(status_code=404, detail=\"Not found\")",
+                "return 404",
+                "return None",
+                "raise ValueError(404)"
+              ],
+              "correctIndex": 0,
+              "explanation": "HTTPException is translated into a JSON error response with the given status code and detail message.",
+              "xpReward": 15
+            }
+          ]
+        },
+        {
+          "id": "fastapi-m2",
+          "title": "Dependencies, routers and async",
+          "description": "Share sessions and auth between routes, split the app and keep the event loop free.",
+          "reading": [
+            "Depends(get_db) declares a dependency: FastAPI calls the function, caches the result per request and injects it. That is how a database session or the current user reaches a route.",
+            "A dependency that yields runs its cleanup after the response: yield a session, then close it in a finally block.",
+            "APIRouter groups routes that belong together. include_router(router, prefix=\"/items\", tags=[\"items\"]) mounts them, which keeps main.py short as the app grows.",
+            "Never call a blocking library inside async def: it stops the whole event loop. Either declare the route as plain def (FastAPI runs it in a thread pool) or await an async client.",
+            "Middleware wraps every request, background tasks run after the response is sent, and the lifespan context opens and closes resources such as a connection pool."
+          ],
+          "questions": [
+            {
+              "id": "fastapi-m2-q1",
+              "prompt": "What does the parameter db=Depends(get_db) receive?",
+              "choices": [
+                "The value returned by get_db for this request",
+                "The function get_db itself",
+                "A boolean telling whether the database is up",
+                "Nothing until you call get_db()"
+              ],
+              "correctIndex": 0,
+              "explanation": "Depends calls the dependency, caches the result for the request and injects it as the argument value.",
+              "xpReward": 15
+            },
+            {
+              "id": "fastapi-m2-q2",
+              "prompt": "Why split routes into APIRouter instances?",
+              "choices": [
+                "To keep files small and mount each group under its own prefix",
+                "Because FastAPI refuses more than ten routes in main.py",
+                "To run each group in a separate process",
+                "To share the same route path between methods"
+              ],
+              "correctIndex": 0,
+              "explanation": "Routers are just grouping: each module owns its prefix, tags and dependencies, and main.py includes them.",
+              "xpReward": 15
+            },
+            {
+              "id": "fastapi-m2-q3",
+              "prompt": "What is the risk of calling time.sleep(2) inside an async def route?",
+              "choices": [
+                "It blocks the event loop, so every other request waits",
+                "It raises an exception in FastAPI",
+                "Nothing, it is the recommended way to wait",
+                "It only blocks the current connection"
+              ],
+              "correctIndex": 0,
+              "explanation": "The event loop is single-threaded: a blocking call stops all the coroutines that share it. Use await asyncio.sleep or a plain def route.",
+              "xpReward": 15
+            },
+            {
+              "id": "fastapi-m2-q4",
+              "prompt": "What is a dependency that uses yield for?",
+              "choices": [
+                "Setup before the request and cleanup after the response",
+                "Returning a generator to the client",
+                "Streaming the response body",
+                "Declaring a background task"
+              ],
+              "correctIndex": 0,
+              "explanation": "Code before yield runs before the handler and the code after it runs once the response is done - the standard pattern for sessions and locks.",
+              "xpReward": 15
+            },
+            {
+              "id": "fastapi-m2-q5",
+              "prompt": "Which status code should a successful POST that creates a resource return?",
+              "choices": [
+                "201",
+                "200",
+                "204",
+                "302"
+              ],
+              "correctIndex": 0,
+              "explanation": "201 Created says a new resource exists. 204 means success with no body, 200 is the generic OK.",
+              "xpReward": 15
+            },
+            {
+              "id": "fastapi-m2-q6",
+              "prompt": "When does a BackgroundTasks job run?",
+              "choices": [
+                "After the response has been sent",
+                "Before the route function",
+                "In parallel with the route, immediately",
+                "Only on the next server start"
+              ],
+              "correctIndex": 0,
+              "explanation": "Background tasks run once the response is delivered, which keeps the client from waiting for emails or thumbnails.",
+              "xpReward": 15
+            },
+            {
+              "id": "fastapi-m2-q7",
+              "prompt": "What is middleware in FastAPI?",
+              "choices": [
+                "Code that runs around every request and response",
+                "A decorator that validates the body",
+                "A plugin that writes the OpenAPI schema",
+                "A second event loop for heavy work"
+              ],
+              "correctIndex": 0,
+              "explanation": "Middleware sits between the server and the routes: CORS, request ids, timing and compression live there.",
+              "xpReward": 15
+            },
+            {
+              "id": "fastapi-m2-q8",
+              "prompt": "What replaced @app.on_event(\"startup\") in modern FastAPI?",
+              "choices": [
+                "The lifespan context manager",
+                "The startup=True argument of FastAPI()",
+                "@app.startup",
+                "A middleware with priority 0"
+              ],
+              "correctIndex": 0,
+              "explanation": "lifespan is an async context manager: everything before yield runs at startup, everything after at shutdown.",
+              "xpReward": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aspnet",
+      "name": "ASP.NET Core",
+      "icon": ".N",
+      "accentColor": "#512BD4",
+      "language": "C#",
+      "tagline": "Minimal APIs, dependency injection and EF Core on the .NET runtime.",
+      "modules": [
+        {
+          "id": "aspnet-m1",
+          "title": "Minimal APIs and DI",
+          "description": "Map a route to a lambda, let the container build the arguments and return the right status.",
+          "reading": [
+            "WebApplication.CreateBuilder(args) gives you a builder: services are registered on builder.Services, the HTTP pipeline is configured on the built app, and app.Run() starts Kestrel.",
+            "app.MapGet(\"/hello\", () => \"hi\") maps a route to a delegate. The return value becomes the response: a string is sent as text/plain, an object is serialised as JSON.",
+            "Route constraints such as {id:int} only match integers; a non-numeric segment does not reach the handler and answers 404.",
+            "Dependency injection has three lifetimes: Transient (new every time), Scoped (one per request) and Singleton (one for the whole app). A DbContext must be Scoped.",
+            "Results.NotFound(), Results.Created(...) and Results.Ok(...) make the status code explicit instead of relying on the shape of the returned object."
+          ],
+          "questions": [
+            {
+              "id": "aspnet-m1-q1",
+              "prompt": "What does app.MapGet(\"/hello\", () => \"hi\") return to the client?",
+              "choices": [
+                "200 with the text hi",
+                "200 with the JSON \"hi\"",
+                "404 because there is no controller",
+                "302 redirecting to /hello"
+              ],
+              "correctIndex": 0,
+              "explanation": "A string result is written as text/plain with status 200. To send JSON you return an object.",
+              "xpReward": 15
+            },
+            {
+              "id": "aspnet-m1-q2",
+              "prompt": "Where are services registered?",
+              "choices": [
+                "builder.Services, before the app is built",
+                "app.Services, after app.Run()",
+                "In the Program class constructor",
+                "In appsettings.json"
+              ],
+              "correctIndex": 0,
+              "explanation": "The container is configured on builder.Services; once Build() runs the registrations are frozen.",
+              "xpReward": 15
+            },
+            {
+              "id": "aspnet-m1-q3",
+              "prompt": "Which lifetime fits a DbContext?",
+              "choices": [
+                "Scoped - one instance per HTTP request",
+                "Singleton - one instance for the whole app",
+                "Transient - a new instance for every resolution",
+                "Static - shared by all threads"
+              ],
+              "correctIndex": 0,
+              "explanation": "A DbContext is not thread-safe and tracks changes per unit of work, so it lives for one request. AddDbContext registers it as Scoped.",
+              "xpReward": 15
+            },
+            {
+              "id": "aspnet-m1-q4",
+              "prompt": "What does Results.NotFound() produce?",
+              "choices": [
+                "A 404 response",
+                "An exception that stops the app",
+                "A 400 with a validation message",
+                "An empty 200"
+              ],
+              "correctIndex": 0,
+              "explanation": "Results.NotFound() is the explicit way to answer 404 from a minimal API handler.",
+              "xpReward": 15
+            },
+            {
+              "id": "aspnet-m1-q5",
+              "prompt": "With the route \"/items/{id:int}\", what happens for /items/abc?",
+              "choices": [
+                "No route matches, so the answer is 404",
+                "The handler receives 0",
+                "The handler receives the string \"abc\"",
+                "The request is retried without the constraint"
+              ],
+              "correctIndex": 0,
+              "explanation": "The :int constraint is part of the matching: a segment that is not an integer simply does not match the route.",
+              "xpReward": 15
+            },
+            {
+              "id": "aspnet-m1-q6",
+              "prompt": "What does app.Run() do?",
+              "choices": [
+                "Starts Kestrel and blocks, serving requests",
+                "Runs the migrations and exits",
+                "Executes every registered handler once",
+                "Builds the dependency container"
+              ],
+              "correctIndex": 0,
+              "explanation": "Run() starts the web server and keeps the process alive until it is stopped.",
+              "xpReward": 15
+            },
+            {
+              "id": "aspnet-m1-q7",
+              "prompt": "What is the main difference between a minimal API and a controller?",
+              "choices": [
+                "Minimal APIs map delegates inline; controllers are classes discovered by routing",
+                "Minimal APIs cannot return JSON",
+                "Controllers do not use dependency injection",
+                "Minimal APIs only work over HTTPS"
+              ],
+              "correctIndex": 0,
+              "explanation": "Both end in the same pipeline. Minimal APIs trade attributes and conventions for a compact delegate next to the route.",
+              "xpReward": 15
+            },
+            {
+              "id": "aspnet-m1-q8",
+              "prompt": "How does a handler receive a service from the container?",
+              "choices": [
+                "Declare it as a parameter and let the container inject it",
+                "Call new Service() inside the handler",
+                "Read it from appsettings.json",
+                "Use a static property set at startup"
+              ],
+              "correctIndex": 0,
+              "explanation": "Handler parameters are resolved by the container: registered services, route values, query strings and the body all arrive as arguments.",
+              "xpReward": 15
+            }
+          ]
+        },
+        {
+          "id": "aspnet-m2",
+          "title": "EF Core and middleware",
+          "description": "Query the database with LINQ and understand the order of the request pipeline.",
+          "reading": [
+            "A DbContext is a session with the database: DbSet<T> properties are the tables, and SaveChanges() writes everything tracked in one unit of work.",
+            "LINQ is translated to SQL. The query only runs when you enumerate it, which is why ToListAsync() is where the round trip actually happens.",
+            "AsNoTracking() skips change tracking for read-only queries: less memory and faster, but the entities cannot be updated.",
+            "Migrations are the schema history: dotnet ef migrations add Name writes the code, dotnet ef database update applies it.",
+            "Middleware runs in registration order. UseAuthentication must come before UseAuthorization, otherwise there is no identity to authorise."
+          ],
+          "questions": [
+            {
+              "id": "aspnet-m2-q1",
+              "prompt": "What is a DbContext?",
+              "choices": [
+                "A session with the database that tracks changes and saves them as a unit",
+                "A connection string in appsettings.json",
+                "A static cache of every table",
+                "The SQL migration runner"
+              ],
+              "correctIndex": 0,
+              "explanation": "The context holds the change tracker and the connection: you query through DbSet properties and persist with SaveChanges.",
+              "xpReward": 15
+            },
+            {
+              "id": "aspnet-m2-q2",
+              "prompt": "When does db.Books.Where(b => b.Year > 2000) hit the database?",
+              "choices": [
+                "When the query is enumerated, for example with ToListAsync()",
+                "As soon as Where() is called",
+                "When the DbContext is created",
+                "Only after SaveChanges()"
+              ],
+              "correctIndex": 0,
+              "explanation": "LINQ builds an expression tree; the SQL is sent when you materialise the results.",
+              "xpReward": 15
+            },
+            {
+              "id": "aspnet-m2-q3",
+              "prompt": "What does AsNoTracking() change?",
+              "choices": [
+                "It stops change tracking, making read-only queries cheaper",
+                "It disables the database connection",
+                "It caches the results forever",
+                "It skips the SQL and reads from memory"
+              ],
+              "correctIndex": 0,
+              "explanation": "Without tracking EF Core does not keep snapshots of the entities, which is faster when you only display data.",
+              "xpReward": 15
+            },
+            {
+              "id": "aspnet-m2-q4",
+              "prompt": "Which pair of commands evolves the schema?",
+              "choices": [
+                "dotnet ef migrations add Name, then dotnet ef database update",
+                "dotnet ef database update, then dotnet ef migrations add Name",
+                "dotnet build, then dotnet run",
+                "dotnet ef dbcontext scaffold twice"
+              ],
+              "correctIndex": 0,
+              "explanation": "First the migration is generated from the model diff, then it is applied to the database.",
+              "xpReward": 15
+            },
+            {
+              "id": "aspnet-m2-q5",
+              "prompt": "Why must UseAuthentication come before UseAuthorization?",
+              "choices": [
+                "Authorisation needs the identity that authentication produced",
+                "Authentication needs the roles that authorisation loads",
+                "The order does not matter",
+                "Otherwise the app fails to compile"
+              ],
+              "correctIndex": 0,
+              "explanation": "Middleware is a chain: each step prepares the context for the next. Authorising before authenticating would check an empty identity.",
+              "xpReward": 15
+            },
+            {
+              "id": "aspnet-m2-q6",
+              "prompt": "What does Include(b => b.Author) do in a query?",
+              "choices": [
+                "Eager-loads the related Author with the books",
+                "Filters books that have an author",
+                "Adds Author to the database schema",
+                "Projects only the author column"
+              ],
+              "correctIndex": 0,
+              "explanation": "Include loads the navigation property in the same round trip, avoiding N+1 queries when you read book.Author.",
+              "xpReward": 15
+            },
+            {
+              "id": "aspnet-m2-q7",
+              "prompt": "What is the purpose of app.UseExceptionHandler?",
+              "choices": [
+                "Catch unhandled exceptions and answer with a controlled response",
+                "Log every request to the console",
+                "Retry failed requests automatically",
+                "Redirect errors to the home page"
+              ],
+              "correctIndex": 0,
+              "explanation": "It wraps the rest of the pipeline so a thrown exception becomes a clean status code instead of a stack trace.",
+              "xpReward": 15
+            },
+            {
+              "id": "aspnet-m2-q8",
+              "prompt": "What does builder.Services.AddDbContext<AppDb>() register by default?",
+              "choices": [
+                "A scoped DbContext",
+                "A singleton DbContext",
+                "A transient DbContext",
+                "Nothing until the first query"
+              ],
+              "correctIndex": 0,
+              "explanation": "AddDbContext registers the context and its options as Scoped, matching one instance per request.",
+              "xpReward": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spring",
+      "name": "Spring Boot",
+      "icon": "Sp",
+      "accentColor": "#6DB33F",
+      "language": "Java",
+      "tagline": "The IoC container, REST controllers and JPA that rule the Java backend.",
+      "modules": [
+        {
+          "id": "spring-m1",
+          "title": "Beans and dependency injection",
+          "description": "How the container discovers, creates and wires your objects.",
+          "reading": [
+            "@SpringBootApplication combines three annotations: @Configuration, @EnableAutoConfiguration and @ComponentScan. The scan starts at the package of the main class, so code outside it is invisible.",
+            "@Component, @Service, @Repository and @Controller are stereotypes: they all become beans, and the name only documents the role of the class.",
+            "Beans are singletons by default: one instance shared by every request. State in a field is therefore shared too, which is why services should be stateless.",
+            "Constructor injection is preferred: the dependency is required, the field can be final and the class is testable without reflection.",
+            "application.properties (or .yml) holds configuration; Spring Boot reads it into the environment and binds it to @ConfigurationProperties classes."
+          ],
+          "questions": [
+            {
+              "id": "spring-m1-q1",
+              "prompt": "What does @SpringBootApplication combine?",
+              "choices": [
+                "@Configuration, @EnableAutoConfiguration and @ComponentScan",
+                "@RestController, @Service and @Repository",
+                "@Entity, @Table and @Id",
+                "@Autowired, @Bean and @Scope"
+              ],
+              "correctIndex": 0,
+              "explanation": "It is a convenience annotation: configuration class, auto-configuration of the starters and component scanning from that package.",
+              "xpReward": 15
+            },
+            {
+              "id": "spring-m1-q2",
+              "prompt": "What is the default scope of a Spring bean?",
+              "choices": [
+                "Singleton - one instance per container",
+                "Prototype - a new instance per injection",
+                "Request - one per HTTP request",
+                "Session - one per user session"
+              ],
+              "correctIndex": 0,
+              "explanation": "Singleton is the default, so a bean with mutable fields is shared by all requests - a classic source of bugs.",
+              "xpReward": 15
+            },
+            {
+              "id": "spring-m1-q3",
+              "prompt": "Why is constructor injection preferred over field injection?",
+              "choices": [
+                "Dependencies become explicit, final and easy to pass in tests",
+                "It is faster at runtime",
+                "Field injection is not supported by Spring",
+                "It allows circular dependencies"
+              ],
+              "correctIndex": 0,
+              "explanation": "With a constructor the object cannot exist half-built, the fields can be final and a unit test just calls new Service(fakeRepo).",
+              "xpReward": 15
+            },
+            {
+              "id": "spring-m1-q4",
+              "prompt": "@RestController is equivalent to...",
+              "choices": [
+                "@Controller plus @ResponseBody",
+                "@Service plus @Repository",
+                "@Component plus @Autowired",
+                "@Configuration plus @Bean"
+              ],
+              "correctIndex": 0,
+              "explanation": "@ResponseBody makes the return value the response body, serialised as JSON instead of resolving a view name.",
+              "xpReward": 15
+            },
+            {
+              "id": "spring-m1-q5",
+              "prompt": "What is application.properties for?",
+              "choices": [
+                "External configuration such as ports, datasource URLs and feature flags",
+                "The list of beans to create",
+                "The SQL schema of the application",
+                "The HTTP routes of the controllers"
+              ],
+              "correctIndex": 0,
+              "explanation": "It is the property source of the environment; Boot binds those values to auto-configuration and to @ConfigurationProperties.",
+              "xpReward": 15
+            },
+            {
+              "id": "spring-m1-q6",
+              "prompt": "Which web server does a spring-boot-starter-web app run by default?",
+              "choices": [
+                "An embedded Tomcat inside the jar",
+                "An external Tomcat that must be installed",
+                "Jetty, always",
+                "The JDK's built-in HTTP server"
+              ],
+              "correctIndex": 0,
+              "explanation": "The starter brings Tomcat embedded, which is why java -jar app.jar is enough to serve HTTP.",
+              "xpReward": 15
+            },
+            {
+              "id": "spring-m1-q7",
+              "prompt": "What extra job does @Repository do besides creating a bean?",
+              "choices": [
+                "Translates persistence exceptions into Spring's DataAccessException",
+                "Opens the database connection at startup",
+                "Generates the SQL for the entity",
+                "Caches the query results"
+              ],
+              "correctIndex": 0,
+              "explanation": "The stereotype enables exception translation, so JDBC/JPA exceptions arrive as a consistent Spring hierarchy.",
+              "xpReward": 15
+            },
+            {
+              "id": "spring-m1-q8",
+              "prompt": "A class in a package outside the main class's package is not being created. Why?",
+              "choices": [
+                "Component scanning starts at the main class package, so it never sees that class",
+                "Spring only scans classes annotated with @Bean",
+                "The class needs a public static main method",
+                "Beans are only created for classes ending in Service"
+              ],
+              "correctIndex": 0,
+              "explanation": "Either move the class under the scanned package or widen the scan with @ComponentScan(basePackages = ...).",
+              "xpReward": 15
+            }
+          ]
+        },
+        {
+          "id": "spring-m2",
+          "title": "REST controllers and JPA",
+          "description": "Expose JSON endpoints and persist entities without writing SQL by hand.",
+          "reading": [
+            "@GetMapping, @PostMapping and friends bind an HTTP method and path to a method. @PathVariable reads a segment of the path, @RequestParam reads the query string.",
+            "@RequestBody deserialises the JSON body into an object with Jackson; without it Spring would try to bind form or query parameters.",
+            "A JpaRepository interface needs no implementation: Spring Data generates the CRUD methods and the queries derived from method names such as findByEmail.",
+            "@Entity maps a class to a table, @Id marks the primary key and @GeneratedValue lets the database assign it.",
+            "@Transactional wraps the method in one transaction: a runtime exception rolls everything back. Without it each statement commits on its own."
+          ],
+          "questions": [
+            {
+              "id": "spring-m2-q1",
+              "prompt": "What is the difference between @PathVariable and @RequestParam?",
+              "choices": [
+                "@PathVariable reads a segment of the path; @RequestParam reads a query parameter",
+                "@PathVariable reads the body; @RequestParam reads the headers",
+                "They are interchangeable",
+                "@RequestParam only works with POST"
+              ],
+              "correctIndex": 0,
+              "explanation": "In /users/{id} the id is a path variable; in /users?page=2 the page is a request parameter.",
+              "xpReward": 15
+            },
+            {
+              "id": "spring-m2-q2",
+              "prompt": "What does @RequestBody do?",
+              "choices": [
+                "Deserialises the JSON body into the parameter type",
+                "Reads the raw body as a string",
+                "Validates the response before sending",
+                "Marks the method as transactional"
+              ],
+              "correctIndex": 0,
+              "explanation": "Spring uses the message converter (Jackson) to turn the JSON into the declared type before calling the method.",
+              "xpReward": 15
+            },
+            {
+              "id": "spring-m2-q3",
+              "prompt": "Why does an interface extending JpaRepository need no implementation?",
+              "choices": [
+                "Spring Data generates the proxy with CRUD and derived queries at startup",
+                "The compiler writes the class",
+                "JPA creates it from the entity",
+                "It is implemented by the database driver"
+              ],
+              "correctIndex": 0,
+              "explanation": "Spring Data creates the proxy and derives queries from the method names, so save, findAll and findByEmail just work.",
+              "xpReward": 15
+            },
+            {
+              "id": "spring-m2-q4",
+              "prompt": "What does @Entity do?",
+              "choices": [
+                "Maps the class to a database table",
+                "Registers the class as a REST controller",
+                "Marks the class as a singleton bean",
+                "Turns the class into a DTO"
+              ],
+              "correctIndex": 0,
+              "explanation": "@Entity makes the class managed by JPA: fields become columns and instances become rows.",
+              "xpReward": 15
+            },
+            {
+              "id": "spring-m2-q5",
+              "prompt": "What does @Transactional guarantee?",
+              "choices": [
+                "All statements commit together, and a runtime exception rolls them back",
+                "The method runs faster",
+                "The method is retried on failure",
+                "The database is locked for the whole request"
+              ],
+              "correctIndex": 0,
+              "explanation": "One transaction per method call: either every write is kept or none is, which is what keeps the data consistent.",
+              "xpReward": 15
+            },
+            {
+              "id": "spring-m2-q6",
+              "prompt": "What is @RestControllerAdvice for?",
+              "choices": [
+                "Handling exceptions globally for every controller",
+                "Adding a prefix to every route",
+                "Caching the responses of the controllers",
+                "Documenting the API with Swagger"
+              ],
+              "correctIndex": 0,
+              "explanation": "A class annotated with it can map exceptions to status codes and error bodies once, instead of in every controller.",
+              "xpReward": 15
+            },
+            {
+              "id": "spring-m2-q7",
+              "prompt": "Why return a DTO instead of the JPA entity from a controller?",
+              "choices": [
+                "It hides internal fields and decouples the API from the schema",
+                "Entities cannot be serialised to JSON",
+                "DTOs are required by @RestController",
+                "It makes the query faster"
+              ],
+              "correctIndex": 0,
+              "explanation": "Returning the entity leaks columns (password hashes, lazy relations) and ties the public contract to the database model.",
+              "xpReward": 15
+            },
+            {
+              "id": "spring-m2-q8",
+              "prompt": "What does spring-boot-starter-web bring?",
+              "choices": [
+                "Spring MVC, Jackson and an embedded Tomcat",
+                "Only the JDBC driver",
+                "The JPA provider and the migrations",
+                "The testing libraries"
+              ],
+              "correctIndex": 0,
+              "explanation": "The starter is a curated set of dependencies: MVC for routing, Jackson for JSON and Tomcat to serve HTTP.",
+              "xpReward": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "axum",
+      "name": "Axum",
+      "icon": "Ax",
+      "accentColor": "#F74C00",
+      "language": "Rust",
+      "tagline": "A router and extractors built on tower and tokio, checked by the compiler.",
+      "modules": [
+        {
+          "id": "axum-m1",
+          "title": "Router and handlers",
+          "description": "Route a request to an async function and return a typed response.",
+          "reading": [
+            "An axum handler is an async function whose arguments are extractors and whose return type implements IntoResponse. A handler that does not satisfy this simply does not compile.",
+            "Router::new().route(\"/users\", get(list_users)).route(\"/users\", post(create_user)) attaches methods to paths; method_router values such as get(...) and post(...) can be chained with .post(...).",
+            "Path<T> extracts route parameters and deserialises them with serde; Query<T> does the same for the query string; Json<T> reads the body.",
+            "Extractors run in the order of the arguments, and the one that consumes the body (Json, String, Bytes) must come last - the compiler enforces it.",
+            "A response is anything that converts into one: StatusCode, Json(value), a tuple such as (StatusCode::CREATED, Json(item)), or Result<T, E>."
+          ],
+          "questions": [
+            {
+              "id": "axum-m1-q1",
+              "prompt": "What must an axum handler's return type implement?",
+              "choices": [
+                "IntoResponse",
+                "Serialize",
+                "Clone",
+                "Display"
+              ],
+              "correctIndex": 0,
+              "explanation": "IntoResponse is the conversion into an HTTP response; StatusCode, Json<T>, String and tuples implement it.",
+              "xpReward": 15
+            },
+            {
+              "id": "axum-m1-q2",
+              "prompt": "How do you attach two HTTP methods to the same path?",
+              "choices": [
+                "router.route(\"/users\", get(list).post(create))",
+                "router.route(\"/users\", get(list), post(create))",
+                "Two calls to route with the same path are not allowed",
+                "router.method(get(list)).method(post(create))"
+              ],
+              "correctIndex": 0,
+              "explanation": "A MethodRouter can chain several methods for one path: get(list).post(create).",
+              "xpReward": 15
+            },
+            {
+              "id": "axum-m1-q3",
+              "prompt": "What does Path(id): Path<u32> do?",
+              "choices": [
+                "Extracts the route parameter and deserialises it into a u32",
+                "Reads the query string into a u32",
+                "Reads the body as a number",
+                "Returns the path of the request"
+              ],
+              "correctIndex": 0,
+              "explanation": "Path deserialises the captured segments; a value that is not a valid u32 produces a 400 before your code runs.",
+              "xpReward": 15
+            },
+            {
+              "id": "axum-m1-q4",
+              "prompt": "Which async runtime does axum run on by default?",
+              "choices": [
+                "tokio",
+                "async-std",
+                "smol",
+                "The standard library"
+              ],
+              "correctIndex": 0,
+              "explanation": "axum is built on tokio and hyper; the #[tokio::main] attribute starts the runtime.",
+              "xpReward": 15
+            },
+            {
+              "id": "axum-m1-q5",
+              "prompt": "What does (StatusCode::CREATED, Json(item)) return?",
+              "choices": [
+                "A 201 response whose body is the JSON of item",
+                "A 200 response with a status field",
+                "A 201 with an empty body",
+                "A compile error, because tuples are not responses"
+              ],
+              "correctIndex": 0,
+              "explanation": "Tuples of (status, body) implement IntoResponse, which is the idiomatic way to set a status with a typed body.",
+              "xpReward": 15
+            },
+            {
+              "id": "axum-m1-q6",
+              "prompt": "How is shared state given to handlers?",
+              "choices": [
+                "Router::with_state(state) plus a State<T> extractor",
+                "A global static variable",
+                "A parameter called state",
+                "State is passed in the request headers"
+              ],
+              "correctIndex": 0,
+              "explanation": "with_state attaches the value to the router and State<T> extracts it; the type must be Clone.",
+              "xpReward": 15
+            },
+            {
+              "id": "axum-m1-q7",
+              "prompt": "Why must the Json extractor be the last argument?",
+              "choices": [
+                "It consumes the request body, which can only be read once",
+                "It is slower than the others",
+                "The compiler sorts arguments by size",
+                "Only the last argument can fail"
+              ],
+              "correctIndex": 0,
+              "explanation": "Body extractors take the body by value; anything after them would have nothing to read, so axum requires them last.",
+              "xpReward": 15
+            },
+            {
+              "id": "axum-m1-q8",
+              "prompt": "What is required for Json<T> to work?",
+              "choices": [
+                "T must implement Serialize (and Deserialize to read a body)",
+                "T must implement Clone",
+                "T must be a struct, not an enum",
+                "Nothing, Json works with any type"
+              ],
+              "correctIndex": 0,
+              "explanation": "Json is a thin wrapper over serde_json, so the serde traits are what make the type serialisable.",
+              "xpReward": 15
+            }
+          ]
+        },
+        {
+          "id": "axum-m2",
+          "title": "State, errors and layers",
+          "description": "Share a pool, turn errors into responses and add middleware with tower.",
+          "reading": [
+            "Handlers are cloned per request, so shared state is usually an Arc<AppState> or a pool (which is already cheap to clone).",
+            "A custom error type becomes an HTTP response by implementing IntoResponse: map each variant to a status code and a JSON body.",
+            "A handler returning Result<T, AppError> needs no unwrap: the Ok value becomes the response and the Err value goes through IntoResponse.",
+            "Middleware in axum is a tower Layer: TraceLayer for logging, CorsLayer for cross-origin, TimeoutLayer for deadlines, all applied with .layer(...).",
+            "Nested routers keep the app modular: .nest(\"/api\", api_routes) mounts a whole router under a prefix."
+          ],
+          "questions": [
+            {
+              "id": "axum-m2-q1",
+              "prompt": "Why is Arc<AppState> the usual shape of shared state?",
+              "choices": [
+                "Handlers are cloned per request, so the state must be cheap to clone and shared",
+                "Arc makes the state immutable",
+                "Arc is required by the State extractor",
+                "Arc serialises the state to JSON"
+              ],
+              "correctIndex": 0,
+              "explanation": "Cloning an Arc only bumps a counter, and every clone points to the same data - exactly what handlers need.",
+              "xpReward": 15
+            },
+            {
+              "id": "axum-m2-q2",
+              "prompt": "How does a custom error type become an HTTP response?",
+              "choices": [
+                "Implement IntoResponse for it",
+                "Implement Display for it",
+                "Derive Serialize",
+                "Register it in the router"
+              ],
+              "correctIndex": 0,
+              "explanation": "IntoResponse decides the status and the body; implementing it once removes the error mapping from every handler.",
+              "xpReward": 15
+            },
+            {
+              "id": "axum-m2-q3",
+              "prompt": "What does .layer(TraceLayer::new_for_http()) add?",
+              "choices": [
+                "Request and response logging around every route",
+                "A new route for tracing",
+                "A database connection",
+                "JSON serialisation"
+              ],
+              "correctIndex": 0,
+              "explanation": "tower-http's TraceLayer emits tracing events for each request, which is how you see latency and status codes in the logs.",
+              "xpReward": 15
+            },
+            {
+              "id": "axum-m2-q4",
+              "prompt": "What does .nest(\"/api\", api_routes) do?",
+              "choices": [
+                "Mounts the api router under the /api prefix",
+                "Merges two routers with the same routes",
+                "Creates a subdomain called api",
+                "Runs the router in a separate thread"
+              ],
+              "correctIndex": 0,
+              "explanation": "nest keeps the sub-router's paths relative and adds the prefix, which is how an app is split into modules.",
+              "xpReward": 15
+            },
+            {
+              "id": "axum-m2-q5",
+              "prompt": "What does a handler returning Result<Json<Item>, AppError> do with an Err?",
+              "choices": [
+                "Converts it with IntoResponse into an error response",
+                "Panics the request task",
+                "Returns 200 with null",
+                "Logs it and returns an empty body"
+              ],
+              "correctIndex": 0,
+              "explanation": "Result implements IntoResponse when both sides do: Ok is the success response and Err goes through the error's IntoResponse.",
+              "xpReward": 15
+            },
+            {
+              "id": "axum-m2-q6",
+              "prompt": "Which layer would you add for cross-origin browser requests?",
+              "choices": [
+                "CorsLayer",
+                "TraceLayer",
+                "CompressionLayer",
+                "TimeoutLayer"
+              ],
+              "correctIndex": 0,
+              "explanation": "CorsLayer from tower-http answers the preflight and adds the CORS headers a browser needs.",
+              "xpReward": 15
+            },
+            {
+              "id": "axum-m2-q7",
+              "prompt": "Why must the state type implement Clone?",
+              "choices": [
+                "The router clones the state for each handler invocation",
+                "Clone is required by serde",
+                "It makes the state thread-safe",
+                "Otherwise the compiler cannot infer the type"
+              ],
+              "correctIndex": 0,
+              "explanation": "with_state takes the value by value and clones it into handlers, so the bound is Clone - usually satisfied by Arc.",
+              "xpReward": 15
+            },
+            {
+              "id": "axum-m2-q8",
+              "prompt": "A handler takes State<AppState> and Json<NewItem>. Which order compiles?",
+              "choices": [
+                "State first, Json last",
+                "Json first, State last",
+                "Any order",
+                "Neither: a handler cannot take two extractors"
+              ],
+              "correctIndex": 0,
+              "explanation": "The body-consuming extractor must be last, so Json goes at the end and State (which does not touch the body) before it.",
+              "xpReward": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "postgresql",
+      "name": "PostgreSQL",
+      "icon": "Pg",
+      "accentColor": "#336791",
+      "language": "SQL",
+      "tagline": "The relational database behind most of the stack: queries, schema and transactions.",
+      "modules": [
+        {
+          "id": "postgresql-m1",
+          "title": "Queries that answer questions",
+          "description": "SELECT, JOIN, GROUP BY and the NULL rules that surprise everyone.",
+          "reading": [
+            "A query is read in this order by the engine: FROM and JOIN build the rows, WHERE filters them, GROUP BY groups, HAVING filters the groups, SELECT projects, ORDER BY sorts and LIMIT cuts.",
+            "WHERE runs before grouping, so it cannot use aggregates. Filtering a group is HAVING: HAVING COUNT(*) > 3.",
+            "INNER JOIN keeps only matching rows; LEFT JOIN keeps every row of the left table and fills the right side with NULL when there is no match.",
+            "NULL is not a value, it is the absence of one: name = NULL is never true. Use IS NULL and IS NOT NULL.",
+            "COUNT(*) counts rows; COUNT(column) ignores NULLs; COUNT(DISTINCT column) counts distinct non-null values."
+          ],
+          "questions": [
+            {
+              "id": "postgresql-m1-q1",
+              "prompt": "Which clause filters rows before grouping?",
+              "choices": [
+                "WHERE",
+                "HAVING",
+                "GROUP BY",
+                "ORDER BY"
+              ],
+              "correctIndex": 0,
+              "explanation": "WHERE acts on rows; HAVING acts on the groups produced by GROUP BY.",
+              "xpReward": 15
+            },
+            {
+              "id": "postgresql-m1-q2",
+              "prompt": "What does a LEFT JOIN keep that an INNER JOIN drops?",
+              "choices": [
+                "Rows of the left table without a match on the right",
+                "Rows of the right table without a match on the left",
+                "Duplicate rows",
+                "Rows with NULL in the join column"
+              ],
+              "correctIndex": 0,
+              "explanation": "LEFT JOIN preserves the left side and pads the missing right columns with NULL - useful for 'customers with no orders'.",
+              "xpReward": 15
+            },
+            {
+              "id": "postgresql-m1-q3",
+              "prompt": "How does COUNT(email) differ from COUNT(*)?",
+              "choices": [
+                "COUNT(email) ignores rows where email is NULL",
+                "They are identical",
+                "COUNT(*) ignores duplicates",
+                "COUNT(email) counts distinct emails"
+              ],
+              "correctIndex": 0,
+              "explanation": "An aggregate ignores NULLs, so COUNT(column) counts only the rows where that column has a value.",
+              "xpReward": 15
+            },
+            {
+              "id": "postgresql-m1-q4",
+              "prompt": "Why does WHERE name = NULL return no rows?",
+              "choices": [
+                "Comparing with NULL yields unknown, never true; use IS NULL",
+                "It returns every row instead",
+                "PostgreSQL treats NULL as an empty string",
+                "The syntax is invalid and raises an error"
+              ],
+              "correctIndex": 0,
+              "explanation": "NULL means unknown, so any comparison with = is unknown and filtered out. IS NULL is the correct test.",
+              "xpReward": 15
+            },
+            {
+              "id": "postgresql-m1-q5",
+              "prompt": "How do you get the 10 most expensive products?",
+              "choices": [
+                "SELECT * FROM products ORDER BY price DESC LIMIT 10",
+                "SELECT * FROM products LIMIT 10 ORDER BY price DESC",
+                "SELECT TOP 10 * FROM products ORDER BY price",
+                "SELECT * FROM products WHERE price = MAX(price) LIMIT 10"
+              ],
+              "correctIndex": 0,
+              "explanation": "ORDER BY sorts before LIMIT cuts; LIMIT always comes last in the statement.",
+              "xpReward": 15
+            },
+            {
+              "id": "postgresql-m1-q6",
+              "prompt": "What does SELECT DISTINCT city FROM customers do?",
+              "choices": [
+                "Returns each city once, without duplicates",
+                "Returns the first city only",
+                "Counts the cities",
+                "Sorts the cities"
+              ],
+              "correctIndex": 0,
+              "explanation": "DISTINCT removes duplicate rows from the result set; it does not sort and does not count.",
+              "xpReward": 15
+            },
+            {
+              "id": "postgresql-m1-q7",
+              "prompt": "Which columns may appear in SELECT when you GROUP BY customer_id?",
+              "choices": [
+                "customer_id and aggregates of the other columns",
+                "Any column of the table",
+                "Only customer_id, nothing else",
+                "Only the primary key of the table"
+              ],
+              "correctIndex": 0,
+              "explanation": "Every selected column must be grouped or aggregated, otherwise PostgreSQL cannot know which of the group's values to show.",
+              "xpReward": 15
+            },
+            {
+              "id": "postgresql-m1-q8",
+              "prompt": "What does an INNER JOIN return?",
+              "choices": [
+                "Only the rows that match on both sides",
+                "All rows of both tables",
+                "Only the rows of the first table",
+                "The cartesian product of both tables"
+              ],
+              "correctIndex": 0,
+              "explanation": "INNER JOIN keeps the intersection: rows without a partner on either side are discarded.",
+              "xpReward": 15
+            }
+          ]
+        },
+        {
+          "id": "postgresql-m2",
+          "title": "Schema, indexes and transactions",
+          "description": "Design the tables, make the queries fast and keep the data consistent.",
+          "reading": [
+            "A PRIMARY KEY is UNIQUE plus NOT NULL plus an index; a FOREIGN KEY enforces that the referenced row exists.",
+            "Constraints document the rules in the database, where every client obeys them: NOT NULL, UNIQUE, CHECK (price > 0) and the foreign keys.",
+            "An index makes reads faster and writes slower, because every INSERT and UPDATE must also update the index. Index the columns you filter and join on.",
+            "EXPLAIN ANALYZE runs the query and shows the real plan with timings, which is how you find a sequential scan on a big table.",
+            "A transaction groups statements: BEGIN, then COMMIT to keep them or ROLLBACK to discard. ACID means atomicity, consistency, isolation and durability."
+          ],
+          "questions": [
+            {
+              "id": "postgresql-m2-q1",
+              "prompt": "What does PRIMARY KEY imply?",
+              "choices": [
+                "UNIQUE, NOT NULL and an index",
+                "Only that the column is the first one",
+                "That the column is auto-incremented",
+                "That the table cannot be joined"
+              ],
+              "correctIndex": 0,
+              "explanation": "The primary key is unique, never null and indexed - that is how a row is identified.",
+              "xpReward": 15
+            },
+            {
+              "id": "postgresql-m2-q2",
+              "prompt": "What does a FOREIGN KEY enforce?",
+              "choices": [
+                "The referenced row must exist",
+                "The column must be unique",
+                "The column cannot be null",
+                "The table must be indexed"
+              ],
+              "correctIndex": 0,
+              "explanation": "Referential integrity: you cannot insert an order for a customer that does not exist.",
+              "xpReward": 15
+            },
+            {
+              "id": "postgresql-m2-q3",
+              "prompt": "What is the cost of adding an index?",
+              "choices": [
+                "INSERT, UPDATE and DELETE become slower and the index takes disk space",
+                "SELECT becomes slower",
+                "The table can no longer be joined",
+                "Nothing, indexes are free"
+              ],
+              "correctIndex": 0,
+              "explanation": "Every write must maintain the index. That trade is worth it on columns you filter by, not on every column.",
+              "xpReward": 15
+            },
+            {
+              "id": "postgresql-m2-q4",
+              "prompt": "What does EXPLAIN ANALYZE show?",
+              "choices": [
+                "The execution plan with real timings and row counts",
+                "The SQL formatted for reading",
+                "The list of indexes of the table",
+                "The users allowed to run the query"
+              ],
+              "correctIndex": 0,
+              "explanation": "It runs the query and reports what the planner actually did, including Seq Scan versus Index Scan and the time spent.",
+              "xpReward": 15
+            },
+            {
+              "id": "postgresql-m2-q5",
+              "prompt": "Which command discards the changes of the current transaction?",
+              "choices": [
+                "ROLLBACK",
+                "COMMIT",
+                "DELETE",
+                "VACUUM"
+              ],
+              "correctIndex": 0,
+              "explanation": "ROLLBACK ends the transaction and undoes everything since BEGIN; COMMIT would keep it.",
+              "xpReward": 15
+            },
+            {
+              "id": "postgresql-m2-q6",
+              "prompt": "Which of these is NOT a constraint?",
+              "choices": [
+                "INDEX",
+                "CHECK",
+                "UNIQUE",
+                "NOT NULL"
+              ],
+              "correctIndex": 0,
+              "explanation": "An index is a performance structure, not a rule about the data; the others reject invalid rows.",
+              "xpReward": 15
+            },
+            {
+              "id": "postgresql-m2-q7",
+              "prompt": "How many NULLs can a UNIQUE column hold in PostgreSQL?",
+              "choices": [
+                "Many - NULLs are not considered equal",
+                "Exactly one",
+                "None",
+                "Only two"
+              ],
+              "correctIndex": 0,
+              "explanation": "Because NULL is unknown, two NULLs are never equal, so UNIQUE does not block them. Use NOT NULL or a partial index if you need to.",
+              "xpReward": 15
+            },
+            {
+              "id": "postgresql-m2-q8",
+              "prompt": "Why prefer JSONB over JSON?",
+              "choices": [
+                "It is stored in a binary form that can be indexed and queried efficiently",
+                "It accepts invalid documents",
+                "It uses less syntax",
+                "It preserves the exact original text"
+              ],
+              "correctIndex": 0,
+              "explanation": "JSONB parses the document once, supports GIN indexes and operators such as -> and @>, at the cost of not preserving key order or whitespace.",
+              "xpReward": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flask",
+      "name": "Flask",
+      "icon": "Fk",
+      "accentColor": "#489EFF",
+      "language": "Python",
+      "tagline": "The small Python web framework: routes, templates and sessions with very little ceremony.",
+      "modules": [
+        {
+          "id": "flask-m1",
+          "title": "Routes and views",
+          "description": "Register a handler, read the request and answer with a template.",
+          "reading": [
+            "A decorator such as @app.route('/about') binds a URL to the function below it; the function is called a view and its return value becomes the HTTP response.",
+            "Flask reads data from the request object: request.args holds the query string, request.form holds submitted form fields and request.json holds a JSON body.",
+            "url_for('profile', id=7) builds the URL from the endpoint name, so you can rename a route without editing every link in the templates.",
+            "render_template('page.html', items=items) loads a file from the templates folder and passes variables into it; Jinja decides how they are displayed.",
+            "A view can return a string, a tuple (body, status), a dict (serialised as JSON) or a Response object - all of them satisfy the same Responder convention."
+          ],
+          "questions": [
+            {
+              "id": "flask-m1-1",
+              "prompt": "@app.route('/') does what?",
+              "choices": [
+                "Creates a new Flask application",
+                "Registers the function below as the handler for that path",
+                "Adds a route to the web server configuration file",
+                "Renders the home template immediately"
+              ],
+              "correctIndex": 1,
+              "explanation": "The decorator registers the endpoint in Flask's URL map; the function runs when that path is requested.",
+              "xpReward": 15
+            },
+            {
+              "id": "flask-m1-2",
+              "prompt": "What does request.args.get('q') read?",
+              "choices": [
+                "A JSON body field",
+                "A form field sent by POST",
+                "The query-string parameter q",
+                "A response header"
+              ],
+              "correctIndex": 2,
+              "explanation": "request.args is the query string (the part after '?'); request.form and request.json are different sources.",
+              "xpReward": 15
+            },
+            {
+              "id": "flask-m1-3",
+              "prompt": "What does url_for('home') return?",
+              "choices": [
+                "The view function itself",
+                "The HTTP status of the home page",
+                "The name of the template file",
+                "The URL built for the endpoint named home"
+              ],
+              "correctIndex": 3,
+              "explanation": "url_for reverses the URL map: given an endpoint name it produces the path, keeping links stable.",
+              "xpReward": 15
+            },
+            {
+              "id": "flask-m1-4",
+              "prompt": "Where are templates looked up by default?",
+              "choices": [
+                "In a templates folder next to the app",
+                "In the Python standard library",
+                "In the static folder",
+                "In the browser cache"
+              ],
+              "correctIndex": 0,
+              "explanation": "Flask uses a templates directory for Jinja files and a static directory for CSS, JS and images.",
+              "xpReward": 15
+            },
+            {
+              "id": "flask-m1-5",
+              "prompt": "What does abort(404) do?",
+              "choices": [
+                "Stops the Flask process",
+                "Raises an HTTP exception that becomes a 404 response",
+                "Returns the string '404'",
+                "Redirects to the home page"
+              ],
+              "correctIndex": 1,
+              "explanation": "abort raises werkzeug's NotFound; Flask catches it and renders the 404 page.",
+              "xpReward": 15
+            },
+            {
+              "id": "flask-m1-6",
+              "prompt": "A view returns a dict in modern Flask. What happens?",
+              "choices": [
+                "Flask raises a TypeError",
+                "The dict is printed to the console",
+                "It is serialised to a JSON response",
+                "The keys become response headers"
+              ],
+              "correctIndex": 2,
+              "explanation": "Returning a dict is shorthand for a JSON body with the correct content type.",
+              "xpReward": 15
+            },
+            {
+              "id": "flask-m1-7",
+              "prompt": "What is the job of request.method?",
+              "choices": [
+                "Returns the URL of the request",
+                "Returns the server port",
+                "Returns the response status",
+                "Tells which HTTP verb the client used"
+              ],
+              "correctIndex": 3,
+              "explanation": "request.method is GET, POST, PUT, ... and is usually checked to decide what to do.",
+              "xpReward": 15
+            },
+            {
+              "id": "flask-m1-8",
+              "prompt": "Why use a blueprint?",
+              "choices": [
+                "To group related routes so they can be reused and mounted with a prefix",
+                "To cache the responses",
+                "To connect to a database automatically",
+                "To start a second process"
+              ],
+              "correctIndex": 0,
+              "explanation": "Blueprints are a collection of routes and handlers that can be registered on an app under a URL prefix.",
+              "xpReward": 15
+            }
+          ]
+        },
+        {
+          "id": "flask-m2",
+          "title": "Sessions, config and errors",
+          "description": "Keep per-user state, read configuration and control what happens when things fail.",
+          "reading": [
+            "The session object is a signed cookie stored on the client: Flask can read it but the user cannot change it without invalidating the signature. Do not put secrets in it.",
+            "g is request-local storage. Use it for objects created in before_request and reused by the view, such as a database connection; it is discarded at the end of the request.",
+            "@app.errorhandler(404) registers a function that turns an HTTP exception into a custom response, so every route shares the same error format.",
+            "jsonify converts Python values into a JSON response; returning a dict does the same in current Flask, but jsonify makes the intent explicit.",
+            "app.config holds settings such as SECRET_KEY and DEBUG. Values can come from a file or environment variables, keeping code free of deployment-specific data."
+          ],
+          "questions": [
+            {
+              "id": "flask-m2-1",
+              "prompt": "Where is the default Flask session stored?",
+              "choices": [
+                "In the Flask source code",
+                "In a signed cookie on the client",
+                "In a server-side file by default",
+                "In the browser's local storage only"
+              ],
+              "correctIndex": 1,
+              "explanation": "The cookie contains the data and a signature; Flask trusts it only if the signature is valid.",
+              "xpReward": 15
+            },
+            {
+              "id": "flask-m2-2",
+              "prompt": "What is g for?",
+              "choices": [
+                "Global variables shared by all users",
+                "The application configuration",
+                "Request-local storage shared by hooks and the view",
+                "A template engine"
+              ],
+              "correctIndex": 2,
+              "explanation": "g lives for one request only, which makes it safe for per-request objects.",
+              "xpReward": 15
+            },
+            {
+              "id": "flask-m2-3",
+              "prompt": "What does @app.errorhandler(404) register?",
+              "choices": [
+                "A new route at /404",
+                "A database constraint",
+                "A command-line flag",
+                "A function that builds the response for 404 errors"
+              ],
+              "correctIndex": 3,
+              "explanation": "Error handlers centralise the response for one status code or exception class.",
+              "xpReward": 15
+            },
+            {
+              "id": "flask-m2-4",
+              "prompt": "What does before_request do?",
+              "choices": [
+                "Runs a function before every request",
+                "Runs once when the app starts",
+                "Runs after the response is sent",
+                "Replaces the view function"
+              ],
+              "correctIndex": 0,
+              "explanation": "Before-request functions are the usual place for authentication and for opening resources stored on g.",
+              "xpReward": 15
+            },
+            {
+              "id": "flask-m2-5",
+              "prompt": "Why set SECRET_KEY?",
+              "choices": [
+                "To enable debug mode",
+                "To sign cookies and other security-sensitive data",
+                "To increase the server speed",
+                "To choose the template folder"
+              ],
+              "correctIndex": 1,
+              "explanation": "Without a strong secret key the session signature can be forged.",
+              "xpReward": 15
+            },
+            {
+              "id": "flask-m2-6",
+              "prompt": "What does flash('saved') do?",
+              "choices": [
+                "Writes a log line",
+                "Sends an email",
+                "Stores a one-time message to show on the next request",
+                "Returns an HTTP 500"
+              ],
+              "correctIndex": 2,
+              "explanation": "flash uses the session; templates normally read the message with get_flashed_messages().",
+              "xpReward": 15
+            },
+            {
+              "id": "flask-m2-7",
+              "prompt": "What does jsonify return?",
+              "choices": [
+                "A Python dictionary unchanged",
+                "A redirect",
+                "A rendered HTML template",
+                "A Response with a JSON body and the right content type"
+              ],
+              "correctIndex": 3,
+              "explanation": "jsonify serialises the value and sets application/json.",
+              "xpReward": 15
+            },
+            {
+              "id": "flask-m2-8",
+              "prompt": "Why keep config out of the source?",
+              "choices": [
+                "Settings differ between development and production",
+                "Python cannot read files",
+                "Templates need a database",
+                "Flask forbids hardcoded strings"
+              ],
+              "correctIndex": 0,
+              "explanation": "Environment variables and config objects let the same code run in different environments.",
+              "xpReward": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blazor",
+      "name": "Blazor",
+      "icon": "Bz",
+      "accentColor": "#5B4AC4",
+      "language": "C#",
+      "tagline": "Build interactive web UIs in C# - components, events and parameters instead of a JS framework.",
+      "modules": [
+        {
+          "id": "blazor-m1",
+          "title": "Components and rendering",
+          "description": "Understand .razor files, parameters and what causes a re-render.",
+          "reading": [
+            "A component is a .razor file: markup on top, an @code block with C# fields, methods and parameters. It compiles to a .NET class that renders a fragment of HTML.",
+            "[Parameter] marks a property the parent component can set, the same way an HTML attribute is set. Parameters should be treated as read-only inside the child.",
+            "An event such as @onclick=\"Increment\" runs a C# method. Blazor re-renders the component afterwards, updating only the parts of the DOM that changed.",
+            "@bind gives two-way binding: it sets the value from the parent and writes back on change, which is the usual pattern for form inputs.",
+            "StateHasChanged() asks Blazor to re-render now. It is needed when state changes outside the normal event flow, for example after a timer callback."
+          ],
+          "questions": [
+            {
+              "id": "blazor-m1-1",
+              "prompt": "What is a .razor file?",
+              "choices": [
+                "A razor-pages layout file",
+                "A component with markup and an optional @code block",
+                "A CSS stylesheet",
+                "A database migration"
+              ],
+              "correctIndex": 1,
+              "explanation": "Blazor components are .razor files compiled into .NET classes.",
+              "xpReward": 15
+            },
+            {
+              "id": "blazor-m1-2",
+              "prompt": "What does [Parameter] do?",
+              "choices": [
+                "Makes the field static",
+                "Marks the property as private",
+                "Allows the parent component to set that property",
+                "Creates a database column"
+              ],
+              "correctIndex": 2,
+              "explanation": "Parameters flow from parent to child; children should not mutate them directly.",
+              "xpReward": 15
+            },
+            {
+              "id": "blazor-m1-3",
+              "prompt": "When does Blazor re-render after a button click?",
+              "choices": [
+                "Only when the page is refreshed manually",
+                "Every 60 frames",
+                "Only after a navigation",
+                "After the event handler finishes"
+              ],
+              "correctIndex": 3,
+              "explanation": "Event handlers trigger a render automatically; the diff updates the DOM.",
+              "xpReward": 15
+            },
+            {
+              "id": "blazor-m1-4",
+              "prompt": "What does @bind provide?",
+              "choices": [
+                "Two-way binding between a field and a UI input",
+                "A one-way data flow only",
+                "A CSS class",
+                "A network request"
+              ],
+              "correctIndex": 0,
+              "explanation": "@bind writes on change as well as reading the current value.",
+              "xpReward": 15
+            },
+            {
+              "id": "blazor-m1-5",
+              "prompt": "Why call StateHasChanged()?",
+              "choices": [
+                "To reload the browser page",
+                "To render after state changed outside a normal event",
+                "To register a new service",
+                "To save to the database"
+              ],
+              "correctIndex": 1,
+              "explanation": "External callbacks (timers, external events) do not trigger a render on their own.",
+              "xpReward": 15
+            },
+            {
+              "id": "blazor-m1-6",
+              "prompt": "What is @onclick?",
+              "choices": [
+                "A CSS selector",
+                "A compile-time constant",
+                "A binding from a DOM click to a C# method",
+                "A database command"
+              ],
+              "correctIndex": 2,
+              "explanation": "Event directives wire DOM events to component methods.",
+              "xpReward": 15
+            },
+            {
+              "id": "blazor-m1-7",
+              "prompt": "Where does OnInitializedAsync run?",
+              "choices": [
+                "On every click",
+                "Only at application shutdown",
+                "Inside the browser's CSS engine",
+                "When the component is first initialised"
+              ],
+              "correctIndex": 3,
+              "explanation": "It is the usual place to load data asynchronously before the first render.",
+              "xpReward": 15
+            },
+            {
+              "id": "blazor-m1-8",
+              "prompt": "Why use a key in a list of components?",
+              "choices": [
+                "To preserve component identity across re-renders",
+                "To sort the list alphabetically",
+                "To hide the component",
+                "To increase the font size"
+              ],
+              "correctIndex": 0,
+              "explanation": "Without a key, Blazor may reuse the wrong component instance when the list changes.",
+              "xpReward": 15
+            }
+          ]
+        },
+        {
+          "id": "blazor-m2",
+          "title": "Hosting and shared state",
+          "description": "Server vs WebAssembly, cascading values and browser interop.",
+          "reading": [
+            "Blazor Server keeps the component tree on the server and sends UI updates over a SignalR connection; the browser stays thin and the code never leaves the server.",
+            "Blazor WebAssembly downloads the .NET runtime and the app into the browser. It runs client-side, so it works offline after the first load but payloads are larger.",
+            "[CascadingParameter] receives a value from an ancestor component without every intermediate component having to pass it along - ideal for themes or the current user.",
+            "IJSRuntime invokes JavaScript functions from C# when a capability is not available in .NET, such as the clipboard or a third-party browser API.",
+            "EditForm plus a validation component binds a model, validates it and shows errors, without writing the validation loop by hand."
+          ],
+          "questions": [
+            {
+              "id": "blazor-m2-1",
+              "prompt": "Where do Blazor Server components run?",
+              "choices": [
+                "In the browser only",
+                "On the server, over a SignalR connection",
+                "In the database",
+                "In a service worker"
+              ],
+              "correctIndex": 1,
+              "explanation": "The server holds the component tree and sends small UI diffs to the browser.",
+              "xpReward": 15
+            },
+            {
+              "id": "blazor-m2-2",
+              "prompt": "What is different in Blazor WebAssembly?",
+              "choices": [
+                "It needs a permanent server connection",
+                "It cannot use C#",
+                "The app and .NET runtime run in the browser",
+                "It always uses SQL Server"
+              ],
+              "correctIndex": 2,
+              "explanation": "WebAssembly apps run client-side after download, which changes payload and offline behaviour.",
+              "xpReward": 15
+            },
+            {
+              "id": "blazor-m2-3",
+              "prompt": "What does [CascadingParameter] receive?",
+              "choices": [
+                "A query string value",
+                "A CSS variable",
+                "A compiler option",
+                "A value supplied by an ancestor component"
+              ],
+              "correctIndex": 3,
+              "explanation": "Cascading values avoid passing the same parameter through every level of the tree.",
+              "xpReward": 15
+            },
+            {
+              "id": "blazor-m2-4",
+              "prompt": "What is IJSRuntime for?",
+              "choices": [
+                "Calling JavaScript functions from C#",
+                "Running SQL queries",
+                "Reading appsettings.json",
+                "Compiling Razor files"
+              ],
+              "correctIndex": 0,
+              "explanation": "JS interop bridges the gap when a browser API has no .NET equivalent.",
+              "xpReward": 15
+            },
+            {
+              "id": "blazor-m2-5",
+              "prompt": "What does EditForm provide?",
+              "choices": [
+                "A database migration tool",
+                "Model binding and validation for forms",
+                "A layout manager",
+                "A HTTP client"
+              ],
+              "correctIndex": 1,
+              "explanation": "EditForm coordinates the model, validation messages and submit handling.",
+              "xpReward": 15
+            },
+            {
+              "id": "blazor-m2-6",
+              "prompt": "What is NavigationManager used for?",
+              "choices": [
+                "Managing database connections",
+                "Rendering components",
+                "Reading and changing the browser URL",
+                "Loading CSS"
+              ],
+              "correctIndex": 2,
+              "explanation": "It exposes the current URI and NavigateTo for in-app navigation.",
+              "xpReward": 15
+            },
+            {
+              "id": "blazor-m2-7",
+              "prompt": "What is a RenderFragment?",
+              "choices": [
+                "A database view",
+                "A CSS media query",
+                "A JSON payload",
+                "A reusable piece of markup that a component can render"
+              ],
+              "correctIndex": 3,
+              "explanation": "RenderFragments let components accept markup as content.",
+              "xpReward": 15
+            },
+            {
+              "id": "blazor-m2-8",
+              "prompt": "Why implement IDisposable in a component?",
+              "choices": [
+                "To release subscriptions and other resources",
+                "To make the component static",
+                "To change its markup",
+                "To force a re-render"
+              ],
+              "correctIndex": 0,
+              "explanation": "Event subscriptions and timers must be detached when the component is removed.",
+              "xpReward": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quarkus",
+      "name": "Quarkus",
+      "icon": "Qk",
+      "accentColor": "#4695EB",
+      "language": "Java",
+      "tagline": "Kubernetes-native Java: fast startup, build-time work and CDI without the heavy container.",
+      "modules": [
+        {
+          "id": "quarkus-m1",
+          "title": "Boot, config and CDI",
+          "description": "Why Quarkus starts fast and how beans and configuration are wired.",
+          "reading": [
+            "Quarkus moves as much work as possible to build time: dependency injection, proxy generation and configuration parsing happen when the app is built, not on every start.",
+            "quarkus:dev runs the app in development mode with live reload: change a file, refresh the browser and the running application picks it up.",
+            "Configuration comes from application.properties, system properties and environment variables. @ConfigProperty injects a value straight into a field or constructor.",
+            "CDI manages beans. @ApplicationScoped creates one bean for the app, @RequestScoped one per HTTP request and @Dependent one per injection point.",
+            "A native executable built with GraalVM starts in milliseconds and uses less memory, at the cost of a slower build and reflection configuration."
+          ],
+          "questions": [
+            {
+              "id": "quarkus-m1-1",
+              "prompt": "What does quarkus:dev give you?",
+              "choices": [
+                "A production database",
+                "Live reload during development",
+                "A faster JVM",
+                "Automatic deployment to Kubernetes"
+              ],
+              "correctIndex": 1,
+              "explanation": "Dev mode watches sources and restarts only what changed.",
+              "xpReward": 15
+            },
+            {
+              "id": "quarkus-m1-2",
+              "prompt": "Where does Quarkus do most of its work?",
+              "choices": [
+                "At every HTTP request",
+                "Only at shutdown",
+                "At build time",
+                "Inside the browser"
+              ],
+              "correctIndex": 2,
+              "explanation": "Build-time processing is the reason startup and memory use are low.",
+              "xpReward": 15
+            },
+            {
+              "id": "quarkus-m1-3",
+              "prompt": "What does @ConfigProperty inject?",
+              "choices": [
+                "A REST endpoint",
+                "A new database table",
+                "An HTTP request header",
+                "A value from the configuration sources"
+              ],
+              "correctIndex": 3,
+              "explanation": "It binds application.properties or an environment variable into a field.",
+              "xpReward": 15
+            },
+            {
+              "id": "quarkus-m1-4",
+              "prompt": "Scope of @ApplicationScoped?",
+              "choices": [
+                "One bean instance for the whole application",
+                "One per request",
+                "One per injection point",
+                "One per thread"
+              ],
+              "correctIndex": 0,
+              "explanation": "Avoid mutable per-user state in an application-scoped bean.",
+              "xpReward": 15
+            },
+            {
+              "id": "quarkus-m1-5",
+              "prompt": "What builds a native executable?",
+              "choices": [
+                "javac alone",
+                "GraalVM native-image",
+                "The Maven compiler plugin only",
+                "The JVM JIT at runtime"
+              ],
+              "correctIndex": 1,
+              "explanation": "Native images ahead-of-time compile the app and its dependencies.",
+              "xpReward": 15
+            },
+            {
+              "id": "quarkus-m1-6",
+              "prompt": "Which file holds default configuration?",
+              "choices": [
+                "pom.xml only",
+                "index.html",
+                "application.properties",
+                "Dockerfile"
+              ],
+              "correctIndex": 2,
+              "explanation": "Quarkus reads application.properties and can override values with environment variables.",
+              "xpReward": 15
+            },
+            {
+              "id": "quarkus-m1-7",
+              "prompt": "What is CDI in Quarkus?",
+              "choices": [
+                "The HTTP server",
+                "The build tool",
+                "The database driver",
+                "The dependency injection container"
+              ],
+              "correctIndex": 3,
+              "explanation": "CDI creates beans and injects their dependencies, with scopes.",
+              "xpReward": 15
+            },
+            {
+              "id": "quarkus-m1-8",
+              "prompt": "Which property changes the HTTP port?",
+              "choices": [
+                "quarkus.http.port",
+                "quarkus.server.listen",
+                "server.address",
+                "http.bind"
+              ],
+              "correctIndex": 0,
+              "explanation": "The quarkus.http.* namespace configures the embedded HTTP server.",
+              "xpReward": 15
+            }
+          ]
+        },
+        {
+          "id": "quarkus-m2",
+          "title": "REST endpoints and data",
+          "description": "Expose JSON endpoints, persist entities and handle failures.",
+          "reading": [
+            "JAX-RS annotations define the resource: @Path on the class, @GET or @POST on the method, @PathParam for a path segment and @QueryParam for the query string.",
+            "Quarkus uses Jackson or JSON-B to turn a returned object into JSON, so a resource method can work with plain Java records or DTOs.",
+            "Panache is an opinionated layer over Hibernate ORM: an entity can expose static find/list methods and a repository interface can be implemented by Spring Data-style derived queries.",
+            "@Transactional wraps a method in one database transaction; a runtime exception rolls it back, which keeps related writes consistent.",
+            "SmallRye Health exposes /q/health/ready and /q/health/live, the endpoints a Kubernetes probe uses to decide whether to send traffic to the pod."
+          ],
+          "questions": [
+            {
+              "id": "quarkus-m2-1",
+              "prompt": "@PathParam reads what?",
+              "choices": [
+                "The request body",
+                "A segment captured in the route path",
+                "A query parameter",
+                "An HTTP header"
+              ],
+              "correctIndex": 1,
+              "explanation": "In /users/{id}, the {id} value is the @PathParam.",
+              "xpReward": 15
+            },
+            {
+              "id": "quarkus-m2-2",
+              "prompt": "What turns a returned object into JSON?",
+              "choices": [
+                "The JVM garbage collector",
+                "The build plugin",
+                "The Jackson or JSON-B message body writer",
+                "The HTTP connector"
+              ],
+              "correctIndex": 2,
+              "explanation": "Message body writers serialise the returned value into the response body.",
+              "xpReward": 15
+            },
+            {
+              "id": "quarkus-m2-3",
+              "prompt": "What does Panache add?",
+              "choices": [
+                "A new HTTP server",
+                "A JavaScript runtime",
+                "A caching proxy",
+                "Simpler JPA entities and repositories with static CRUD helpers"
+              ],
+              "correctIndex": 3,
+              "explanation": "Panache reduces the boilerplate around Hibernate ORM entities and queries.",
+              "xpReward": 15
+            },
+            {
+              "id": "quarkus-m2-4",
+              "prompt": "What does @Transactional guarantee?",
+              "choices": [
+                "One transaction, rolled back on a runtime exception",
+                "The method runs faster",
+                "The method is retried forever",
+                "The database is locked globally"
+              ],
+              "correctIndex": 0,
+              "explanation": "The interceptor starts a transaction before the method and commits or rolls back after it.",
+              "xpReward": 15
+            },
+            {
+              "id": "quarkus-m2-5",
+              "prompt": "Where are readiness probes exposed?",
+              "choices": [
+                "/healthz",
+                "/q/health/ready",
+                "/actuator/health",
+                "/status"
+              ],
+              "correctIndex": 1,
+              "explanation": "SmallRye Health provides the /q/health endpoints used by Kubernetes probes.",
+              "xpReward": 15
+            },
+            {
+              "id": "quarkus-m2-6",
+              "prompt": "What is @RegisterRestClient for?",
+              "choices": [
+                "Registering a new route",
+                "Reading a properties file",
+                "Calling another HTTP service as a typed client",
+                "Starting a database"
+              ],
+              "correctIndex": 2,
+              "explanation": "The REST client extension generates an implementation of the annotated interface.",
+              "xpReward": 15
+            },
+            {
+              "id": "quarkus-m2-7",
+              "prompt": "Why return a DTO instead of an entity?",
+              "choices": [
+                "Entities cannot be serialised",
+                "DTOs are faster to compile",
+                "It is required by CDI",
+                "It decouples the API from the persistence model"
+              ],
+              "correctIndex": 3,
+              "explanation": "A DTO avoids leaking columns and lazy relations that do not belong in the public API.",
+              "xpReward": 15
+            },
+            {
+              "id": "quarkus-m2-8",
+              "prompt": "What does @POST usually imply in a resource?",
+              "choices": [
+                "A JSON body is deserialised into the parameter",
+                "A redirect to the home page",
+                "An empty response always",
+                "A database rollback"
+              ],
+              "correctIndex": 0,
+              "explanation": "The message body reader converts the request body into the declared Java type.",
+              "xpReward": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "actix",
+      "name": "Actix Web",
+      "icon": "Ac",
+      "accentColor": "#E95420",
+      "language": "Rust",
+      "tagline": "A fast Rust web framework built on the actor model, tokio and tower middleware.",
+      "modules": [
+        {
+          "id": "actix-m1",
+          "title": "Server and handlers",
+          "description": "Start a server, register routes and return typed responses.",
+          "reading": [
+            "HttpServer::new takes a factory closure that builds an App for each worker thread. The closure must be Send because it can run on several threads.",
+            "App::new().route(\"/items\", web::get().to(list)) attaches a handler to a path and method. Routes are tried in registration order.",
+            "A handler is an async function whose arguments implement FromRequest and whose return type implements Responder - StatusCode, Json<T>, String and tuples all do.",
+            "#[actix_web::main] expands to a tokio main function. Tokio supplies the async runtime that drives the handlers.",
+            "Middleware such as Logger or Cors is added with wrap (whole app) or wrap_data for scopes; tower layers run around the request."
+          ],
+          "questions": [
+            {
+              "id": "actix-m1-1",
+              "prompt": "What does HttpServer::new receive?",
+              "choices": [
+                "A SQL connection string",
+                "A closure that builds an App per worker",
+                "A compiled binary",
+                "A list of HTML templates"
+              ],
+              "correctIndex": 1,
+              "explanation": "The factory is called for each worker thread, so it must be Send + Clone.",
+              "xpReward": 15
+            },
+            {
+              "id": "actix-m1-2",
+              "prompt": "What does web::get().to(list) do?",
+              "choices": [
+                "Returns an HTTP 200 immediately",
+                "Creates a GET database table",
+                "Registers list as the handler for GET on that path",
+                "Renames the route"
+              ],
+              "correctIndex": 2,
+              "explanation": "A Route combines a guard (method) with a handler.",
+              "xpReward": 15
+            },
+            {
+              "id": "actix-m1-3",
+              "prompt": "Which trait must a handler's return type implement?",
+              "choices": [
+                "Serialize",
+                "Clone",
+                "Display",
+                "Responder"
+              ],
+              "correctIndex": 3,
+              "explanation": "Responder converts the value into an HttpResponse.",
+              "xpReward": 15
+            },
+            {
+              "id": "actix-m1-4",
+              "prompt": "What does #[actix_web::main] do?",
+              "choices": [
+                "Starts a tokio runtime for the server",
+                "Compiles the project in release mode",
+                "Opens a browser",
+                "Creates a SQLite database"
+              ],
+              "correctIndex": 0,
+              "explanation": "It is an attribute macro wrapping the async main function in a runtime.",
+              "xpReward": 15
+            },
+            {
+              "id": "actix-m1-5",
+              "prompt": "What does web::Path<T> extract?",
+              "choices": [
+                "The request body",
+                "Typed path parameters",
+                "Response headers",
+                "A database row"
+              ],
+              "correctIndex": 1,
+              "explanation": "Path deserialises the captured segments into a tuple or struct with serde.",
+              "xpReward": 15
+            },
+            {
+              "id": "actix-m1-6",
+              "prompt": "How do you answer with JSON and a status?",
+              "choices": [
+                "Return a HashMap",
+                "Print to stdout",
+                "Return (StatusCode::CREATED, Json(item))",
+                "Call response.json() on the server"
+              ],
+              "correctIndex": 2,
+              "explanation": "Tuples of (status, responder) are themselves responders.",
+              "xpReward": 15
+            },
+            {
+              "id": "actix-m1-7",
+              "prompt": "What does middleware::Logger add?",
+              "choices": [
+                "A new route",
+                "A database pool",
+                "An HTML parser",
+                "Request logging around the app"
+              ],
+              "correctIndex": 3,
+              "explanation": "Logger records method, path, status and duration for each request.",
+              "xpReward": 15
+            },
+            {
+              "id": "actix-m1-8",
+              "prompt": "Why register routes in order?",
+              "choices": [
+                "The first matching route handles the request",
+                "Routes are sorted by name",
+                "The last one always wins",
+                "Order does not matter"
+              ],
+              "correctIndex": 0,
+              "explanation": "Actix walks the route table in registration order and stops at the first match.",
+              "xpReward": 15
+            }
+          ]
+        },
+        {
+          "id": "actix-m2",
+          "title": "Extractors, state and errors",
+          "description": "Share state, consume bodies and turn errors into responses.",
+          "reading": [
+            "web::Data<T> wraps shared state in an Arc internally; cloning the Data for a handler only bumps a reference count, it does not clone the state itself.",
+            "An extractor that consumes the body - Json<T>, Bytes, String - must be the last argument of a handler, because the body can only be read once.",
+            "A custom error type becomes a response by implementing ResponseError. It decides the status code and the body instead of leaking a Debug print.",
+            "App::wrap applies middleware to the whole app; Scope groups routes under a prefix and can have its own middleware and guards.",
+            "Returning Result<T, E> from a handler works because both sides are responders: Ok becomes the success response and Err goes through the error's ResponseError."
+          ],
+          "questions": [
+            {
+              "id": "actix-m2-1",
+              "prompt": "Why is web::Data cheap to clone?",
+              "choices": [
+                "It copies the whole state",
+                "It wraps an Arc and only bumps a counter",
+                "It uses a static global",
+                "It serialises the state"
+              ],
+              "correctIndex": 1,
+              "explanation": "Arc gives shared ownership; each handler gets a cheap handle.",
+              "xpReward": 15
+            },
+            {
+              "id": "actix-m2-2",
+              "prompt": "Where must Json<T> appear in a handler?",
+              "choices": [
+                "First",
+                "Anywhere",
+                "As the last argument",
+                "It cannot be an argument"
+              ],
+              "correctIndex": 2,
+              "explanation": "It consumes the body, so no extractor may need the body after it.",
+              "xpReward": 15
+            },
+            {
+              "id": "actix-m2-3",
+              "prompt": "How does a custom error become a response?",
+              "choices": [
+                "Implement Display",
+                "Derive Clone",
+                "Register it in Cargo.toml",
+                "Implement ResponseError"
+              ],
+              "correctIndex": 3,
+              "explanation": "ResponseError maps the error into a status code and body.",
+              "xpReward": 15
+            },
+            {
+              "id": "actix-m2-4",
+              "prompt": "What does App::wrap do?",
+              "choices": [
+                "Adds middleware to the whole application",
+                "Wraps the state in an Arc",
+                "Creates a new route",
+                "Changes the server port"
+              ],
+              "correctIndex": 0,
+              "explanation": "wrap applies a tower layer around every request handled by that App.",
+              "xpReward": 15
+            },
+            {
+              "id": "actix-m2-5",
+              "prompt": "What does Scope provide?",
+              "choices": [
+                "A second server process",
+                "A prefix and shared configuration for a group of routes",
+                "A database transaction",
+                "A JSON schema"
+              ],
+              "correctIndex": 1,
+              "explanation": "Scopes keep large apps modular by nesting routers under a path.",
+              "xpReward": 15
+            },
+            {
+              "id": "actix-m2-6",
+              "prompt": "What does Query<T> extract?",
+              "choices": [
+                "The request body",
+                "Response cookies",
+                "Typed query-string parameters",
+                "The user's session"
+              ],
+              "correctIndex": 2,
+              "explanation": "Query deserialises the query string into a struct with serde.",
+              "xpReward": 15
+            },
+            {
+              "id": "actix-m2-7",
+              "prompt": "What happens with Result<T, E> in a handler?",
+              "choices": [
+                "It panics on Err",
+                "It returns 200 with null",
+                "It aborts the server",
+                "Ok and Err are both converted to responses"
+              ],
+              "correctIndex": 3,
+              "explanation": "Responder is implemented for Result when both variants are responders.",
+              "xpReward": 15
+            },
+            {
+              "id": "actix-m2-8",
+              "prompt": "Why use web::Bytes?",
+              "choices": [
+                "To read the raw body without deserialising",
+                "To read a configuration file",
+                "To send a redirect",
+                "To clone the state"
+              ],
+              "correctIndex": 0,
+              "explanation": "Bytes is the raw body extractor and, like Json, must come last.",
+              "xpReward": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qt",
+      "name": "Qt",
+      "icon": "Qt",
+      "accentColor": "#41CD52",
+      "language": "C++",
+      "tagline": "The C++ framework for desktop GUIs: signals, slots, an event loop and a rich widget set.",
+      "modules": [
+        {
+          "id": "qt-m1",
+          "title": "Signals and slots",
+          "description": "How objects communicate without knowing each other's implementation.",
+          "reading": [
+            "A signal is a member function declared under signals:. You only declare it; the meta-object compiler (moc) generates the implementation.",
+            "A slot is an ordinary member function that can be connected to a signal. The sender does not need to know which slots are listening.",
+            "QObject::connect(sender, &Sender::clicked, receiver, &Receiver::save) establishes the link. emit clicked() triggers every connected slot.",
+            "A direct connection calls the slot synchronously in the emitting thread; a queued connection posts the call to the receiver's event loop, which is how cross-thread signals work.",
+            "Objects form a parent-child tree: deleting a parent deletes its children, which removes the need to manually delete every widget."
+          ],
+          "questions": [
+            {
+              "id": "qt-m1-1",
+              "prompt": "What is a signal in Qt?",
+              "choices": [
+                "A C++ exception",
+                "A declared function whose implementation moc generates",
+                "A thread",
+                "A widget layout"
+              ],
+              "correctIndex": 1,
+              "explanation": "You declare signals under 'signals:' and moc writes the emission code.",
+              "xpReward": 15
+            },
+            {
+              "id": "qt-m1-2",
+              "prompt": "What is a slot?",
+              "choices": [
+                "A special kind of constructor",
+                "A compiler directive",
+                "A member function that can be connected to a signal",
+                "A database column"
+              ],
+              "correctIndex": 2,
+              "explanation": "Slots are normal C++ functions with meta-object information attached.",
+              "xpReward": 15
+            },
+            {
+              "id": "qt-m1-3",
+              "prompt": "What does emit do?",
+              "choices": [
+                "Deletes an object",
+                "Starts a new process",
+                "Paints a widget",
+                "Triggers a signal so connected slots run"
+              ],
+              "correctIndex": 3,
+              "explanation": "emit is a macro that calls the generated signal implementation.",
+              "xpReward": 15
+            },
+            {
+              "id": "qt-m1-4",
+              "prompt": "When is a queued connection used?",
+              "choices": [
+                "When sender and receiver live in different threads",
+                "Only for buttons",
+                "Only at application startup",
+                "When the slot is private"
+              ],
+              "correctIndex": 0,
+              "explanation": "Queued connections post an event to the receiver's event loop, so the call happens on its thread.",
+              "xpReward": 15
+            },
+            {
+              "id": "qt-m1-5",
+              "prompt": "What does Q_OBJECT enable?",
+              "choices": [
+                "Automatic memory allocation",
+                "The meta-object features: signals, slots and properties",
+                "C++20 coroutines",
+                "Network access"
+              ],
+              "correctIndex": 1,
+              "explanation": "moc processes classes with Q_OBJECT to generate meta-object code.",
+              "xpReward": 15
+            },
+            {
+              "id": "qt-m1-6",
+              "prompt": "What does disconnect do?",
+              "choices": [
+                "Deletes the receiver",
+                "Stops the event loop",
+                "Removes a previously created signal-slot connection",
+                "Renames the signal"
+              ],
+              "correctIndex": 2,
+              "explanation": "Disconnecting prevents future emissions from reaching that slot.",
+              "xpReward": 15
+            },
+            {
+              "id": "qt-m1-7",
+              "prompt": "Can a lambda be used as a slot?",
+              "choices": [
+                "No, only member functions",
+                "Only in Qt 4",
+                "Only with Q_OBJECT",
+                "Yes - connect can take a functor"
+              ],
+              "correctIndex": 3,
+              "explanation": "The function-pointer connect syntax accepts any callable with a compatible signature.",
+              "xpReward": 15
+            },
+            {
+              "id": "qt-m1-8",
+              "prompt": "What happens when a parent widget is deleted?",
+              "choices": [
+                "Its children are deleted too",
+                "Children leak",
+                "Children move to the root",
+                "Nothing happens to them"
+              ],
+              "correctIndex": 0,
+              "explanation": "QObject ownership deletes children recursively, which simplifies GUI cleanup.",
+              "xpReward": 15
+            }
+          ]
+        },
+        {
+          "id": "qt-m2",
+          "title": "Event loop and widgets",
+          "description": "What keeps a GUI alive, how widgets are laid out and how drawing happens.",
+          "reading": [
+            "QApplication::exec() starts the event loop. The loop waits for events (mouse, keyboard, timers, posted calls) and dispatches them to the right object until quit().",
+            "QWidget is the base class for visible UI elements. A widget with no parent becomes a top-level window; layouts manage the position and size of child widgets.",
+            "QLayout (QVBoxLayout, QHBoxLayout, QGridLayout) arranges widgets and reacts to resizing, instead of hard-coding pixel coordinates.",
+            "QTimer emits timeout() periodically. It is the usual way to poll, animate or defer work to the next turn of the event loop.",
+            "To draw custom content you subclass a widget and override paintEvent, using a QPainter. Long work belongs in a worker thread, never in paintEvent."
+          ],
+          "questions": [
+            {
+              "id": "qt-m2-1",
+              "prompt": "What does QApplication::exec() do?",
+              "choices": [
+                "Compiles the UI files",
+                "Starts the event loop and blocks until quit",
+                "Creates a database",
+                "Opens a network socket"
+              ],
+              "correctIndex": 1,
+              "explanation": "The event loop is the heart of a Qt GUI application.",
+              "xpReward": 15
+            },
+            {
+              "id": "qt-m2-2",
+              "prompt": "What does a layout manager do?",
+              "choices": [
+                "Draws text",
+                "Manages threads",
+                "Positions and resizes child widgets automatically",
+                "Serialises JSON"
+              ],
+              "correctIndex": 2,
+              "explanation": "Layouts replace fixed coordinates and adapt to window size.",
+              "xpReward": 15
+            },
+            {
+              "id": "qt-m2-3",
+              "prompt": "Which widget becomes a top-level window?",
+              "choices": [
+                "Every QWidget",
+                "Only QMainWindow",
+                "Only QDialog",
+                "A widget created without a parent"
+              ],
+              "correctIndex": 3,
+              "explanation": "A widget with no parent is a window; with a parent it is embedded in that parent.",
+              "xpReward": 15
+            },
+            {
+              "id": "qt-m2-4",
+              "prompt": "What does QTimer::timeout mean?",
+              "choices": [
+                "The timer's interval has elapsed",
+                "The window was closed",
+                "A slot threw an exception",
+                "The widget was painted"
+              ],
+              "correctIndex": 0,
+              "explanation": "Connect timeout() to a slot to run code periodically.",
+              "xpReward": 15
+            },
+            {
+              "id": "qt-m2-5",
+              "prompt": "Where do you draw custom graphics?",
+              "choices": [
+                "In the constructor only",
+                "Override paintEvent and use QPainter",
+                "In main()",
+                "In a QSettings file"
+              ],
+              "correctIndex": 1,
+              "explanation": "paintEvent is called whenever the widget needs repainting; QPainter does the drawing.",
+              "xpReward": 15
+            },
+            {
+              "id": "qt-m2-6",
+              "prompt": "Why not do heavy work in paintEvent?",
+              "choices": [
+                "QPainter forbids it",
+                "Widgets cannot call functions there",
+                "It blocks the UI thread and makes the app freeze",
+                "It uses too much memory"
+              ],
+              "correctIndex": 2,
+              "explanation": "Paint callbacks must be fast; long tasks belong in a worker thread.",
+              "xpReward": 15
+            },
+            {
+              "id": "qt-m2-7",
+              "prompt": "What is the model/view pattern in Qt?",
+              "choices": [
+                "A way to connect signals",
+                "A layout manager",
+                "A build system",
+                "A model supplies data to views that display it"
+              ],
+              "correctIndex": 3,
+              "explanation": "QAbstractItemModel separates data from presentation, so several views can share a model.",
+              "xpReward": 15
+            },
+            {
+              "id": "qt-m2-8",
+              "prompt": "Which thread may touch widgets?",
+              "choices": [
+                "The GUI thread",
+                "Any thread",
+                "Only the main thread at startup",
+                "Only worker threads"
+              ],
+              "correctIndex": 0,
+              "explanation": "Qt widgets are not thread-safe; use signals and slots to communicate with the GUI thread.",
+              "xpReward": 15
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

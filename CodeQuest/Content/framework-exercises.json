@@ -1,0 +1,988 @@
+{
+  "tracks": [
+    {
+      "frameworkId": "django",
+      "language": "python",
+      "problems": [
+        {
+          "id": "fw-django-1",
+          "title": "URL resolver",
+          "description": "Django routes a request by matching the path against the patterns in urls.py. Read N patterns (one per line) and then a path. Print the first pattern that matches, followed by its captured parameters as name=value pairs separated by spaces. <int:name> captures digits and prints an integer; <str:name> captures anything without a slash. Print 404 when nothing matches.",
+          "starterCode": "import re\nimport sys\n\n# le a entrada, resolve a rota e imprime o resultado\n",
+          "xpReward": 40,
+          "testCases": [
+            {
+              "input": "3\narticles/<int:pk>/\narticles/new/\nabout/\narticles/42/",
+              "expectedOutput": "articles/<int:pk>/ pk=42\n"
+            },
+            {
+              "input": "2\nusers/<int:id>/\nusers/me/\nusers/me/",
+              "expectedOutput": "users/me/\n"
+            },
+            {
+              "input": "1\nsearch/<str:q>\nsearch/hello world",
+              "expectedOutput": "search/<str:q> q=hello world\n"
+            },
+            {
+              "input": "2\nfiles/<str:name>\nfiles/a/b\n",
+              "expectedOutput": "404\n"
+            }
+          ],
+          "hints": [
+            "Turn each pattern into a regular expression, keeping the converters in order.",
+            "Compare the patterns in the order they were given - the first match wins."
+          ],
+          "referenceSolution": "import re\nimport sys\n\ndef compile_pattern(p):\n    parts = []\n    names = []\n    i = 0\n    while i < len(p):\n        if p[i] == '<':\n            j = p.index('>', i)\n            conv, name = p[i + 1:j].split(':')\n            names.append((name, conv))\n            parts.append(r'(\\d+)' if conv == 'int' else r'([^/]+)')\n            i = j + 1\n        else:\n            j = p.find('<', i)\n            if j == -1:\n                j = len(p)\n            parts.append(re.escape(p[i:j]))\n            i = j\n    return re.compile('^' + ''.join(parts) + '$'), names\n\nlines = sys.stdin.read().split('\\n')\nn = int(lines[0])\nraw_patterns = lines[1:1 + n]\npath = lines[1 + n].strip()\ncompiled = [compile_pattern(p) for p in raw_patterns]\n\nfor raw, (rx, names) in zip(raw_patterns, compiled):\n    m = rx.match(path)\n    if m:\n        out = [raw]\n        for (name, conv), value in zip(names, m.groups()):\n            out.append(f'{name}={int(value) if conv == \"int\" else value}')\n        print(' '.join(out))\n        break\nelse:\n    print('404')\n"
+        },
+        {
+          "id": "fw-django-2",
+          "title": "Template render",
+          "description": "A template renders {{ name }} placeholders from a context. Read a template line, then context lines in the form name=value. Print the rendered line: every placeholder that has a value is replaced, an unknown placeholder is left as it is, and context entries nobody asked for are ignored.",
+          "starterCode": "import re\nimport sys\n\n# le o template e o contexto e imprime o resultado\n",
+          "xpReward": 35,
+          "testCases": [
+            {
+              "input": "Hello {{ name }}, you are {{ age }}!\nname=Ada\nage=36",
+              "expectedOutput": "Hello Ada, you are 36!\n"
+            },
+            {
+              "input": "Total: {{ total }} {{ currency }}\ntotal=42",
+              "expectedOutput": "Total: 42 {{ currency }}\n"
+            },
+            {
+              "input": "No placeholders here\nname=Ada",
+              "expectedOutput": "No placeholders here\n"
+            },
+            {
+              "input": "{{ a }}{{ b }}\na=1\nb=2",
+              "expectedOutput": "12\n"
+            }
+          ],
+          "hints": [
+            "re.sub with a function lets you decide per placeholder.",
+            "Split each context line on the first '=' only - values may contain '='."
+          ],
+          "referenceSolution": "import re\nimport sys\n\nlines = sys.stdin.read().split('\\n')\ntemplate = lines[0]\nctx = {}\nfor line in lines[1:]:\n    if '=' in line:\n        key, value = line.split('=', 1)\n        ctx[key.strip()] = value\n\nprint(re.sub(r'\\{\\{\\s*(\\w+)\\s*\\}\\}', lambda m: ctx.get(m.group(1), m.group(0)), template))\n"
+        },
+        {
+          "id": "fw-django-3",
+          "title": "QuerySet filter",
+          "description": "Read a number of records 'name|year' and then a minimum year. Print the names whose year is at least the minimum, in alphabetical order, one per line.",
+          "starterCode": "# le os registos e o ano minimo; imprime os nomes\n",
+          "xpReward": 40,
+          "testCases": [
+            {
+              "input": "3\nAda|2020\nBruno|2018\nCarla|2022\n2021",
+              "expectedOutput": "Carla\n"
+            },
+            {
+              "input": "2\nZoe|1999\nAmy|2005\n2000",
+              "expectedOutput": "Amy\n"
+            },
+            {
+              "input": "2\nAda|2020\nBruno|2018\n2030",
+              "expectedOutput": ""
+            }
+          ],
+          "hints": [
+            "A QuerySet filtra antes de ordenar.",
+            "Split each record on '|' and compare the year as an integer."
+          ],
+          "referenceSolution": "import sys\n\nlines = sys.stdin.read().split('\\n')\nn = int(lines[0])\nrecords = [(lines[1+i].split('|')[0], int(lines[1+i].split('|')[1])) for i in range(n)]\nminimum = int(lines[1+n])\nfor name, year in sorted(records):\n    if year >= minimum:\n        print(name)\n"
+        },
+        {
+          "id": "fw-django-4",
+          "title": "Form validation",
+          "description": "Read lines of text. Print valid for a line that contains exactly one '@', a dot after it, and no spaces; invalid otherwise. Stop at an empty line.",
+          "starterCode": "# valida cada linha como se fosse um email\n",
+          "xpReward": 35,
+          "testCases": [
+            {
+              "input": "ada@example.com\nada.example.com\n",
+              "expectedOutput": "valid\ninvalid\n"
+            },
+            {
+              "input": "a@b.c\n@start.com\nx@y\n",
+              "expectedOutput": "valid\ninvalid\ninvalid\n"
+            }
+          ],
+          "hints": [
+            "Check the position of '@' and '.' relative to it.",
+            "An empty line ends the input."
+          ],
+          "referenceSolution": "import sys\n\nfor raw in sys.stdin.read().split('\\n'):\n    line = raw.strip()\n    if line == '':\n        break\n    at = line.find('@')\n    ok = line.count('@') == 1 and at > 0 and '.' in line[at+1:] and ' ' not in line\n    print('valid' if ok else 'invalid')\n"
+        }
+      ]
+    },
+    {
+      "frameworkId": "fastapi",
+      "language": "python",
+      "problems": [
+        {
+          "id": "fw-fastapi-1",
+          "title": "Path validation",
+          "description": "FastAPI validates a path parameter from its type annotation. Read a route with exactly one parameter, the declared type (int or str) and a path. Print '200 <value>' when the segment converts (int must be a whole number, str accepts anything without a slash) or '422 <route>' when it does not.",
+          "starterCode": "import re\nimport sys\n\n# le rota, tipo e caminho; imprime 200 <valor> ou 422 <rota>\n",
+          "xpReward": 40,
+          "testCases": [
+            {
+              "input": "/items/{item_id}\nint\n/items/42",
+              "expectedOutput": "200 42\n"
+            },
+            {
+              "input": "/items/{item_id}\nint\n/items/abc",
+              "expectedOutput": "422 /items/{item_id}\n"
+            },
+            {
+              "input": "/users/{name}\nstr\n/users/ada",
+              "expectedOutput": "200 ada\n"
+            },
+            {
+              "input": "/items/{item_id}\nint\n/items/4.2",
+              "expectedOutput": "422 /items/{item_id}\n"
+            }
+          ],
+          "hints": [
+            "Cut the prefix and the suffix around the parameter, then validate what is left.",
+            "An int parameter rejects '4.2' and 'abc' - both are 422."
+          ],
+          "referenceSolution": "import re\nimport sys\n\nlines = [l.strip() for l in sys.stdin.read().split('\\n') if l.strip()]\nroute, kind, path = lines[0], lines[1], lines[2]\nm = re.match(r'^(.*)\\{(\\w+)\\}(.*)$', route)\nprefix, name, suffix = m.group(1), m.group(2), m.group(3)\n\nif not path.startswith(prefix) or not path.endswith(suffix):\n    print(f'422 {route}')\nelse:\n    end = len(path) - len(suffix) if suffix else len(path)\n    raw = path[len(prefix):end]\n    if '/' in raw or raw == '':\n        print(f'422 {route}')\n    elif kind == 'int':\n        try:\n            print(f'200 {int(raw)}')\n        except ValueError:\n            print(f'422 {route}')\n    else:\n        print(f'200 {raw}')\n"
+        },
+        {
+          "id": "fw-fastapi-2",
+          "title": "Dependency chain",
+          "description": "A dependency may depend on other dependencies. Read lines 'name=dep1,dep2' and print the creation order: every dependency is created after the ones it needs. When two beans are independent, keep the order they were declared in.",
+          "starterCode": "import sys\n\n# le as dependencias e imprime a ordem de criacao\n",
+          "xpReward": 45,
+          "testCases": [
+            {
+              "input": "session=engine\nengine=\nrepo=session",
+              "expectedOutput": "engine session repo\n"
+            },
+            {
+              "input": "a=\nb=a\nc=b",
+              "expectedOutput": "a b c\n"
+            },
+            {
+              "input": "handler=repo,config\nrepo=db\ndb=\nconfig=",
+              "expectedOutput": "db repo config handler\n"
+            },
+            {
+              "input": "solo=",
+              "expectedOutput": "solo\n"
+            }
+          ],
+          "hints": [
+            "Resolve depth-first and append a bean only after its dependencies.",
+            "A bean may be listed as a dependency before it is declared - keep the map and resolve on demand."
+          ],
+          "referenceSolution": "import sys\n\ndeps = {}\nfor line in sys.stdin.read().split('\\n'):\n    if '=' not in line:\n        continue\n    name, rest = line.split('=', 1)\n    deps[name.strip()] = [d.strip() for d in rest.split(',') if d.strip()]\n\ndone = []\n\ndef resolve(name):\n    if name in done:\n        return\n    for dep in deps.get(name, []):\n        resolve(dep)\n    done.append(name)\n\nfor name in list(deps):\n    resolve(name)\n\nprint(' '.join(done))\n"
+        },
+        {
+          "id": "fw-fastapi-3",
+          "title": "Status code",
+          "description": "Read an operation name (create, delete, get or update) and print the HTTP status FastAPI would normally use: create=201, delete=204, get=200, update=200, otherwise 400.",
+          "starterCode": "# imprime o codigo de status da operacao\n",
+          "xpReward": 30,
+          "testCases": [
+            {
+              "input": "create",
+              "expectedOutput": "201\n"
+            },
+            {
+              "input": "delete",
+              "expectedOutput": "204\n"
+            },
+            {
+              "input": "get",
+              "expectedOutput": "200\n"
+            },
+            {
+              "input": "unknown",
+              "expectedOutput": "400\n"
+            }
+          ],
+          "hints": [
+            "A POST that creates a resource answers 201.",
+            "A DELETE with no body answers 204."
+          ],
+          "referenceSolution": "import sys\nname = sys.stdin.read().strip().split('\\n')[0]\nprint({'create': 201, 'delete': 204, 'get': 200, 'update': 200}.get(name, 400))\n"
+        },
+        {
+          "id": "fw-fastapi-4",
+          "title": "Query string",
+          "description": "Read a query string such as page=2&sort=name and print the pairs sorted by key, separated by spaces. Ignore empty pairs.",
+          "starterCode": "# analisa a query string e imprime os pares ordenados\n",
+          "xpReward": 35,
+          "testCases": [
+            {
+              "input": "page=2&sort=name",
+              "expectedOutput": "page=2 sort=name\n"
+            },
+            {
+              "input": "b=2&a=1&c=3",
+              "expectedOutput": "a=1 b=2 c=3\n"
+            },
+            {
+              "input": "q=hello%20world&page=1",
+              "expectedOutput": "page=1 q=hello%20world\n"
+            }
+          ],
+          "hints": [
+            "Split on '&', then on the first '='.",
+            "Sort by key before printing."
+          ],
+          "referenceSolution": "import sys\nraw = sys.stdin.read().strip()\npairs = []\nfor part in raw.split('&'):\n    if '=' in part:\n        key, value = part.split('=', 1)\n        if key:\n            pairs.append((key, value))\nprint(' '.join(f'{k}={v}' for k, v in sorted(pairs)))\n"
+        }
+      ]
+    },
+    {
+      "frameworkId": "aspnet",
+      "language": "csharp",
+      "problems": [
+        {
+          "id": "fw-aspnet-1",
+          "title": "Service lifetimes",
+          "description": "A container creates instances on demand. Read registrations 'name=lifetime' (singleton or transient) and then one resolve per line. Print the id of the instance returned, numbered in creation order starting at 1: a singleton reuses its first instance, a transient always creates a new one. Print ? for an unknown name.",
+          "starterCode": "using System;\nusing System.Collections.Generic;\n\nclass Program\n{\n    static void Main()\n    {\n        // le os registos e as resolucoes e imprime o id de cada instancia\n    }\n}\n",
+          "xpReward": 40,
+          "testCases": [
+            {
+              "input": "logger=singleton\nrepo=transient\nlogger\nrepo\nrepo\nlogger",
+              "expectedOutput": "1\n2\n3\n1\n"
+            },
+            {
+              "input": "a=transient\na\na\na",
+              "expectedOutput": "1\n2\n3\n"
+            },
+            {
+              "input": "only=singleton\nonly\nunknown\nonly",
+              "expectedOutput": "1\n?\n1\n"
+            },
+            {
+              "input": "x=singleton\ny=singleton\ny\nx",
+              "expectedOutput": "1\n2\n"
+            }
+          ],
+          "hints": [
+            "Read the whole input, then split registrations from resolutions at the first line without '='.",
+            "A transient must not overwrite the id a singleton is holding - keep the lifetime next to the id."
+          ],
+          "referenceSolution": "using System;\nusing System.Collections.Generic;\n\nclass Program\n{\n    static void Main()\n    {\n        var lines = Console.In.ReadToEnd().Replace(\"\\r\", \"\")\n            .Split('\\n', StringSplitOptions.RemoveEmptyEntries);\n        var lifetime = new Dictionary<string, string>();\n        var instances = new Dictionary<string, int>();\n        int next = 1;\n        int i = 0;\n\n        for (; i < lines.Length && lines[i].Contains('='); i++)\n        {\n            var parts = lines[i].Split('=');\n            lifetime[parts[0].Trim()] = parts[1].Trim();\n        }\n\n        for (; i < lines.Length; i++)\n        {\n            var name = lines[i].Trim();\n            if (!lifetime.ContainsKey(name))\n            {\n                Console.WriteLine(\"?\");\n                continue;\n            }\n            if (lifetime[name] == \"singleton\" && instances.TryGetValue(name, out var id))\n            {\n                Console.WriteLine(id);\n                continue;\n            }\n            instances[name] = next;\n            Console.WriteLine(next);\n            next++;\n        }\n    }\n}\n"
+        },
+        {
+          "id": "fw-aspnet-2",
+          "title": "Route constraints",
+          "description": "A route only matches when its constraint accepts the segment. Read a route with one parameter, its constraint (int, alpha or any) and a path. Print match when the path fits the route and the segment satisfies the constraint, otherwise print 404.",
+          "starterCode": "using System;\nusing System.Text.RegularExpressions;\n\nclass Program\n{\n    static void Main()\n    {\n        // le rota, restricao e caminho; imprime match ou 404\n    }\n}\n",
+          "xpReward": 35,
+          "testCases": [
+            {
+              "input": "/orders/{id}\nint\n/orders/42",
+              "expectedOutput": "match\n"
+            },
+            {
+              "input": "/orders/{id}\nint\n/orders/abc",
+              "expectedOutput": "404\n"
+            },
+            {
+              "input": "/tags/{name}\nalpha\n/tags/rust",
+              "expectedOutput": "match\n"
+            },
+            {
+              "input": "/files/{name}\nany\n/files/a/b",
+              "expectedOutput": "404\n"
+            }
+          ],
+          "hints": [
+            "Cut the prefix and the suffix, then test only what is left.",
+            "'any' accepts anything without a slash, including digits."
+          ],
+          "referenceSolution": "using System;\nusing System.Text.RegularExpressions;\n\nclass Program\n{\n    static void Main()\n    {\n        var lines = Console.In.ReadToEnd().Replace(\"\\r\", \"\")\n            .Split('\\n', StringSplitOptions.RemoveEmptyEntries);\n        var route = lines[0].Trim();\n        var constraint = lines[1].Trim();\n        var path = lines[2].Trim();\n\n        var m = Regex.Match(route, @\"^(.*)\\{(\\w+)\\}(.*)$\");\n        var prefix = m.Groups[1].Value;\n        var suffix = m.Groups[3].Value;\n\n        if (!path.StartsWith(prefix) || !path.EndsWith(suffix))\n        {\n            Console.WriteLine(\"404\");\n            return;\n        }\n\n        var raw = path.Substring(prefix.Length, path.Length - prefix.Length - suffix.Length);\n        bool ok = constraint switch\n        {\n            \"int\" => int.TryParse(raw, out _),\n            \"alpha\" => raw.Length > 0 && Array.TrueForAll(raw.ToCharArray(), char.IsLetter),\n            _ => raw.Length > 0 && !raw.Contains('/')\n        };\n\n        Console.WriteLine(ok ? \"match\" : \"404\");\n    }\n}\n"
+        },
+        {
+          "id": "fw-aspnet-3",
+          "title": "Middleware order",
+          "description": "Read N middleware names, then an incoming request. Print the order in which they run: first the names in registration order, then the same names in reverse (the response travels back up the pipeline).",
+          "starterCode": "using System;\n\nclass Program {\n    static void Main() {\n        // imprime a ordem de execucao do pipeline\n    }\n}\n",
+          "xpReward": 45,
+          "testCases": [
+            {
+              "input": "3\nlogging\nauth\nrouting",
+              "expectedOutput": "logging auth\nauth logging\n"
+            },
+            {
+              "input": "1\nonly",
+              "expectedOutput": "\n\n"
+            },
+            {
+              "input": "4\na\nb\nc\nd",
+              "expectedOutput": "a b c\nc b a\n"
+            }
+          ],
+          "hints": [
+            "The request goes down the list, the response comes back in reverse.",
+            "Read the whole input first."
+          ],
+          "referenceSolution": "using System;\nusing System.Linq;\n\nclass Program {\n    static void Main() {\n        var lines = Console.In.ReadToEnd().Replace(\"\\r\", \"\")\n            .Split('\\n', StringSplitOptions.RemoveEmptyEntries);\n        var names = lines.Take(Math.Min(lines.Length, int.Parse(lines[0]))).Skip(1).ToArray();\n        Console.WriteLine(string.Join(\" \", names));\n        Console.WriteLine(string.Join(\" \", names.Reverse()));\n    }\n}\n"
+        },
+        {
+          "id": "fw-aspnet-4",
+          "title": "Results",
+          "description": "Read one of ok, created, notFound, badRequest or unauthorized and print the status code each Results helper produces.",
+          "starterCode": "using System;\n\nclass Program {\n    static void Main() {\n        // imprime a ordem de execucao do pipeline\n    }\n}\n",
+          "xpReward": 30,
+          "testCases": [
+            {
+              "input": "ok",
+              "expectedOutput": "200\n"
+            },
+            {
+              "input": "created",
+              "expectedOutput": "201\n"
+            },
+            {
+              "input": "notFound",
+              "expectedOutput": "404\n"
+            },
+            {
+              "input": "unauthorized",
+              "expectedOutput": "401\n"
+            }
+          ],
+          "hints": [
+            "Results.NotFound() is 404.",
+            "Results.Created() is 201."
+          ],
+          "referenceSolution": "using System;\n\nclass Program {\n    static void Main() {\n        var name = Console.ReadLine()?.Trim() ?? \"\";\n        var code = name switch {\n            \"ok\" => 200, \"created\" => 201, \"notFound\" => 404,\n            \"badRequest\" => 400, \"unauthorized\" => 401, _ => 500 };\n        Console.WriteLine(code);\n    }\n}\n"
+        }
+      ]
+    },
+    {
+      "frameworkId": "spring",
+      "language": "java",
+      "problems": [
+        {
+          "id": "fw-spring-1",
+          "title": "Constructor injection",
+          "description": "A container builds a bean by building its dependencies first. Read lines 'bean=dep1,dep2' and then the bean to create. Print the creation order, one bean per line, dependencies before the bean that needs them. Print error when a dependency is unknown or the graph has a cycle.",
+          "starterCode": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // le o grafo de beans e imprime a ordem de criacao\n    }\n}\n",
+          "xpReward": 45,
+          "testCases": [
+            {
+              "input": "service=repository\nrepository=connection\nconnection=\nservice",
+              "expectedOutput": "connection\nrepository\nservice\n"
+            },
+            {
+              "input": "a=b\nb=a\na",
+              "expectedOutput": "error\n"
+            },
+            {
+              "input": "handler=repo\nrepo=missing\nhandler",
+              "expectedOutput": "error\n"
+            },
+            {
+              "input": "solo=\nsolo",
+              "expectedOutput": "solo\n"
+            }
+          ],
+          "hints": [
+            "Resolve depth-first and add a bean to the order only after its dependencies.",
+            "Keep a 'visiting' set to detect a cycle instead of recursing forever."
+          ],
+          "referenceSolution": "import java.util.*;\n\npublic class Main {\n    static Map<String, List<String>> deps = new LinkedHashMap<>();\n    static List<String> order = new ArrayList<>();\n    static Set<String> visiting = new HashSet<>();\n\n    static boolean resolve(String name) {\n        if (order.contains(name)) return true;\n        if (!deps.containsKey(name)) return false;\n        if (!visiting.add(name)) return false;\n        for (String d : deps.get(name)) {\n            if (!resolve(d)) return false;\n        }\n        visiting.remove(name);\n        order.add(name);\n        return true;\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String target = null;\n        while (sc.hasNextLine()) {\n            String line = sc.nextLine().trim();\n            if (line.isEmpty()) continue;\n            if (!line.contains(\"=\")) { target = line; continue; }\n            String[] parts = line.split(\"=\", 2);\n            List<String> list = new ArrayList<>();\n            if (!parts[1].isBlank()) {\n                for (String d : parts[1].split(\",\")) list.add(d.trim());\n            }\n            deps.put(parts[0].trim(), list);\n        }\n        if (target == null || !resolve(target)) {\n            System.out.println(\"error\");\n            return;\n        }\n        for (String n : order) System.out.println(n);\n    }\n}\n"
+        },
+        {
+          "id": "fw-spring-2",
+          "title": "Component scan",
+          "description": "Component scanning registers every class annotated with a stereotype. Read lines 'ClassName=annotation' (Component, Service, Repository or Controller) and then the annotation to look for. Print the bean names of that stereotype in declaration order, separated by spaces, or none.",
+          "starterCode": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // le as classes e a anotacao procurada e imprime os beans\n    }\n}\n",
+          "xpReward": 35,
+          "testCases": [
+            {
+              "input": "UserService=Service\nUserRepository=Repository\nMailService=Service\nService",
+              "expectedOutput": "UserService MailService\n"
+            },
+            {
+              "input": "HomeController=Controller\nUserService=Service\nComponent",
+              "expectedOutput": "none\n"
+            },
+            {
+              "input": "A=Component\nB=Component\nC=Component\nComponent",
+              "expectedOutput": "A B C\n"
+            },
+            {
+              "input": "Only=Repository\nService",
+              "expectedOutput": "none\n"
+            }
+          ],
+          "hints": [
+            "The query is the last line without '='.",
+            "Keep the declaration order - the scan finds classes in the order they appear."
+          ],
+          "referenceSolution": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        List<String[]> beans = new ArrayList<>();\n        String query = null;\n        while (sc.hasNextLine()) {\n            String line = sc.nextLine().trim();\n            if (line.isEmpty()) continue;\n            if (!line.contains(\"=\")) { query = line; continue; }\n            String[] parts = line.split(\"=\", 2);\n            beans.add(new String[] { parts[0].trim(), parts[1].trim() });\n        }\n        StringBuilder sb = new StringBuilder();\n        for (String[] b : beans) {\n            if (b[1].equals(query)) sb.append(b[0]).append(' ');\n        }\n        System.out.println(sb.length() == 0 ? \"none\" : sb.toString().trim());\n    }\n}\n"
+        },
+        {
+          "id": "fw-spring-3",
+          "title": "Bean scope",
+          "description": "Read registrations 'bean=singleton|prototype' then one resolution per line. Print the instance id returned: singleton reuses its first id, prototype creates a new one each time. Ids start at 1 in creation order.",
+          "starterCode": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // imprime o id da instancia devolvida a cada resolucao\n    }\n}\n",
+          "xpReward": 45,
+          "testCases": [
+            {
+              "input": "a=singleton\nb=prototype\na\nb\nb\na",
+              "expectedOutput": "1\n2\n3\n1\n"
+            },
+            {
+              "input": "x=prototype\nx\nx",
+              "expectedOutput": "1\n2\n"
+            }
+          ],
+          "hints": [
+            "A prototype bean is a new object on every injection.",
+            "Keep one counter for all beans."
+          ],
+          "referenceSolution": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        Map<String,String> scope = new LinkedHashMap<>();\n        Map<String,Integer> first = new HashMap<>();\n        List<String> resolves = new ArrayList<>();\n        boolean resolving = false;\n        while (sc.hasNextLine()) {\n            String line = sc.nextLine().trim();\n            if (line.isEmpty()) continue;\n            if (!resolving && line.contains(\"=\")) {\n                String[] p = line.split(\"=\", 2);\n                scope.put(p[0], p[1]);\n            } else { resolving = true; resolves.add(line); }\n        }\n        int next = 1;\n        for (String name : resolves) {\n            String s = scope.getOrDefault(name, \"singleton\");\n            if (s.equals(\"singleton\") && first.containsKey(name)) {\n                System.out.println(first.get(name));\n            } else {\n                first.put(name, next);\n                System.out.println(next);\n                next++;\n            }\n        }\n    }\n}\n"
+        },
+        {
+          "id": "fw-spring-4",
+          "title": "Request mapping",
+          "description": "Read route lines 'METHOD /path=methodName' then a request 'METHOD /path'. Print the first matching method name, or 404.",
+          "starterCode": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // le as rotas e o pedido e imprime o metodo\n    }\n}\n",
+          "xpReward": 35,
+          "testCases": [
+            {
+              "input": "GET /users=list\nPOST /users=create\nGET /users",
+              "expectedOutput": "list\n"
+            },
+            {
+              "input": "GET /a=first\nGET /a=second\nGET /a",
+              "expectedOutput": "first\n"
+            }
+          ],
+          "hints": [
+            "The request is the last line without '='.",
+            "The first match wins."
+          ],
+          "referenceSolution": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        List<String[]> routes = new ArrayList<>();\n        String request = \"\";\n        while (sc.hasNextLine()) {\n            String line = sc.nextLine().trim();\n            if (line.isEmpty()) continue;\n            if (line.contains(\"=\")) {\n                String[] p = line.split(\"=\", 2);\n                String[] left = p[0].trim().split(\"\\\\s+\");\n                routes.add(new String[]{left[0], left[1], p[1].trim()});\n            } else request = line;\n        }\n        String[] req = request.split(\"\\\\s+\");\n        for (String[] r : routes) {\n            if (r[0].equals(req[0]) && r[1].equals(req[1])) {\n                System.out.println(r[2]);\n                return;\n            }\n        }\n        System.out.println(\"404\");\n    }\n}\n"
+        }
+      ]
+    },
+    {
+      "frameworkId": "axum",
+      "language": "rust",
+      "problems": [
+        {
+          "id": "fw-axum-1",
+          "title": "Router",
+          "description": "A router matches the method and the path. Read route lines 'METHOD /path=handler' and then a request line 'METHOD /path'. Print the handler of the first matching route, or 404. Paths match exactly.",
+          "starterCode": "use std::io::{self, BufRead};\n\nfn main() {\n    // le as rotas e o pedido e imprime o handler ou 404\n}\n",
+          "xpReward": 40,
+          "testCases": [
+            {
+              "input": "GET /users=list_users\nPOST /users=create_user\nGET /users",
+              "expectedOutput": "list_users\n"
+            },
+            {
+              "input": "GET /health=health\nPOST /health=write_health\nPOST /health",
+              "expectedOutput": "write_health\n"
+            },
+            {
+              "input": "GET /a=first\nGET /a=second\nGET /a",
+              "expectedOutput": "first\n"
+            },
+            {
+              "input": "GET /x=handler\nGET /y",
+              "expectedOutput": "404\n"
+            }
+          ],
+          "hints": [
+            "Split a route line on the first '=' - the left side is the method and the path.",
+            "The request is the last line without '='."
+          ],
+          "referenceSolution": "use std::io::{self, BufRead};\n\nfn main() {\n    let lines: Vec<String> = io::stdin().lock().lines().map(|l| l.unwrap()).collect();\n    let mut routes: Vec<(String, String, String)> = Vec::new();\n    let mut request = String::new();\n\n    for raw in lines {\n        let line = raw.trim().to_string();\n        if line.is_empty() { continue; }\n        if let Some((left, handler)) = line.split_once('=') {\n            let parts: Vec<&str> = left.split_whitespace().collect();\n            if parts.len() == 2 {\n                routes.push((parts[0].to_string(), parts[1].to_string(), handler.trim().to_string()));\n            }\n        } else {\n            request = line;\n        }\n    }\n\n    let req: Vec<&str> = request.split_whitespace().collect();\n    if req.len() < 2 { println!(\"404\"); return; }\n\n    for (method, path, handler) in &routes {\n        if method == req[0] && path == req[1] {\n            println!(\"{}\", handler);\n            return;\n        }\n    }\n    println!(\"404\");\n}\n"
+        },
+        {
+          "id": "fw-axum-2",
+          "title": "Path extractor",
+          "description": "The Path extractor deserialises the captured segments. Read a route such as /users/{id}/posts/{slug} and a path. Print the captured parameters as name=value pairs separated by spaces when the path has the same shape, or 400 when it does not.",
+          "starterCode": "use std::io::{self, BufRead};\n\nfn main() {\n    // le a rota e o caminho e imprime os parametros ou 400\n}\n",
+          "xpReward": 40,
+          "testCases": [
+            {
+              "input": "/users/{id}/posts/{slug}\n/users/42/posts/hello",
+              "expectedOutput": "id=42 slug=hello\n"
+            },
+            {
+              "input": "/users/{id}\n/users/42/extra",
+              "expectedOutput": "400\n"
+            },
+            {
+              "input": "/files/{name}\n/files/",
+              "expectedOutput": "400\n"
+            },
+            {
+              "input": "/a/{x}/b\n/a/1/b",
+              "expectedOutput": "x=1\n"
+            }
+          ],
+          "hints": [
+            "Compare segment by segment: a literal must be equal, a {name} captures anything.",
+            "An empty captured segment is not a valid parameter - answer 400."
+          ],
+          "referenceSolution": "use std::io::{self, BufRead};\n\nfn main() {\n    let lines: Vec<String> = io::stdin().lock().lines().map(|l| l.unwrap()).collect();\n    let route = lines[0].trim();\n    let path = lines[1].trim();\n\n    let route_parts: Vec<&str> = route.trim_matches('/').split('/').collect();\n    let path_parts: Vec<&str> = path.trim_matches('/').split('/').collect();\n\n    if route_parts.len() != path_parts.len() { println!(\"400\"); return; }\n\n    let mut out: Vec<String> = Vec::new();\n    for (r, p) in route_parts.iter().zip(path_parts.iter()) {\n        if r.starts_with('{') && r.ends_with('}') {\n            let name = &r[1..r.len() - 1];\n            if p.is_empty() { println!(\"400\"); return; }\n            out.push(format!(\"{}={}\", name, p));\n        } else if r != p {\n            println!(\"400\");\n            return;\n        }\n    }\n    println!(\"{}\", out.join(\" \"));\n}\n"
+        },
+        {
+          "id": "fw-axum-3",
+          "title": "Shared state",
+          "description": "Handlers receive a clone of the shared state. Read the number of handlers and print how many Arc pointers exist afterwards: one for the original plus one per handler.",
+          "starterCode": "use std::io::{self, BufRead};\n\nfn main() {\n    // imprime o numero de ponteiros Arc\n}\n",
+          "xpReward": 30,
+          "testCases": [
+            {
+              "input": "0",
+              "expectedOutput": "1\n"
+            },
+            {
+              "input": "1",
+              "expectedOutput": "2\n"
+            },
+            {
+              "input": "5",
+              "expectedOutput": "6\n"
+            }
+          ],
+          "hints": [
+            "Arc::clone increments a reference counter.",
+            "The original state also holds a pointer."
+          ],
+          "referenceSolution": "use std::io::{self, BufRead};\n\nfn main() {\n    let line = io::stdin().lock().lines().next().unwrap().unwrap();\n    let n: usize = line.trim().parse().unwrap();\n    println!(\"{}\", n + 1);\n}\n"
+        },
+        {
+          "id": "fw-axum-4",
+          "title": "Error mapping",
+          "description": "Read an error name (notFound, badRequest, unauthorized or internal) and print its HTTP status code: 404, 400, 401 or 500.",
+          "starterCode": "use std::io::{self, BufRead};\n\nfn main() {\n    // imprime o codigo HTTP do erro\n}\n",
+          "xpReward": 30,
+          "testCases": [
+            {
+              "input": "notFound",
+              "expectedOutput": "404\n"
+            },
+            {
+              "input": "badRequest",
+              "expectedOutput": "400\n"
+            },
+            {
+              "input": "unauthorized",
+              "expectedOutput": "401\n"
+            },
+            {
+              "input": "internal",
+              "expectedOutput": "500\n"
+            }
+          ],
+          "hints": [
+            "A custom error implements IntoResponse.",
+            "internal maps to 500."
+          ],
+          "referenceSolution": "use std::io::{self, BufRead};\n\nfn main() {\n    let name = io::stdin().lock().lines().next().unwrap().unwrap();\n    let code = match name.trim() {\n        \"notFound\" => 404, \"badRequest\" => 400, \"unauthorized\" => 401, _ => 500\n    };\n    println!(\"{}\", code);\n}\n"
+        }
+      ]
+    },
+    {
+      "frameworkId": "postgresql",
+      "language": "python",
+      "runner": "sql",
+      "problems": [
+        {
+          "id": "fw-pg-1",
+          "title": "Total per customer",
+          "description": "Using the bundled schema, write a query that returns each customer's name and the sum of their order amounts, ordered by name. Columns: name, total.",
+          "starterCode": "-- escreve aqui a tua consulta SQL\n",
+          "xpReward": 45,
+          "testCases": [
+            {
+              "input": "",
+              "expectedOutput": "Ada\t200\nBruno\t155\nCarla\t230\nDiego\t75\nElena\t150\nFabio\t15\n"
+            }
+          ],
+          "hints": [
+            "GROUP BY the customer name.",
+            "ORDER BY name ascending."
+          ],
+          "referenceSolution": "SELECT c.name, SUM(o.amount) AS total\nFROM customers c JOIN orders o ON o.customer_id = c.id\nGROUP BY c.name\nORDER BY c.name;"
+        },
+        {
+          "id": "fw-pg-2",
+          "title": "Customers in Lisbon",
+          "description": "Write a query returning the names of customers whose city is Lisbon, alphabetically.",
+          "starterCode": "-- escreve aqui a tua consulta SQL\n",
+          "xpReward": 35,
+          "testCases": [
+            {
+              "input": "",
+              "expectedOutput": "Ada\nCarla\nFabio\n"
+            }
+          ],
+          "hints": [
+            "WHERE city = 'Lisbon'.",
+            "ORDER BY name."
+          ],
+          "referenceSolution": "SELECT name FROM customers WHERE city = 'Lisbon' ORDER BY name;"
+        },
+        {
+          "id": "fw-pg-3",
+          "title": "Orders above average",
+          "description": "Write a query returning the ids of orders whose amount is above the average amount of all orders, ordered by id.",
+          "starterCode": "-- escreve aqui a tua consulta SQL\n",
+          "xpReward": 40,
+          "testCases": [
+            {
+              "input": "",
+              "expectedOutput": "1\n4\n8\n10\n"
+            }
+          ],
+          "hints": [
+            "A scalar subquery can compute the average.",
+            "Compare amount > (SELECT AVG(amount) FROM orders)."
+          ],
+          "referenceSolution": "SELECT id FROM orders WHERE amount > (SELECT AVG(amount) FROM orders) ORDER BY id;"
+        },
+        {
+          "id": "fw-pg-4",
+          "title": "Count by status",
+          "description": "Write a query returning each status and the number of orders with that status, ordered by status.",
+          "starterCode": "-- escreve aqui a tua consulta SQL\n",
+          "xpReward": 40,
+          "testCases": [
+            {
+              "input": "",
+              "expectedOutput": "cancelled\t1\npaid\t6\npending\t3\n"
+            }
+          ],
+          "hints": [
+            "GROUP BY status.",
+            "COUNT(*) counts rows in each group."
+          ],
+          "referenceSolution": "SELECT status, COUNT(*) AS n FROM orders GROUP BY status ORDER BY status;"
+        },
+        {
+          "id": "fw-pg-5",
+          "title": "Never ordered",
+          "description": "Write a query returning the names of customers who have no orders, alphabetically.",
+          "starterCode": "-- escreve aqui a tua consulta SQL\n",
+          "xpReward": 45,
+          "testCases": [
+            {
+              "input": "",
+              "expectedOutput": ""
+            }
+          ],
+          "hints": [
+            "LEFT JOIN then IS NULL on the right side.",
+            "NOT IN with a subquery also works."
+          ],
+          "referenceSolution": "SELECT c.name FROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nWHERE o.id IS NULL\nORDER BY c.name;"
+        }
+      ],
+      "project": {
+        "title": "Projeto guiado — relatório de vendas",
+        "summary": "Cinco consultas que constroem, passo a passo, um relatório de vendas: totais por cliente, filtro por cidade, comparação com a média, contagem por estado e clientes inativos. Cada passo corre contra a base e tem saída verificável.",
+        "steps": [
+          {
+            "problemId": "fw-pg-1",
+            "title": "Totais por cliente",
+            "goal": "Agregar os pedidos por cliente: a base do relatório."
+          },
+          {
+            "problemId": "fw-pg-2",
+            "title": "Filtrar por cidade",
+            "goal": "Restringir o relatório a uma cidade com WHERE."
+          },
+          {
+            "problemId": "fw-pg-3",
+            "title": "Comparar com a média",
+            "goal": "Usar uma subconsulta para separar o que está acima do normal."
+          },
+          {
+            "problemId": "fw-pg-4",
+            "title": "Contar por estado",
+            "goal": "Agrupar por uma coluna de estado e contar linhas."
+          },
+          {
+            "problemId": "fw-pg-5",
+            "title": "Encontrar quem não comprou",
+            "goal": "Fechar com um LEFT JOIN que encontra a ausência: o caso que o relatório esquece."
+          }
+        ]
+      }
+    },
+    {
+      "frameworkId": "flask",
+      "language": "python",
+      "problems": [
+        {
+          "id": "fw-flask-1",
+          "title": "Route decorator",
+          "description": "Read route declarations '@app.route(\"/path\")' one per line. Print the paths in declaration order, one per line.",
+          "starterCode": "# extrai os caminhos dos decoradores\n",
+          "xpReward": 35,
+          "testCases": [
+            {
+              "input": "@app.route(\"/\")\n@app.route(\"/about\")",
+              "expectedOutput": "/\n/about\n"
+            },
+            {
+              "input": "@app.route('/health')\n# comment\n@app.route('/x')",
+              "expectedOutput": "/health\n/x\n"
+            }
+          ],
+          "hints": [
+            "The path is the text between the quotes.",
+            "Keep declaration order."
+          ],
+          "referenceSolution": "import sys, re\n\nfor line in sys.stdin.read().split('\\n'):\n    m = re.search(r'@app\\.route\\(\\s*[\\'\"]([^\\'\"]+)[\\'\"]', line)\n    if m:\n        print(m.group(1))\n"
+        },
+        {
+          "id": "fw-flask-2",
+          "title": "Request args",
+          "description": "Read a query string and a key. Print the value for that key, or none when absent.",
+          "starterCode": "# le a query string e a chave\n",
+          "xpReward": 30,
+          "testCases": [
+            {
+              "input": "a=1&b=2\nb",
+              "expectedOutput": "2\n"
+            },
+            {
+              "input": "a=1&a=2\na",
+              "expectedOutput": "1\n"
+            },
+            {
+              "input": "a=1\nz",
+              "expectedOutput": "none\n"
+            }
+          ],
+          "hints": [
+            "Use the same parsing as a query string in any framework.",
+            "Only the first occurrence matters."
+          ],
+          "referenceSolution": "import sys\n\nlines = sys.stdin.read().split('\\n')\nraw, key = lines[0].strip(), lines[1].strip()\nfound = 'none'\nfor part in raw.split('&'):\n    if '=' in part:\n        k, v = part.split('=', 1)\n        if k == key:\n            found = v\n            break\nprint(found)\n"
+        }
+      ]
+    },
+    {
+      "frameworkId": "blazor",
+      "language": "csharp",
+      "problems": [
+        {
+          "id": "fw-blazor-1",
+          "title": "Component parameters",
+          "description": "Read component declarations 'Name=[Parameter]' and print the names of the components whose property is a parameter, in declaration order.",
+          "starterCode": "using System;\n\nclass Program {\n    static void Main() {\n        // imprime a ordem de execucao do pipeline\n    }\n}\n",
+          "xpReward": 35,
+          "testCases": [
+            {
+              "input": "Title=[Parameter]\nCount=plain\nItems=[Parameter]",
+              "expectedOutput": "Title\nItems\n"
+            },
+            {
+              "input": "Only=plain",
+              "expectedOutput": ""
+            }
+          ],
+          "hints": [
+            "The marker lives in square brackets.",
+            "Print one name per line."
+          ],
+          "referenceSolution": "using System;\nusing System.Linq;\n\nclass Program {\n    static void Main() {\n        foreach (var line in Console.In.ReadToEnd().Replace(\"\\r\", \"\")\n            .Split('\\n', StringSplitOptions.RemoveEmptyEntries)) {\n            if (line.Contains(\"[Parameter]\"))\n                Console.WriteLine(line.Split('=')[0].Trim());\n        }\n    }\n}\n"
+        },
+        {
+          "id": "fw-blazor-2",
+          "title": "Render count",
+          "description": "Read N state changes and print how many renders occur: the initial render plus one per change, except changes whose value is unchanged (reported as 'same').",
+          "starterCode": "using System;\n\nclass Program {\n    static void Main() {\n        // imprime a ordem de execucao do pipeline\n    }\n}\n",
+          "xpReward": 35,
+          "testCases": [
+            {
+              "input": "3\nchange\nchange\nsame",
+              "expectedOutput": "3\n"
+            },
+            {
+              "input": "1\nsame",
+              "expectedOutput": "1\n"
+            },
+            {
+              "input": "2\nchange\nchange",
+              "expectedOutput": "3\n"
+            }
+          ],
+          "hints": [
+            "Blazor re-renders when a parameter value changes.",
+            "The first render always happens."
+          ],
+          "referenceSolution": "using System;\nusing System.Linq;\n\nclass Program {\n    static void Main() {\n        var lines = Console.In.ReadToEnd().Replace(\"\\r\", \"\")\n            .Split('\\n', StringSplitOptions.RemoveEmptyEntries);\n        int renders = 1;\n        foreach (var line in lines.Skip(1))\n            if (!line.Equals(\"same\", StringComparison.OrdinalIgnoreCase)) renders++;\n        Console.WriteLine(renders);\n    }\n}\n"
+        }
+      ]
+    },
+    {
+      "frameworkId": "quarkus",
+      "language": "java",
+      "problems": [
+        {
+          "id": "fw-quarkus-1",
+          "title": "Config value",
+          "description": "Read config lines 'key=value' and then a key. Print its value, or missing.",
+          "starterCode": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // le a configuracao e imprime o valor da chave\n    }\n}\n",
+          "xpReward": 30,
+          "testCases": [
+            {
+              "input": "quarkus.http.port=8080\nname=demo\nname",
+              "expectedOutput": "demo\n"
+            },
+            {
+              "input": "a=1\nz",
+              "expectedOutput": "missing\n"
+            }
+          ],
+          "hints": [
+            "Config comes from application.properties.",
+            "Split on the first '='."
+          ],
+          "referenceSolution": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        Map<String,String> cfg = new LinkedHashMap<>();\n        String key = null;\n        while (sc.hasNextLine()) {\n            String line = sc.nextLine().trim();\n            if (line.isEmpty()) continue;\n            if (line.contains(\"=\")) {\n                String[] p = line.split(\"=\", 2);\n                cfg.put(p[0], p[1]);\n            } else key = line;\n        }\n        System.out.println(cfg.getOrDefault(key, \"missing\"));\n    }\n}\n"
+        },
+        {
+          "id": "fw-quarkus-2",
+          "title": "REST resource",
+          "description": "Read mappings 'METHOD /path=methodName' and a request. Print the first matching method name, or 404.",
+          "starterCode": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // encaminha o pedido para o metodo certo\n    }\n}\n",
+          "xpReward": 35,
+          "testCases": [
+            {
+              "input": "GET /items=list\nPOST /items=add\nGET /items",
+              "expectedOutput": "list\n"
+            },
+            {
+              "input": "GET /x=a\nGET /y",
+              "expectedOutput": "404\n"
+            }
+          ],
+          "hints": [
+            "Quarkus uses the same verb+path matching as JAX-RS.",
+            "The first mapping wins."
+          ],
+          "referenceSolution": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        List<String[]> routes = new ArrayList<>();\n        String req = \"\";\n        while (sc.hasNextLine()) {\n            String line = sc.nextLine().trim();\n            if (line.isEmpty()) continue;\n            if (line.contains(\"=\")) {\n                String[] p = line.split(\"=\", 2);\n                String[] left = p[0].trim().split(\"\\\\s+\");\n                routes.add(new String[]{left[0], left[1], p[1].trim()});\n            } else req = line;\n        }\n        String[] r = req.split(\"\\\\s+\");\n        for (String[] route : routes)\n            if (route[0].equals(r[0]) && route[1].equals(r[1])) {\n                System.out.println(route[2]);\n                return;\n            }\n        System.out.println(\"404\");\n    }\n}\n"
+        }
+      ]
+    },
+    {
+      "frameworkId": "actix",
+      "language": "rust",
+      "problems": [
+        {
+          "id": "fw-actix-1",
+          "title": "Web data",
+          "description": "Read the number of handlers and print how many shared state handles exist after cloning one for each handler: one original plus one per handler.",
+          "starterCode": "use std::io::{self, BufRead};\n\nfn main() {\n    // imprime o numero de handles partilhados\n}\n",
+          "xpReward": 30,
+          "testCases": [
+            {
+              "input": "0",
+              "expectedOutput": "1\n"
+            },
+            {
+              "input": "2",
+              "expectedOutput": "3\n"
+            },
+            {
+              "input": "7",
+              "expectedOutput": "8\n"
+            }
+          ],
+          "hints": [
+            "Data<T> is wrapped in Arc internally.",
+            "The original handle counts too."
+          ],
+          "referenceSolution": "use std::io::{self, BufRead};\n\nfn main() {\n    let line = io::stdin().lock().lines().next().unwrap().unwrap();\n    let n: usize = line.trim().parse().unwrap();\n    println!(\"{}\", n + 1);\n}\n"
+        },
+        {
+          "id": "fw-actix-2",
+          "title": "Extractor order",
+          "description": "An extractor that reads the body must come last. Read extractor names one per line and print ok when the body extractor (Json or Bytes) is the last one or absent, and error otherwise.",
+          "starterCode": "use std::io::{self, BufRead};\n\nfn main() {\n    // valida a ordem dos extractores\n}\n",
+          "xpReward": 35,
+          "testCases": [
+            {
+              "input": "Path\nQuery\nJson",
+              "expectedOutput": "ok\n"
+            },
+            {
+              "input": "Json\nPath",
+              "expectedOutput": "error\n"
+            },
+            {
+              "input": "Path\nQuery",
+              "expectedOutput": "ok\n"
+            }
+          ],
+          "hints": [
+            "Path and Query do not touch the body.",
+            "Json consumes the body and must be last."
+          ],
+          "referenceSolution": "use std::io::{self, BufRead};\n\nfn main() {\n    let names: Vec<String> = io::stdin().lock().lines().map(|l| l.unwrap())\n        .map(|s| s.trim().to_string()).filter(|s| !s.is_empty()).collect();\n    let body_pos = names.iter().position(|n| n == \"Json\" || n == \"Bytes\");\n    let ok = match body_pos {\n        None => true,\n        Some(i) => i + 1 == names.len(),\n    };\n    println!(\"{}\", if ok { \"ok\" } else { \"error\" });\n}\n"
+        }
+      ]
+    },
+    {
+      "frameworkId": "qt",
+      "language": "cpp",
+      "problems": [
+        {
+          "id": "fw-qt-1",
+          "title": "Signal and slot",
+          "description": "Read connections 'signal=slot' and then an emitted signal. Print the slot connected to it, or none.",
+          "starterCode": "using namespace std;\n\n// le as ligacoes e imprime o slot chamado\n",
+          "xpReward": 35,
+          "testCases": [
+            {
+              "input": "clicked=save\nclosed=quit\nclicked",
+              "expectedOutput": "save\n"
+            },
+            {
+              "input": "pressed=fire\nreleased",
+              "expectedOutput": "none\n"
+            }
+          ],
+          "hints": [
+            "A signal can have several slots; print the first one here.",
+            "The emitted signal is the last line."
+          ],
+          "referenceSolution": "using namespace std;\n#include <iostream>\n#include <map>\n#include <string>\n\nint main() {\n    map<string, string> slots;\n    string line, emitted;\n    while (getline(cin, line)) {\n        if (line.empty()) continue;\n        auto pos = line.find('=');\n        if (pos != string::npos) slots[line.substr(0, pos)] = line.substr(pos + 1);\n        else emitted = line;\n    }\n    cout << (slots.count(emitted) ? slots[emitted] : string(\"none\")) << endl;\n}\n"
+        },
+        {
+          "id": "fw-qt-2",
+          "title": "Event order",
+          "description": "Read N queued events 'priority:name' and print the names processed from highest priority to lowest, keeping declaration order for ties (stable sort).",
+          "starterCode": "using namespace std;\n\n// ordena os eventos por prioridade\n",
+          "xpReward": 40,
+          "testCases": [
+            {
+              "input": "3\n1:low\n5:high\n5:alsoHigh",
+              "expectedOutput": "high alsoHigh low\n"
+            },
+            {
+              "input": "2\n0:a\n9:b",
+              "expectedOutput": "b a\n"
+            }
+          ],
+          "hints": [
+            "An event loop drains the highest priority first.",
+            "Use stable_sort to keep ties in order."
+          ],
+          "referenceSolution": "using namespace std;\n#include <algorithm>\n#include <iostream>\n#include <string>\n#include <vector>\n\nstruct Event { int p; string name; };\n\nint main() {\n    int n;\n    cin >> n;\n    vector<Event> events;\n    for (int i = 0; i < n; ++i) {\n        string line;\n        cin >> line;\n        auto pos = line.find(':');\n        events.push_back({stoi(line.substr(0, pos)), line.substr(pos + 1)});\n    }\n    stable_sort(events.begin(), events.end(),\n                [](const Event& a, const Event& b) { return a.p > b.p; });\n    for (size_t i = 0; i < events.size(); ++i) {\n        if (i) cout << ' ';\n        cout << events[i].name;\n    }\n    cout << endl;\n}\n"
+        }
+      ]
+    }
+  ]
+}

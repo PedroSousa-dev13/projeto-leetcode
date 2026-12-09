@@ -1,0 +1,153 @@
+using CodeQuest.Models;
+using CodeQuest.Services;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+
+namespace CodeQuest.ViewModels;
+
+/// <summary>One module row inside a framework track.</summary>
+public record FrameworkModuleItem(
+    string FrameworkId,
+    FrameworkModule Module,
+    bool Unlocked,
+    bool Passed,
+    int Answered,
+    int Total)
+{
+    public string Title => $"Módulo {Module.Number} · {Module.Title}";
+
+    public string StatusText => !Unlocked
+        ? "Bloqueado - passa o módulo anterior"
+        : Passed
+            ? "✔ Passado"
+            : $"{Answered}/{Total} respondidas · passar exige {CorrectNeeded}/{Total}";
+
+    public int CorrectNeeded => (int)Math.Ceiling(Total * UserProgress.TheoryPassThreshold);
+
+    public string ProgressText => $"{Answered}/{Total}";
+
+    public string ReadingCount => Module.Reading.Count == 1
+        ? "1 ponto para ler"
+        : $"{Module.Reading.Count} pontos para ler";
+}
+
+/// <summary>One framework card on the picker screen.</summary>
+public record FrameworkSection(
+    string Id,
+    string Name,
+    string Icon,
+    string AccentColor,
+    string Language,
+    string Tagline,
+    int PassedModules,
+    int TotalModules,
+    IReadOnlyList<FrameworkModuleItem> Modules)
+{
+    public string ProgressText => $"{Language} · {PassedModules}/{TotalModules} módulos passados";
+
+    public string QuestionsText => $"{Modules.Sum(m => m.Total)} questões";
+}
+
+/// <summary>
+/// The "Frameworks" tab: pick a framework, browse its modules, read the module and
+/// then practise it as a quiz. Reuses the theory quiz engine - frameworks are not
+/// executed by the judge, so the practice is code reading, not compilation.
+/// </summary>
+public partial class FrameworksViewModel : ObservableObject
+{
+    /// <summary>Completion bonus of a module, the same value a language level pays.</summary>
+    private const int ModuleCompletionBonus = 50;
+
+    private readonly INavigationService _navigation;
+
+    public FrameworksViewModel(INavigationService navigation, IFrameworkCatalog catalog, IProgressStore progress)
+    {
+        _navigation = navigation;
+        var snapshot = progress.Get();
+
+        Sections = catalog.GetAll().Select(framework =>
+        {
+            var modules = framework.Modules.Select(module =>
+            {
+                bool passed = progress.IsModulePassed(framework.Id, module.Number);
+                bool unlocked = module.Number == 1 || progress.IsModulePassed(framework.Id, module.Number - 1);
+                int answered = module.Questions.Count(q => snapshot.SolvedTheoryIds.Contains(q.Id));
+                return new FrameworkModuleItem(framework.Id, module, unlocked, passed, answered, module.Questions.Count);
+            }).ToList();
+
+            return new FrameworkSection(
+                framework.Id,
+                framework.Name,
+                framework.Icon,
+                framework.AccentColor,
+                framework.Language,
+                framework.Tagline,
+                modules.Count(m => m.Passed),
+                modules.Count,
+                modules);
+        }).ToList();
+    }
+
+    public IReadOnlyList<FrameworkSection> Sections { get; }
+
+    public bool HasContent => Sections.Count > 0;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowPicker))]
+    [NotifyPropertyChangedFor(nameof(ShowDetail))]
+    private FrameworkSection? _selected;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowDetail))]
+    [NotifyPropertyChangedFor(nameof(ShowModule))]
+    private FrameworkModuleItem? _selectedModule;
+
+    /// <summary>Framework picker: no framework chosen yet.</summary>
+    public bool ShowPicker => Selected is null;
+
+    /// <summary>Module list of the chosen framework (the reading page is a third state).</summary>
+    public bool ShowDetail => Selected is not null && SelectedModule is null;
+
+    /// <summary>The reading page of one module.</summary>
+    public bool ShowModule => SelectedModule is not null;
+
+    [RelayCommand]
+    private void SelectFramework(FrameworkSection section) => Selected = section;
+
+    /// <summary>Opens the reading page of a module (the quiz is one click further).</summary>
+    [RelayCommand]
+    private void OpenModule(FrameworkModuleItem item)
+    {
+        if (!item.Unlocked)
+            return;
+        SelectedModule = item;
+    }
+
+    [RelayCommand]
+    private void StartQuiz()
+    {
+        if (Selected is null || SelectedModule is null)
+            return;
+
+        var module = SelectedModule.Module;
+        _navigation.NavigateTo(AppPage.Theory, new FrameworkTheoryNavParam(
+            Selected.Id,
+            module.Number,
+            $"{Selected.Name} · {module.Title}",
+            ModuleCompletionBonus,
+            module.Questions));
+    }
+
+    /// <summary>Goes back one level: module → module list → framework list.</summary>
+    [RelayCommand]
+    private void Back()
+    {
+        if (SelectedModule is not null)
+            SelectedModule = null;
+        else
+            Selected = null;
+    }
+
+    [RelayCommand]
+    private void GoHome() => _navigation.NavigateTo(AppPage.Home);
+}

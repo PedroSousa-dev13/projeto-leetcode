@@ -1,4 +1,5 @@
 using System.IO;
+using CodeQuest.Localization;
 using CodeQuest.Models;
 
 namespace CodeQuest.Services;
@@ -35,15 +36,20 @@ public class RuntimeDetector : IRuntimeDetector
     public string GetExecutablePath(CodingLanguage language) =>
         _paths.TryGetValue(language, out var path) ? path ?? "" : "";
 
-    public string GetMissingRuntimeMessage(CodingLanguage language) => language switch
-    {
-        CodingLanguage.Python => "O Python não está instalado ou não está no PATH. Instala o Python 3 de python.org e confirma que 'python' funciona no terminal.",
-        CodingLanguage.Java => "O JDK não está instalado ou não está no PATH. Instala um JDK (ex.: Temurin 17+) e confirma que 'javac' e 'java' funcionam no terminal.",
-        CodingLanguage.CSharp => "O SDK .NET não está instalado ou não está no PATH. Instala o SDK .NET 8+ de dotnet.microsoft.com e confirma que 'dotnet' funciona no terminal.",
-        CodingLanguage.Cpp => "Não foi encontrado um compilador de C++. Instala o MinGW-w64 (g++) ou o Visual Studio com a carga de trabalho 'Desenvolvimento para Desktop com C++', e garante que o compilador está no PATH.",
-        CodingLanguage.Rust => "O compilador Rust não está no PATH. Instala o rustup em rustup.rs e confirma que 'rustc --version' funciona no terminal.",
-        _ => "O runtime necessário não está instalado."
-    };
+    /// <summary>
+    /// Mensagem que explica o que instalar. Vem da tabela de tradução para acompanhar
+    /// a escolha pt/en — antes era texto fixo em português dentro do serviço.
+    /// </summary>
+    public string GetMissingRuntimeMessage(CodingLanguage language) =>
+        LocalizationService.T(language switch
+        {
+            CodingLanguage.Python => "RuntimeMissingPython",
+            CodingLanguage.Java => "RuntimeMissingJava",
+            CodingLanguage.CSharp => "RuntimeMissingCSharp",
+            CodingLanguage.Cpp => "RuntimeMissingCpp",
+            CodingLanguage.Rust => "RuntimeMissingRust",
+            _ => "RuntimeMissingGeneric"
+        });
 
     private IReadOnlyDictionary<CodingLanguage, string?> DetectAll() => new Dictionary<CodingLanguage, string?>
     {

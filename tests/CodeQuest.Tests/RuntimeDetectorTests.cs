@@ -1,3 +1,4 @@
+using CodeQuest.Localization;
 using CodeQuest.Models;
 using CodeQuest.Services;
 using Xunit;
@@ -33,5 +34,26 @@ public class RuntimeDetectorTests
         Assert.Contains("python", detector.GetMissingRuntimeMessage(CodingLanguage.Python).ToLowerInvariant());
         Assert.Contains("jdk", detector.GetMissingRuntimeMessage(CodingLanguage.Java).ToLowerInvariant());
         Assert.Contains("rustc", detector.GetMissingRuntimeMessage(CodingLanguage.Rust).ToLowerInvariant());
+    }
+
+    [Fact]
+    public void Missing_runtime_messages_follow_the_interface_language()
+    {
+        var detector = new RuntimeDetector();
+        var portuguese = detector.GetMissingRuntimeMessage(CodingLanguage.Python);
+
+        try
+        {
+            LocalizationService.Set(AppLanguage.En);
+            var english = detector.GetMissingRuntimeMessage(CodingLanguage.Python);
+
+            Assert.NotEqual(portuguese, english);
+            Assert.Contains("Python is not installed", english);
+            Assert.DoesNotContain("não está", english);
+        }
+        finally
+        {
+            LocalizationService.Set(AppLanguage.Pt);
+        }
     }
 }

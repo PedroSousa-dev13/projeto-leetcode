@@ -108,7 +108,9 @@ public class LocalCodeRunnerTests
         Environment.SetEnvironmentVariable("PATH", Path.Combine(Path.GetTempPath(), "codequest-empty-path"));
         try
         {
-            var runner = new LocalCodeRunner(new RuntimeDetector());
+            // Só o PATH do processo: a deteção normal também lê o registo e as pastas
+            // conhecidas, o que encontraria as toolchains desta máquina.
+            var runner = new LocalCodeRunner(new RuntimeDetector(includeMachineSources: false));
             foreach (var language in Enum.GetValues<CodingLanguage>())
             {
                 var result = await runner.RunAsync(language, "ignored", [Case("", "x")]);

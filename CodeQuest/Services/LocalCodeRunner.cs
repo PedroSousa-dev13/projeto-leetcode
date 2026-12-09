@@ -21,7 +21,7 @@ public class LocalCodeRunner(IRuntimeDetector detector) : ICodeRunner
     private const int CompileTimeoutMs = 60_000;
     private const int MaxOutputChars = 64_000;
 
-    private sealed record PreparedRun(string FileName, string Arguments, string WorkingDirectory);
+    private sealed record PreparedRun(string FileName, string Arguments, string WorkingDirectory, string? ExtraPath = null);
 
     private sealed record Preparation(PreparedRun? Run, RunResult? Error);
 
@@ -33,6 +33,12 @@ public class LocalCodeRunner(IRuntimeDetector detector) : ICodeRunner
     {
         if (testCases.Count == 0)
             return new RunResult(RunStatus.Failed, [], "This problem has no test cases yet.");
+
+        // A hidden case with no expectation would compare against null and pass any output at all.
+        // Refusing loudly is the only safe behaviour: the caller must resolve it first.
+        if (testCases.Any(t => t.NeedsDerivation))
+            return new RunResult(RunStatus.Failed, [],
+                "Internal: a hidden test case reached the judge without a derived expectation.");
 
         if (!detector.IsAvailable(language))
             return RunResult.MissingRuntime(detector.GetMissingRuntimeMessage(language));
@@ -134,7 +140,11 @@ public class LocalCodeRunner(IRuntimeDetector detector) : ICodeRunner
                 var compile = await ExecuteAsync(new PreparedRun(gpp, $"{Quote(file)} -o {Quote(exe)}", workDir), "", CompileTimeoutMs, sandboxed: false, ct);
                 if (compile.ExitCode != 0)
                     return CompileFailed(compile.StdErr);
-                return new Preparation(new PreparedRun(exe, "", workDir), null);
+
+                // MinGW links against libstdc++-6.dll and friends, which live next to the
+                // compiler. If g++ was found outside the PATH, the produced exe cannot start
+                // unless that folder is added for the run.
+                return new Preparation(new PreparedRun(exe, "", workDir, Path.GetDirectoryName(gpp)), null);
             }
 
             case CodingLanguage.Rust:
@@ -176,6 +186,14 @@ public class LocalCodeRunner(IRuntimeDetector detector) : ICodeRunner
                 UseShellExecute = false,
                 CreateNoWindow = true
             };
+
+            if (!string.IsNullOrWhiteSpace(run.ExtraPath))
+            {
+                // O executável precisa de encontrar as DLLs da toolchain mesmo quando ela
+                // não está no PATH do processo (deteção por pasta conhecida).
+                var current = psi.Environment.TryGetValue("PATH", out var existing) ? existing : "";
+                psi.Environment["PATH"] = run.ExtraPath + Path.PathSeparator + current;
+            }
 
             using var proc = new Process { StartInfo = psi };
             var outBuffer = new StringBuilder();

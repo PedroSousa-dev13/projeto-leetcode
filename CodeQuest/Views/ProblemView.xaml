@@ -263,6 +263,12 @@
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
+
+                            <!-- casos ocultos: contados, nunca revelados -->
+                            <TextBlock Text="{Binding HiddenCaseNote}"
+                                       Style="{StaticResource CdMono}" FontSize="11" Margin="0,2,0,0"
+                                       Foreground="{StaticResource CdMuted}" TextWrapping="Wrap"
+                                       Visibility="{Binding HasHiddenCases, Converter={StaticResource BoolToVisibility}}" />
                         </StackPanel>
                     </ScrollViewer>
                 </DockPanel>
@@ -334,9 +340,20 @@
                                                 <TextBlock Style="{StaticResource CdMono}" FontSize="11"
                                                            Foreground="{StaticResource CdMuted}"
                                                            Text="{Binding TestCase.Input, StringFormat='in   {0}', Converter={StaticResource NewlineToSpaceConverter}}" />
-                                                <TextBlock Style="{StaticResource CdMono}" FontSize="11"
-                                                           Foreground="{StaticResource CdMuted}"
-                                                           Text="{Binding TestCase.ExpectedOutput, StringFormat='exp  {0}', Converter={StaticResource NewlineToSpaceConverter}}" />
+                                                <!-- num caso oculto a expectativa existe mas não se mostra -->
+                                                <TextBlock Text="{Binding TestCase.ExpectedOutput, StringFormat='exp  {0}', Converter={StaticResource NewlineToSpaceConverter}}">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock" BasedOn="{StaticResource CdMono}">
+                                                            <Setter Property="FontSize" Value="11" />
+                                                            <Setter Property="Foreground" Value="{StaticResource CdMuted}" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding TestCase.Hidden}" Value="True">
+                                                                    <Setter Property="Text" Value="exp  (oculto)" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
                                                 <TextBlock Style="{StaticResource CdMono}" FontSize="11"
                                                            Text="{Binding ActualOutput, StringFormat='got  {0}', Converter={StaticResource NewlineToSpaceConverter}}" />
                                                 <TextBlock Text="{Binding Error}" FontFamily="{StaticResource MonoFont}"

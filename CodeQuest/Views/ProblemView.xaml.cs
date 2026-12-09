@@ -27,7 +27,7 @@ public partial class ProblemView : UserControl
 
         // new problem loaded -> push its starter code into the editor
         vm.PropertyChanged += OnViewModelPropertyChanged;
-        Editor.EditorLanguage = vm.Language.Slug();
+        Editor.EditorLanguage = vm.EditorLanguageName;
         PushToEditor(vm.Code);
 
         Editor.CodeChanged += (_, code) =>

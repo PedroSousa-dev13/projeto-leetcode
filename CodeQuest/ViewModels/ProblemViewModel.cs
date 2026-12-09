@@ -9,6 +9,9 @@ namespace CodeQuest.ViewModels;
 public partial class ProblemViewModel : ObservableObject
 {
     private readonly ICodeRunner _codeRunner;
+    private readonly ISqlRunner _sqlRunner;
+    private readonly ITestCaseResolver _caseResolver;
+    private bool _sqlMode;
     private readonly IProgressStore _progress;
     private readonly INavigationService _navigation;
     private readonly ILevelCatalog _catalog;
@@ -16,9 +19,17 @@ public partial class ProblemViewModel : ObservableObject
     private Problem _problem = new Problem("", "", "", "", 0, [], []);
     private Problem? _nextProblem;
 
-    public ProblemViewModel(ICodeRunner codeRunner, IProgressStore progress, INavigationService navigation, ILevelCatalog catalog)
+    public ProblemViewModel(
+        ICodeRunner codeRunner,
+        ISqlRunner sqlRunner,
+        ITestCaseResolver caseResolver,
+        IProgressStore progress,
+        INavigationService navigation,
+        ILevelCatalog catalog)
     {
         _codeRunner = codeRunner;
+        _sqlRunner = sqlRunner;
+        _caseResolver = caseResolver;
         _progress = progress;
         _navigation = navigation;
         _catalog = catalog;
@@ -31,9 +42,29 @@ public partial class ProblemViewModel : ObservableObject
     public string Title => _problem.Title;
     public string Description => _problem.Description;
     public string XpText => $"{_problem.XpReward} XP";
-    public string EditorTabTitle => Language.FileName();
+    public string EditorTabTitle => _sqlMode ? "query.sql" : Language.FileName();
+
+    /// <summary>Monaco language for this problem - SQL exercises are not tied to a CodingLanguage.</summary>
+    public string EditorLanguageName => _sqlMode ? "sql" : Language.Slug();
     public IReadOnlyList<string> Hints => _problem.Hints;
-    public IReadOnlyList<TestCase> TestCases => _problem.TestCases;
+
+    /// <summary>Only the cases the player may inspect: a hidden case never reveals its expectation.</summary>
+    public IReadOnlyList<TestCase> TestCases => _problem.VisibleTestCases;
+
+    public bool HasHiddenCases => _problem.HiddenCaseCount > 0;
+
+    public string HiddenCaseNote => _problem.HiddenCaseCount == 0
+        ? ""
+        : $"+ {_problem.HiddenCaseCount} caso(s) oculto(s): a saída esperada é verificada mas não é mostrada.";
+
+    /// <summary>True on a debugging task: the starter code runs but is wrong, and must be repaired.</summary>
+    public bool IsFixTask => _problem.Kind == ProblemKind.Fix;
+
+    public string KindBadgeText => IsFixTask ? "DEPURAR" : "";
+
+    public string TaskIntro => IsFixTask
+        ? "O código abaixo compila e corre, mas está errado. Lê-o, encontra o defeito e corrige-o."
+        : "Escreve a tua solução e prime Run.";
 
     [ObservableProperty] private string _code = "";
 
@@ -51,6 +82,7 @@ public partial class ProblemViewModel : ObservableObject
 
     public void Load(CodingLanguage language, Problem problem)
     {
+        _sqlMode = false;
         Language = language;
         _problem = problem;
         _nextProblem = null;
@@ -65,13 +97,53 @@ public partial class ProblemViewModel : ObservableObject
         SuccessXpText = "";
         NextHintText = "";
         Results.Clear();
-        StatusMessage = "Escreve a tua solução e prime Run.";
+        StatusMessage = TaskIntro;
 
         OnPropertyChanged(nameof(Title));
         OnPropertyChanged(nameof(Description));
         OnPropertyChanged(nameof(XpText));
         OnPropertyChanged(nameof(Hints));
         OnPropertyChanged(nameof(TestCases));
+        OnPropertyChanged(nameof(HasHiddenCases));
+        OnPropertyChanged(nameof(HiddenCaseNote));
+        OnPropertyChanged(nameof(IsFixTask));
+        OnPropertyChanged(nameof(KindBadgeText));
+        OnPropertyChanged(nameof(TaskIntro));
+        OnPropertyChanged(nameof(EditorTabTitle));
+        OnPropertyChanged(nameof(EditorLanguageName));
+    }
+
+    /// <summary>Opens a SQL exercise: the editor uses SQL and the judge is SQLite in-process.</summary>
+    public void LoadSql(Problem problem)
+    {
+        _sqlMode = true;
+        _problem = problem;
+        _nextProblem = null;
+        LanguageTitle = $"SQL — {problem.Title}";
+        Code = problem.StarterCode;
+
+        AlreadySolved = _progress.IsSolved(problem.Id);
+        IsSolved = false;
+        ShowHints = false;
+        IsRunning = false;
+        SuccessVisible = false;
+        SuccessXpText = "";
+        NextHintText = "";
+        Results.Clear();
+        StatusMessage = "Escreve a tua consulta e prime Run.";
+
+        OnPropertyChanged(nameof(Title));
+        OnPropertyChanged(nameof(Description));
+        OnPropertyChanged(nameof(XpText));
+        OnPropertyChanged(nameof(Hints));
+        OnPropertyChanged(nameof(TestCases));
+        OnPropertyChanged(nameof(HasHiddenCases));
+        OnPropertyChanged(nameof(HiddenCaseNote));
+        OnPropertyChanged(nameof(IsFixTask));
+        OnPropertyChanged(nameof(KindBadgeText));
+        OnPropertyChanged(nameof(TaskIntro));
+        OnPropertyChanged(nameof(EditorTabTitle));
+        OnPropertyChanged(nameof(EditorLanguageName));
     }
 
     [RelayCommand]
@@ -88,7 +160,16 @@ public partial class ProblemViewModel : ObservableObject
 
         try
         {
-            var result = await _codeRunner.RunAsync(Language, Code, _problem.TestCases);
+            // Hidden cases carry no expectation in the JSON: derive it from the reference solution
+            // once per (language, problem) before judging, so the player's output has something
+            // correct to be compared against.
+            var cases = _sqlMode
+                ? _problem.TestCases
+                : await _caseResolver.ResolveAsync(Language, _problem);
+
+            var result = _sqlMode
+            ? await _sqlRunner.RunAsync(Code, cases)
+            : await _codeRunner.RunAsync(Language, Code, cases);
             foreach (var r in result.Results)
                 Results.Add(r);
 
@@ -178,6 +259,15 @@ public partial class ProblemViewModel : ObservableObject
             return "Os testes falharam.";
 
         var first = result.Results[failedIndex];
+
+        // A hidden case must never print its expectation: that is the whole point of hiding it.
+        if (first.TestCase.Hidden)
+        {
+            return $"Falhou no teste {failedIndex + 1} de {result.Results.Count} (caso oculto).\n\n" +
+                   $"Entrada:\n{first.TestCase.Input}\n\nA tua saída:\n{first.ActualOutput}\n\n" +
+                   "A saída esperada deste caso não é mostrada.";
+        }
+
         return $"Falhou no teste {failedIndex + 1} de {result.Results.Count}.\n\n" +
                $"Entrada:\n{first.TestCase.Input}\n\nEsperado:\n{first.TestCase.ExpectedOutput}\n\nA tua saída:\n{first.ActualOutput}";
     }

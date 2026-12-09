@@ -16,6 +16,7 @@ public class ReferenceSolutionTests
     {
         var detector = new RuntimeDetector();
         var runner = new LocalCodeRunner(detector);
+        var resolver = new TestCaseResolver(runner);
         var catalog = new LevelCatalog();
 
         int passed = 0, skipped = 0;
@@ -34,7 +35,11 @@ public class ReferenceSolutionTests
                 Assert.False(string.IsNullOrWhiteSpace(problem.ReferenceSolution),
                     $"{problem.Id} has no reference solution");
 
-                var result = await runner.RunAsync(language, problem.ReferenceSolution!, problem.TestCases);
+                // Hidden cases carry no expectation: derive it from the reference first.
+                var cases = await resolver.ResolveAsync(language, problem);
+                Assert.DoesNotContain(cases, c => c.NeedsDerivation);
+
+                var result = await runner.RunAsync(language, problem.ReferenceSolution!, cases);
                 if (result.AllPassed) { passed++; }
                 else
                 {

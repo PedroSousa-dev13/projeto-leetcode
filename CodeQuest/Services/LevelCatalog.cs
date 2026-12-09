@@ -61,9 +61,10 @@ public class LevelCatalog : ILevelCatalog
                         p.Description,
                         p.StarterCode,
                         p.XpReward,
-                        p.TestCases.Select(t => new TestCase(t.Input, t.ExpectedOutput)).ToList(),
+                        p.TestCases.Select(t => new TestCase(t.Input, t.ExpectedOutput, t.Hidden)).ToList(),
                         p.Hints.ToList(),
-                        p.ReferenceSolution)).ToList(),
+                        p.ReferenceSolution,
+                        ParseKind(p.Kind))).ToList(),
                     l.Theory.Select(q => new TheoryQuestion(
                         q.Id,
                         q.Prompt,
@@ -111,11 +112,21 @@ public class LevelCatalog : ILevelCatalog
         public List<TestCaseDto> TestCases { get; set; } = [];
         public List<string> Hints { get; set; } = [];
         public string? ReferenceSolution { get; set; }
+
+        /// <summary>"fix" marks a debugging task; anything else (or absent) is a write task.</summary>
+        public string? Kind { get; set; }
     }
 
     private sealed class TestCaseDto
     {
         public string Input { get; set; } = "";
-        public string ExpectedOutput { get; set; } = "";
+
+        /// <summary>Absent (null) on hidden cases — the expectation is derived from the reference solution.</summary>
+        public string? ExpectedOutput { get; set; }
+
+        public bool Hidden { get; set; }
     }
+
+    private static ProblemKind ParseKind(string? kind) =>
+        string.Equals(kind, "fix", StringComparison.OrdinalIgnoreCase) ? ProblemKind.Fix : ProblemKind.Write;
 }

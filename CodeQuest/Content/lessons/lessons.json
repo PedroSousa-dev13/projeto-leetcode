@@ -19,7 +19,11 @@
             "python": { "code": "print(\"Olá, mundo!\")", "output": "Olá, mundo!" },
             "csharp": { "code": "Console.WriteLine(\"Olá, mundo!\");", "output": "Olá, mundo!" },
             "java": { "code": "System.out.println(\"Olá, mundo!\");", "output": "Olá, mundo!" },
-            "cpp": { "code": "#include <iostream>\n\nint main() {\n    std::cout << \"Olá, mundo!\" << std::endl;\n    return 0;\n}", "output": "Olá, mundo!" }
+            "cpp": { "code": "#include <iostream>\n\nint main() {\n    std::cout << \"Olá, mundo!\" << std::endl;\n    return 0;\n}", "output": "Olá, mundo!" },
+            "rust": {
+              "code": "fn main() {\n    println!(\"Olá, mundo!\");\n}",
+              "output": "Olá, mundo!"
+            }
           }
         },
         {
@@ -29,7 +33,11 @@
             "python": { "code": "name = input()\nprint(f\"Olá, {name}!\")", "output": "entrada: Ada\nOlá, Ada!" },
             "csharp": { "code": "var name = Console.ReadLine();\nConsole.WriteLine($\"Olá, {name}!\");", "output": "entrada: Ada\nOlá, Ada!" },
             "java": { "code": "var name = new java.util.Scanner(System.in).nextLine();\nSystem.out.println(\"Olá, \" + name + \"!\");", "output": "entrada: Ada\nOlá, Ada!" },
-            "cpp": { "code": "#include <iostream>\n#include <string>\n\nint main() {\n    std::string name;\n    std::getline(std::cin, name);\n    std::cout << \"Olá, \" << name << \"!\" << std::endl;\n    return 0;\n}", "output": "entrada: Ada\nOlá, Ada!" }
+            "cpp": { "code": "#include <iostream>\n#include <string>\n\nint main() {\n    std::string name;\n    std::getline(std::cin, name);\n    std::cout << \"Olá, \" << name << \"!\" << std::endl;\n    return 0;\n}", "output": "entrada: Ada\nOlá, Ada!" },
+            "rust": {
+              "code": "use std::io;\n\nfn main() {\n    let mut name = String::new();\n    io::stdin().read_line(&mut name).unwrap();\n    println!(\"Olá, {}!\", name.trim());\n}",
+              "output": "entrada: Ada\nOlá, Ada!"
+            }
           }
         },
         {
@@ -73,7 +81,11 @@
             "python": { "code": "a, b = 7, 2\nprint(a / b)   # divisão real\nprint(a // b)  # divisão inteira\nprint(a % b)   # resto", "output": "3.5\n3\n1" },
             "csharp": { "code": "int a = 7, b = 2;\nConsole.WriteLine((double)a / b);\nConsole.WriteLine(a / b);\nConsole.WriteLine(a % b);", "output": "3.5\n3\n1" },
             "java": { "code": "int a = 7, b = 2;\nSystem.out.println((double) a / b);\nSystem.out.println(a / b);\nSystem.out.println(a % b);", "output": "3.5\n3\n1" },
-            "cpp": { "code": "int a = 7, b = 2;\nstd::cout << (double)a / b << std::endl;\nstd::cout << a / b << std::endl;\nstd::cout << a % b << std::endl;", "output": "3.5\n3\n1" }
+            "cpp": { "code": "int a = 7, b = 2;\nstd::cout << (double)a / b << std::endl;\nstd::cout << a / b << std::endl;\nstd::cout << a % b << std::endl;", "output": "3.5\n3\n1" },
+            "rust": {
+              "code": "fn main() {\n    let (a, b) = (7, 2);\n    println!(\"{}\", a as f64 / b as f64); // divisão real\n    println!(\"{}\", a / b);              // divisão inteira\n    println!(\"{}\", a % b);              // resto\n}",
+              "output": "3.5\n3\n1"
+            }
           }
         },
         {
@@ -83,7 +95,11 @@
             "python": { "code": "n = int(input())\nprint(n * 2)", "output": "entrada: 21\n42" },
             "csharp": { "code": "var n = int.Parse(Console.ReadLine()!);\nConsole.WriteLine(n * 2);", "output": "entrada: 21\n42" },
             "java": { "code": "var n = Integer.parseInt(new java.util.Scanner(System.in).nextLine());\nSystem.out.println(n * 2);", "output": "entrada: 21\n42" },
-            "cpp": { "code": "int n;\nstd::cin >> n;\nstd::cout << n * 2 << std::endl;", "output": "entrada: 21\n42" }
+            "cpp": { "code": "int n;\nstd::cin >> n;\nstd::cout << n * 2 << std::endl;", "output": "entrada: 21\n42" },
+            "rust": {
+              "code": "use std::io;\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().read_line(&mut line).unwrap();\n    let n: i32 = line.trim().parse().unwrap();\n    println!(\"{}\", n * 2);\n}",
+              "output": "entrada: 21\n42"
+            }
           }
         },
         {
@@ -127,7 +143,11 @@
             "python": { "code": "n = int(input())\nif n % 2 == 0:\n    print(\"Par\")\nelse:\n    print(\"Ímpar\")", "output": "entrada: 7\nÍmpar" },
             "csharp": { "code": "var n = int.Parse(Console.ReadLine()!);\nif (n % 2 == 0)\n    Console.WriteLine(\"Par\");\nelse\n    Console.WriteLine(\"Ímpar\");", "output": "entrada: 7\nÍmpar" },
             "java": { "code": "int n = Integer.parseInt(new java.util.Scanner(System.in).nextLine());\nif (n % 2 == 0)\n    System.out.println(\"Par\");\nelse\n    System.out.println(\"Ímpar\");", "output": "entrada: 7\nÍmpar" },
-            "cpp": { "code": "int n;\nstd::cin >> n;\nif (n % 2 == 0)\n    std::cout << \"Par\" << std::endl;\nelse\n    std::cout << \"Ímpar\" << std::endl;", "output": "entrada: 7\nÍmpar" }
+            "cpp": { "code": "int n;\nstd::cin >> n;\nif (n % 2 == 0)\n    std::cout << \"Par\" << std::endl;\nelse\n    std::cout << \"Ímpar\" << std::endl;", "output": "entrada: 7\nÍmpar" },
+            "rust": {
+              "code": "use std::io;\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().read_line(&mut line).unwrap();\n    let n: i32 = line.trim().parse().unwrap();\n\n    if n % 2 == 0 {\n        println!(\"Par\");\n    } else {\n        println!(\"Ímpar\");\n    }\n}",
+              "output": "entrada: 7\nÍmpar"
+            }
           }
         },
         {
@@ -137,7 +157,11 @@
             "python": { "code": "score = int(input())\nif score >= 90:\n    print(\"A\")\nelif score >= 75:\n    print(\"B\")\nelse:\n    print(\"C\")", "output": "entrada: 80\nB" },
             "csharp": { "code": "var score = int.Parse(Console.ReadLine()!);\nif (score >= 90) Console.WriteLine(\"A\");\nelse if (score >= 75) Console.WriteLine(\"B\");\nelse Console.WriteLine(\"C\");", "output": "entrada: 80\nB" },
             "java": { "code": "int score = Integer.parseInt(new java.util.Scanner(System.in).nextLine());\nif (score >= 90) System.out.println(\"A\");\nelse if (score >= 75) System.out.println(\"B\");\nelse System.out.println(\"C\");", "output": "entrada: 80\nB" },
-            "cpp": { "code": "int score;\nstd::cin >> score;\nif (score >= 90) std::cout << \"A\" << std::endl;\nelse if (score >= 75) std::cout << \"B\" << std::endl;\nelse std::cout << \"C\" << std::endl;", "output": "entrada: 80\nB" }
+            "cpp": { "code": "int score;\nstd::cin >> score;\nif (score >= 90) std::cout << \"A\" << std::endl;\nelse if (score >= 75) std::cout << \"B\" << std::endl;\nelse std::cout << \"C\" << std::endl;", "output": "entrada: 80\nB" },
+            "rust": {
+              "code": "let score = 80;\n\nif score >= 90 {\n    println!(\"A\");\n} else if score >= 75 {\n    println!(\"B\");\n} else {\n    println!(\"C\");\n}",
+              "output": "B"
+            }
           }
         },
         {
@@ -181,7 +205,11 @@
             "python": { "code": "n = int(input())\nfor i in range(1, n + 1):\n    print(i)", "output": "entrada: 3\n1\n2\n3" },
             "csharp": { "code": "var n = int.Parse(Console.ReadLine()!);\nfor (int i = 1; i <= n; i++)\n    Console.WriteLine(i);", "output": "entrada: 3\n1\n2\n3" },
             "java": { "code": "int n = Integer.parseInt(new java.util.Scanner(System.in).nextLine());\nfor (int i = 1; i <= n; i++)\n    System.out.println(i);", "output": "entrada: 3\n1\n2\n3" },
-            "cpp": { "code": "int n;\nstd::cin >> n;\nfor (int i = 1; i <= n; i++)\n    std::cout << i << std::endl;", "output": "entrada: 3\n1\n2\n3" }
+            "cpp": { "code": "int n;\nstd::cin >> n;\nfor (int i = 1; i <= n; i++)\n    std::cout << i << std::endl;", "output": "entrada: 3\n1\n2\n3" },
+            "rust": {
+              "code": "let n = 3;\n\nfor i in 1..=n {\n    println!(\"{}\", i);\n}",
+              "output": "1\n2\n3"
+            }
           }
         },
         {
@@ -191,7 +219,11 @@
             "python": { "code": "n = int(input())\ntotal = 0\nfor i in range(1, n + 1):\n    total += i\nprint(total)", "output": "entrada: 5\n15" },
             "csharp": { "code": "var n = int.Parse(Console.ReadLine()!);\nvar total = 0;\nfor (int i = 1; i <= n; i++) total += i;\nConsole.WriteLine(total);", "output": "entrada: 5\n15" },
             "java": { "code": "int n = Integer.parseInt(new java.util.Scanner(System.in).nextLine());\nint total = 0;\nfor (int i = 1; i <= n; i++) total += i;\nSystem.out.println(total);", "output": "entrada: 5\n15" },
-            "cpp": { "code": "int n;\nstd::cin >> n;\nint total = 0;\nfor (int i = 1; i <= n; i++) total += i;\nstd::cout << total << std::endl;", "output": "entrada: 5\n15" }
+            "cpp": { "code": "int n;\nstd::cin >> n;\nint total = 0;\nfor (int i = 1; i <= n; i++) total += i;\nstd::cout << total << std::endl;", "output": "entrada: 5\n15" },
+            "rust": {
+              "code": "let n = 5;\nlet mut total = 0;\n\nfor i in 1..=n {\n    total += i;\n}\n\nprintln!(\"{}\", total);",
+              "output": "15"
+            }
           }
         },
         {
@@ -235,7 +267,11 @@
             "python": { "code": "word = input()\nprint(len(word))\nprint(word[0])", "output": "entrada: CodeQuest\n9\nC" },
             "csharp": { "code": "var word = Console.ReadLine()!;\nConsole.WriteLine(word.Length);\nConsole.WriteLine(word[0]);", "output": "entrada: CodeQuest\n9\nC" },
             "java": { "code": "String word = new java.util.Scanner(System.in).nextLine();\nSystem.out.println(word.length());\nSystem.out.println(word.charAt(0));", "output": "entrada: CodeQuest\n9\nC" },
-            "cpp": { "code": "std::string word;\nstd::getline(std::cin, word);\nstd::cout << word.size() << std::endl;\nstd::cout << word[0] << std::endl;", "output": "entrada: CodeQuest\n9\nC" }
+            "cpp": { "code": "std::string word;\nstd::getline(std::cin, word);\nstd::cout << word.size() << std::endl;\nstd::cout << word[0] << std::endl;", "output": "entrada: CodeQuest\n9\nC" },
+            "rust": {
+              "code": "let word = String::from(\"CodeQuest\");\n\nprintln!(\"{}\", word.chars().count()); // 9 caracteres\nprintln!(\"{}\", &word[0..1]);              // primeira letra",
+              "output": "9\nC"
+            }
           }
         },
         {
@@ -245,7 +281,11 @@
             "python": { "code": "line = input()\nprint(len(line.split()))\nprint(line.upper())", "output": "entrada: hello world\n2\nHELLO WORLD" },
             "csharp": { "code": "var line = Console.ReadLine()!;\nConsole.WriteLine(line.Split(' ').Length);\nConsole.WriteLine(line.ToUpper());", "output": "entrada: hello world\n2\nHELLO WORLD" },
             "java": { "code": "String line = new java.util.Scanner(System.in).nextLine();\nSystem.out.println(line.split(\" \").length);\nSystem.out.println(line.toUpperCase());", "output": "entrada: hello world\n2\nHELLO WORLD" },
-            "cpp": { "code": "std::string line;\nstd::getline(std::cin, line);\nint words = 0;\nfor (char c : line) if (c == ' ') words++;\nstd::cout << words + 1 << std::endl;\nstd::transform(line.begin(), line.end(), line.begin(), ::toupper);\nstd::cout << line << std::endl;", "output": "entrada: hello world\n2\nHELLO WORLD" }
+            "cpp": { "code": "std::string line;\nstd::getline(std::cin, line);\nint words = 0;\nfor (char c : line) if (c == ' ') words++;\nstd::cout << words + 1 << std::endl;\nstd::transform(line.begin(), line.end(), line.begin(), ::toupper);\nstd::cout << line << std::endl;", "output": "entrada: hello world\n2\nHELLO WORLD" },
+            "rust": {
+              "code": "let line = String::from(\"hello world\");\n\nprintln!(\"{}\", line.split_whitespace().count());\nprintln!(\"{}\", line.to_uppercase());",
+              "output": "2\nHELLO WORLD"
+            }
           }
         },
         {
@@ -289,7 +329,11 @@
             "python": { "code": "nums = []\nfor _ in range(3):\n    nums.append(int(input()))\nprint(*nums)", "output": "entrada: 4, 8, 2 (um por linha)\n4 8 2" },
             "csharp": { "code": "var nums = new List<int>();\nfor (int i = 0; i < 3; i++)\n    nums.Add(int.Parse(Console.ReadLine()!));\nConsole.WriteLine(string.Join(\" \", nums));", "output": "entrada: 4, 8, 2 (um por linha)\n4 8 2" },
             "java": { "code": "var nums = new java.util.ArrayList<Integer>();\nvar sc = new java.util.Scanner(System.in);\nfor (int i = 0; i < 3; i++) nums.add(sc.nextInt());\nfor (int n : nums) System.out.print(n + \" \");", "output": "entrada: 4, 8, 2 (um por linha)\n4 8 2" },
-            "cpp": { "code": "std::vector<int> nums;\nfor (int i = 0; i < 3; i++) {\n    int x;\n    std::cin >> x;\n    nums.push_back(x);\n}\nfor (int n : nums) std::cout << n << \" \";", "output": "entrada: 4, 8, 2 (um por linha)\n4 8 2" }
+            "cpp": { "code": "std::vector<int> nums;\nfor (int i = 0; i < 3; i++) {\n    int x;\n    std::cin >> x;\n    nums.push_back(x);\n}\nfor (int n : nums) std::cout << n << \" \";", "output": "entrada: 4, 8, 2 (um por linha)\n4 8 2" },
+            "rust": {
+              "code": "use std::io;\n\nfn main() {\n    let mut nums: Vec<i32> = Vec::new();\n\n    for _ in 0..3 {\n        let mut line = String::new();\n        io::stdin().read_line(&mut line).unwrap();\n        nums.push(line.trim().parse().unwrap());\n    }\n\n    let text: Vec<String> = nums.iter().map(|n| n.to_string()).collect();\n    println!(\"{}\", text.join(\" \"));\n}",
+              "output": "entrada: 4, 8, 2 (um por linha)\n4 8 2"
+            }
           }
         },
         {
@@ -299,7 +343,11 @@
             "python": { "code": "print(sum(nums))\nprint(max(nums))", "output": "14\n8" },
             "csharp": { "code": "Console.WriteLine(nums.Sum());\nConsole.WriteLine(nums.Max());", "output": "14\n8" },
             "java": { "code": "int total = 0;\nfor (int n : nums) total += n;\nSystem.out.println(total);\nSystem.out.println(java.util.Collections.max(nums));", "output": "14\n8" },
-            "cpp": { "code": "int total = 0, biggest = nums[0];\nfor (int n : nums) {\n    total += n;\n    if (n > biggest) biggest = n;\n}\nstd::cout << total << std::endl << biggest << std::endl;", "output": "14\n8" }
+            "cpp": { "code": "int total = 0, biggest = nums[0];\nfor (int n : nums) {\n    total += n;\n    if (n > biggest) biggest = n;\n}\nstd::cout << total << std::endl << biggest << std::endl;", "output": "14\n8" },
+            "rust": {
+              "code": "let nums = vec![4, 8, 2];\n\nprintln!(\"{}\", nums.iter().sum::<i32>());\nprintln!(\"{}\", nums.iter().max().unwrap());",
+              "output": "14\n8"
+            }
           }
         },
         {
@@ -343,7 +391,11 @@
             "python": { "code": "def area(w, h):\n    return w * h\n\nprint(area(3, 4))", "output": "12" },
             "csharp": { "code": "static int Area(int w, int h) => w * h;\nConsole.WriteLine(Area(3, 4));", "output": "12" },
             "java": { "code": "static int area(int w, int h) { return w * h; }\nSystem.out.println(area(3, 4));", "output": "12" },
-            "cpp": { "code": "int area(int w, int h) { return w * h; }\nstd::cout << area(3, 4) << std::endl;", "output": "12" }
+            "cpp": { "code": "int area(int w, int h) { return w * h; }\nstd::cout << area(3, 4) << std::endl;", "output": "12" },
+            "rust": {
+              "code": "fn area(w: i32, h: i32) -> i32 {\n    w * h\n}\n\nfn main() {\n    println!(\"{}\", area(3, 4));\n}",
+              "output": "12"
+            }
           }
         },
         {
@@ -353,7 +405,11 @@
             "python": { "code": "def add_one(n):\n    n = n + 1   # só muda a cópia local\n    return n\n\nx = 5\nprint(add_one(x))\nprint(x)", "output": "6\n5" },
             "csharp": { "code": "static int AddOne(int n) { n = n + 1; return n; }\nint x = 5;\nConsole.WriteLine(AddOne(x));\nConsole.WriteLine(x);", "output": "6\n5" },
             "java": { "code": "static int addOne(int n) { n = n + 1; return n; }\nint x = 5;\nSystem.out.println(addOne(x));\nSystem.out.println(x);", "output": "6\n5" },
-            "cpp": { "code": "int addOne(int n) { n = n + 1; return n; }\nint x = 5;\nstd::cout << addOne(x) << std::endl;\nstd::cout << x << std::endl;", "output": "6\n5" }
+            "cpp": { "code": "int addOne(int n) { n = n + 1; return n; }\nint x = 5;\nstd::cout << addOne(x) << std::endl;\nstd::cout << x << std::endl;", "output": "6\n5" },
+            "rust": {
+              "code": "fn add_one(n: i32) -> i32 {\n    n + 1 // muda só a cópia recebida\n}\n\nfn main() {\n    let x = 5;\n    println!(\"{}\", add_one(x));\n    println!(\"{}\", x);\n}",
+              "output": "6\n5"
+            }
           }
         },
         {
@@ -397,7 +453,11 @@
             "python": { "code": "counts = {}\nfor word in input().split():\n    counts[word] = counts.get(word, 0) + 1\nprint(counts)", "output": "entrada: a b a\n{'a': 2, 'b': 1}" },
             "csharp": { "code": "var counts = new Dictionary<string, int>();\nforeach (var word in Console.ReadLine()!.Split(' '))\n    counts[word] = counts.GetValueOrDefault(word) + 1;\nforeach (var pair in counts)\n    Console.WriteLine($\"{pair.Key}: {pair.Value}\");", "output": "entrada: a b a\na: 2\nb: 1" },
             "java": { "code": "var counts = new java.util.HashMap<String, Integer>();\nfor (String word : new java.util.Scanner(System.in).nextLine().split(\" \"))\n    counts.merge(word, 1, Integer::sum);\nSystem.out.println(counts);", "output": "entrada: a b a\n{a=2, b=1}" },
-            "cpp": { "code": "std::map<std::string, int> counts;\nstd::string word;\nwhile (std::cin >> word) counts[word]++;\nfor (auto& [k, v] : counts) std::cout << k << \": \" << v << std::endl;", "output": "entrada: a b a\na: 2\nb: 1" }
+            "cpp": { "code": "std::map<std::string, int> counts;\nstd::string word;\nwhile (std::cin >> word) counts[word]++;\nfor (auto& [k, v] : counts) std::cout << k << \": \" << v << std::endl;", "output": "entrada: a b a\na: 2\nb: 1" },
+            "rust": {
+              "code": "use std::collections::HashMap;\n\nfn main() {\n    let mut counts: HashMap<&str, i32> = HashMap::new();\n\n    for word in \"a b a\".split_whitespace() {\n        *counts.entry(word).or_insert(0) += 1;\n    }\n\n    let mut pairs: Vec<_> = counts.into_iter().collect();\n    pairs.sort();\n    println!(\"{:?}\", pairs);\n}",
+              "output": "[(\"a\", 2), (\"b\", 1)]"
+            }
           }
         },
         {
@@ -407,7 +467,11 @@
             "python": { "code": "nums = list(map(int, input().split()))\nseen = set()\nfor n in nums:\n    if n in seen:\n        print(\"repetido:\", n)\n        break\n    seen.add(n)", "output": "entrada: 4 8 4\nrepetido: 4" },
             "csharp": { "code": "var seen = new HashSet<int>();\nforeach (var n in Console.ReadLine()!.Split(' ').Select(int.Parse))\n    if (!seen.Add(n)) { Console.WriteLine($\"repetido: {n}\"); break; }", "output": "entrada: 4 8 4\nrepetido: 4" },
             "java": { "code": "var seen = new java.util.HashSet<Integer>();\nfor (String part : new java.util.Scanner(System.in).nextLine().split(\" \")) {\n    int n = Integer.parseInt(part);\n    if (!seen.add(n)) { System.out.println(\"repetido: \" + n); break; }\n}", "output": "entrada: 4 8 4\nrepetido: 4" },
-            "cpp": { "code": "std::unordered_set<int> seen;\nint n;\nwhile (std::cin >> n)\n    if (!seen.insert(n).second) { std::cout << \"repetido: \" << n << std::endl; break; }", "output": "entrada: 4 8 4\nrepetido: 4" }
+            "cpp": { "code": "std::unordered_set<int> seen;\nint n;\nwhile (std::cin >> n)\n    if (!seen.insert(n).second) { std::cout << \"repetido: \" << n << std::endl; break; }", "output": "entrada: 4 8 4\nrepetido: 4" },
+            "rust": {
+              "code": "use std::collections::HashSet;\n\nfn main() {\n    let mut seen = HashSet::new();\n\n    for n in [4, 8, 4] {\n        if !seen.insert(n) {\n            println!(\"repetido: {}\", n);\n            break;\n        }\n    }\n}",
+              "output": "repetido: 4"
+            }
           }
         },
         {
@@ -451,7 +515,11 @@
             "python": { "code": "def fact(n):\n    if n <= 1:\n        return 1\n    return n * fact(n - 1)\n\nprint(fact(5))", "output": "120" },
             "csharp": { "code": "static int Fact(int n) => n <= 1 ? 1 : n * Fact(n - 1);\nConsole.WriteLine(Fact(5));", "output": "120" },
             "java": { "code": "static int fact(int n) { return n <= 1 ? 1 : n * fact(n - 1); }\nSystem.out.println(fact(5));", "output": "120" },
-            "cpp": { "code": "int fact(int n) { return n <= 1 ? 1 : n * fact(n - 1); }\nstd::cout << fact(5) << std::endl;", "output": "120" }
+            "cpp": { "code": "int fact(int n) { return n <= 1 ? 1 : n * fact(n - 1); }\nstd::cout << fact(5) << std::endl;", "output": "120" },
+            "rust": {
+              "code": "fn fact(n: u64) -> u64 {\n    if n <= 1 {\n        return 1;\n    }\n    n * fact(n - 1)\n}\n\nfn main() {\n    println!(\"{}\", fact(5));\n}",
+              "output": "120"
+            }
           }
         },
         {
@@ -461,7 +529,11 @@
             "python": { "code": "from functools import lru_cache\n\ndef fib(n):\n    return n if n < 2 else fib(n - 1) + fib(n - 2)\n\n@lru_cache\ndef fast(n):\n    return n if n < 2 else fast(n - 1) + fast(n - 2)\n\nprint(fib(10))\nprint(fast(40))", "output": "55\n102334155" },
             "csharp": { "code": "static int Fib(int n)\n{\n    int a = 0, b = 1;\n    for (int i = 0; i < n; i++) (a, b) = (b, a + b);\n    return a;\n}\nConsole.WriteLine(Fib(10));", "output": "55\n(iterativo: O(n) em vez de exponencial)" },
             "java": { "code": "static int fib(int n) { return n < 2 ? n : fib(n - 1) + fib(n - 2); }\nSystem.out.println(fib(10));\n// para n grande, usa um ciclo ou memoização", "output": "55" },
-            "cpp": { "code": "int fib(int n) { return n < 2 ? n : fib(n - 1) + fib(n - 2); }\nint fibIter(int n) {\n    int a = 0, b = 1;\n    for (int i = 0; i < n; i++) { int t = a + b; a = b; b = t; }\n    return a;\n}\nstd::cout << fib(10) << std::endl << fibIter(40) << std::endl;", "output": "55\n102334155" }
+            "cpp": { "code": "int fib(int n) { return n < 2 ? n : fib(n - 1) + fib(n - 2); }\nint fibIter(int n) {\n    int a = 0, b = 1;\n    for (int i = 0; i < n; i++) { int t = a + b; a = b; b = t; }\n    return a;\n}\nstd::cout << fib(10) << std::endl << fibIter(40) << std::endl;", "output": "55\n102334155" },
+            "rust": {
+              "code": "use std::collections::HashMap;\n\nfn fib(n: u64, memo: &mut HashMap<u64, u64>) -> u64 {\n    if n < 2 {\n        return n;\n    }\n    if let Some(&v) = memo.get(&n) {\n        return v;\n    }\n    let v = fib(n - 1, memo) + fib(n - 2, memo);\n    memo.insert(n, v);\n    v\n}\n\nfn main() {\n    let mut memo = HashMap::new();\n    println!(\"{}\", fib(10, &mut memo));\n    println!(\"{}\", fib(40, &mut memo));\n}",
+              "output": "55\n102334155"
+            }
           }
         },
         {
@@ -505,7 +577,11 @@
             "python": { "code": "nums = list(map(int, input().split()))\nnums.sort()\nprint(*nums)", "output": "entrada: 9 2 5\n2 5 9" },
             "csharp": { "code": "var nums = Console.ReadLine()!.Split(' ').Select(int.Parse).ToList();\nnums.Sort();\nConsole.WriteLine(string.Join(\" \", nums));", "output": "entrada: 9 2 5\n2 5 9" },
             "java": { "code": "var nums = java.util.Arrays.stream(new java.util.Scanner(System.in).nextLine().split(\" \"))\n    .map(Integer::parseInt).sorted().toList();\nSystem.out.println(nums);", "output": "entrada: 9 2 5\n[2, 5, 9]" },
-            "cpp": { "code": "std::vector<int> nums;\nint x;\nwhile (std::cin >> x) nums.push_back(x);\nstd::sort(nums.begin(), nums.end());\nfor (int n : nums) std::cout << n << \" \";", "output": "entrada: 9 2 5\n2 5 9" }
+            "cpp": { "code": "std::vector<int> nums;\nint x;\nwhile (std::cin >> x) nums.push_back(x);\nstd::sort(nums.begin(), nums.end());\nfor (int n : nums) std::cout << n << \" \";", "output": "entrada: 9 2 5\n2 5 9" },
+            "rust": {
+              "code": "let mut nums = vec![9, 2, 5];\nnums.sort();\n\nprintln!(\"{:?}\", nums);",
+              "output": "[2, 5, 9]"
+            }
           }
         },
         {
@@ -515,7 +591,11 @@
             "python": { "code": "nums.sort()\ntarget = int(input())\nlo, hi, answer = 0, len(nums) - 1, -1\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    if nums[mid] == target:\n        answer = mid\n        break\n    if nums[mid] < target:\n        lo = mid + 1\n    else:\n        hi = mid - 1\nprint(answer)", "output": "entrada: 2 5 9 e depois 5\n1" },
             "csharp": { "code": "nums.Sort();\nvar target = int.Parse(Console.ReadLine()!);\nint lo = 0, hi = nums.Count - 1, answer = -1;\nwhile (lo <= hi)\n{\n    int mid = (lo + hi) / 2;\n    if (nums[mid] == target) { answer = mid; break; }\n    if (nums[mid] < target) lo = mid + 1;\n    else hi = mid - 1;\n}\nConsole.WriteLine(answer);", "output": "entrada: 2 5 9 e depois 5\n1" },
             "java": { "code": "int target = Integer.parseInt(sc.nextLine());\nint lo = 0, hi = nums.size() - 1, answer = -1;\nwhile (lo <= hi) {\n    int mid = (lo + hi) / 2;\n    if (nums.get(mid) == target) { answer = mid; break; }\n    if (nums.get(mid) < target) lo = mid + 1;\n    else hi = mid - 1;\n}\nSystem.out.println(answer);", "output": "entrada: 2 5 9 e depois 5\n1" },
-            "cpp": { "code": "std::string line;\nstd::getline(std::cin, line);\nstd::istringstream in(line);\nstd::vector<int> nums;\nint v;\nwhile (in >> v) nums.push_back(v);\nstd::sort(nums.begin(), nums.end());\nint target;\nstd::cin >> target;\nint lo = 0, hi = (int)nums.size() - 1, answer = -1;\nwhile (lo <= hi) {\n    int mid = (lo + hi) / 2;\n    if (nums[mid] == target) { answer = mid; break; }\n    if (nums[mid] < target) lo = mid + 1;\n    else hi = mid - 1;\n}\nstd::cout << answer << std::endl;", "output": "entrada: 2 5 9 e depois 5\n1" }
+            "cpp": { "code": "std::string line;\nstd::getline(std::cin, line);\nstd::istringstream in(line);\nstd::vector<int> nums;\nint v;\nwhile (in >> v) nums.push_back(v);\nstd::sort(nums.begin(), nums.end());\nint target;\nstd::cin >> target;\nint lo = 0, hi = (int)nums.size() - 1, answer = -1;\nwhile (lo <= hi) {\n    int mid = (lo + hi) / 2;\n    if (nums[mid] == target) { answer = mid; break; }\n    if (nums[mid] < target) lo = mid + 1;\n    else hi = mid - 1;\n}\nstd::cout << answer << std::endl;", "output": "entrada: 2 5 9 e depois 5\n1" },
+            "rust": {
+              "code": "let nums = [2, 5, 9];\nlet target = 5;\n\nmatch nums.binary_search(&target) {\n    Ok(i) => println!(\"{}\", i),\n    Err(_) => println!(\"-1\"),\n}",
+              "output": "1"
+            }
           }
         },
         {
@@ -559,7 +639,11 @@
             "python": { "code": "class Rectangle:\n    def __init__(self, w, h):\n        self.w = w\n        self.h = h\n\n    def area(self):\n        return self.w * self.h\n\nr = Rectangle(3, 4)\nprint(r.area())", "output": "12" },
             "csharp": { "code": "class Rectangle\n{\n    public int W { get; }\n    public int H { get; }\n    public Rectangle(int w, int h) { W = w; H = h; }\n    public int Area() => W * H;\n}\n\nConsole.WriteLine(new Rectangle(3, 4).Area());", "output": "12" },
             "java": { "code": "class Rectangle {\n    private final int w, h;\n    Rectangle(int w, int h) { this.w = w; this.h = h; }\n    int area() { return w * h; }\n}\n\nSystem.out.println(new Rectangle(3, 4).area());", "output": "12" },
-            "cpp": { "code": "class Rectangle {\npublic:\n    Rectangle(int w, int h) : w_(w), h_(h) {}\n    int area() const { return w_ * h_; }\nprivate:\n    int w_, h_;\n};\n\nstd::cout << Rectangle(3, 4).area() << std::endl;", "output": "12" }
+            "cpp": { "code": "class Rectangle {\npublic:\n    Rectangle(int w, int h) : w_(w), h_(h) {}\n    int area() const { return w_ * h_; }\nprivate:\n    int w_, h_;\n};\n\nstd::cout << Rectangle(3, 4).area() << std::endl;", "output": "12" },
+            "rust": {
+              "code": "struct Rectangle {\n    w: i32,\n    h: i32,\n}\n\nimpl Rectangle {\n    fn new(w: i32, h: i32) -> Self {\n        Self { w, h }\n    }\n\n    fn area(&self) -> i32 {\n        self.w * self.h\n    }\n}\n\nfn main() {\n    let r = Rectangle::new(3, 4);\n    println!(\"{}\", r.area());\n}",
+              "output": "12"
+            }
           }
         },
         {
@@ -569,7 +653,11 @@
             "python": { "code": "class Counter:\n    def __init__(self):\n        self.value = 0\n\n    def increment(self):\n        self.value += 1\n\nc = Counter()\nc.increment()\nc.increment()\nprint(c.value)", "output": "2" },
             "csharp": { "code": "class Counter\n{\n    public int Value { get; private set; }\n    public void Increment() => Value++;\n}\n\nvar c = new Counter();\nc.Increment();\nc.Increment();\nConsole.WriteLine(c.Value);", "output": "2" },
             "java": { "code": "class Counter {\n    private int value = 0;\n    void increment() { value++; }\n    int getValue() { return value; }\n}\n\nvar c = new Counter();\nc.increment();\nc.increment();\nSystem.out.println(c.getValue());", "output": "2" },
-            "cpp": { "code": "class Counter {\npublic:\n    void increment() { ++value_; }\n    int value() const { return value_; }\nprivate:\n    int value_ = 0;\n};\n\nCounter c;\nc.increment();\nc.increment();\nstd::cout << c.value() << std::endl;", "output": "2" }
+            "cpp": { "code": "class Counter {\npublic:\n    void increment() { ++value_; }\n    int value() const { return value_; }\nprivate:\n    int value_ = 0;\n};\n\nCounter c;\nc.increment();\nc.increment();\nstd::cout << c.value() << std::endl;", "output": "2" },
+            "rust": {
+              "code": "struct Counter {\n    value: i32,\n}\n\nimpl Counter {\n    fn new() -> Self {\n        Self { value: 0 }\n    }\n\n    fn increment(&mut self) {\n        self.value += 1;\n    }\n}\n\nfn main() {\n    let mut c = Counter::new();\n    c.increment();\n    c.increment();\n    println!(\"{}\", c.value);\n}",
+              "output": "2"
+            }
           }
         },
         {
@@ -613,7 +701,11 @@
             "python": { "code": "try:\n    a, b = map(int, input().split())\n    print(a // b)\nexcept ZeroDivisionError:\n    print(\"divisão por zero\")\nexcept ValueError:\n    print(\"números inválidos\")", "output": "entrada: 8 0\ndivisão por zero" },
             "csharp": { "code": "try\n{\n    var parts = Console.ReadLine()!.Split(' ');\n    int a = int.Parse(parts[0]), b = int.Parse(parts[1]);\n    Console.WriteLine(a / b);\n}\ncatch (DivideByZeroException) { Console.WriteLine(\"divisão por zero\"); }\ncatch (FormatException) { Console.WriteLine(\"números inválidos\"); }", "output": "entrada: 8 0\ndivisão por zero" },
             "java": { "code": "try {\n    String[] parts = new java.util.Scanner(System.in).nextLine().split(\" \");\n    int a = Integer.parseInt(parts[0]), b = Integer.parseInt(parts[1]);\n    System.out.println(a / b);\n} catch (ArithmeticException e) {\n    System.out.println(\"divisão por zero\");\n} catch (NumberFormatException e) {\n    System.out.println(\"números inválidos\");\n}", "output": "entrada: 8 0\ndivisão por zero" },
-            "cpp": { "code": "try {\n    int a, b;\n    std::cin >> a >> b;\n    if (b == 0) throw std::runtime_error(\"divisão por zero\");\n    std::cout << a / b << std::endl;\n} catch (const std::exception& e) {\n    std::cout << e.what() << std::endl;\n}", "output": "entrada: 8 0\ndivisão por zero" }
+            "cpp": { "code": "try {\n    int a, b;\n    std::cin >> a >> b;\n    if (b == 0) throw std::runtime_error(\"divisão por zero\");\n    std::cout << a / b << std::endl;\n} catch (const std::exception& e) {\n    std::cout << e.what() << std::endl;\n}", "output": "entrada: 8 0\ndivisão por zero" },
+            "rust": {
+              "code": "use std::io;\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().read_line(&mut line).unwrap();\n    let parts: Vec<&str> = line.split_whitespace().collect();\n\n    match (parts[0].parse::<i32>(), parts[1].parse::<i32>()) {\n        (Ok(a), Ok(b)) if b != 0 => println!(\"{}\", a / b),\n        (Ok(_), Ok(_)) => println!(\"divisão por zero\"),\n        _ => println!(\"números inválidos\"),\n    }\n}",
+              "output": "entrada: 8 0\ndivisão por zero"
+            }
           }
         },
         {
@@ -623,7 +715,11 @@
             "python": { "code": "text = input()\nif text.lstrip(\"-\").isdigit():\n    print(int(text) * 2)\nelse:\n    print(\"não é um número\")", "output": "entrada: abc\nnão é um número" },
             "csharp": { "code": "var text = Console.ReadLine()!;\nif (int.TryParse(text, out var n))\n    Console.WriteLine(n * 2);\nelse\n    Console.WriteLine(\"não é um número\");", "output": "entrada: abc\nnão é um número" },
             "java": { "code": "String text = new java.util.Scanner(System.in).nextLine();\ntry {\n    System.out.println(Integer.parseInt(text) * 2);\n} catch (NumberFormatException e) {\n    System.out.println(\"não é um número\");\n}", "output": "entrada: abc\nnão é um número" },
-            "cpp": { "code": "std::string text;\nstd::getline(std::cin, text);\ntry {\n    size_t pos;\n    int n = std::stoi(text, &pos);\n    if (pos != text.size()) throw std::invalid_argument(\"extra\");\n    std::cout << n * 2 << std::endl;\n} catch (...) {\n    std::cout << \"não é um número\" << std::endl;\n}", "output": "entrada: abc\nnão é um número" }
+            "cpp": { "code": "std::string text;\nstd::getline(std::cin, text);\ntry {\n    size_t pos;\n    int n = std::stoi(text, &pos);\n    if (pos != text.size()) throw std::invalid_argument(\"extra\");\n    std::cout << n * 2 << std::endl;\n} catch (...) {\n    std::cout << \"não é um número\" << std::endl;\n}", "output": "entrada: abc\nnão é um número" },
+            "rust": {
+              "code": "let text = String::from(\"abc\");\n\nmatch text.trim().parse::<i32>() {\n    Ok(n) => println!(\"{}\", n * 2),\n    Err(_) => println!(\"não é um número\"),\n}",
+              "output": "entrada: abc\nnão é um número"
+            }
           }
         },
         {

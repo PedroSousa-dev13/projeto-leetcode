@@ -39,6 +39,8 @@ public class OutputTests : IDisposable
 
         var vm = new ProblemViewModel(
             new StubRunner(run),
+            new SqlRunner(),
+            new TestCaseResolver(new StubRunner(run)),
             new SqliteProgressStore(),
             new StubNavigation(),
             new LevelCatalog());
@@ -61,6 +63,8 @@ public class OutputTests : IDisposable
 
         var vm = new ProblemViewModel(
             new StubRunner(run),
+            new SqlRunner(),
+            new TestCaseResolver(new StubRunner(run)),
             new SqliteProgressStore(),
             new StubNavigation(),
             new LevelCatalog());
@@ -85,8 +89,13 @@ public class OutputTests : IDisposable
     private sealed class StubNavigation : INavigationService
     {
         public AppPage CurrentPage => AppPage.Problem;
+        public NavSlot ActiveSlot => NavSlot.Exercises;
+        public NavMode Mode => NavMode.Languages;
         public event EventHandler? Navigated;
+        public event EventHandler? ModeChanged;
         public void Initialize(Frame frame) { }
         public void NavigateTo(AppPage page, object? parameter = null) => Navigated?.Invoke(this, EventArgs.Empty);
+        public void NavigateToSlot(NavSlot slot) => Navigated?.Invoke(this, EventArgs.Empty);
+        public void SetMode(NavMode mode) => ModeChanged?.Invoke(this, EventArgs.Empty);
     }
 }

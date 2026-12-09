@@ -3728,7 +3728,7 @@
             "2",
             "1",
             "3",
-            "An error"
+            "4"
           ],
           "correctIndex": 2,
           "explanation": "The inner call returns 2, then the outer call returns 3.",
@@ -3744,7 +3744,7 @@
             "It exits the loop and the function at once"
           ],
           "correctIndex": 3,
-          "explanation": "return wins over break.",
+          "explanation": "return leaves both the loop and the function at once; break would only leave the loop.",
           "xpReward": 15
         },
         {
@@ -3778,7 +3778,7 @@
           "prompt": "void inc(int& n) { n++; }\nint x = 5; inc(x);\nWhat is x afterwards?",
           "choices": [
             "5",
-            "An error",
+            "The program does not link",
             "6",
             "0"
           ],
@@ -3791,7 +3791,7 @@
           "prompt": "void inc(int n) { n++; }\nint x = 5; inc(x);\nWhat is x afterwards?",
           "choices": [
             "6",
-            "An error",
+            "6 - int parameters are references by default",
             "0",
             "5"
           ],
@@ -4032,11 +4032,11 @@
           "choices": [
             "The set stores it twice",
             "The set keeps one copy",
-            "An exception is thrown",
+            "The older element is replaced by the new one",
             "The set becomes a list"
           ],
           "correctIndex": 1,
-          "explanation": "That is the whole point of a set.",
+          "explanation": "That is the whole point of a set: adding a duplicate is a no-op and the set keeps one copy.",
           "xpReward": 15
         },
         {
@@ -4093,15 +4093,15 @@
         },
         {
           "id": "cpp-8-t11",
-          "prompt": "What does len(map) return?",
+          "prompt": "What does m.find(k) return when k is absent?",
           "choices": [
-            "The number of characters in the values",
-            "The largest key",
-            "The number of keys",
-            "The memory used"
+            "m.end()",
+            "A null pointer",
+            "A default-constructed value",
+            "It throws std::out_of_range"
           ],
-          "correctIndex": 2,
-          "explanation": "Each key counts once.",
+          "correctIndex": 0,
+          "explanation": "find compares against end() when the key is absent; test with contains instead of inspecting the value.",
           "xpReward": 15
         },
         {
@@ -4200,12 +4200,12 @@
           "prompt": "Can a map store a list as a value?",
           "choices": [
             "No, values must be simple",
-            "Only in Python",
+            "Only if the value is immutable",
             "Yes - only the keys need to be hashable",
             "Only if the list is sorted"
           ],
           "correctIndex": 2,
-          "explanation": "Values can be anything.",
+          "explanation": "The value type is unconstrained in std::map; the key type has to be comparable.",
           "xpReward": 15
         },
         {
@@ -4317,7 +4317,7 @@
           "prompt": "What does m.insert({k, v}) do when k already exists?",
           "choices": [
             "It overwrites the value",
-            "It throws",
+            "It throws std::out_of_range",
             "It adds a second entry",
             "It keeps the old value"
           ],
@@ -4345,7 +4345,7 @@
             "The element",
             "A pair: an iterator and whether it was inserted",
             "The size",
-            "Nothing"
+            "The new size of the set"
           ],
           "correctIndex": 1,
           "explanation": "The bool tells whether the element was new.",
@@ -4762,7 +4762,7 @@
             "6",
             "3",
             "0",
-            "An error"
+            "9"
           ],
           "correctIndex": 0,
           "explanation": "3 + 2 + 1 + 0 = 6.",
@@ -4775,7 +4775,7 @@
             "6",
             "8",
             "9",
-            "An error"
+            "16"
           ],
           "correctIndex": 1,
           "explanation": "2 * 2 * 2 = 8.",
@@ -4814,7 +4814,7 @@
             "10",
             "6",
             "4",
-            "An error"
+            "16"
           ],
           "correctIndex": 0,
           "explanation": "4 + 3 + 2 + 1 = 10.",
@@ -5291,7 +5291,7 @@
             "Only in C++20"
           ],
           "correctIndex": 0,
-          "explanation": "std::sort is typically introsort.",
+          "explanation": "std::sort is introsort and does not preserve the order of equal elements; std::stable_sort does.",
           "xpReward": 15
         },
         {
@@ -5343,7 +5343,7 @@
             "std::unordered_set"
           ],
           "correctIndex": 0,
-          "explanation": "Insertion maintains the order.",
+          "explanation": "std::set keeps the elements ordered on every insertion, so iteration is always sorted.",
           "xpReward": 15
         },
         {
@@ -5553,7 +5553,7 @@
             "A static function"
           ],
           "correctIndex": 0,
-          "explanation": "It runs on creation.",
+          "explanation": "The constructor runs when the object is created and leaves the fields in a valid initial state.",
           "xpReward": 15
         },
         {
@@ -5579,7 +5579,7 @@
             "Inheriting from a base class"
           ],
           "correctIndex": 2,
-          "explanation": "Private state, public behaviour.",
+          "explanation": "Encapsulation keeps the fields private and exposes behaviour, so the class controls its own state.",
           "xpReward": 15
         },
         {
@@ -5631,7 +5631,7 @@
             "A file format"
           ],
           "correctIndex": 2,
-          "explanation": "Implementations can differ freely.",
+          "explanation": "An interface is a list of method signatures: any class can sign the contract with its own implementation.",
           "xpReward": 15
         },
         {
@@ -5657,7 +5657,7 @@
             "Its file location"
           ],
           "correctIndex": 0,
-          "explanation": "Methods change the state.",
+          "explanation": "An object's state is the current value of its fields; its methods are the sanctioned way to change it.",
           "xpReward": 15
         },
         {
@@ -5692,11 +5692,11 @@
           "choices": [
             "No, never",
             "Only for strings",
-            "Only in C#",
+            "Only through function calls",
             "Yes - changes are seen through both"
           ],
           "correctIndex": 3,
-          "explanation": "That is aliasing.",
+          "explanation": "Two references can name the same object: a change through one name is visible through the other.",
           "xpReward": 15
         },
         {
@@ -5744,11 +5744,11 @@
           "choices": [
             "The class cannot be instantiated",
             "One with all fields required",
-            "A compile error",
+            "Instantiation fails at runtime",
             "A default parameterless one is provided"
           ],
           "correctIndex": 3,
-          "explanation": "Convenience for simple types.",
+          "explanation": "With no constructor declared, the compiler adds a parameterless one - convenient for simple classes.",
           "xpReward": 15
         },
         {
@@ -5774,20 +5774,20 @@
             "Overloading"
           ],
           "correctIndex": 1,
-          "explanation": "Has-a instead of is-a.",
+          "explanation": "Composition means has-a: one object owns another instead of inheriting from it.",
           "xpReward": 15
         },
         {
           "id": "cpp-11-t23",
-          "prompt": "What is a NullReferenceException?",
+          "prompt": "What does dereferencing a null pointer do?",
           "choices": [
             "A missing file",
             "A bad number",
-            "Using a reference that points to nothing",
+            "Undefined behaviour - usually a crash",
             "A division by zero"
           ],
           "correctIndex": 2,
-          "explanation": "Check for null first.",
+          "explanation": "A null dereference is undefined behaviour in C++: check the pointer before following it.",
           "xpReward": 15
         },
         {
@@ -5813,7 +5813,7 @@
             "struct has no inheritance"
           ],
           "correctIndex": 0,
-          "explanation": "Both support everything else.",
+          "explanation": "Both can have methods, constructors and inheritance; only the default access level differs.",
           "xpReward": 15
         },
         {
@@ -5826,7 +5826,7 @@
             "Always ->"
           ],
           "correctIndex": 1,
-          "explanation": "p->x is (*p).x.",
+          "explanation": "Use . on an object and -> through a pointer: p->x means (*p).x.",
           "xpReward": 15
         },
         {
@@ -5847,12 +5847,12 @@
           "prompt": "What does new Rectangle(4, 5) return?",
           "choices": [
             "An object copy",
-            "Nothing",
+            "A std::shared_ptr to the object",
             "A reference",
             "A pointer that you must delete"
           ],
           "correctIndex": 3,
-          "explanation": "Manual lifetime management.",
+          "explanation": "new allocates on the heap and returns a raw pointer; the matching delete frees it.",
           "xpReward": 15
         },
         {
@@ -6040,7 +6040,7 @@
             "Prints the error"
           ],
           "correctIndex": 1,
-          "explanation": "catch/finally follow it.",
+          "explanation": "try marks the region whose exceptions the handlers below it will catch; finally follows when present.",
           "xpReward": 15
         },
         {
@@ -6062,11 +6062,11 @@
           "choices": [
             "It runs only on success",
             "It runs only on error",
-            "Nothing",
+            "It is skipped when the try block returns early",
             "Its code runs whatever happens - even after return"
           ],
           "correctIndex": 3,
-          "explanation": "Perfect for cleanup.",
+          "explanation": "finally runs on every path out - success, exception and even return - which is what makes it the place for cleanup.",
           "xpReward": 15
         },
         {
@@ -6105,7 +6105,7 @@
             "Only in main"
           ],
           "correctIndex": 2,
-          "explanation": "Swallowing hides bugs.",
+          "explanation": "Catch only what you can actually handle: a wider catch hides the bug you wanted to see.",
           "xpReward": 15
         },
         {
@@ -6131,7 +6131,7 @@
             "Only with rethrow"
           ],
           "correctIndex": 0,
-          "explanation": "Catching Exception catches everything.",
+          "explanation": "A handler for a base type also matches its subclasses, so catching the base catches them all.",
           "xpReward": 15
         },
         {
@@ -6154,23 +6154,23 @@
             "It returns 0",
             "It returns infinity",
             "An exception is thrown",
-            "Nothing"
+            "It returns NaN"
           ],
           "correctIndex": 2,
-          "explanation": "C++ is the exception: it is undefined behaviour.",
+          "explanation": "C#, Java and Python throw on integer division by zero; C++ leaves it undefined behaviour instead.",
           "xpReward": 15
         },
         {
           "id": "cpp-12-t12",
           "prompt": "What happens on integer division by zero in C++?",
           "choices": [
-            "An exception",
+            "std::overflow_error is thrown",
             "It returns 0",
             "It returns infinity",
             "Undefined behaviour - usually a crash"
           ],
           "correctIndex": 3,
-          "explanation": "You must check the divisor yourself.",
+          "explanation": "In C++ integer division by zero is undefined behaviour: nothing is thrown, so you must check the divisor yourself.",
           "xpReward": 15
         },
         {
@@ -6178,25 +6178,25 @@
           "prompt": "What is a common exception when parsing text into a number?",
           "choices": [
             "A format error (ValueError, FormatException, NumberFormatException...)",
-            "A null error",
-            "A file error",
-            "A timeout"
+            "std::bad_alloc",
+            "std::bad_cast",
+            "std::length_error"
           ],
           "correctIndex": 0,
-          "explanation": "'abc' is not a number.",
+          "explanation": "Parsing text that is not a valid number raises a format error such as ValueError, FormatException or NumberFormatException, depending on the language.",
           "xpReward": 15
         },
         {
           "id": "cpp-12-t14",
-          "prompt": "What is a common exception when reading past an array?",
+          "prompt": "What does v.at(i) throw when i is past the end?",
           "choices": [
-            "A format error",
-            "An index out of range error",
-            "A null error",
-            "A timeout"
+            "A segmentation fault",
+            "std::out_of_range",
+            "Nothing - the behaviour is undefined",
+            "std::bad_alloc"
           ],
           "correctIndex": 1,
-          "explanation": "Indexes are 0..length-1.",
+          "explanation": "at checks the bound and throws std::out_of_range; operator[] does not check and is undefined behaviour.",
           "xpReward": 15
         },
         {
@@ -6217,12 +6217,12 @@
           "prompt": "What does int.TryParse return in C#?",
           "choices": [
             "The number or 0",
-            "An exception",
+            "A nullable int",
             "The text length",
             "A bool, with the parsed value in an out parameter"
           ],
           "correctIndex": 3,
-          "explanation": "No exception on bad input.",
+          "explanation": "No exception on bad input: the bool says whether the text parsed, and the parsed value arrives through the out parameter.",
           "xpReward": 15
         },
         {
@@ -6339,7 +6339,7 @@
             "std::logic_error only"
           ],
           "correctIndex": 0,
-          "explanation": "Both derive from std::exception.",
+          "explanation": "std::stoi throws std::invalid_argument for bad text and std::out_of_range beyond the int limits.",
           "xpReward": 15
         },
         {
@@ -6352,7 +6352,7 @@
             "Only in Debug builds"
           ],
           "correctIndex": 1,
-          "explanation": "Check the divisor explicitly.",
+          "explanation": "C++ has no exception here: the standard says the behaviour is undefined, so check the divisor yourself.",
           "xpReward": 15
         },
         {
@@ -6365,7 +6365,7 @@
             "catch { } try { }"
           ],
           "correctIndex": 2,
-          "explanation": "Catch by reference.",
+          "explanation": "C++ catches by const reference, which avoids slicing the exception object.",
           "xpReward": 15
         },
         {

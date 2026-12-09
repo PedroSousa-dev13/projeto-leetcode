@@ -3775,7 +3775,7 @@
             "2",
             "1",
             "3",
-            "An error"
+            "4"
           ],
           "correctIndex": 2,
           "explanation": "The inner call returns 2, then the outer call returns 3.",
@@ -3791,7 +3791,7 @@
             "It exits the loop and the function at once"
           ],
           "correctIndex": 3,
-          "explanation": "return wins over break.",
+          "explanation": "return leaves both the loop and the function at once; break would only leave the loop.",
           "xpReward": 15
         },
         {
@@ -3800,7 +3800,7 @@
           "choices": [
             "5",
             "23",
-            "An error",
+            "2 + 3",
             "32"
           ],
           "correctIndex": 0,
@@ -3838,7 +3838,7 @@
           "prompt": "n = 5\ndef bump(x):\n    x = x + 1\n\nbump(n)\nWhat is n afterwards?",
           "choices": [
             "6",
-            "An error",
+            "5.0",
             "None",
             "5"
           ],
@@ -3853,7 +3853,7 @@
             "8",
             "4",
             "16",
-            "An error"
+            "2"
           ],
           "correctIndex": 0,
           "explanation": "The lambda behaves like a tiny function.",
@@ -4079,11 +4079,11 @@
           "choices": [
             "The set stores it twice",
             "The set keeps one copy",
-            "An exception is thrown",
+            "The older element is replaced by the new one",
             "The set becomes a list"
           ],
           "correctIndex": 1,
-          "explanation": "That is the whole point of a set.",
+          "explanation": "That is the whole point of a set: adding a duplicate is a no-op and the set keeps one copy.",
           "xpReward": 15
         },
         {
@@ -4148,7 +4148,7 @@
             "The memory used"
           ],
           "correctIndex": 2,
-          "explanation": "Each key counts once.",
+          "explanation": "len counts the keys, not the values: every key is one entry in the map.",
           "xpReward": 15
         },
         {
@@ -4252,7 +4252,7 @@
             "Only if the list is sorted"
           ],
           "correctIndex": 2,
-          "explanation": "Values can be anything.",
+          "explanation": "Values can be any object at all - only the keys have to be hashable.",
           "xpReward": 15
         },
         {
@@ -4378,7 +4378,7 @@
           "choices": [
             "('a', 2) wrapped in a list: [('a', 2)]",
             "[('b', 1)]",
-            "An error",
+            "[('a', 2), ('b', 1)]",
             "('a', 2) alone"
           ],
           "correctIndex": 0,
@@ -4825,7 +4825,7 @@
             "Limits the depth"
           ],
           "correctIndex": 1,
-          "explanation": "Ideal for naive Fibonacci.",
+          "explanation": "It memoises each call by its arguments, so the expensive recursion runs once per input - the classic fix for naive Fibonacci.",
           "xpReward": 15
         },
         {
@@ -4835,7 +4835,7 @@
             "3",
             "0",
             "6",
-            "An error"
+            "9"
           ],
           "correctIndex": 2,
           "explanation": "3 + 2 + 1 + 0 = 6.",
@@ -4847,7 +4847,7 @@
           "choices": [
             "6",
             "9",
-            "An error",
+            "16",
             "8"
           ],
           "correctIndex": 3,
@@ -4864,7 +4864,7 @@
             "Only in CPython 3.12"
           ],
           "correctIndex": 0,
-          "explanation": "Deep recursion stays deep.",
+          "explanation": "CPython keeps every frame alive, so the stack still grows with the recursion depth.",
           "xpReward": 15
         },
         {
@@ -4874,7 +4874,7 @@
             "3",
             "4",
             "1234",
-            "An error"
+            "1"
           ],
           "correctIndex": 1,
           "explanation": "Each call removes one digit: 1234 -> 123 -> 12 -> 1 -> 0.",
@@ -5377,7 +5377,7 @@
             "bisect"
           ],
           "correctIndex": 3,
-          "explanation": "bisect_left and bisect_right.",
+          "explanation": "The bisect module provides bisect_left and bisect_right for binary search on sorted lists.",
           "xpReward": 15
         },
         {
@@ -5600,7 +5600,7 @@
             "A static function"
           ],
           "correctIndex": 0,
-          "explanation": "It runs on creation.",
+          "explanation": "The constructor runs when the object is created and leaves the fields in a valid initial state.",
           "xpReward": 15
         },
         {
@@ -5626,7 +5626,7 @@
             "Inheriting from a base class"
           ],
           "correctIndex": 2,
-          "explanation": "Private state, public behaviour.",
+          "explanation": "Encapsulation keeps the fields private and exposes behaviour, so the class controls its own state.",
           "xpReward": 15
         },
         {
@@ -5678,7 +5678,7 @@
             "A file format"
           ],
           "correctIndex": 2,
-          "explanation": "Implementations can differ freely.",
+          "explanation": "An interface is a list of method signatures: any class can sign the contract with its own implementation.",
           "xpReward": 15
         },
         {
@@ -5704,7 +5704,7 @@
             "Its file location"
           ],
           "correctIndex": 0,
-          "explanation": "Methods change the state.",
+          "explanation": "An object's state is the current value of its fields; its methods are the sanctioned way to change it.",
           "xpReward": 15
         },
         {
@@ -5739,11 +5739,11 @@
           "choices": [
             "No, never",
             "Only for strings",
-            "Only in C#",
+            "Only through function calls",
             "Yes - changes are seen through both"
           ],
           "correctIndex": 3,
-          "explanation": "That is aliasing.",
+          "explanation": "Two references can name the same object: a change through one name is visible through the other.",
           "xpReward": 15
         },
         {
@@ -5791,11 +5791,11 @@
           "choices": [
             "The class cannot be instantiated",
             "One with all fields required",
-            "A compile error",
+            "Instantiation fails at runtime",
             "A default parameterless one is provided"
           ],
           "correctIndex": 3,
-          "explanation": "Convenience for simple types.",
+          "explanation": "With no constructor declared, the language supplies a parameterless one - convenient for simple classes.",
           "xpReward": 15
         },
         {
@@ -5821,20 +5821,20 @@
             "Overloading"
           ],
           "correctIndex": 1,
-          "explanation": "Has-a instead of is-a.",
+          "explanation": "Composition means has-a: one object owns another instead of inheriting from it.",
           "xpReward": 15
         },
         {
           "id": "python-11-t23",
-          "prompt": "What is a NullReferenceException?",
+          "prompt": "What do you get when you call a method on None?",
           "choices": [
             "A missing file",
             "A bad number",
-            "Using a reference that points to nothing",
+            "An AttributeError",
             "A division by zero"
           ],
           "correctIndex": 2,
-          "explanation": "Check for null first.",
+          "explanation": "None has no attributes: calling a method on it raises AttributeError - check for None first.",
           "xpReward": 15
         },
         {
@@ -5895,7 +5895,7 @@
           "choices": [
             "name",
             "None",
-            "An error",
+            "'Dog'",
             "Rex"
           ],
           "correctIndex": 3,
@@ -5912,7 +5912,7 @@
             "Whether x has a name field"
           ],
           "correctIndex": 0,
-          "explanation": "Subclasses count as well.",
+          "explanation": "isinstance follows the inheritance chain: a subclass instance is also an instance of its base.",
           "xpReward": 15
         },
         {
@@ -6087,7 +6087,7 @@
             "Prints the error"
           ],
           "correctIndex": 1,
-          "explanation": "catch/finally follow it.",
+          "explanation": "try marks the region whose exceptions the handlers below it will catch; finally follows when present.",
           "xpReward": 15
         },
         {
@@ -6109,11 +6109,11 @@
           "choices": [
             "It runs only on success",
             "It runs only on error",
-            "Nothing",
+            "It is skipped when the try block returns early",
             "Its code runs whatever happens - even after return"
           ],
           "correctIndex": 3,
-          "explanation": "Perfect for cleanup.",
+          "explanation": "finally runs on every path out - success, exception and even return - which is what makes it the place for cleanup.",
           "xpReward": 15
         },
         {
@@ -6152,7 +6152,7 @@
             "Only in main"
           ],
           "correctIndex": 2,
-          "explanation": "Swallowing hides bugs.",
+          "explanation": "Catch only what you can actually handle: a wider catch hides the bug you wanted to see.",
           "xpReward": 15
         },
         {
@@ -6178,7 +6178,7 @@
             "Only with rethrow"
           ],
           "correctIndex": 0,
-          "explanation": "Catching Exception catches everything.",
+          "explanation": "A handler for a base type also matches its subclasses, so catching the base catches them all.",
           "xpReward": 15
         },
         {
@@ -6201,23 +6201,23 @@
             "It returns 0",
             "It returns infinity",
             "An exception is thrown",
-            "Nothing"
+            "It returns NaN"
           ],
           "correctIndex": 2,
-          "explanation": "C++ is the exception: it is undefined behaviour.",
+          "explanation": "C#, Java and Python throw on integer division by zero; C++ leaves it undefined behaviour instead.",
           "xpReward": 15
         },
         {
           "id": "python-12-t12",
           "prompt": "What happens on integer division by zero in C++?",
           "choices": [
-            "An exception",
+            "std::overflow_error is thrown",
             "It returns 0",
             "It returns infinity",
             "Undefined behaviour - usually a crash"
           ],
           "correctIndex": 3,
-          "explanation": "You must check the divisor yourself.",
+          "explanation": "In C++ integer division by zero is undefined behaviour: nothing is thrown, so you must check the divisor yourself.",
           "xpReward": 15
         },
         {
@@ -6225,25 +6225,25 @@
           "prompt": "What is a common exception when parsing text into a number?",
           "choices": [
             "A format error (ValueError, FormatException, NumberFormatException...)",
-            "A null error",
-            "A file error",
-            "A timeout"
+            "ZeroDivisionError",
+            "ImportError",
+            "TimeoutError"
           ],
           "correctIndex": 0,
-          "explanation": "'abc' is not a number.",
+          "explanation": "Parsing text that is not a valid number raises a format error such as ValueError, FormatException or NumberFormatException, depending on the language.",
           "xpReward": 15
         },
         {
           "id": "python-12-t14",
-          "prompt": "What is a common exception when reading past an array?",
+          "prompt": "What is the common exception when reading past a list's end?",
           "choices": [
-            "A format error",
-            "An index out of range error",
-            "A null error",
-            "A timeout"
+            "KeyError",
+            "IndexError",
+            "StopIteration",
+            "AttributeError"
           ],
           "correctIndex": 1,
-          "explanation": "Indexes are 0..length-1.",
+          "explanation": "Reading past the end of a list raises IndexError: valid indexes are 0 to len(xs) - 1.",
           "xpReward": 15
         },
         {
@@ -6264,12 +6264,12 @@
           "prompt": "What does int.TryParse return in C#?",
           "choices": [
             "The number or 0",
-            "An exception",
+            "A nullable int",
             "The text length",
             "A bool, with the parsed value in an out parameter"
           ],
           "correctIndex": 3,
-          "explanation": "No exception on bad input.",
+          "explanation": "No exception on bad input: the bool says whether the text parsed, and the parsed value arrives through the out parameter.",
           "xpReward": 15
         },
         {
@@ -6386,7 +6386,7 @@
             "try: ... error: ..."
           ],
           "correctIndex": 0,
-          "explanation": "except names the type.",
+          "explanation": "except names the exception type it catches, and several handlers can chain after a single try.",
           "xpReward": 15
         },
         {
@@ -6395,7 +6395,7 @@
           "choices": [
             "Only ValueErrors",
             "Everything, including system exits - discouraged",
-            "Nothing",
+            "Only Exception subclasses, not BaseException",
             "Only zero division"
           ],
           "correctIndex": 1,
@@ -6409,7 +6409,7 @@
             "else runs on error",
             "else replaces finally",
             "else runs when no exception occurred",
-            "Nothing"
+            "else runs after finally always"
           ],
           "correctIndex": 2,
           "explanation": "finally still runs in both cases.",
@@ -6425,7 +6425,7 @@
             "KeyError"
           ],
           "correctIndex": 3,
-          "explanation": "The key is missing.",
+          "explanation": "A missing dictionary key raises KeyError; get returns a default instead.",
           "xpReward": 15
         },
         {
@@ -6438,7 +6438,7 @@
             "Catches it"
           ],
           "correctIndex": 0,
-          "explanation": "raise creates the exception.",
+          "explanation": "raise starts a new exception carrying the message you pass to it.",
           "xpReward": 15
         },
         {

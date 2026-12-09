@@ -25,19 +25,19 @@ public class LevelCatalogTests
             var content = catalog.Get(language);
             if (language == CodingLanguage.Rust)
             {
-                // 4 originais + Big-O (5) + 7 de Estruturas de Dados + piloto do formato (13)
-                Assert.Equal(13, content.Levels.Count);
-                Assert.Equal(38, content.Levels.Sum(l => l.Problems.Count));
-                Assert.Equal(390, content.Levels.Sum(l => l.TheoryQuestions.Count));
+                // 4 originais + Big-O (5) + 7 de Estruturas de Dados + piloto do formato (13) + I/O (14)
+                Assert.Equal(14, content.Levels.Count);
+                Assert.Equal(41, content.Levels.Sum(l => l.Problems.Count));
+                Assert.Equal(420, content.Levels.Sum(l => l.TheoryQuestions.Count));
             }
             else
             {
-                // 12 originais + Big-O (13) + 7 de Estruturas de Dados + piloto do formato (21)
-                Assert.Equal(21, content.Levels.Count);
-                // 39 problemas de escrita + tarefas de depuracao + 3 de Big-O + 21 de Estruturas de Dados
-                var expectedProblems = language == CodingLanguage.Cpp ? 65 : 66;
+                // 12 originais + Big-O (13) + 7 de Estruturas de Dados + piloto do formato (21) + I/O (22)
+                Assert.Equal(22, content.Levels.Count);
+                // 39 problemas de escrita + tarefas de depuracao + 3 de Big-O + 21 de Estruturas de Dados + 3 de I/O
+                var expectedProblems = language == CodingLanguage.Cpp ? 68 : 69;
                 Assert.Equal(expectedProblems, content.Levels.Sum(l => l.Problems.Count));
-                Assert.Equal(630, content.Levels.Sum(l => l.TheoryQuestions.Count));
+                Assert.Equal(660, content.Levels.Sum(l => l.TheoryQuestions.Count));
             }
 
             // Toda a linguagem tem pratica de depuracao; sem ela o credito parcial nao existe.

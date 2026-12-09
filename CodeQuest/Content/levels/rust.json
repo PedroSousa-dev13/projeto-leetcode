@@ -6541,6 +6541,487 @@
           "xpReward": 15
         }
       ]
+    },
+    {
+      "id": 14,
+      "title": "Input & Output",
+      "description": "Reading and writing data is the first skill every judge expects: tokens or lines, a count or EOF, and output formatted so a column of values lines up.",
+      "xpReward": 140,
+      "problems": [
+        {
+          "id": "ps-14-1",
+          "title": "Sum of a line",
+          "description": "Read N on the first line, then N whole numbers on the next line. Print their sum. This is the shape of most beginner input: a count, then one record line.",
+          "starterCode": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let mut total: i64 = 0;\n    for _ in 0..n {\n        let value: i64 = it.next().unwrap().parse().unwrap();\n        // TODO: add the value to the total\n    }\n    println!(\"{}\", total);\n}\n",
+          "xpReward": 30,
+          "testCases": [
+            {
+              "input": "3\n1 2 3\n",
+              "expectedOutput": "6\n"
+            },
+            {
+              "input": "5\n10 -4 0 7 2\n",
+              "expectedOutput": "15\n"
+            },
+            {
+              "input": "4\n100 200 300 -50\n",
+              "hidden": true
+            }
+          ],
+          "hints": [
+            "Read N first, then loop N times",
+            "Keep a running total instead of storing the values",
+            "Print the total once, after the loop"
+          ],
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let mut total: i64 = 0;\n    for _ in 0..n {\n        let value: i64 = it.next().unwrap().parse().unwrap();\n        total += value;\n    }\n    println!(\"{}\", total);\n}\n"
+        },
+        {
+          "id": "ps-14-2",
+          "title": "Read until EOF",
+          "description": "Read whole numbers until the input ends and print their sum. No count is given: the loop ends when there is nothing left to read.",
+          "starterCode": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut total: i64 = 0;\n    // TODO: add every number in the input to the total\n    println!(\"{}\", total);\n}\n",
+          "xpReward": 30,
+          "testCases": [
+            {
+              "input": "1\n2\n3\n",
+              "expectedOutput": "6\n"
+            },
+            {
+              "input": "10 20\n30\n",
+              "expectedOutput": "60\n"
+            },
+            {
+              "input": "-5\n5\n0\n",
+              "hidden": true
+            }
+          ],
+          "hints": [
+            "Keep reading while another token exists",
+            "Add each value as it arrives, no count needed",
+            "Print the total once the input is exhausted"
+          ],
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut total: i64 = 0;\n    for token in input.split_whitespace() {\n        total += token.parse::<i64>().unwrap();\n    }\n    println!(\"{}\", total);\n}\n"
+        },
+        {
+          "id": "ps-14-3",
+          "title": "Fixed-width table",
+          "description": "Read N, then N records of a name and a whole number. Print each record with the name left-justified in 10 columns, a vertical bar, and the number right-justified in 5 columns.",
+          "starterCode": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut lines = input.lines();\n    let n: usize = lines.next().unwrap().parse().unwrap();\n    for _ in 0..n {\n        let line = lines.next().unwrap();\n        // TODO: split the line and print the name padded to 10, '|', the number padded to 5\n        println!(\"\");\n    }\n}\n",
+          "xpReward": 30,
+          "testCases": [
+            {
+              "input": "2\nAlice 30\nBob 5\n",
+              "expectedOutput": "Alice     |   30\nBob       |    5\n"
+            },
+            {
+              "input": "1\nXi 7\n",
+              "expectedOutput": "Xi        |    7\n"
+            },
+            {
+              "input": "3\nAnn 100\nJo 4\nK 65\n",
+              "hidden": true
+            }
+          ],
+          "hints": [
+            "Read N and loop N times, one record per line",
+            "Pad the name with spaces on the right up to 10 columns",
+            "Pad the number with spaces on the left up to 5 columns"
+          ],
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut lines = input.lines();\n    let n: usize = lines.next().unwrap().parse().unwrap();\n    for _ in 0..n {\n        let line = lines.next().unwrap();\n        let mut parts = line.split_whitespace();\n        let name = parts.next().unwrap();\n        let value: i64 = parts.next().unwrap().parse().unwrap();\n        println!(\"{:<10}|{:>5}\", name, value);\n    }\n}\n"
+        }
+      ],
+      "theory": [
+        {
+          "id": "ps-14-t1",
+          "prompt": "What does standard input mean for a program?",
+          "choices": [
+            "The stream of data the program can read while it runs",
+            "A file the program must open before reading",
+            "Text the user typed before the program started",
+            "The arguments passed on the command line"
+          ],
+          "correctIndex": 0,
+          "explanation": "The program pulls from it as it goes, which is why a judge can feed it through a pipe.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-14-t2",
+          "prompt": "What separates tokens when input is read token by token?",
+          "choices": [
+            "Exactly one space",
+            "Any run of whitespace",
+            "A comma",
+            "A newline only"
+          ],
+          "correctIndex": 1,
+          "explanation": "Spaces, tabs and newlines all act as separators, so the visual layout of the input rarely matters.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-14-t3",
+          "prompt": "What does reading a whole line return that reading tokens does not?",
+          "choices": [
+            "Only the first word of the line",
+            "The position of the line in the file",
+            "The spaces inside the line",
+            "Nothing, both reads behave the same"
+          ],
+          "correctIndex": 2,
+          "explanation": "A line read keeps everything up to the newline, including the blanks that separate the words.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-14-t4",
+          "prompt": "What is EOF?",
+          "choices": [
+            "A special character the user types last",
+            "An error the reader raises on bad input",
+            "The end of the first line",
+            "The marker that the input has no more data"
+          ],
+          "correctIndex": 3,
+          "explanation": "Reads past the end return this marker, which is how a loop stops when no count was given.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-14-t5",
+          "prompt": "Why do many exercises put a count on the first line?",
+          "choices": [
+            "So the program knows how many items follow without relying on EOF",
+            "Because the first line is ignored anyway",
+            "To make the input file longer",
+            "Because tokens cannot be counted"
+          ],
+          "correctIndex": 0,
+          "explanation": "The count turns an open-ended read into a bounded loop, which is easier to get right.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-14-t6",
+          "prompt": "What is parsing?",
+          "choices": [
+            "Printing a value as text",
+            "Turning text into a value the program can compute with",
+            "Sorting the input records",
+            "Splitting text on every space"
+          ],
+          "correctIndex": 1,
+          "explanation": "The text '42' only becomes the number 42 after a conversion step runs.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-14-t7",
+          "prompt": "What does a parsing failure usually mean?",
+          "choices": [
+            "The program ran out of memory",
+            "The input was completely empty",
+            "The text did not have the shape the parser expected",
+            "The output buffer was full"
+          ],
+          "correctIndex": 2,
+          "explanation": "A parser walks the characters one by one and reports the spot where the shape broke.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-14-t8",
+          "prompt": "What happens when text like '12abc' is converted to a whole number?",
+          "choices": [
+            "It returns 12 and ignores the rest",
+            "It returns 0",
+            "It loops forever looking for more digits",
+            "It fails, because the whole text is not a number"
+          ],
+          "correctIndex": 3,
+          "explanation": "Conversion expects every character to belong to the number, so the trailing letters make the text invalid.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-14-t9",
+          "prompt": "Why should parsed values be checked before use?",
+          "choices": [
+            "A bad conversion can crash or silently produce a wrong value",
+            "Numbers are always valid",
+            "The compiler rejects bad input before it runs",
+            "The operating system filters the input"
+          ],
+          "correctIndex": 0,
+          "explanation": "Input comes from outside the program, so nothing about its shape can be taken for granted.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-14-t10",
+          "prompt": "What is the result of splitting 'a  b   c' on whitespace?",
+          "choices": [
+            "Five pieces, three of them empty",
+            "Three pieces: a, b and c",
+            "One piece with the spaces kept",
+            "Two pieces, a and b c"
+          ],
+          "correctIndex": 1,
+          "explanation": "A run of whitespace collapses into a single separator, so no empty pieces appear between words.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-14-t11",
+          "prompt": "What does trimming text before parsing protect against?",
+          "choices": [
+            "Duplicate letters in the value",
+            "Numbers that are too large to hold",
+            "Leading or trailing blanks that are not part of the value",
+            "Input that arrives out of order"
+          ],
+          "correctIndex": 2,
+          "explanation": "A space before or after the value is not part of the number, so it has to be removed first.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-14-t12",
+          "prompt": "What does the newline escape sequence mean in output?",
+          "choices": [
+            "Print an extra blank line",
+            "Insert a tab character",
+            "End the program",
+            "End this line and start the next one"
+          ],
+          "correctIndex": 3,
+          "explanation": "Without it every print lands on the same line and the output becomes impossible to read.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-14-t13",
+          "prompt": "What does printing a number with a fixed number of decimals do?",
+          "choices": [
+            "Shows the same number of digits after the point every time",
+            "Rounds the value to a whole number",
+            "Adds leading zeros before the point",
+            "Switches the value to scientific notation"
+          ],
+          "correctIndex": 0,
+          "explanation": "The format decides how many fractional digits appear, which keeps a column of numbers aligned.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-14-t14",
+          "prompt": "What is padding in formatted output?",
+          "choices": [
+            "Characters removed from the end of the value",
+            "Spaces added so every field reaches the same width",
+            "A border drawn around the output",
+            "A leading zero added to every number"
+          ],
+          "correctIndex": 1,
+          "explanation": "Padding is what makes a column of values line up, justified left or right as the format asks.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-14-t15",
+          "prompt": "Why right-justify numbers in a table?",
+          "choices": [
+            "Because the numbers are sorted",
+            "To make the output smaller",
+            "So digits of the same place value line up",
+            "Because left-justifying numbers is not allowed"
+          ],
+          "correctIndex": 2,
+          "explanation": "The units digit sits at the right edge, which makes magnitudes comparable at a glance.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-14-t16",
+          "prompt": "What does right-justifying a shorter value add, and on which side?",
+          "choices": [
+            "Spaces, on the right",
+            "Zeros, on the left",
+            "Zeros, on the right",
+            "Spaces, on the left"
+          ],
+          "correctIndex": 3,
+          "explanation": "The value is pushed toward the right edge, so the empty space stays in front of it.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-14-t17",
+          "prompt": "What is buffered output?",
+          "choices": [
+            "Text collected in memory before it is written to the destination",
+            "Text encrypted before it is printed",
+            "Text printed twice for safety",
+            "Text sorted before it is printed"
+          ],
+          "correctIndex": 0,
+          "explanation": "Buffering avoids one write per line, but it also means text can sit unseen until the buffer flushes.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-14-t18",
+          "prompt": "Why can a program's output appear only at the very end?",
+          "choices": [
+            "The output is written to a temporary file",
+            "The buffer is flushed when it fills or when the program exits",
+            "The judge only reads after the program ends",
+            "Printing is queued by the processor"
+          ],
+          "correctIndex": 1,
+          "explanation": "Nothing is lost; the text simply waits in the buffer until the runtime decides to write it.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-14-t19",
+          "prompt": "What is the classic mistake when mixing line reads with token reads?",
+          "choices": [
+            "Tokens and lines cannot be mixed at all",
+            "The line read returns the count instead",
+            "The newline left by a token read is eaten by the next line read",
+            "The read buffer grows without bound"
+          ],
+          "correctIndex": 2,
+          "explanation": "A token read stops before the newline, so the following line read sees an empty leftover line.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-14-t20",
+          "prompt": "What is a delimiter?",
+          "choices": [
+            "The first field of the input",
+            "The last character of the file",
+            "A marker that ends the output",
+            "The text that separates fields in the input"
+          ],
+          "correctIndex": 3,
+          "explanation": "Commas, tabs and spaces are delimiters; knowing the delimiter is the first step of any parser.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-14-t21",
+          "prompt": "What does CSV stand for?",
+          "choices": [
+            "Comma-separated values",
+            "Character-stream verification",
+            "Computed string values",
+            "Column-separated variables"
+          ],
+          "correctIndex": 0,
+          "explanation": "Each line holds one record and the commas split that record into its fields.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-14-t22",
+          "prompt": "Why can a comma inside a CSV field break a naive parser?",
+          "choices": [
+            "Commas are always removed from fields",
+            "The parser cannot tell a separator from part of the value",
+            "The field is silently skipped",
+            "CSV forbids commas inside fields"
+          ],
+          "correctIndex": 1,
+          "explanation": "Quoting marks which commas are data, which is why CSV readers understand quotes.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-14-t23",
+          "prompt": "What is the usual shape of line-oriented input?",
+          "choices": [
+            "One record spread across many files",
+            "Records in random order ending with a sentinel word",
+            "A count on the first line, then one record per line",
+            "Binary blocks of a fixed size"
+          ],
+          "correctIndex": 2,
+          "explanation": "Reading the count first and looping that many times is the pattern most exercises rely on.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-14-t24",
+          "prompt": "What is a sentinel value in a read loop?",
+          "choices": [
+            "The largest value in the input",
+            "The first value of the input",
+            "A value chosen at random by the reader",
+            "A special value that marks the end of the data"
+          ],
+          "correctIndex": 3,
+          "explanation": "Instead of counting records, the loop stops as soon as the sentinel appears.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-14-t25",
+          "prompt": "What do reading a file and reading standard input have in common?",
+          "choices": [
+            "The same reads work on both, line or token at a time",
+            "Nothing, they need completely different code",
+            "Files need a password to open",
+            "Standard input cannot be buffered"
+          ],
+          "correctIndex": 0,
+          "explanation": "Both are streams: the program pulls bytes through the same interface either way.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-14-t26",
+          "prompt": "What is a stream?",
+          "choices": [
+            "A fixed-size array held in memory",
+            "A sequence of values read or written in order",
+            "A background thread",
+            "A kind of loop"
+          ],
+          "correctIndex": 1,
+          "explanation": "The program does not know the length in advance; it just asks for the next piece.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-14-t27",
+          "prompt": "Why is building output in a buffer before printing often faster?",
+          "choices": [
+            "It compresses the text",
+            "It sorts the lines alphabetically",
+            "It avoids a separate write for every piece of output",
+            "It removes duplicate lines"
+          ],
+          "correctIndex": 2,
+          "explanation": "One write of a large text costs far less than many small writes, which matters inside a tight loop.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-14-t28",
+          "prompt": "What is the risk of reading the whole input with no limit on its size?",
+          "choices": [
+            "The program reads only the first line",
+            "The operating system truncates the file",
+            "The parser stops at the first error",
+            "A huge or endless input exhausts memory"
+          ],
+          "correctIndex": 3,
+          "explanation": "Reading everything at once is convenient, but the whole input has to fit in memory.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-14-t29",
+          "prompt": "What does the position in a parse error message usually point at?",
+          "choices": [
+            "Where the text stopped matching the expected shape",
+            "The line where the program started",
+            "The end of the file",
+            "The first character of the input"
+          ],
+          "correctIndex": 0,
+          "explanation": "The message counts characters or lines consumed, so the offending spot is where the counting stopped.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-14-t30",
+          "prompt": "What is the first step of processing any formatted input?",
+          "choices": [
+            "Convert every token to a number",
+            "Decide what the fields are and what separates them",
+            "Sort the input lines",
+            "Count the total characters"
+          ],
+          "correctIndex": 1,
+          "explanation": "Once the fields and the delimiter are known, parsing becomes a mechanical step.",
+          "xpReward": 15
+        }
+      ]
     }
   ]
 }

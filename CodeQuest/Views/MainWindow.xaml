@@ -7,7 +7,56 @@
         Height="780" Width="1240" MinHeight="560" MinWidth="940"
         WindowStartupLocation="CenterScreen"
         PreviewKeyDown="Window_OnPreviewKeyDown"
-        Background="Transparent">
+        Background="Transparent"
+             xmlns:loc="clr-namespace:CodeQuest.Localization">
+
+    <Window.Resources>
+        <!-- Segmento do switch. Os dois estilos so diferem no estado que os marca como
+             ativo: o off quando FrameworksOn=False, o on quando FrameworksOn=True. -->
+        <Style x:Key="ModeSegment" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}" />
+            <Setter Property="FontFamily" Value="{StaticResource BodyFont}" />
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Padding" Value="6,5" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="seg" Background="{TemplateBinding Background}"
+                                CornerRadius="4" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="seg" Property="Background" Value="{StaticResource SurfaceHoverBrush}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ModeSegmentOff" TargetType="Button" BasedOn="{StaticResource ModeSegment}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding FrameworksOn}" Value="False">
+                    <Setter Property="Background" Value="{StaticResource AccentSoftBrush}" />
+                    <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="ModeSegmentOn" TargetType="Button" BasedOn="{StaticResource ModeSegment}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding FrameworksOn}" Value="True">
+                    <Setter Property="Background" Value="{StaticResource AccentSoftBrush}" />
+                    <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
 
     <!-- chrome próprio: sem titlebar do SO, com cantos arredondados do Win11 -->
     <shell:WindowChrome.WindowChrome>
@@ -25,17 +74,17 @@
         <Grid x:Name="TitleBar" Grid.Row="0">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
                 <Button Style="{StaticResource CaptionButton}" Click="CaptionMinimize_OnClick"
-                        shell:WindowChrome.IsHitTestVisibleInChrome="True" ToolTip="Minimizar">
+                        shell:WindowChrome.IsHitTestVisibleInChrome="True" ToolTip="{loc:Tr ShellMinimize}">
                     <Path Data="M0,5 H10" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
                           StrokeThickness="1" Width="10" Height="10" Stretch="Uniform" />
                 </Button>
                 <Button Style="{StaticResource CaptionButton}" Click="CaptionMaximize_OnClick"
-                        shell:WindowChrome.IsHitTestVisibleInChrome="True" ToolTip="Maximizar ou restaurar">
+                        shell:WindowChrome.IsHitTestVisibleInChrome="True" ToolTip="{loc:Tr ShellMaximize}">
                     <Path Data="M0.5,0.5 H9.5 V9.5 H0.5 Z" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
                           StrokeThickness="1" Width="9" Height="9" Stretch="Uniform" />
                 </Button>
                 <Button Style="{StaticResource CaptionButton}" Tag="Close" Click="CaptionClose_OnClick"
-                        shell:WindowChrome.IsHitTestVisibleInChrome="True" ToolTip="Fechar">
+                        shell:WindowChrome.IsHitTestVisibleInChrome="True" ToolTip="{loc:Tr ShellClose}">
                     <Path Data="M0.5,0.5 L9.5,9.5 M9.5,0.5 L0.5,9.5" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
                           StrokeThickness="1" Width="9" Height="9" Stretch="Uniform" />
                 </Button>
@@ -65,12 +114,12 @@
                                            FontSize="19" FontWeight="Bold"
                                            Foreground="{StaticResource TextBrush}" VerticalAlignment="Center" />
                             </StackPanel>
-                            <TextBlock Text="aprende a programar a jogar" FontSize="11"
+                            <TextBlock Text="{loc:Tr ShellTagline}" FontSize="11"
                                        Foreground="{StaticResource FaintBrush}" Margin="23,2,0,0" />
                         </StackPanel>
                         <Button HorizontalAlignment="Right" VerticalAlignment="Top"
                                 Style="{StaticResource FlatButton}" Padding="0"
-                                Click="PaletteChip_OnClick" ToolTip="Abrir a command palette">
+                                Click="PaletteChip_OnClick" ToolTip="{loc:Tr ShellOpenPalette}">
                             <Border BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="3" Padding="5,1">
                                 <TextBlock Text="Ctrl K" FontFamily="{StaticResource MonoFont}" FontSize="10"
                                            Foreground="{StaticResource FaintBrush}" />
@@ -81,16 +130,38 @@
                     <!-- Navegação -->
                     <Grid DockPanel.Dock="Top" x:Name="NavHost">
                         <StackPanel>
-                            <Button x:Name="NavHome" Content="Início" Style="{StaticResource NavItem}"
+                            <!-- Switch: decide que mundo a lista mostra. Os dois segmentos sao
+                                 botoes (focaveis, com InvokePattern) e nao um ToggleButton
+                                 escondido, para o teclado e a automacao chegarem aos dois. -->
+                            <Border Background="{StaticResource ElevatedBrush}"
+                                    BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
+                                    CornerRadius="6" Padding="3" Margin="0,0,0,10">
+                                <UniformGrid Columns="2">
+                                    <Button x:Name="ModeLanguages" Content="Linguagens"
+                                            Style="{StaticResource ModeSegmentOff}"
+                                            Command="{Binding SetLanguagesCommand}"
+                                            AutomationProperties.Name="Modo linguagens"
+                                            ToolTip="Linguagens (Alt+M)" />
+                                    <Button x:Name="ModeFrameworks" Content="Frameworks"
+                                            Style="{StaticResource ModeSegmentOn}"
+                                            Command="{Binding SetFrameworksCommand}"
+                                            AutomationProperties.Name="Modo frameworks"
+                                            ToolTip="Frameworks (Alt+M)" />
+                                </UniformGrid>
+                            </Border>
+
+                            <Button x:Name="NavHome" Content="{loc:Tr ShellNavHome}" Style="{StaticResource NavItem}"
                                     Command="{Binding GoHomeCommand}" />
-                            <Button x:Name="NavLearn" Content="Aprender" Style="{StaticResource NavItem}"
+                            <Button x:Name="NavLearn" Content="{loc:Tr ShellNavLearn}" Style="{StaticResource NavItem}"
                                     Command="{Binding GoLearnCommand}" />
-                            <Button x:Name="NavExercises" Content="Exercícios" Style="{StaticResource NavItem}"
+                            <Button x:Name="NavExercises" Content="{loc:Tr ShellNavExercises}" Style="{StaticResource NavItem}"
                                     Command="{Binding GoExercisesCommand}" />
-                            <Button x:Name="NavQuizzes" Content="Quizzes" Style="{StaticResource NavItem}"
+                            <Button x:Name="NavQuizzes" Content="{loc:Tr ShellNavQuizzes}" Style="{StaticResource NavItem}"
                                     Command="{Binding GoQuizzesCommand}" />
-                            <Button x:Name="NavStats" Content="Estatísticas" Style="{StaticResource NavItem}"
+                            <Button x:Name="NavStats" Content="{loc:Tr ShellNavStats}" Style="{StaticResource NavItem}"
                                     Command="{Binding GoStatsCommand}" />
+                            <Button x:Name="NavSettings" Content="{loc:Tr ShellNavSettings}" Style="{StaticResource NavItem}"
+                                    Command="{Binding GoSettingsCommand}" />
                         </StackPanel>
 
                         <!-- indicador que desliza entre os itens da navegação -->
@@ -105,8 +176,8 @@
 
                     <!-- HUD do jogador (clicar abre as Estatísticas) -->
                     <Button DockPanel.Dock="Bottom" Command="{Binding GoStatsCommand}"
-                            Cursor="Hand" ToolTip="Ver estatísticas"
-                            AutomationProperties.Name="Estatísticas do jogador"
+                            Cursor="Hand" ToolTip="{loc:Tr ShellSeeStats}"
+                            AutomationProperties.Name="{loc:Tr ShellPlayerStats}"
                             HorizontalContentAlignment="Stretch" Padding="0">
                         <Button.Template>
                             <ControlTemplate TargetType="Button">
@@ -225,7 +296,7 @@
                             </Style>
                         </ListBox.ItemContainerStyle>
                     </ListBox>
-                    <TextBlock Text="Enter abre · Esc fecha · ↑↓ escolhe" FontSize="11"
+                    <TextBlock Text="{loc:Tr ShellPaletteHint}" FontSize="11"
                                Foreground="{StaticResource FaintBrush}" Margin="6,8,0,0" />
                 </StackPanel>
             </Border>
@@ -269,11 +340,11 @@
                     </Style>
                 </Border.Style>
                 <StackPanel>
-                    <TextBlock Text="NÍVEL" FontFamily="{StaticResource MonoFont}" FontSize="12"
+                    <TextBlock Text="{loc:Tr CommonLevel}" FontFamily="{StaticResource MonoFont}" FontSize="12"
                                Foreground="{StaticResource AccentBrush}" HorizontalAlignment="Center" />
                     <TextBlock Text="{Binding LevelUpLevel}" FontSize="56" FontWeight="Bold"
                                Foreground="{StaticResource AccentBrush}" HorizontalAlignment="Center" />
-                    <TextBlock Text="Subiste de nível!" FontSize="15" Foreground="{StaticResource TextBrush}"
+                    <TextBlock Text="{loc:Tr ShellLevelUp}" FontSize="15" Foreground="{StaticResource TextBrush}"
                                HorizontalAlignment="Center" Margin="0,4,0,0" />
                 </StackPanel>
             </Border>

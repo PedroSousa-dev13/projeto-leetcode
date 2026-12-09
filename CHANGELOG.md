@@ -26,6 +26,34 @@ Regras práticas:
 - **Uma tag publicada não se move.** Se sair algo errado, publica-se `1.0.1`; não se
   reescreve `v1.0.0` (quem já descarregou ficaria com outra coisa).
 
+## [1.1.0] — 2026-12-09
+
+Conteúdo novo e interface bilingue. Compatível com o progresso de 1.0.0: nenhum
+nível, problema ou id existente mudou de forma, e nada foi renomeado.
+
+### Conteúdo
+
+- **7 módulos de Estruturas de Dados e Algoritmos**, cada um completo desde o
+  início: **Stacks**, **Queues**, **Trees**, **Graphs**, **Heaps**, **BFS and DFS** e
+  **Dynamic Programming**. São **105 problemas** e **1 050 questões de teoria**
+  (30 por módulo, o que o `--selftest` exige), com solução de referência nas cinco
+  linguagens.
+- O catálogo passa de 196 para **301 problemas**, de 1 061 para **1 746 casos**
+  (**271 ocultos**) e de 1 710 para **2 760 questões de teoria**. Python, C#, Java e
+  C++ passam de 13 para **20 níveis**; Rust de 5 para **12**.
+- A mudança é **estritamente aditiva**: só há inserções nos ficheiros de conteúdo.
+
+### Interface
+
+- **As 50 chaves de tradução passam de 3 para 9 vistas.** Antes só o Início, o shell
+  e as Estatísticas mudavam de idioma; agora também Aprender, Exercícios, Quizzes e
+  as três vistas de frameworks.
+- Quatro chaves que existiam mas não eram usadas em lado nenhum ficaram ligadas: o
+  botão de voltar, a etiqueta de runtime em falta, o XP e a contagem de módulos.
+- **As vistas que continuam em português** (Problema, Teoria, Frameworks,
+  Definições, editor) não têm chave correspondente no dicionário — traduzi-las exige
+  chaves novas, não a ligação das existentes.
+
 ## [1.0.0] — 2026-12-09
 
 Primeira versão distribuível. A app corre offline, sem conta e sem servidor.

@@ -3732,7 +3732,7 @@
             "2",
             "1",
             "3",
-            "An error"
+            "4"
           ],
           "correctIndex": 2,
           "explanation": "The inner call returns 2, then the outer call returns 3.",
@@ -3748,7 +3748,7 @@
             "It exits the loop and the function at once"
           ],
           "correctIndex": 3,
-          "explanation": "return wins over break.",
+          "explanation": "return leaves both the loop and the function at once; break would only leave the loop.",
           "xpReward": 15
         },
         {
@@ -4036,11 +4036,11 @@
           "choices": [
             "The set stores it twice",
             "The set keeps one copy",
-            "An exception is thrown",
+            "The older element is replaced by the new one",
             "The set becomes a list"
           ],
           "correctIndex": 1,
-          "explanation": "That is the whole point of a set.",
+          "explanation": "That is the whole point of a set: adding a duplicate is a no-op and the set keeps one copy.",
           "xpReward": 15
         },
         {
@@ -4097,15 +4097,15 @@
         },
         {
           "id": "java-8-t11",
-          "prompt": "What does len(map) return?",
+          "prompt": "What does map.get(k) return when k is absent?",
           "choices": [
-            "The number of characters in the values",
-            "The largest key",
-            "The number of keys",
-            "The memory used"
+            "Returns 0",
+            "Throws a NoSuchElementException",
+            "Returns null",
+            "Creates the entry"
           ],
           "correctIndex": 2,
-          "explanation": "Each key counts once.",
+          "explanation": "get is total: a missing key simply returns null, never an exception.",
           "xpReward": 15
         },
         {
@@ -4204,12 +4204,12 @@
           "prompt": "Can a map store a list as a value?",
           "choices": [
             "No, values must be simple",
-            "Only in Python",
+            "Only if the value is immutable",
             "Yes - only the keys need to be hashable",
             "Only if the list is sorted"
           ],
           "correctIndex": 2,
-          "explanation": "Values can be anything.",
+          "explanation": "Any object can sit on the value side; keys need consistent hashCode and equals.",
           "xpReward": 15
         },
         {
@@ -4294,7 +4294,7 @@
           "id": "java-8-t26",
           "prompt": "What does Map.get(missingKey) return?",
           "choices": [
-            "An exception",
+            "An empty Optional",
             "null",
             "0",
             "An empty string"
@@ -4352,7 +4352,7 @@
             "Ignores the call"
           ],
           "correctIndex": 1,
-          "explanation": "One value per key.",
+          "explanation": "put overwrites the value of an existing key and returns the previous one: a map holds a single value per key.",
           "xpReward": 15
         }
       ]
@@ -4766,7 +4766,7 @@
             "6",
             "3",
             "0",
-            "An error"
+            "9"
           ],
           "correctIndex": 0,
           "explanation": "3 + 2 + 1 + 0 = 6.",
@@ -4779,7 +4779,7 @@
             "6",
             "8",
             "9",
-            "An error"
+            "16"
           ],
           "correctIndex": 1,
           "explanation": "2 * 2 * 2 = 8.",
@@ -4818,7 +4818,7 @@
             "10",
             "6",
             "4",
-            "An error"
+            "16"
           ],
           "correctIndex": 0,
           "explanation": "4 + 3 + 2 + 1 = 10.",
@@ -5600,7 +5600,7 @@
             "A static function"
           ],
           "correctIndex": 0,
-          "explanation": "It runs on creation.",
+          "explanation": "The constructor runs when the object is created and leaves the fields in a valid initial state.",
           "xpReward": 15
         },
         {
@@ -5626,7 +5626,7 @@
             "Inheriting from a base class"
           ],
           "correctIndex": 2,
-          "explanation": "Private state, public behaviour.",
+          "explanation": "Encapsulation keeps the fields private and exposes behaviour, so the class controls its own state.",
           "xpReward": 15
         },
         {
@@ -5678,7 +5678,7 @@
             "A file format"
           ],
           "correctIndex": 2,
-          "explanation": "Implementations can differ freely.",
+          "explanation": "An interface is a list of method signatures: any class can sign the contract with its own implementation.",
           "xpReward": 15
         },
         {
@@ -5704,7 +5704,7 @@
             "Its file location"
           ],
           "correctIndex": 0,
-          "explanation": "Methods change the state.",
+          "explanation": "An object's state is the current value of its fields; its methods are the sanctioned way to change it.",
           "xpReward": 15
         },
         {
@@ -5739,11 +5739,11 @@
           "choices": [
             "No, never",
             "Only for strings",
-            "Only in C#",
+            "Only through function calls",
             "Yes - changes are seen through both"
           ],
           "correctIndex": 3,
-          "explanation": "That is aliasing.",
+          "explanation": "Two references can name the same object: a change through one name is visible through the other.",
           "xpReward": 15
         },
         {
@@ -5791,11 +5791,11 @@
           "choices": [
             "The class cannot be instantiated",
             "One with all fields required",
-            "A compile error",
+            "Instantiation fails at runtime",
             "A default parameterless one is provided"
           ],
           "correctIndex": 3,
-          "explanation": "Convenience for simple types.",
+          "explanation": "With no constructor declared, the compiler adds a parameterless one - convenient for simple classes.",
           "xpReward": 15
         },
         {
@@ -5821,20 +5821,20 @@
             "Overloading"
           ],
           "correctIndex": 1,
-          "explanation": "Has-a instead of is-a.",
+          "explanation": "Composition means has-a: one object owns another instead of inheriting from it.",
           "xpReward": 15
         },
         {
           "id": "java-11-t23",
-          "prompt": "What is a NullReferenceException?",
+          "prompt": "What is a NullPointerException?",
           "choices": [
             "A missing file",
             "A bad number",
-            "Using a reference that points to nothing",
-            "A division by zero"
+            "Dereferencing a reference that is null",
+            "An arithmetic overflow"
           ],
           "correctIndex": 2,
-          "explanation": "Check for null first.",
+          "explanation": "Java throws NullPointerException when you touch a null reference - check for null before using it.",
           "xpReward": 15
         },
         {
@@ -5873,7 +5873,7 @@
             "The hashes"
           ],
           "correctIndex": 1,
-          "explanation": "equals compares the contents.",
+          "explanation": "== compares references, so two equal strings in different objects are not ==; equals compares the contents.",
           "xpReward": 15
         },
         {
@@ -5883,10 +5883,10 @@
             "The hash code",
             "The class name only",
             "What System.out.println(obj) shows",
-            "Nothing"
+            "The memory address of the object"
           ],
           "correctIndex": 2,
-          "explanation": "It returns the text representation.",
+          "explanation": "Overriding toString changes the text that println and concatenation produce for the object.",
           "xpReward": 15
         },
         {
@@ -6087,7 +6087,7 @@
             "Prints the error"
           ],
           "correctIndex": 1,
-          "explanation": "catch/finally follow it.",
+          "explanation": "try marks the region whose exceptions the handlers below it will catch; finally follows when present.",
           "xpReward": 15
         },
         {
@@ -6109,11 +6109,11 @@
           "choices": [
             "It runs only on success",
             "It runs only on error",
-            "Nothing",
+            "It is skipped when the try block returns early",
             "Its code runs whatever happens - even after return"
           ],
           "correctIndex": 3,
-          "explanation": "Perfect for cleanup.",
+          "explanation": "finally runs on every path out - success, exception and even return - which is what makes it the place for cleanup.",
           "xpReward": 15
         },
         {
@@ -6152,7 +6152,7 @@
             "Only in main"
           ],
           "correctIndex": 2,
-          "explanation": "Swallowing hides bugs.",
+          "explanation": "Catch only what you can actually handle: a wider catch hides the bug you wanted to see.",
           "xpReward": 15
         },
         {
@@ -6178,7 +6178,7 @@
             "Only with rethrow"
           ],
           "correctIndex": 0,
-          "explanation": "Catching Exception catches everything.",
+          "explanation": "A handler for a base type also matches its subclasses, so catching the base catches them all.",
           "xpReward": 15
         },
         {
@@ -6201,23 +6201,23 @@
             "It returns 0",
             "It returns infinity",
             "An exception is thrown",
-            "Nothing"
+            "It returns NaN"
           ],
           "correctIndex": 2,
-          "explanation": "C++ is the exception: it is undefined behaviour.",
+          "explanation": "C#, Java and Python throw on integer division by zero; C++ leaves it undefined behaviour instead.",
           "xpReward": 15
         },
         {
           "id": "java-12-t12",
           "prompt": "What happens on integer division by zero in C++?",
           "choices": [
-            "An exception",
+            "std::overflow_error is thrown",
             "It returns 0",
             "It returns infinity",
             "Undefined behaviour - usually a crash"
           ],
           "correctIndex": 3,
-          "explanation": "You must check the divisor yourself.",
+          "explanation": "In C++ integer division by zero is undefined behaviour: nothing is thrown, so you must check the divisor yourself.",
           "xpReward": 15
         },
         {
@@ -6225,25 +6225,25 @@
           "prompt": "What is a common exception when parsing text into a number?",
           "choices": [
             "A format error (ValueError, FormatException, NumberFormatException...)",
-            "A null error",
-            "A file error",
-            "A timeout"
+            "ClassCastException",
+            "NoSuchElementException",
+            "IllegalStateException"
           ],
           "correctIndex": 0,
-          "explanation": "'abc' is not a number.",
+          "explanation": "Parsing text that is not a valid number raises a format error such as ValueError, FormatException or NumberFormatException, depending on the language.",
           "xpReward": 15
         },
         {
           "id": "java-12-t14",
-          "prompt": "What is a common exception when reading past an array?",
+          "prompt": "Which exception comes from nums[10] on a 3-element array?",
           "choices": [
-            "A format error",
-            "An index out of range error",
-            "A null error",
-            "A timeout"
+            "ArrayStoreException",
+            "ArrayIndexOutOfBoundsException",
+            "NegativeArraySizeException",
+            "ClassCastException"
           ],
           "correctIndex": 1,
-          "explanation": "Indexes are 0..length-1.",
+          "explanation": "Java calls this mistake ArrayIndexOutOfBoundsException: indexes run from 0 to length - 1.",
           "xpReward": 15
         },
         {
@@ -6264,12 +6264,12 @@
           "prompt": "What does int.TryParse return in C#?",
           "choices": [
             "The number or 0",
-            "An exception",
+            "A nullable int",
             "The text length",
             "A bool, with the parsed value in an out parameter"
           ],
           "correctIndex": 3,
-          "explanation": "No exception on bad input.",
+          "explanation": "No exception on bad input: the bool says whether the text parsed, and the parsed value arrives through the out parameter.",
           "xpReward": 15
         },
         {
@@ -6334,7 +6334,7 @@
             "Exceptions are fatal"
           ],
           "correctIndex": 0,
-          "explanation": "Both extend Throwable.",
+          "explanation": "Both extend Throwable; Error marks the problems a program should not try to recover from.",
           "xpReward": 15
         },
         {
@@ -6386,7 +6386,7 @@
             "catch { } try { }"
           ],
           "correctIndex": 0,
-          "explanation": "Braces and typed catches.",
+          "explanation": "Java catches are typed and braced, and finally closes the construct.",
           "xpReward": 15
         },
         {
@@ -6425,7 +6425,7 @@
             "ArrayIndexOutOfBoundsException"
           ],
           "correctIndex": 3,
-          "explanation": "Different name from C#.",
+          "explanation": "Java calls it ArrayIndexOutOfBoundsException; the C# name for the same mistake is IndexOutOfRangeException.",
           "xpReward": 15
         },
         {
@@ -6448,10 +6448,10 @@
             "Runs only on success",
             "Runs after try/catch whatever the outcome",
             "Runs only on error",
-            "Nothing"
+            "It is skipped when the try block returns early"
           ],
           "correctIndex": 1,
-          "explanation": "Cleanup belongs there.",
+          "explanation": "finally runs after try and catch whatever the outcome, which is where cleanup belongs.",
           "xpReward": 15
         }
       ]

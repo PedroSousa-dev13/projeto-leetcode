@@ -2,9 +2,12 @@
 """Acrescenta exercicios ao catalogo de frameworks:
 - 2 problemas novos a cada um dos 5 tracks existentes
 - 5 problemas SQL para o PostgreSQL (runner SQLite)
+- 6 problemas SQL novos contra o dataset sintetico (schema.sql alargado)
 - 2 problemas para cada um dos 5 frameworks novos
 
 As saidas esperadas voltam a ser calculadas correndo as solucoes de referencia.
+O dataset dos exercicios SQL vive em CodeQuest/Content/sql/schema.sql e e
+regenerado por tools/build-sql-dataset.py - corre esse primeiro.
 Importa os runners de build-framework-exercises.py para nao os duplicar.
 """
 
@@ -497,10 +500,11 @@ RUNNERS["cpp"] = run_cpp
 SQL_SCHEMA = SCHEMA.read_text(encoding="utf-8")
 
 
-def run_sql(query: str, _stdin: str) -> str:
+def run_sql(query: str, stdin: str) -> str:
+    # o SqlRunner substitui ':input' pelo texto do caso de teste antes de correr
     conn = sqlite3.connect(":memory:")
     conn.executescript(SQL_SCHEMA)
-    rows = conn.execute(query).fetchall()
+    rows = conn.execute(query.replace(":input", stdin)).fetchall()
     conn.close()
     if not rows:
         return ""
@@ -562,6 +566,102 @@ SQL_PROBLEMS = [
     ),
 ]
 
+# Exercicios contra o dataset sintetico (categories/products/order_items,
+# orders.order_date, customers.email). Ver tools/build-sql-dataset.py.
+SQL_EXTRA = [
+    problem(
+        "fw-pg-6", "Revenue per category",
+        "Write a query returning each category's name and the revenue of the products sold in "
+        "it (order_items.quantity times products.price), from highest to lowest revenue. "
+        "Columns: name, revenue.",
+        "-- escreve aqui a tua consulta SQL\n", 50,
+        [
+            "Join categories to products and products to order_items.",
+            "SUM(quantity * price) is the revenue; ties break by category name.",
+        ],
+        "SELECT cat.name, SUM(i.quantity * p.price) AS revenue\n"
+        "FROM categories cat\n"
+        "JOIN products p ON p.category_id = cat.id\n"
+        "JOIN order_items i ON i.product_id = p.id\n"
+        "GROUP BY cat.name\n"
+        "ORDER BY revenue DESC, cat.name;",
+        [""],
+    ),
+    problem(
+        "fw-pg-7", "Orders in a window",
+        "Write a query returning the id and date of the orders placed on or after the given "
+        "date, ordered by date then id. The date of each test case is substituted for :input "
+        "in your query (format YYYY-MM-DD). Columns: id, order_date.",
+        "-- escreve aqui a tua consulta SQL; :input é substituido pela data do caso\n", 40,
+        [
+            "The substitution is textual: write :input inside quotes, as in >= ':input'.",
+            "ISO dates in text compare like numbers; ORDER BY date, then id.",
+        ],
+        "SELECT id, order_date FROM orders WHERE order_date >= ':input'\n"
+        "ORDER BY order_date, id;",
+        ["2024-04-01", "2024-01-01", "2024-06-01"],
+    ),
+    problem(
+        "fw-pg-8", "Never ordered products",
+        "Write a query returning the names of the products that appear in no order item, "
+        "alphabetically.",
+        "-- escreve aqui a tua consulta SQL\n", 40,
+        [
+            "NOT IN with a subquery over order_items is the direct reading.",
+            "A LEFT JOIN ... IS NULL over order_items gives the same names.",
+        ],
+        "SELECT name FROM products\n"
+        "WHERE id NOT IN (SELECT product_id FROM order_items)\n"
+        "ORDER BY name;",
+        [""],
+    ),
+    problem(
+        "fw-pg-9", "Customers without email",
+        "Write a query returning the id and name of the customers who have not registered an "
+        "email, ordered by id. Columns: id, name.",
+        "-- escreve aqui a tua consulta SQL\n", 35,
+        [
+            "A missing email is NULL, and NULL never equals anything: use IS NULL.",
+            "Do not use = NULL - it is always unknown in SQL.",
+        ],
+        "SELECT id, name FROM customers WHERE email IS NULL ORDER BY id;",
+        [""],
+    ),
+    problem(
+        "fw-pg-10", "Orders with several items",
+        "Write a query returning the id of every order that contains more than one order item, "
+        "together with the number of items, ordered by id. Columns: order_id, items.",
+        "-- escreve aqui a tua consulta SQL\n", 45,
+        [
+            "GROUP BY the order id and COUNT(*) the items.",
+            "HAVING filters the groups, the way WHERE filters the rows.",
+        ],
+        "SELECT order_id, COUNT(*) AS items FROM order_items\n"
+        "GROUP BY order_id\n"
+        "HAVING COUNT(*) > 1\n"
+        "ORDER BY order_id;",
+        [""],
+    ),
+    problem(
+        "fw-pg-11", "Paying customers per city",
+        "Write a query returning each city and the number of distinct customers who have at "
+        "least one paid order, from most to fewest customers (ties by city name). "
+        "Columns: city, customers.",
+        "-- escreve aqui a tua consulta SQL\n", 50,
+        [
+            "COUNT(DISTINCT customer_id) counts a customer once, however many paid orders.",
+            "Filter the rows with WHERE status = 'paid' before grouping.",
+        ],
+        "SELECT c.city, COUNT(DISTINCT o.customer_id) AS customers\n"
+        "FROM customers c\n"
+        "JOIN orders o ON o.customer_id = c.id\n"
+        "WHERE o.status = 'paid'\n"
+        "GROUP BY c.city\n"
+        "ORDER BY customers DESC, c.city;",
+        [""],
+    ),
+]
+
 
 def materialise(track: dict, runner) -> dict:
     problems = []
@@ -618,6 +718,41 @@ def main() -> None:
         by_id["postgresql"] = pg
         data["tracks"].append(pg)
         print("+ track postgresql (sql)")
+
+    # SQL: as definicoes do gerador mandam (texto, dicas e referencia) e as
+    # saidas derivam sempre do schema.sql atual (build-sql-dataset.py)
+    pg = by_id.get("postgresql")
+    if pg is not None:
+        definitions = {raw["id"]: raw for raw in SQL_PROBLEMS + SQL_EXTRA}
+        for problem in pg["problems"]:
+            raw = definitions.get(problem["id"])
+            if raw is None:
+                continue
+            problem.update({
+                "title": raw["title"],
+                "description": raw["description"],
+                "starterCode": raw["starterCode"],
+                "xpReward": raw["xpReward"],
+                "testCases": [{"input": stdin,
+                               "expectedOutput": run_sql(raw["referenceSolution"], stdin)}
+                              for stdin in raw["inputs"]],
+                "hints": raw["hints"],
+                "referenceSolution": raw["referenceSolution"],
+            })
+            print(f"= {problem['id']:<12} derivado do schema.sql")
+        known = {p["id"] for p in pg["problems"]}
+        for raw in SQL_EXTRA:
+            if raw["id"] in known:
+                continue
+            pg["problems"].append({
+                "id": raw["id"], "title": raw["title"], "description": raw["description"],
+                "starterCode": raw["starterCode"], "xpReward": raw["xpReward"],
+                "testCases": [{"input": stdin,
+                               "expectedOutput": run_sql(raw["referenceSolution"], stdin)}
+                              for stdin in raw["inputs"]],
+                "hints": raw["hints"], "referenceSolution": raw["referenceSolution"],
+            })
+            print(f"+ {raw['id']}")
 
     # 5 frameworks novos, um por linguagem
     for track in NEW_TRACKS:

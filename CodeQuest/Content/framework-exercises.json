@@ -604,7 +604,7 @@
           "testCases": [
             {
               "input": "",
-              "expectedOutput": "Ada\t200\nBruno\t155\nCarla\t230\nDiego\t75\nElena\t150\nFabio\t15\n"
+              "expectedOutput": "Ada\t1475\nBruno\t1050\nCarla\t1110\nDiego\t500\nElena\t1130\nFabio\t625\nHelena\t855\nIgor\t525\nJoana\t185\n"
             }
           ],
           "hints": [
@@ -622,7 +622,7 @@
           "testCases": [
             {
               "input": "",
-              "expectedOutput": "Ada\nCarla\nFabio\n"
+              "expectedOutput": "Ada\nCarla\nFabio\nJoana\n"
             }
           ],
           "hints": [
@@ -640,7 +640,7 @@
           "testCases": [
             {
               "input": "",
-              "expectedOutput": "1\n4\n8\n10\n"
+              "expectedOutput": "4\n11\n12\n13\n15\n17\n18\n20\n22\n23\n24\n25\n26\n29\n30\n33\n38\n39\n"
             }
           ],
           "hints": [
@@ -658,7 +658,7 @@
           "testCases": [
             {
               "input": "",
-              "expectedOutput": "cancelled\t1\npaid\t6\npending\t3\n"
+              "expectedOutput": "cancelled\t4\npaid\t24\npending\t12\n"
             }
           ],
           "hints": [
@@ -676,7 +676,7 @@
           "testCases": [
             {
               "input": "",
-              "expectedOutput": ""
+              "expectedOutput": "Gustavo\n"
             }
           ],
           "hints": [
@@ -684,11 +684,127 @@
             "NOT IN with a subquery also works."
           ],
           "referenceSolution": "SELECT c.name FROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nWHERE o.id IS NULL\nORDER BY c.name;"
+        },
+        {
+          "id": "fw-pg-6",
+          "title": "Revenue per category",
+          "description": "Write a query returning each category's name and the revenue of the products sold in it (order_items.quantity times products.price), from highest to lowest revenue. Columns: name, revenue.",
+          "starterCode": "-- escreve aqui a tua consulta SQL\n",
+          "xpReward": 50,
+          "testCases": [
+            {
+              "input": "",
+              "expectedOutput": "Displays\t7205\nStorage\t3690\nNetworking\t1608\nPeripherals\t1356\nAudio\t925\nAccessories\t685\n"
+            }
+          ],
+          "hints": [
+            "Join categories to products and products to order_items.",
+            "SUM(quantity * price) is the revenue; ties break by category name."
+          ],
+          "referenceSolution": "SELECT cat.name, SUM(i.quantity * p.price) AS revenue\nFROM categories cat\nJOIN products p ON p.category_id = cat.id\nJOIN order_items i ON i.product_id = p.id\nGROUP BY cat.name\nORDER BY revenue DESC, cat.name;"
+        },
+        {
+          "id": "fw-pg-7",
+          "title": "Orders in a window",
+          "description": "Write a query returning the id and date of the orders placed on or after the given date, ordered by date then id. The date of each test case is substituted for :input in your query (format YYYY-MM-DD). Columns: id, order_date.",
+          "starterCode": "-- escreve aqui a tua consulta SQL; :input é substituido pela data do caso\n",
+          "xpReward": 40,
+          "testCases": [
+            {
+              "input": "2024-04-01",
+              "expectedOutput": "15\t2024-04-01\n16\t2024-04-07\n17\t2024-04-10\n18\t2024-04-16\n19\t2024-04-21\n20\t2024-04-27\n21\t2024-05-05\n22\t2024-05-11\n23\t2024-05-17\n24\t2024-05-24\n25\t2024-05-31\n26\t2024-06-03\n27\t2024-06-12\n28\t2024-06-14\n29\t2024-06-22\n30\t2024-06-28\n31\t2024-07-04\n32\t2024-07-11\n33\t2024-07-16\n34\t2024-07-21\n35\t2024-07-30\n36\t2024-08-03\n37\t2024-08-09\n38\t2024-08-17\n39\t2024-08-23\n40\t2024-08-27\n"
+            },
+            {
+              "input": "2024-01-01",
+              "expectedOutput": "1\t2024-01-02\n2\t2024-01-05\n3\t2024-01-08\n4\t2024-01-12\n5\t2024-01-15\n6\t2024-01-19\n7\t2024-01-22\n8\t2024-01-26\n9\t2024-02-01\n10\t2024-02-06\n11\t2024-03-08\n12\t2024-03-14\n13\t2024-03-20\n14\t2024-03-24\n15\t2024-04-01\n16\t2024-04-07\n17\t2024-04-10\n18\t2024-04-16\n19\t2024-04-21\n20\t2024-04-27\n21\t2024-05-05\n22\t2024-05-11\n23\t2024-05-17\n24\t2024-05-24\n25\t2024-05-31\n26\t2024-06-03\n27\t2024-06-12\n28\t2024-06-14\n29\t2024-06-22\n30\t2024-06-28\n31\t2024-07-04\n32\t2024-07-11\n33\t2024-07-16\n34\t2024-07-21\n35\t2024-07-30\n36\t2024-08-03\n37\t2024-08-09\n38\t2024-08-17\n39\t2024-08-23\n40\t2024-08-27\n"
+            },
+            {
+              "input": "2024-06-01",
+              "expectedOutput": "26\t2024-06-03\n27\t2024-06-12\n28\t2024-06-14\n29\t2024-06-22\n30\t2024-06-28\n31\t2024-07-04\n32\t2024-07-11\n33\t2024-07-16\n34\t2024-07-21\n35\t2024-07-30\n36\t2024-08-03\n37\t2024-08-09\n38\t2024-08-17\n39\t2024-08-23\n40\t2024-08-27\n"
+            }
+          ],
+          "hints": [
+            "The substitution is textual: write :input inside quotes, as in >= ':input'.",
+            "ISO dates in text compare like numbers; ORDER BY date, then id."
+          ],
+          "referenceSolution": "SELECT id, order_date FROM orders WHERE order_date >= ':input'\nORDER BY order_date, id;"
+        },
+        {
+          "id": "fw-pg-8",
+          "title": "Never ordered products",
+          "description": "Write a query returning the names of the products that appear in no order item, alphabetically.",
+          "starterCode": "-- escreve aqui a tua consulta SQL\n",
+          "xpReward": 40,
+          "testCases": [
+            {
+              "input": "",
+              "expectedOutput": "Speaker 2.0\nSurge Protector\nThunderbolt Dock\nUSB-C Adapter\n"
+            }
+          ],
+          "hints": [
+            "NOT IN with a subquery over order_items is the direct reading.",
+            "A LEFT JOIN ... IS NULL over order_items gives the same names."
+          ],
+          "referenceSolution": "SELECT name FROM products\nWHERE id NOT IN (SELECT product_id FROM order_items)\nORDER BY name;"
+        },
+        {
+          "id": "fw-pg-9",
+          "title": "Customers without email",
+          "description": "Write a query returning the id and name of the customers who have not registered an email, ordered by id. Columns: id, name.",
+          "starterCode": "-- escreve aqui a tua consulta SQL\n",
+          "xpReward": 35,
+          "testCases": [
+            {
+              "input": "",
+              "expectedOutput": "4\tDiego\n5\tElena\n7\tGustavo\n10\tJoana\n"
+            }
+          ],
+          "hints": [
+            "A missing email is NULL, and NULL never equals anything: use IS NULL.",
+            "Do not use = NULL - it is always unknown in SQL."
+          ],
+          "referenceSolution": "SELECT id, name FROM customers WHERE email IS NULL ORDER BY id;"
+        },
+        {
+          "id": "fw-pg-10",
+          "title": "Orders with several items",
+          "description": "Write a query returning the id of every order that contains more than one order item, together with the number of items, ordered by id. Columns: order_id, items.",
+          "starterCode": "-- escreve aqui a tua consulta SQL\n",
+          "xpReward": 45,
+          "testCases": [
+            {
+              "input": "",
+              "expectedOutput": "1\t4\n2\t2\n5\t4\n7\t3\n8\t4\n9\t4\n10\t2\n11\t2\n12\t2\n13\t2\n14\t4\n15\t4\n16\t3\n17\t4\n18\t3\n19\t3\n20\t2\n21\t3\n22\t2\n24\t4\n25\t3\n26\t3\n27\t2\n28\t4\n29\t4\n31\t2\n33\t3\n34\t2\n35\t4\n36\t3\n37\t4\n39\t3\n40\t4\n"
+            }
+          ],
+          "hints": [
+            "GROUP BY the order id and COUNT(*) the items.",
+            "HAVING filters the groups, the way WHERE filters the rows."
+          ],
+          "referenceSolution": "SELECT order_id, COUNT(*) AS items FROM order_items\nGROUP BY order_id\nHAVING COUNT(*) > 1\nORDER BY order_id;"
+        },
+        {
+          "id": "fw-pg-11",
+          "title": "Paying customers per city",
+          "description": "Write a query returning each city and the number of distinct customers who have at least one paid order, from most to fewest customers (ties by city name). Columns: city, customers.",
+          "starterCode": "-- escreve aqui a tua consulta SQL\n",
+          "xpReward": 50,
+          "testCases": [
+            {
+              "input": "",
+              "expectedOutput": "Lisbon\t4\nBraga\t2\nPorto\t2\nCoimbra\t1\n"
+            }
+          ],
+          "hints": [
+            "COUNT(DISTINCT customer_id) counts a customer once, however many paid orders.",
+            "Filter the rows with WHERE status = 'paid' before grouping."
+          ],
+          "referenceSolution": "SELECT c.city, COUNT(DISTINCT o.customer_id) AS customers\nFROM customers c\nJOIN orders o ON o.customer_id = c.id\nWHERE o.status = 'paid'\nGROUP BY c.city\nORDER BY customers DESC, c.city;"
         }
       ],
       "project": {
         "title": "Projeto guiado — relatório de vendas",
-        "summary": "Cinco consultas que constroem, passo a passo, um relatório de vendas: totais por cliente, filtro por cidade, comparação com a média, contagem por estado e clientes inativos. Cada passo corre contra a base e tem saída verificável.",
+        "summary": "Oito consultas que constroem, passo a passo, um relatório de vendas sobre o dataset sintético: totais por cliente, filtro por cidade, comparação com a média, contagem por estado, clientes inativos, receita por categoria, recorte por data e produtos sem saída. Cada passo corre contra a base e tem saída verificável.",
         "steps": [
           {
             "problemId": "fw-pg-1",
@@ -713,7 +829,22 @@
           {
             "problemId": "fw-pg-5",
             "title": "Encontrar quem não comprou",
-            "goal": "Fechar com um LEFT JOIN que encontra a ausência: o caso que o relatório esquece."
+            "goal": "Um LEFT JOIN que encontra a ausência: o caso que o relatório esquece."
+          },
+          {
+            "problemId": "fw-pg-6",
+            "title": "Receita por categoria",
+            "goal": "Ligar categorias, produtos e itens: a receita real em vez do valor dos pedidos."
+          },
+          {
+            "problemId": "fw-pg-7",
+            "title": "Pedidos de um período",
+            "goal": "Recortar o relatório no tempo: a data chega pelo :input do caso."
+          },
+          {
+            "problemId": "fw-pg-8",
+            "title": "Produtos nunca encomendados",
+            "goal": "Fechar o relatório pelo outro lado: o que nunca saiu do stock."
           }
         ]
       }

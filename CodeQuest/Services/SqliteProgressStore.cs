@@ -59,6 +59,8 @@ public class SqliteProgressStore : IProgressStore
                     """;
                 module.ExecuteNonQuery();
             }
+
+            MigrateRustBaseLevels(conn);
         }
     }
 
@@ -111,6 +113,61 @@ public class SqliteProgressStore : IProgressStore
             drop.CommandText = "DROP TABLE theory_solved_old;";
             drop.ExecuteNonQuery();
         }
+    }
+
+    /// <summary>
+    /// Oito modulos base entraram no Rust entre os niveis 4 e 5, e os niveis
+    /// antigos 5..18 passaram a 13..26. Remapeia o progresso guardado (ids de
+    /// nivel e de problema) uma unica vez; uma base nova fica marcada sem tocar
+    /// em nada, porque a marca e escrita antes de o jogador poder jogar.
+    /// </summary>
+    private static void MigrateRustBaseLevels(SqliteConnection conn)
+    {
+        const string marker = "schema.rustBaseLevels";
+
+        using var tx = conn.BeginTransaction();
+        if (GetSetting(conn, tx, marker) is not null)
+        {
+            tx.Commit();
+            return;
+        }
+
+        // +1000 e depois -992 evita colisoes: 5 -> 13 enquanto 13 ainda existe.
+        foreach (var table in new[] { "module_pass", "quiz_session" })
+        {
+            using var up = conn.CreateCommand();
+            up.Transaction = tx;
+            up.CommandText = $"UPDATE {table} SET level_id = level_id + 1000 " +
+                             "WHERE lang = 'rust' AND level_id BETWEEN 5 AND 18;";
+            up.ExecuteNonQuery();
+
+            using var down = conn.CreateCommand();
+            down.Transaction = tx;
+            down.CommandText = $"UPDATE {table} SET level_id = level_id - 992 " +
+                               "WHERE lang = 'rust' AND level_id BETWEEN 1005 AND 1018;";
+            down.ExecuteNonQuery();
+        }
+
+        // De baixo para cima, para o destino (N+8) ja estar livre.
+        for (var level = 18; level >= 5; level--)
+        {
+            foreach (var table in new[] { "solved", "theory_solved" })
+            {
+                using var cmd = conn.CreateCommand();
+                cmd.Transaction = tx;
+                cmd.CommandText = $"""
+                    UPDATE {table}
+                       SET problem_id = $newPrefix || substr(problem_id, length($oldPrefix) + 1)
+                     WHERE problem_id LIKE $oldPrefix || '%';
+                    """;
+                cmd.Parameters.AddWithValue("$newPrefix", $"ps-{level + 8}-");
+                cmd.Parameters.AddWithValue("$oldPrefix", $"ps-{level}-");
+                cmd.ExecuteNonQuery();
+            }
+        }
+
+        SetSetting(conn, tx, marker, "1");
+        tx.Commit();
     }
 
     public UserProgress Get()

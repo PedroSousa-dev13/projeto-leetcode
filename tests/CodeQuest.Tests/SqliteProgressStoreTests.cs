@@ -1,6 +1,7 @@
 using System.IO;
 using CodeQuest.Models;
 using CodeQuest.Services;
+using Microsoft.Data.Sqlite;
 using Xunit;
 
 namespace CodeQuest.Tests;
@@ -195,5 +196,49 @@ public class SqliteProgressStoreTests : IDisposable
         Assert.Equal(435, progress.TotalXp); // 120 + 15 + 300
         Assert.Contains("py-6-1", progress.SolvedProblemIds);
         Assert.Contains("python-6-t1", progress.SolvedTheoryIds);
+    }
+
+    [Fact]
+    public void Rust_base_levels_migration_moves_old_ids_once()
+    {
+        Directory.CreateDirectory(_dataDir);
+        var database = Path.Combine(_dataDir, "progress.db");
+        using (var conn = new SqliteConnection($"Data Source={database}"))
+        {
+            conn.Open();
+            using var cmd = conn.CreateCommand();
+            cmd.CommandText = """
+                CREATE TABLE settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+                CREATE TABLE solved (problem_id TEXT PRIMARY KEY, solved_at TEXT NOT NULL, xp INTEGER NOT NULL);
+                CREATE TABLE theory_solved (problem_id TEXT PRIMARY KEY, solved_at TEXT NOT NULL, xp INTEGER NOT NULL);
+                CREATE TABLE module_pass (lang TEXT NOT NULL, level_id INTEGER NOT NULL, best_correct INTEGER NOT NULL DEFAULT 0, passed INTEGER NOT NULL DEFAULT 0, passed_at TEXT, PRIMARY KEY (lang, level_id));
+                CREATE TABLE quiz_session (lang TEXT NOT NULL, level_id INTEGER NOT NULL, current_index INTEGER NOT NULL DEFAULT 0, correct_count INTEGER NOT NULL DEFAULT 0, session_xp INTEGER NOT NULL DEFAULT 0, finished INTEGER NOT NULL DEFAULT 0, passed INTEGER NOT NULL DEFAULT 0, updated_at TEXT NOT NULL, PRIMARY KEY (lang, level_id));
+                INSERT INTO solved VALUES ('ps-5-1', '2026-12-01', 20);
+                INSERT INTO solved VALUES ('ps-13-1', '2026-12-01', 20);
+                INSERT INTO theory_solved VALUES ('ps-5-t1', '2026-12-01', 15);
+                INSERT INTO module_pass VALUES ('rust', 5, 30, 1, '2026-12-01');
+                INSERT INTO module_pass VALUES ('rust', 13, 30, 1, '2026-12-01');
+                INSERT INTO quiz_session (lang, level_id, updated_at) VALUES ('rust', 5, '2026-12-01');
+                """;
+            cmd.ExecuteNonQuery();
+        }
+
+        var store = new SqliteProgressStore();
+
+        // O progresso antigo do nivel 5 (Big-O) passou para 13 e o do 13 para 21.
+        Assert.True(store.IsSolved("ps-13-1"));
+        Assert.True(store.IsSolved("ps-21-1"));
+        Assert.False(store.IsSolved("ps-5-1")); // agora Strings, nao jogado
+        Assert.True(store.IsTheorySolved("ps-13-t1"));
+        Assert.True(store.IsModulePassed("rust", 13));
+        Assert.True(store.IsModulePassed("rust", 21));
+        Assert.False(store.IsModulePassed("rust", 5));
+        Assert.Equal(13, store.GetLastQuizSession()!.LevelId);
+
+        // Uma segunda instancia nao volta a deslocar os ids.
+        var again = new SqliteProgressStore();
+        Assert.True(again.IsSolved("ps-13-1"));
+        Assert.True(again.IsSolved("ps-21-1"));
+        Assert.False(again.IsSolved("ps-29-1"));
     }
 }

@@ -911,7 +911,7 @@
             "19"
           ],
           "correctIndex": 1,
-          "explanation": "Evaluating (2 + 3) * 4 gives 14. evaluating (2 + 3) * 4 gives 14.",
+          "explanation": "Evaluating (2 + 3) * 4 gives 20: the parentheses run first, so the addition happens before the multiplication.",
           "xpReward": 15
         },
         {
@@ -1519,7 +1519,7 @@
             "It does not compile"
           ],
           "correctIndex": 1,
-          "explanation": "It doesn't compile",
+          "explanation": "a is 0, so a && b is false.",
           "xpReward": 15
         },
         {
@@ -1545,7 +1545,7 @@
             "False"
           ],
           "correctIndex": 3,
-          "explanation": "It doesn't compile",
+          "explanation": "Both operands are 0, so a || b is false.",
           "xpReward": 15
         },
         {
@@ -6412,7 +6412,7 @@
     {
       "id": 13,
       "title": "Complexity & Big-O",
-      "description": "Estimar o custo antes de escrever o codigo. Contar passos, reconhecer as formas que crescem depressa e saber porque O(n log n) vence O(n^2) a partir de um certo n.",
+      "description": "Estimate the cost before you write the code. Count the steps, recognise the shapes that grow fast, and know why O(n log n) beats O(n^2) from a certain n.",
       "xpReward": 130,
       "problems": [
         {
@@ -10424,7 +10424,7 @@
     {
       "id": 21,
       "title": "Spot the Odd One Out",
-      "description": "Um modulo piloto do formato \"qual destas nao e...\": em cada pergunta tres opcoes pertencem ao mesmo grupo e uma nao. Ler as quatro alternativas e o exercicio.",
+      "description": "A pilot module in the \"which of these does not belong...\" format: in each question three options belong to the same group and one does not. Read the four choices and the exercise.",
       "xpReward": 140,
       "problems": [],
       "theory": [

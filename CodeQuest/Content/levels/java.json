@@ -937,7 +937,7 @@
             "20"
           ],
           "correctIndex": 3,
-          "explanation": "Evaluating (2 + 3) * 4 gives 14. evaluating (2 + 3) * 4 gives 14.",
+          "explanation": "Evaluating (2 + 3) * 4 gives 20: the parentheses run first, so the addition happens before the multiplication.",
           "xpReward": 15
         },
         {
@@ -1002,7 +1002,7 @@
             "2"
           ],
           "correctIndex": 0,
-          "explanation": "Evaluating 7 / 2 gives 3,5. / with two integers truncates towards zero in java, so 7 / 2 = 3,5.",
+          "explanation": "Evaluating 7 / 2 gives 3. / between two integers truncates towards zero, so 7 / 2 = 3.",
           "xpReward": 15
         },
         {
@@ -1467,7 +1467,7 @@
             "if"
           ],
           "correctIndex": 1,
-          "explanation": "It never runs",
+          "explanation": "In Java, if (x = 5) is a compile error: an assignment is not a boolean expression.",
           "xpReward": 15
         },
         {
@@ -1649,7 +1649,7 @@
             "True"
           ],
           "correctIndex": 3,
-          "explanation": "It doesn't compile",
+          "explanation": "Both values are non-zero, so a != 0 && b != 0 is true.",
           "xpReward": 15
         },
         {
@@ -1662,7 +1662,7 @@
             "It depends on the values"
           ],
           "correctIndex": 0,
-          "explanation": "It doesn't compile",
+          "explanation": "a is 0, so the first comparison is false and the whole && is false.",
           "xpReward": 15
         },
         {
@@ -1675,7 +1675,7 @@
             "It depends on the values"
           ],
           "correctIndex": 1,
-          "explanation": "It doesn't compile",
+          "explanation": "a is non-zero, so a != 0 || b != 0 is true.",
           "xpReward": 15
         },
         {
@@ -6459,7 +6459,7 @@
     {
       "id": 13,
       "title": "Complexity & Big-O",
-      "description": "Estimar o custo antes de escrever o codigo. Contar passos, reconhecer as formas que crescem depressa e saber porque O(n log n) vence O(n^2) a partir de um certo n.",
+      "description": "Estimate the cost before you write the code. Count the steps, recognise the shapes that grow fast, and know why O(n log n) beats O(n^2) from a certain n.",
       "xpReward": 130,
       "problems": [
         {
@@ -10471,7 +10471,7 @@
     {
       "id": 21,
       "title": "Spot the Odd One Out",
-      "description": "Um modulo piloto do formato \"qual destas nao e...\": em cada pergunta tres opcoes pertencem ao mesmo grupo e uma nao. Ler as quatro alternativas e o exercicio.",
+      "description": "A pilot module in the \"which of these does not belong...\" format: in each question three options belong to the same group and one does not. Read the four choices and the exercise.",
       "xpReward": 140,
       "problems": [],
       "theory": [

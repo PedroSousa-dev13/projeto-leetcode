@@ -1,13 +1,17 @@
 using System.IO;
 using System.Text.Json;
+using CodeQuest.Localization;
 using CodeQuest.Models;
 
 namespace CodeQuest.Services;
 
 /// <summary>
-/// Loads the framework tracks from Content/frameworks.json. Local file, no network:
-/// the tab works offline like the rest of the app. A missing file yields an empty
-/// catalogue instead of a crash, so a trimmed build still starts.
+/// Loads the framework tracks from Content/frameworks.json (English) or
+/// Content/frameworks.pt.json (Portuguese). Local files, no network: the tab works
+/// offline like the rest of the app. A missing file yields an empty catalogue instead
+/// of a crash, so a trimmed build still starts. The catalogue is cached per language:
+/// ViewModels are transient and ask for it on every navigation, so switching language
+/// picks the other file without a restart.
 /// </summary>
 public class FrameworkCatalog : IFrameworkCatalog
 {
@@ -16,22 +20,48 @@ public class FrameworkCatalog : IFrameworkCatalog
         PropertyNameCaseInsensitive = true
     };
 
-    private readonly Lazy<IReadOnlyList<Framework>> _frameworks;
+    private readonly string? _fixedPath;
+    private readonly Dictionary<AppLanguage, IReadOnlyList<Framework>> _cache = [];
 
     public FrameworkCatalog()
-        : this(Path.Combine(AppContext.BaseDirectory, "Content", "frameworks.json"))
     {
     }
 
-    public FrameworkCatalog(string path)
-    {
-        _frameworks = new Lazy<IReadOnlyList<Framework>>(() => Load(path));
-    }
+    /// <summary>Fixes one file, whatever the language - used by tests.</summary>
+    public FrameworkCatalog(string path) => _fixedPath = path;
 
-    public IReadOnlyList<Framework> GetAll() => _frameworks.Value;
+    public IReadOnlyList<Framework> GetAll() => For(LocalizationService.Language);
 
     public Framework? Find(string id) =>
-        _frameworks.Value.FirstOrDefault(f => string.Equals(f.Id, id, StringComparison.OrdinalIgnoreCase));
+        GetAll().FirstOrDefault(f => string.Equals(f.Id, id, StringComparison.OrdinalIgnoreCase));
+
+    private IReadOnlyList<Framework> For(AppLanguage language)
+    {
+        lock (_cache)
+        {
+            if (!_cache.TryGetValue(language, out var frameworks))
+            {
+                frameworks = Load(PathFor(language));
+                _cache[language] = frameworks;
+            }
+
+            return frameworks;
+        }
+    }
+
+    private string PathFor(AppLanguage language)
+    {
+        if (_fixedPath is not null)
+            return _fixedPath;
+
+        var folder = Path.Combine(AppContext.BaseDirectory, "Content");
+        var english = Path.Combine(folder, "frameworks.json");
+        if (language == AppLanguage.En)
+            return english;
+
+        var portuguese = Path.Combine(folder, "frameworks.pt.json");
+        return File.Exists(portuguese) ? portuguese : english;
+    }
 
     private static IReadOnlyList<Framework> Load(string path)
     {

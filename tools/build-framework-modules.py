@@ -35,6 +35,7 @@ Uso:
 from __future__ import annotations
 
 import argparse
+import copy
 import importlib.util
 import json
 import re
@@ -43,6 +44,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "CodeQuest" / "Content" / "frameworks.json"
+CONTENT_PT = ROOT / "CodeQuest" / "Content" / "frameworks.pt.json"
 SPECS = ROOT / "tools" / "framework_content"
 
 QUESTIONS_PER_MODULE = 20
@@ -64,21 +66,124 @@ GENERIC_CHOICES = {
     "all of the above",
     "a mistake",
     "it depends",
+    "um erro",
+    "nada",
+    "nenhuma destas",
+    "todas as anteriores",
+    "depende",
+}
+
+# Templates for the 12 recap questions derived from each module. The questions are
+# generated per language from that language's own lesson text, so a translated module
+# never mixes English questions with Portuguese prose.
+DERIVED_STRINGS = {
+    "en": {
+        "reading_prompts": [
+            "Which of these sentences belongs to this module's introduction?",
+            "Which statement is part of the module's background reading?",
+            "Which sentence is quoted in the reading of this module?",
+        ],
+        "reading_explanation": "The module's introduction states it: {correct}",
+        "why_prompt": "Why does this module matter, according to the lesson?",
+        "why_explanation": "This module's stated purpose: {why}",
+        "example_prompt": "What does the module's \"{title}\" example show?",
+        "example_explanation": "The \"{title}\" example produces: {correct}",
+        "mistake_prompt": "The module warns against this mistake: \"{mistake}\". What goes wrong?",
+        "mistake_explanation": "{correct} The fix the module gives: {fix}",
+        "use_case_prompt": "Which description matches the module's use case \"{title}\"?",
+        "use_case_explanation": "The module describes this use case as: {correct}",
+        "challenge_prompt": "What answer does this module's challenge expect?",
+        "challenge_explanation": "The challenge expects this answer: {expected}. It follows from the statement: {statement}",
+        "point_prompts": [
+            "Which of these is one of this module's key takeaways?",
+            "Which statement is listed among this module's key points?",
+            "Which idea does this module highlight as a key point?",
+            "Which of these closes the module as a key takeaway?",
+        ],
+        "point_explanation": "The module lists this as a key takeaway: {point}",
+    },
+    "pt": {
+        "reading_prompts": [
+            "Qual destas frases pertence à introdução deste módulo?",
+            "Que afirmação faz parte da leitura de base do módulo?",
+            "Que frase é citada na leitura deste módulo?",
+        ],
+        "reading_explanation": "A introdução do módulo diz isso mesmo: {correct}",
+        "why_prompt": "Porque é que este módulo importa, segundo a lição?",
+        "why_explanation": "Propósito declarado deste módulo: {why}",
+        "example_prompt": "O que mostra o exemplo «{title}» do módulo?",
+        "example_explanation": "O exemplo «{title}» produz: {correct}",
+        "mistake_prompt": "O módulo avisa contra este erro: «{mistake}». O que corre mal?",
+        "mistake_explanation": "{correct} A correção que o módulo indica: {fix}",
+        "use_case_prompt": "Que descrição corresponde ao caso de uso «{title}» do módulo?",
+        "use_case_explanation": "O módulo descreve este caso de uso como: {correct}",
+        "challenge_prompt": "Que resposta espera o desafio deste módulo?",
+        "challenge_explanation": "O desafio espera esta resposta: {expected}. Decorre do enunciado: {statement}",
+        "point_prompts": [
+            "Qual destes é um dos pontos-chave deste módulo?",
+            "Que afirmação está listada nos pontos-chave deste módulo?",
+            "Que ideia é destacada como ponto-chave neste módulo?",
+            "Qual destes fecha o módulo como ponto-chave?",
+        ],
+        "point_explanation": "O módulo lista isto como ponto-chave: {point}",
+    },
 }
 
 
-def load_module_file(track_id: str) -> list:
-    path = SPECS / f"{track_id}.py"
+def load_track_file(track_id: str) -> tuple[list, list | None, str | None]:
+    """Devolve (MODULES, MODULES_PT, TAGLINE_PT). O PT e opcional.
+
+    A traducao vive em `framework_content/<track>_pt.py`, com `MODULES` e
+    `TAGLINE` proprios. Enquanto um track nao tiver esse ficheiro, o ficheiro PT
+    fica com o texto ingles desse track - o build nunca falha por falta de
+    traducao, apenas a reporta.
+    """
+    en_path = SPECS / f"{track_id}.py"
+    modules = module_list(import_python(en_path, track_id), "MODULES", track_id, en_path)
+
+    pt_path = SPECS / f"{track_id}_pt.py"
+    if not pt_path.exists():
+        return modules, None, None
+
+    pt_module = import_python(pt_path, track_id)
+    modules_pt = module_list(pt_module, "MODULES", track_id, pt_path)
+    if len(modules_pt) != len(modules):
+        raise SystemExit(
+            f"{track_id}: {pt_path.name} tem {len(modules_pt)} modulos "
+            f"(esperado {len(modules)})")
+    return modules, modules_pt, getattr(pt_module, "TAGLINE", None)
+
+
+def import_python(path: Path, track_id: str):
     if not path.exists():
         raise SystemExit(f"{track_id}: falta o ficheiro {path.relative_to(ROOT)}")
-    spec = importlib.util.spec_from_file_location(f"fw_{track_id}", path)
+    spec = importlib.util.spec_from_file_location(f"fw_{path.stem}", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
+    return module
 
-    modules = getattr(module, "MODULES", None)
-    if not isinstance(modules, list) or not modules:
-        raise SystemExit(f"{track_id}: MODULES em falta ou vazio")
-    return modules
+
+def module_list(module, attribute: str, track_id: str, path: Path) -> list:
+    values = getattr(module, attribute, None)
+    if not isinstance(values, list) or not values:
+        raise SystemExit(f"{track_id}: {attribute} em falta ou vazio em {path.name}")
+    return values
+
+
+def prepare(track_id: str, modules: list, lang: str) -> list[str]:
+    """Completa as 8 autoradas com as 12 derivadas; devolve os problemas."""
+    problems: list[str] = []
+    for index, module in enumerate(modules):
+        questions = module.get("questions", [])
+        if len(questions) == QUESTIONS_PER_MODULE:
+            continue
+        if len(questions) != AUTHORED_QUESTIONS:
+            problems.append(
+                f"{track_id}-m{index + 1} ({lang}): {len(questions)} perguntas autoradas "
+                f"(esperado {AUTHORED_QUESTIONS} ou {QUESTIONS_PER_MODULE})")
+            continue
+        module["questions"] = [*questions, *derive_questions(modules, index, lang)]
+    return problems
 
 
 def validate(track_id: str, modules: list) -> list[str]:
@@ -183,14 +288,18 @@ def validate(track_id: str, modules: list) -> list[str]:
     return problems
 
 
-def derive_questions(modules: list, index: int) -> list:
+def derive_questions(modules: list, index: int, lang: str = "en") -> list:
     """As 12 perguntas de recapitulacao de um modulo, tiradas da propria licao.
 
     O quiz passou a 20 perguntas por modulo: as 8 autoradas continuam a ser o
     nucleo tecnico e estas 12 fecham o resto da licao (introducao, porque,
     exemplos, erros, casos de uso, desafio e pontos-chave). Os distratores sao
     sempre itens reais dos outros modulos do mesmo track, nunca opcoes genericas.
+
+    `lang` escolhe os templates: um modulo traduzido gera as derivadas no proprio
+    idioma, em vez de misturar perguntas em ingles com texto portugues.
     """
+    s = DERIVED_STRINGS[lang]
     module = modules[index]
     others = [m for i, m in enumerate(modules) if i != index]
 
@@ -226,74 +335,63 @@ def derive_questions(modules: list, index: int) -> list:
     derived: list[tuple] = []
 
     # 3 — a introducao da licao
-    reading_prompts = [
-        "Which of these sentences belongs to this module's introduction?",
-        "Which statement is part of the module's background reading?",
-        "Which sentence is quoted in the reading of this module?",
-    ]
     reading_pool = pool("reading")
-    for prompt, paragraph in zip(reading_prompts, module.get("reading", [])):
+    for prompt, paragraph in zip(s["reading_prompts"], module.get("reading", [])):
         correct = text(paragraph)
         derived.append((prompt, correct, pick(reading_pool, correct),
-                        f"The module's introduction states it: {correct}", 0))
+                        s["reading_explanation"].format(correct=correct), 0))
 
     # 1 — porque e que o modulo importa
     why = text(module.get("why", ""))
     derived.append((
-        "Why does this module matter, according to the lesson?",
+        s["why_prompt"],
         why, pick(pool("why"), why),
-        f"This module's stated purpose: {why}", 0))
+        s["why_explanation"].format(why=why), 0))
 
     # 2 — os exemplos com codigo
     output_pool = pool("sections", 3)
     for title, _text_, _code, output in module.get("sections", []):
         correct = text(output)
         derived.append((
-            f"What does the module's \"{text(title)}\" example show?",
+            s["example_prompt"].format(title=text(title)),
             correct, pick(output_pool, correct),
-            f"The \"{text(title)}\" example produces: {correct}", 0))
+            s["example_explanation"].format(title=text(title), correct=correct), 0))
 
     # 2 — os erros comuns e a consequencia
     why_pool = pool("mistakes", 1)
     for mistake, consequence, fix in module.get("mistakes", []):
         correct = text(consequence)
         derived.append((
-            f"The module warns against this mistake: \"{text(mistake)}\". What goes wrong?",
+            s["mistake_prompt"].format(mistake=text(mistake)),
             correct, pick(why_pool, correct),
-            f"{correct} The fix the module gives: {text(fix)}", 0))
+            s["mistake_explanation"].format(correct=correct, fix=text(fix)), 0))
 
     # 2 — os casos de uso
     use_case_pool = pool("use_cases", 1)
     for title, description in module.get("use_cases", []):
         correct = text(description)
         derived.append((
-            f"Which description matches the module's use case \"{text(title)}\"?",
+            s["use_case_prompt"].format(title=text(title)),
             correct, pick(use_case_pool, correct),
-            f"The module describes this use case as: {correct}", 0))
+            s["use_case_explanation"].format(correct=correct), 0))
 
     # 1 — o desafio
     challenge = module.get("challenge") or ("", "", "", "")
     expected = text(challenge[3])
     expected_pool = [m.get("challenge", ("", "", "", ""))[3] for m in others]
     derived.append((
-        "What answer does this module's challenge expect?",
+        s["challenge_prompt"],
         expected, pick(expected_pool, expected),
-        f"The challenge expects this answer: {expected}. It follows from the statement: {text(challenge[1])}", 0))
+        s["challenge_explanation"].format(expected=expected, statement=text(challenge[1])), 0))
 
     # fecha com os pontos-chave, ate chegar as 12 (a introducao pode ter 2-4 paragrafos)
     key_points = [text(p) for p in module.get("key_points", []) if text(p)]
     point_pool = pool("key_points")
-    point_prompts = [
-        "Which of these is one of this module's key takeaways?",
-        "Which statement is listed among this module's key points?",
-        "Which idea does this module highlight as a key point?",
-        "Which of these closes the module as a key takeaway?",
-    ]
-    for prompt, point in zip(point_prompts, key_points):
+    for prompt, point in zip(s["point_prompts"], key_points):
         if len(derived) >= 12:
             break
         derived.append((prompt, point, pick(point_pool, point),
-                        f"The module lists this as a key takeaway: {point}", 0))
+                        s["point_explanation"].format(point=point), 0))
 
     if len(derived) < 12:
         raise SystemExit(f"derivadas: so {len(derived)} perguntas para o modulo {index + 1}")
@@ -364,20 +462,17 @@ def main() -> int:
 
     problems: list[str] = []
     built: dict[str, list] = {}
+    built_pt: dict[str, tuple[list, str | None]] = {}
     for track_id in targets:
-        modules = load_module_file(track_id)
-        for index, module in enumerate(modules):
-            questions = module.get("questions", [])
-            if len(questions) == QUESTIONS_PER_MODULE:
-                continue
-            if len(questions) != AUTHORED_QUESTIONS:
-                problems.append(
-                    f"{track_id}-m{index + 1}: {len(questions)} perguntas autoradas "
-                    f"(esperado {AUTHORED_QUESTIONS} ou {QUESTIONS_PER_MODULE})")
-                continue
-            module["questions"] = [*questions, *derive_questions(modules, index)]
+        modules, modules_pt, tagline_pt = load_track_file(track_id)
+        problems.extend(prepare(track_id, modules, "en"))
         problems.extend(validate(track_id, modules))
         built[track_id] = modules
+
+        if modules_pt is not None:
+            problems.extend(prepare(track_id, modules_pt, "pt"))
+            problems.extend(validate(track_id, modules_pt))
+            built_pt[track_id] = (modules_pt, tagline_pt)
 
     if problems:
         print("RECUSADO - corrigir primeiro:")
@@ -397,14 +492,32 @@ def main() -> int:
 
     modules_total = sum(len(f["modules"]) for f in frameworks)
     questions_total = sum(len(m["questions"]) for f in frameworks for m in f["modules"])
-    print(f"{len(frameworks)} tracks · {modules_total} modulos · {questions_total} questoes")
+    translated_modules = 0
 
     if args.dry_run or args.only:
+        print(f"{len(frameworks)} tracks · {modules_total} modulos · {questions_total} questoes")
         print("(dry-run / parcial: nada escrito)")
         return 0
 
+    # O ficheiro PT nasce do EN: os tracks ainda sem traducao ficam com o texto
+    # ingles, para a app nunca mostrar buracos a meio da migracao.
+    pt_data = copy.deepcopy(data)
+    pt_by_id = {framework["id"]: framework for framework in pt_data["frameworks"]}
+    for track_id, (modules, tagline_pt) in built_pt.items():
+        framework = pt_by_id[track_id]
+        if tagline_pt:
+            framework["tagline"] = tagline_pt
+        framework["modules"] = [build_module(track_id, index, module) for index, module in enumerate(modules)]
+        translated_modules += len(modules)
+
     CONTENT.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    CONTENT_PT.write_text(json.dumps(pt_data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    print(f"{len(frameworks)} tracks · {modules_total} modulos · {questions_total} questoes")
     print(f"escrito {CONTENT.relative_to(ROOT)}")
+    print(f"escrito {CONTENT_PT.relative_to(ROOT)} "
+          f"({translated_modules}/{modules_total} modulos traduzidos, "
+          f"{len(built_pt)}/{len(frameworks)} tracks)")
     return 0
 
 

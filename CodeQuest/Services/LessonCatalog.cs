@@ -1,24 +1,53 @@
 using System.IO;
 using System.Text.Json;
+using CodeQuest.Localization;
 using CodeQuest.Models;
 
 namespace CodeQuest.Services;
 
 /// <summary>
-/// Loads the lesson notes from Content/lessons/lessons.json. The explanations are
+/// Loads the lesson notes from Content/lessons/lessons.json (English) or
+/// Content/lessons/lessons.pt.json (Portuguese). The explanations are
 /// language-agnostic; every code section carries one example per language.
+/// The catalogue is cached per language, so switching language picks the other
+/// file without a restart.
 /// </summary>
 public class LessonCatalog : ILessonCatalog
 {
-    private readonly Lazy<IReadOnlyList<Lesson>> _lessons = new(LoadAll);
+    private readonly Dictionary<AppLanguage, IReadOnlyList<Lesson>> _cache = [];
 
-    public IReadOnlyList<Lesson> GetAll() => _lessons.Value;
+    public IReadOnlyList<Lesson> GetAll() => For(LocalizationService.Language);
 
-    public Lesson? Get(int levelId) => _lessons.Value.FirstOrDefault(l => l.LevelId == levelId);
+    public Lesson? Get(int levelId) =>
+        GetAll().FirstOrDefault(l => l.LevelId == levelId);
 
-    private static IReadOnlyList<Lesson> LoadAll()
+    private IReadOnlyList<Lesson> For(AppLanguage language)
     {
-        var path = Path.Combine(AppContext.BaseDirectory, "Content", "lessons", "lessons.json");
+        lock (_cache)
+        {
+            if (!_cache.TryGetValue(language, out var lessons))
+            {
+                lessons = LoadAll(PathFor(language));
+                _cache[language] = lessons;
+            }
+
+            return lessons;
+        }
+    }
+
+    private static string PathFor(AppLanguage language)
+    {
+        var folder = Path.Combine(AppContext.BaseDirectory, "Content", "lessons");
+        var english = Path.Combine(folder, "lessons.json");
+        if (language == AppLanguage.En)
+            return english;
+
+        var portuguese = Path.Combine(folder, "lessons.pt.json");
+        return File.Exists(portuguese) ? portuguese : english;
+    }
+
+    private static IReadOnlyList<Lesson> LoadAll(string path)
+    {
         if (!File.Exists(path))
             return [];
 

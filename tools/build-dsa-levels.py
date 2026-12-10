@@ -49,8 +49,9 @@ from dsa_heaps import MODULE as HEAPS            # noqa: E402
 from dsa_traversal import MODULE as TRAVERSAL    # noqa: E402
 from dsa_dp import MODULE as DP                  # noqa: E402
 from dsa_io import MODULE as IO                  # noqa: E402
+from dsa_idioms import MODULE as IDIOMS          # noqa: E402
 
-MODULES = [STACKS, QUEUES, TREES, GRAPHS, HEAPS, TRAVERSAL, DP, IO]
+MODULES = [STACKS, QUEUES, TREES, GRAPHS, HEAPS, TRAVERSAL, DP, IO, IDIOMS]
 
 QUESTIONS_PER_MODULE = 30
 PROBLEMS_PER_MODULE = 3

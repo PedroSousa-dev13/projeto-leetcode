@@ -25,19 +25,19 @@ public class LevelCatalogTests
             var content = catalog.Get(language);
             if (language == CodingLanguage.Rust)
             {
-                // 4 originais + Big-O (5) + 7 de Estruturas de Dados + piloto do formato (13) + I/O (14) + depuracao (15)
-                Assert.Equal(15, content.Levels.Count);
-                Assert.Equal(44, content.Levels.Sum(l => l.Problems.Count));
-                Assert.Equal(450, content.Levels.Sum(l => l.TheoryQuestions.Count));
+                // 4 originais + Big-O (5) + 7 de Estruturas de Dados + piloto do formato (13) + I/O (14) + depuracao (15) + idiomas modernos (16)
+                Assert.Equal(16, content.Levels.Count);
+                Assert.Equal(47, content.Levels.Sum(l => l.Problems.Count));
+                Assert.Equal(480, content.Levels.Sum(l => l.TheoryQuestions.Count));
             }
             else
             {
-                // 12 originais + Big-O (13) + 7 de Estruturas de Dados + piloto do formato (21) + I/O (22) + depuracao (23)
-                Assert.Equal(23, content.Levels.Count);
-                // 39 problemas de escrita + tarefas de depuracao + 3 de Big-O + 21 de Estruturas de Dados + 3 de I/O + 3 de depuracao
-                var expectedProblems = language == CodingLanguage.Cpp ? 71 : 72;
+                // 12 originais + Big-O (13) + 7 de Estruturas de Dados + piloto do formato (21) + I/O (22) + depuracao (23) + idiomas modernos (24)
+                Assert.Equal(24, content.Levels.Count);
+                // 39 problemas de escrita + tarefas de depuracao + 3 de Big-O + 21 de Estruturas de Dados + 3 de I/O + 3 de depuracao + 3 de idiomas modernos
+                var expectedProblems = language == CodingLanguage.Cpp ? 74 : 75;
                 Assert.Equal(expectedProblems, content.Levels.Sum(l => l.Problems.Count));
-                Assert.Equal(690, content.Levels.Sum(l => l.TheoryQuestions.Count));
+                Assert.Equal(720, content.Levels.Sum(l => l.TheoryQuestions.Count));
             }
 
             // Toda a linguagem tem pratica de depuracao; sem ela o credito parcial nao existe.

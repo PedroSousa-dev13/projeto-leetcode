@@ -230,7 +230,7 @@
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
 
-                            <TextBlock Text="// test cases" Style="{StaticResource CdLabel}" Margin="0,6,0,6" />
+                            <TextBlock Text="{loc:Tr ProblemTestCasesLabel}" Style="{StaticResource CdLabel}" Margin="0,6,0,6" />
                             <ItemsControl ItemsSource="{Binding TestCases}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
@@ -261,7 +261,7 @@
         <Border Grid.Row="3" Style="{StaticResource CdPanelStyle}">
             <DockPanel>
                 <Grid DockPanel.Dock="Top" Margin="14,10,14,4">
-                    <TextBlock Text="// output" Style="{StaticResource CdLabel}" />
+                    <TextBlock Text="{loc:Tr ProblemOutputLabel}" Style="{StaticResource CdLabel}" />
                     <TextBlock Text="{Binding StatusMessage}" HorizontalAlignment="Right"
                                FontFamily="{StaticResource MonoFont}" FontSize="11"
                                Foreground="{StaticResource CdMuted}" TextTrimming="CharacterEllipsis" MaxWidth="700" />

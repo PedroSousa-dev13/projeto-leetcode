@@ -15,7 +15,7 @@ public class FrameworkCatalogTests
     private static FrameworkCatalog Catalog() => new();
 
     [Fact]
-    public void All_tracks_carry_five_or_six_modules_of_eight_questions()
+    public void All_tracks_carry_five_or_six_modules_of_twenty_questions()
     {
         var all = Catalog().GetAll();
 
@@ -23,9 +23,9 @@ public class FrameworkCatalogTests
         Assert.All(all, framework =>
         {
             Assert.InRange(framework.Modules.Count, 5, 6);
-            Assert.Equal(framework.Modules.Count * 8, framework.AllQuestions.Count());
+            Assert.Equal(framework.Modules.Count * 20, framework.AllQuestions.Count());
         });
-        Assert.InRange(all.Sum(f => f.AllQuestions.Count()), 440, 528);
+        Assert.InRange(all.Sum(f => f.AllQuestions.Count()), 1100, 1320);
     }
 
     [Fact]
@@ -57,6 +57,26 @@ public class FrameworkCatalogTests
                 Assert.False(string.IsNullOrWhiteSpace(module.Challenge!.Expected));
                 Assert.True(module.KeyPoints!.Count >= 3, $"{module.Id}: fewer than 3 key points");
             }
+        }
+    }
+
+    [Fact]
+    public void Correct_index_points_at_the_authored_answer()
+    {
+        // Regressao do gerador: as opcoes eram escritas [certa, d1, d2, d3] mas o
+        // correctIndex vinha da posicao pedida, pelo que 3 em 4 perguntas marcavam
+        // um distrator como certo. Estas tres respostas sao o contrato minimo.
+        var byId = Catalog().GetAll().SelectMany(f => f.AllQuestions).ToDictionary(q => q.Id);
+
+        foreach (var (id, expected) in new[]
+        {
+            ("axum-m1-q2", "get(list).post(create) in one route call"),
+            ("django-m1-q1", "Map URL patterns to the view that answers them"),
+            ("postgresql-m1-q1", "Excludes the row, because the comparison is unknown"),
+        })
+        {
+            var question = byId[id];
+            Assert.Equal(expected, question.Choices[question.CorrectIndex]);
         }
     }
 

@@ -6,6 +6,7 @@ using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
+using CodeQuest.Localization;
 using CodeQuest.Services;
 using CodeQuest.ViewModels;
 
@@ -176,13 +177,13 @@ public partial class MainWindow : Window
     private sealed record PaletteCommand(string Label, NavSlot Slot);
 
     /// <summary>Os comandos abrem a entrada do modo ativo - nao uma pagina fixa.</summary>
-    private static readonly PaletteCommand[] PaletteCommands =
+    private static readonly (string Key, NavSlot Slot)[] PaletteEntries =
     [
-        new("Início", NavSlot.Home),
-        new("Aprender", NavSlot.Learn),
-        new("Exercícios", NavSlot.Exercises),
-        new("Quizzes", NavSlot.Quizzes),
-        new("Estatísticas", NavSlot.Stats),
+        ("ShellNavHome", NavSlot.Home),
+        ("ShellNavLearn", NavSlot.Learn),
+        ("ShellNavExercises", NavSlot.Exercises),
+        ("ShellNavQuizzes", NavSlot.Quizzes),
+        ("ShellNavStats", NavSlot.Stats),
     ];
 
     private bool IsPaletteOpen => PaletteOverlay.Visibility == Visibility.Visible;
@@ -270,7 +271,8 @@ public partial class MainWindow : Window
         if (PaletteList is null)
             return;
 
-        var items = PaletteCommands
+        var items = PaletteEntries
+            .Select(e => new PaletteCommand(LocalizationService.T(e.Key), e.Slot))
             .Where(c => c.Label.Contains(query.Trim(), StringComparison.OrdinalIgnoreCase))
             .ToList();
         PaletteList.ItemsSource = items;

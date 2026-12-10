@@ -136,7 +136,7 @@ public class SqliteProgressStoreTests : IDisposable
         store.RecordSolve("py-1-1", 50, Day1);
         store.RecordTheorySolve("python-1-t1", 15, Day1);
         store.RecordTheorySession("python", 1, 25, 30, 100, Day1);
-        store.SaveQuizSession(new QuizSession(CodingLanguage.Python, 1, 7, 5, 75, false, false, DateTimeOffset.Now));
+        store.SaveQuizSession(new QuizSession("python", 1, 7, 5, 75, false, false, DateTimeOffset.Now));
         var before = store.Get();
         var json = store.ExportProgressJson();
 
@@ -163,6 +163,25 @@ public class SqliteProgressStoreTests : IDisposable
         Assert.NotNull(session);
         Assert.Equal(7, session!.CurrentIndex);
         Assert.Equal(5, session.CorrectCount);
+    }
+
+    [Fact]
+    public void Quiz_sessions_are_kept_per_track_so_frameworks_resume_too()
+    {
+        var store = new SqliteProgressStore();
+        store.SaveQuizSession(new QuizSession("python", 1, 4, 3, 45, false, false, DateTimeOffset.Now.AddMinutes(-5)));
+        store.SaveQuizSession(new QuizSession("axum", 2, 5, 4, 60, false, false, DateTimeOffset.Now));
+
+        // the newest attempt overall is the framework one
+        var last = store.GetLastQuizSession();
+        Assert.Equal("axum", last!.TrackKey);
+        Assert.Equal(5, last.CurrentIndex);
+
+        // the two namespaces do not collide on level 2, and a track can be asked for alone
+        Assert.Equal("python", store.GetLastQuizSession("python")!.TrackKey);
+        Assert.Equal(1, store.GetLastQuizSession("python")!.LevelId);
+        Assert.Equal("axum", store.GetLastQuizSession("axum")!.TrackKey);
+        Assert.Null(store.GetLastQuizSession("rust"));
     }
 
     [Theory]

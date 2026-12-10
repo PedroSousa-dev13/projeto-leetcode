@@ -26,18 +26,170 @@ public partial class SettingsViewModel : ObservableObject
 {
     private readonly IRuntimeDetector _detector;
     private readonly INavigationService _navigation;
+    private readonly IProgressStore _progress;
 
-    public SettingsViewModel(IRuntimeDetector detector, INavigationService navigation)
+    /// <summary>Cores oferecidas para o destaque (com o pincel já pronto para o botão).</summary>
+    public record SwatchItem(string Hex, string Name, System.Windows.Media.Brush Preview, System.Windows.Input.ICommand Command);
+
+    public SettingsViewModel(IRuntimeDetector detector, INavigationService navigation, IProgressStore progress)
     {
         _detector = detector;
         _navigation = navigation;
+        _progress = progress;
+
+        var appearance = progress.GetAppearance();
+        LightTheme = appearance.Light;
+        AccentHex = appearance.AccentHex;
+        SectionHex = appearance.SectionHex;
+        LoadSwatches();
         Load();
     }
 
     public ObservableCollection<ToolchainRow> Toolchains { get; } = [];
 
+    public ObservableCollection<SwatchItem> AccentSwatches { get; } = [];
+
+    public ObservableCollection<SwatchItem> SectionSwatches { get; } = [];
+
     [ObservableProperty] private string _summary = "";
     [ObservableProperty] private string _lastChecked = "";
+
+    // Aparencia: tema claro/escuro e cor de destaque
+    [ObservableProperty] private bool _lightTheme;
+    [ObservableProperty] private string _accentHex = AppearanceSettings.DefaultAccentHex;
+    [ObservableProperty] private string _sectionHex = AppearanceSettings.DefaultSectionHex;
+    [ObservableProperty] private string _appearanceStatus = "";
+
+    public string DarkThemeLabel => LightTheme ? LocalizationService.T("StatsThemeDark") : LocalizationService.T("StatsThemeDark") + " ✓";
+
+    public string LightThemeLabel => LightTheme ? LocalizationService.T("StatsThemeLight") + " ✓" : LocalizationService.T("StatsThemeLight");
+
+    public string PortugueseLabel => LocalizationService.Language == AppLanguage.Pt ? "Português ✓" : "Português";
+
+    public string EnglishLabel => LocalizationService.Language == AppLanguage.En ? "English ✓" : "English";
+
+    public string CurrentAccentName => SwatchName(AccentHex);
+
+    public string CurrentSectionName => SwatchName(SectionHex);
+
+    /// <summary>Recria as paletas com os nomes da língua ativa (a página não é recriada).</summary>
+    private void LoadSwatches()
+    {
+        AccentSwatches.Clear();
+        foreach (var swatch in AppearanceSettings.Swatches)
+        {
+            AccentSwatches.Add(new SwatchItem(swatch.Hex, SwatchName(swatch.Hex), BrushFor(swatch.Hex), ChooseAccentCommand));
+        }
+
+        SectionSwatches.Clear();
+        foreach (var swatch in AppearanceSettings.SectionSwatches)
+        {
+            SectionSwatches.Add(new SwatchItem(swatch.Hex, SwatchName(swatch.Hex), BrushFor(swatch.Hex), ChooseSectionColorCommand));
+        }
+    }
+
+    /// <summary>Nome traduzido da cor; o hex é o fallback para uma preferência antiga.</summary>
+    private static string SwatchName(string hex) => hex.ToUpperInvariant() switch
+    {
+        "#E3A857" => LocalizationService.T("SwatchBrass"),
+        "#7C9EB2" => LocalizationService.T("SwatchBlue"),
+        "#8FB339" => LocalizationService.T("SwatchGreen"),
+        "#C77DBB" => LocalizationService.T("SwatchPurple"),
+        "#D9603B" => LocalizationService.T("SwatchTerracotta"),
+        "#3D8B8B" => LocalizationService.T("SwatchTurquoise"),
+        "#8AA5B8" => LocalizationService.T("SwatchSteelBlue"),
+        "#8FB39A" => LocalizationService.T("SwatchSage"),
+        "#B49BC9" => LocalizationService.T("SwatchMauve"),
+        "#C9A97C" => LocalizationService.T("SwatchSand"),
+        "#C98C86" => LocalizationService.T("SwatchCoral"),
+        "#9AA3A8" => LocalizationService.T("SwatchSlate"),
+        _ => hex,
+    };
+
+    /// <summary>"Atual: Latão" — o formato vive na tabela, o valor vem daqui.</summary>
+    public string AccentText => LocalizationService.Format("StatsAccentCurrent", CurrentAccentName);
+
+    /// <summary>"Atual: Azul-aço" para a cor do índice das páginas Aprender.</summary>
+    public string SectionText => LocalizationService.Format("StatsAccentCurrent", CurrentSectionName);
+
+    private static System.Windows.Media.Brush BrushFor(string hex) =>
+        new System.Windows.Media.SolidColorBrush(
+            System.Windows.Media.Color.FromRgb(
+                System.Convert.ToByte(hex.Substring(1, 2), 16),
+                System.Convert.ToByte(hex.Substring(3, 2), 16),
+                System.Convert.ToByte(hex.Substring(5, 2), 16)));
+
+    [RelayCommand]
+    private void SetDarkTheme() => ApplyTheme(false);
+
+    [RelayCommand]
+    private void SetLightTheme() => ApplyTheme(true);
+
+    [RelayCommand]
+    private void ChooseAccent(string hex)
+    {
+        // 'with' preserva o idioma: construir AppearanceSettings de raiz repunha-o em pt
+        var settings = ThemeService.Current with { AccentHex = hex };
+        _progress.SaveAppearance(settings);
+        ThemeService.ApplyAndRepaint(settings);
+        AccentHex = hex;
+        OnPropertyChanged(nameof(CurrentAccentName));
+        OnPropertyChanged(nameof(AccentText));
+        AppearanceStatus = LocalizationService.T("StatsAccentApplied");
+    }
+
+    [RelayCommand]
+    private void ChooseSectionColor(string hex)
+    {
+        var settings = ThemeService.Current with { SectionHex = hex };
+        _progress.SaveAppearance(settings);
+        ThemeService.ApplyAndRepaint(settings);
+        SectionHex = hex;
+        OnPropertyChanged(nameof(CurrentSectionName));
+        OnPropertyChanged(nameof(SectionText));
+        AppearanceStatus = LocalizationService.T("StatsSectionApplied");
+    }
+
+    [RelayCommand]
+    private void SetPortuguese() => ApplyLanguage(AppLanguage.Pt);
+
+    [RelayCommand]
+    private void SetEnglish() => ApplyLanguage(AppLanguage.En);
+
+    private void ApplyLanguage(AppLanguage language)
+    {
+        if (LocalizationService.Language == language)
+        {
+            return;
+        }
+
+        var settings = ThemeService.Current with { Language = language.ToSetting() };
+        _progress.SaveAppearance(settings);
+        LocalizationService.Set(language);
+        LoadSwatches();
+        OnPropertyChanged(nameof(PortugueseLabel));
+        OnPropertyChanged(nameof(EnglishLabel));
+        OnPropertyChanged(nameof(DarkThemeLabel));
+        OnPropertyChanged(nameof(LightThemeLabel));
+        OnPropertyChanged(nameof(CurrentAccentName));
+        OnPropertyChanged(nameof(CurrentSectionName));
+        OnPropertyChanged(nameof(AccentText));
+        OnPropertyChanged(nameof(SectionText));
+        AppearanceStatus = LocalizationService.T("StatsLanguageApplied");
+    }
+
+    private void ApplyTheme(bool light)
+    {
+        var settings = ThemeService.Current with { Light = light };
+        _progress.SaveAppearance(settings);
+        ThemeService.ApplyAndRepaint(settings);
+        LightTheme = light;
+        OnPropertyChanged(nameof(DarkThemeLabel));
+        OnPropertyChanged(nameof(LightThemeLabel));
+        AppearanceStatus = light
+            ? LocalizationService.T("StatsThemeLightApplied")
+            : LocalizationService.T("StatsThemeDarkApplied");
+    }
 
     public void Load()
     {

@@ -94,7 +94,11 @@ public sealed class HiddenCaseTests
 
         Assert.Equal(RunStatus.Failed, result.Status);
         Assert.Empty(result.Results);
-        Assert.Contains("hidden", result.ErrorOutput, StringComparison.OrdinalIgnoreCase);
+        Assert.NotNull(result.ErrorOutput);
+        Assert.True(
+            result.ErrorOutput!.Contains("hidden", StringComparison.OrdinalIgnoreCase) ||
+            result.ErrorOutput.Contains("oculto", StringComparison.OrdinalIgnoreCase),
+            result.ErrorOutput);
     }
 
     [Fact]

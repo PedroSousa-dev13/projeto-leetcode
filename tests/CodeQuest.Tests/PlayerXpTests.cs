@@ -2,6 +2,7 @@ using CodeQuest.Models;
 
 namespace CodeQuest.Tests;
 
+[Collection("Localization")]
 public class PlayerXpTests
 {
     private static UserProgress Progress(int xp) =>

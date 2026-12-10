@@ -1,3 +1,4 @@
+using CodeQuest.Localization;
 using CodeQuest.Models;
 using CodeQuest.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -92,7 +93,8 @@ public partial class MainViewModel : ObservableObject
         int nextXp = UserProgress.XpForNextLevel(p.PlayerLevel);
         XpIntoLevel = Math.Clamp(p.TotalXp - baseXp, 0, nextXp - baseXp);
         XpSpan = nextXp - baseXp;
-        XpProgressText = $"{TotalXp} XP · faltam {XpSpan - XpIntoLevel} para o nível {p.PlayerLevel + 1}";
+        XpProgressText = LocalizationService.Format(
+            "XpProgress", TotalXp, XpSpan - XpIntoLevel, p.PlayerLevel + 1);
     }
 
     private async Task HideLevelUpAsync()

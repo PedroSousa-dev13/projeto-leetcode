@@ -1,3 +1,4 @@
+using CodeQuest.Localization;
 using CodeQuest.Models;
 using CodeQuest.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -81,9 +82,9 @@ public partial class ExercisesViewModel : ObservableObject
                 var items = l.Problems.Select(p => new ExerciseItem(content.Language, p.Problem, p.Solved, p.Unlocked)).ToList();
                 return new ExerciseLevelGroup(
                     l.Id,
-                    $"Nível {l.Id} · {l.Title}",
+                    LocalizationService.Format("HomeLevelTitle", l.Id, l.Title),
                     l.StatusText,
-                    $"{items.Count(x => x.Solved)}/{items.Count} resolvidos",
+                    LocalizationService.Format("ExercisesLevelSolved", items.Count(x => x.Solved), items.Count),
                     l.TheorySolvedCount,
                     l.TheoryQuestions.Count,
                     items);
@@ -98,8 +99,8 @@ public partial class ExercisesViewModel : ObservableObject
                 content.Language.AccentColor(),
                 LanguageTab.IconFor(content.Language),
                 runtime.IsAvailable(content.Language),
-                $"{done}/{total} problemas resolvidos",
-                $"{completedLevels}/{levels.Count} níveis completos",
+                LocalizationService.Format("ExercisesProgress", done, total),
+                LocalizationService.Format("ExercisesLevelsComplete", completedLevels, levels.Count),
                 done,
                 total,
                 completedLevels,

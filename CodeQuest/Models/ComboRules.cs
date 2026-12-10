@@ -1,3 +1,5 @@
+using CodeQuest.Localization;
+
 namespace CodeQuest.Models;
 
 /// <summary>
@@ -26,5 +28,6 @@ public static class ComboRules
         streak > 0 && streak % Milestone == 0 ? BonusXp : 0;
 
     /// <summary>Texto do feedback quando a sequência fecha um marco.</summary>
-    public static string MilestoneText(int streak) => $"Sequência de {streak}! +{BonusXp} XP";
+    public static string MilestoneText(int streak) =>
+        LocalizationService.Format("ComboMilestone", streak, BonusXp);
 }

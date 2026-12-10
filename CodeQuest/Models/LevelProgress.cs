@@ -1,3 +1,5 @@
+using CodeQuest.Localization;
+
 namespace CodeQuest.Models;
 
 public record ProblemProgress(Problem Problem, bool Solved, bool Unlocked);
@@ -69,20 +71,26 @@ public record LevelProgress(
         get
         {
             if (!Unlocked)
-                return "Completa o nível anterior.";
+                return LocalizationService.T("LevelCompletePrevious");
             if (ModulePassed && SolvedCount >= RequiredForCompletion && RequiredFixSolved)
                 return "";
             if (SolvedCount < RequiredForCompletion)
-                return $"Resolve {RequiredForCompletion - SolvedCount} problema(s) deste nível.";
+                return LocalizationService.Format("LevelSolveMore", RequiredForCompletion - SolvedCount);
             if (!RequiredFixSolved)
-                return "Corrige o problema de depuração deste nível.";
-            return "Passa o quiz deste nível.";
+                return LocalizationService.T("LevelFixBug");
+            return LocalizationService.T("LevelPassQuiz");
         }
     }
 
     public string TheoryProgressText => ModulePassed
-        ? "✔ Quiz passado"
-        : $"{TheorySolvedCount}/{TheoryQuestions.Count} respondidas · precisa de {(int)Math.Ceiling(TheoryQuestions.Count * UserProgress.TheoryPassThreshold)} certas";
+        ? LocalizationService.T("LevelTheoryPassed")
+        : LocalizationService.Format(
+            "LevelTheoryProgress",
+            TheorySolvedCount,
+            TheoryQuestions.Count,
+            (int)Math.Ceiling(TheoryQuestions.Count * UserProgress.TheoryPassThreshold));
 
-    public string StatusText => !Unlocked ? "Bloqueado" : IsComplete ? "Completo" : "Em curso";
+    public string StatusText => !Unlocked
+        ? LocalizationService.T("ModuleStatusLocked")
+        : IsComplete ? LocalizationService.T("ModuleStatusComplete") : LocalizationService.T("ModuleStatusInProgress");
 }

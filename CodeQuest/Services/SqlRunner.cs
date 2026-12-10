@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.IO;
+using CodeQuest.Localization;
 using CodeQuest.Models;
 using Microsoft.Data.Sqlite;
 
@@ -28,9 +29,9 @@ public class SqlRunner : ISqlRunner
     public Task<RunResult> RunAsync(string sql, IReadOnlyList<TestCase> testCases, CancellationToken ct = default)
     {
         if (testCases.Count == 0)
-            return Task.FromResult(new RunResult(RunStatus.Failed, [], "This problem has no test cases yet."));
+            return Task.FromResult(new RunResult(RunStatus.Failed, [], LocalizationService.T("RunNoTestCases")));
         if (string.IsNullOrWhiteSpace(sql))
-            return Task.FromResult(new RunResult(RunStatus.RuntimeError, [], "The query is empty."));
+            return Task.FromResult(new RunResult(RunStatus.RuntimeError, [], LocalizationService.T("RunEmptyQuery")));
 
         var results = new List<TestCaseResult>();
         foreach (var testCase in testCases)

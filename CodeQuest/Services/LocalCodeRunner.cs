@@ -1,6 +1,7 @@
 using System.IO;
 using System.Diagnostics;
 using System.Text;
+using CodeQuest.Localization;
 using CodeQuest.Models;
 
 namespace CodeQuest.Services;
@@ -32,13 +33,13 @@ public class LocalCodeRunner(IRuntimeDetector detector) : ICodeRunner
         CancellationToken ct = default)
     {
         if (testCases.Count == 0)
-            return new RunResult(RunStatus.Failed, [], "This problem has no test cases yet.");
+            return new RunResult(RunStatus.Failed, [], LocalizationService.T("RunNoTestCases"));
 
         // A hidden case with no expectation would compare against null and pass any output at all.
         // Refusing loudly is the only safe behaviour: the caller must resolve it first.
         if (testCases.Any(t => t.NeedsDerivation))
             return new RunResult(RunStatus.Failed, [],
-                "Internal: a hidden test case reached the judge without a derived expectation.");
+                LocalizationService.T("RunInternalHiddenCase"));
 
         if (!detector.IsAvailable(language))
             return RunResult.MissingRuntime(detector.GetMissingRuntimeMessage(language));
@@ -60,7 +61,7 @@ public class LocalCodeRunner(IRuntimeDetector detector) : ICodeRunner
                 var (stdOut, stdErr, exitCode, timedOut, buildError) = await ExecuteAsync(run, test.Input, TimeoutMs, sandboxed: true, ct);
 
                 if (timedOut)
-                    return new RunResult(RunStatus.Timeout, results, "The program ran too long and was stopped.");
+                    return new RunResult(RunStatus.Timeout, results, LocalizationService.T("RunTimeout"));
 
                 if (buildError is not null)
                     return new RunResult(RunStatus.RuntimeError, results, buildError);
@@ -70,7 +71,7 @@ public class LocalCodeRunner(IRuntimeDetector detector) : ICodeRunner
                 results.Add(new TestCaseResult(test, passed, stdOut, error));
 
                 if (exitCode != 0)
-                    return new RunResult(RunStatus.RuntimeError, results, error ?? "The program crashed.");
+                    return new RunResult(RunStatus.RuntimeError, results, error ?? LocalizationService.T("RunCrashed"));
             }
 
             var status = results.All(r => r.Passed) ? RunStatus.Passed : RunStatus.Failed;
@@ -163,12 +164,13 @@ public class LocalCodeRunner(IRuntimeDetector detector) : ICodeRunner
             }
 
             default:
-                return new Preparation(null, RunResult.MissingRuntime("Unsupported language."));
+                return new Preparation(null, RunResult.MissingRuntime(LocalizationService.T("RunUnsupportedLanguage")));
         }
     }
 
     private static Preparation CompileFailed(string stderr) =>
-        new(null, new RunResult(RunStatus.CompileError, [], string.IsNullOrWhiteSpace(stderr) ? "Compilation failed." : stderr.Trim()));
+        new(null, new RunResult(RunStatus.CompileError, [],
+            string.IsNullOrWhiteSpace(stderr) ? LocalizationService.T("RunCompileFailed") : stderr.Trim()));
 
     private static async Task<(string StdOut, string StdErr, int ExitCode, bool TimedOut, string? BuildError)> ExecuteAsync(
         PreparedRun run, string input, int timeoutMs, bool sandboxed, CancellationToken ct)
@@ -202,7 +204,10 @@ public class LocalCodeRunner(IRuntimeDetector detector) : ICodeRunner
             proc.ErrorDataReceived += (_, e) => { if (e.Data is not null) Append(errBuffer, e.Data); };
 
             if (!proc.Start())
-                return ("", "Process could not be started.", -1, false, "Process could not be started.");
+            {
+                var startFailed = LocalizationService.T("RunStartFailed");
+                return ("", startFailed, -1, false, startFailed);
+            }
 
             // Jail the submission (memory, CPU, process count). Compile steps run
             // outside the sandbox: they are our own toolchain, not user code.
@@ -231,21 +236,22 @@ public class LocalCodeRunner(IRuntimeDetector detector) : ICodeRunner
                 {
                     try { proc.Kill(entireProcessTree: true); } catch { /* Already dead. */ }
                 }
-                return (outBuffer.ToString(), "Execution timed out.", -1, true, null);
+                return (outBuffer.ToString(), LocalizationService.T("RunExecutionTimeout"), -1, true, null);
             }
 
             return (outBuffer.ToString(), errBuffer.ToString(), proc.ExitCode, false, null);
         }
         catch (Exception ex)
         {
-            return (string.Empty, ex.Message, -1, false, $"Could not start the program: {ex.Message}");
+            return (string.Empty, ex.Message, -1, false,
+                LocalizationService.Format("RunStartError", ex.Message));
         }
     }
 
     private static void Append(StringBuilder sb, string line)
     {
         if (sb.Length + line.Length + 1 > MaxOutputChars)
-            sb.AppendLine("...output truncated (too long)...");
+            sb.AppendLine(LocalizationService.T("RunOutputTruncated"));
         else
             sb.AppendLine(line);
     }

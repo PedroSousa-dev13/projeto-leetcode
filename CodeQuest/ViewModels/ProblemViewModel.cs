@@ -63,7 +63,7 @@ public partial class ProblemViewModel : ObservableObject
 
     public string HiddenCaseNote => _problem.HiddenCaseCount == 0
         ? ""
-        : $"+ {_problem.HiddenCaseCount} caso(s) oculto(s): a saída esperada é verificada mas não é mostrada.";
+        : LocalizationService.Format("ProblemHiddenCaseNote", _problem.HiddenCaseCount);
 
     /// <summary>True on a debugging task: the starter code runs but is wrong, and must be repaired.</summary>
     public bool IsFixTask => _problem.Kind == ProblemKind.Fix;

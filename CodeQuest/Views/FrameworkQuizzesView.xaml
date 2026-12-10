@@ -5,8 +5,8 @@
              xmlns:loc="clr-namespace:CodeQuest.Localization">
     <ScrollViewer Style="{StaticResource PageScroll}">
         <StackPanel Style="{StaticResource PageContent}">
-            <TextBlock Text="Quizzes de frameworks" Style="{StaticResource PageTitle}" />
-            <TextBlock Text="8 perguntas por módulo. Passa com 80% para abrir o módulo seguinte."
+            <TextBlock Text="{loc:Tr FwQuizzesTitle}" Style="{StaticResource PageTitle}" />
+            <TextBlock Text="{loc:Tr FwQuizzesSubtitle}"
                        Style="{StaticResource MutedText}" Margin="0,0,0,24" TextWrapping="Wrap" />
 
             <!-- ============ ESCOLHER LINGUAGEM ============ -->
@@ -205,7 +205,7 @@
 
                                             <Path Grid.Column="2" Margin="12,0,0,0" VerticalAlignment="Center"
                                                   Width="12" Height="12" Stretch="Uniform"
-                                                  ToolTip="Bloqueado - passa o módulo anterior">
+                                                  ToolTip="{loc:Tr FrameworksLocked}">
                                                 <Path.Style>
                                                     <Style TargetType="Path">
                                                         <Setter Property="Data" Value="{StaticResource IconArrow}" />

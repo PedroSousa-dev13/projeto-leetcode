@@ -52,19 +52,31 @@ public class AppearanceTests : IDisposable
     {
         Assert.NotEmpty(AppearanceSettings.Swatches);
         Assert.All(AppearanceSettings.Swatches, s => Assert.True(AppearanceSettings.IsValidHex(s.Hex)));
+        Assert.NotEmpty(AppearanceSettings.SectionSwatches);
+        Assert.All(AppearanceSettings.SectionSwatches, s => Assert.True(AppearanceSettings.IsValidHex(s.Hex)));
+    }
+
+    [Fact]
+    public void Invalid_section_hex_falls_back_to_the_default_secondary()
+    {
+        Assert.Equal(
+            AppearanceSettings.DefaultSectionHex,
+            AppearanceSettings.Sanitize(new AppearanceSettings(false, "#E3A857") { SectionHex = "azul" }).SectionHex);
     }
 
     [Fact]
     public void Derived_colors_are_valid_hex()
     {
-        foreach (var swatch in AppearanceSettings.Swatches)
+        foreach (var swatch in AppearanceSettings.Swatches.Concat(AppearanceSettings.SectionSwatches))
         {
-            var dark = new AppearanceSettings(false, swatch.Hex);
-            var light = new AppearanceSettings(true, swatch.Hex);
+            var dark = new AppearanceSettings(false, swatch.Hex) { SectionHex = swatch.Hex };
+            var light = new AppearanceSettings(true, swatch.Hex) { SectionHex = swatch.Hex };
             Assert.True(AppearanceSettings.IsValidHex(dark.HoverHex), $"{swatch.Name} dark hover");
             Assert.True(AppearanceSettings.IsValidHex(dark.SoftHex), $"{swatch.Name} dark soft");
+            Assert.True(AppearanceSettings.IsValidHex(dark.SectionSoftHex), $"{swatch.Name} dark section soft");
             Assert.True(AppearanceSettings.IsValidHex(light.HoverHex), $"{swatch.Name} light hover");
             Assert.True(AppearanceSettings.IsValidHex(light.SoftHex), $"{swatch.Name} light soft");
+            Assert.True(AppearanceSettings.IsValidHex(light.SectionSoftHex), $"{swatch.Name} light section soft");
         }
     }
 
@@ -92,15 +104,17 @@ public class AppearanceTests : IDisposable
         var store = new SqliteProgressStore();
         Assert.Equal(AppearanceSettings.Default, store.GetAppearance());
 
-        var chosen = new AppearanceSettings(true, "#7C9EB2");
+        var chosen = new AppearanceSettings(true, "#7C9EB2") { SectionHex = "#8FB39A" };
         store.SaveAppearance(chosen);
         var back = store.GetAppearance();
         Assert.True(back.Light);
         Assert.Equal("#7C9EB2", back.AccentHex);
+        Assert.Equal("#8FB39A", back.SectionHex);
 
         // uma cor inválida guardada à força volta a cair no latão
-        store.SaveAppearance(new AppearanceSettings(false, "laranja"));
+        store.SaveAppearance(new AppearanceSettings(false, "laranja") { SectionHex = "azul" });
         Assert.Equal("#E3A857", store.GetAppearance().AccentHex);
+        Assert.Equal(AppearanceSettings.DefaultSectionHex, store.GetAppearance().SectionHex);
     }
 
     [Fact]

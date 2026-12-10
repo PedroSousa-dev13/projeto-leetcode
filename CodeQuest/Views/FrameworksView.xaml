@@ -26,15 +26,15 @@
         <Border Grid.Row="1" Background="{StaticResource BgBrush}" BorderBrush="{StaticResource LineBrush}"
                 BorderThickness="0,0,0,1" Padding="36,6"
                 Visibility="{Binding ShowModule, Converter={StaticResource BoolToVisibility}}">
-            <StackPanel Orientation="Horizontal" MaxWidth="1040" HorizontalAlignment="Stretch">
+            <StackPanel x:Name="TocBar" Orientation="Horizontal" MaxWidth="1040" HorizontalAlignment="Stretch">
                 <TextBlock Text="{loc:Tr FwToc}" Style="{StaticResource LabelText}" Margin="0,0,10,0"
                            VerticalAlignment="Center" />
-                <Button Content="{loc:Tr FwTocWhy}" Style="{StaticResource FlatButton}" Padding="8,4" Tag="WhyBlock" Click="Toc_OnClick" />
-                <Button Content="{loc:Tr FwTocWhere}" Style="{StaticResource FlatButton}" Padding="8,4" Tag="UseCaseBlock" Click="Toc_OnClick" />
-                <Button Content="{loc:Tr FwTocExamples}" Style="{StaticResource FlatButton}" Padding="8,4" Tag="ExamplesBlock" Click="Toc_OnClick" />
-                <Button Content="{loc:Tr FwTocMistakes}" Style="{StaticResource FlatButton}" Padding="8,4" Tag="MistakesBlock" Click="Toc_OnClick" />
-                <Button Content="{loc:Tr FwTocChallenge}" Style="{StaticResource FlatButton}" Padding="8,4" Tag="ChallengeBlock" Click="Toc_OnClick" />
-                <Button Content="{loc:Tr FwTocKeyPoints}" Style="{StaticResource FlatButton}" Padding="8,4" Tag="KeyPointsBlock" Click="Toc_OnClick" />
+                <Button Content="{loc:Tr FwTocWhy}" Style="{StaticResource TocButton}" Padding="8,4" Tag="WhyBlock" Click="Toc_OnClick" />
+                <Button Content="{loc:Tr FwTocWhere}" Style="{StaticResource TocButton}" Padding="8,4" Tag="UseCaseBlock" Click="Toc_OnClick" />
+                <Button Content="{loc:Tr FwTocExamples}" Style="{StaticResource TocButton}" Padding="8,4" Tag="ExamplesBlock" Click="Toc_OnClick" />
+                <Button Content="{loc:Tr FwTocMistakes}" Style="{StaticResource TocButton}" Padding="8,4" Tag="MistakesBlock" Click="Toc_OnClick" />
+                <Button Content="{loc:Tr FwTocChallenge}" Style="{StaticResource TocButton}" Padding="8,4" Tag="ChallengeBlock" Click="Toc_OnClick" />
+                <Button Content="{loc:Tr FwTocKeyPoints}" Style="{StaticResource TocButton}" Padding="8,4" Tag="KeyPointsBlock" Click="Toc_OnClick" />
             </StackPanel>
         </Border>
 
@@ -491,7 +491,7 @@
                                 <StackPanel Grid.Column="0" VerticalAlignment="Center">
                                     <TextBlock Text="{Binding SelectedModule.StatusText}" Style="{StaticResource MutedText}"
                                                TextWrapping="Wrap" />
-                                    <TextBlock Text="{Binding SelectedModule.Module.Questions.Count, StringFormat='{}{0} perguntas de leitura de código'}"
+                                    <TextBlock Text="{Binding SelectedModule.QuestionsReadLabel}"
                                                Style="{StaticResource MutedText}" FontSize="11" />
                                 </StackPanel>
 
@@ -501,7 +501,7 @@
                                         Padding="18,9">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="{loc:Tr FrameworksPractise}" />
-                                        <TextBlock Text="{Binding SelectedModule.Module.Questions.Count, StringFormat=' · {0} questões'}"
+                                        <TextBlock Text="{Binding SelectedModule.PractiseCountLabel}"
                                                    Opacity="0.75" />
                                     </StackPanel>
                                 </Button>

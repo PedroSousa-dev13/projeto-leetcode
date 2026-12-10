@@ -5,6 +5,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Shapes;
+using CodeQuest.Localization;
 using CodeQuest.Services;
 using CodeQuest.ViewModels;
 
@@ -31,7 +32,7 @@ public partial class TheoryView : UserControl
     }
 
     private void UpdateSoundToggle() =>
-        SoundToggle.Content = SoundService.IsMuted ? "🔇 Som" : "🔊 Som";
+        SoundToggle.Content = (SoundService.IsMuted ? "🔇 " : "🔊 ") + LocalizationService.T("TheorySound");
 
     private void BindViewModel()
     {

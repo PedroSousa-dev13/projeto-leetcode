@@ -6,12 +6,12 @@
     <ScrollViewer Style="{StaticResource PageScroll}">
         <StackPanel Style="{StaticResource PageContent}">
 
-            <Button Content="← Início" Style="{StaticResource FlatButton}"
+            <Button Content="{loc:Tr CommonHome}" Style="{StaticResource FlatButton}"
                     HorizontalAlignment="Left" Margin="0,0,0,12"
                     Command="{Binding BackCommand}" />
 
-            <TextBlock Text="Estatísticas" Style="{StaticResource PageTitle}" />
-            <TextBlock Text="O teu progresso, badges, domínio por linguagem e backup dos dados."
+            <TextBlock Text="{loc:Tr ShellNavStats}" Style="{StaticResource PageTitle}" />
+            <TextBlock Text="{loc:Tr StatsSubtitle}"
                        Style="{StaticResource MutedText}" Margin="0,0,0,24" />
 
             <!-- Cartão do jogador, em destaque -->
@@ -41,13 +41,13 @@
                         <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                             <TextBlock Text="{Binding PlayerLevel}" FontSize="28" FontWeight="Bold"
                                        Foreground="{StaticResource AccentBrush}" HorizontalAlignment="Center" />
-                            <TextBlock Text="NÍVEL" FontFamily="{StaticResource MonoFont}" FontSize="8"
+                            <TextBlock Text="{loc:Tr CommonLevel}" FontFamily="{StaticResource MonoFont}" FontSize="8"
                                        Foreground="{StaticResource FaintBrush}" HorizontalAlignment="Center" />
                         </StackPanel>
                     </Grid>
 
                     <StackPanel Grid.Column="1" Margin="20,0,12,0" VerticalAlignment="Center">
-                        <TextBlock Text="XP TOTAL" Style="{StaticResource LabelText}" Margin="0,0,0,2" />
+                        <TextBlock Text="{loc:Tr HomeXpTotal}" Style="{StaticResource LabelText}" Margin="0,0,0,2" />
                         <StackPanel Orientation="Horizontal">
                             <controls:AnimatedNumber Value="{Binding TotalXp}"
                                                      FontFamily="{StaticResource MonoFont}" FontSize="26"
@@ -66,7 +66,7 @@
                                   Width="14" Height="14" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,7,0" />
                             <TextBlock Text="{Binding CurrentStreak}" FontSize="16" FontWeight="Bold"
                                        Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center" />
-                            <TextBlock Text="dias" FontSize="11" Foreground="{StaticResource AccentBrush}"
+                            <TextBlock Text="{loc:Tr StatsDays}" FontSize="11" Foreground="{StaticResource AccentBrush}"
                                        VerticalAlignment="Center" Margin="4,0,0,0" />
                         </StackPanel>
                     </Border>
@@ -94,7 +94,7 @@
 
                 <Border Grid.Column="0" Style="{StaticResource StatCard}">
                     <StackPanel>
-                        <TextBlock Text="PROBLEMAS" Style="{StaticResource LabelText}" />
+                        <TextBlock Text="{loc:Tr StatsProblems}" Style="{StaticResource LabelText}" />
                         <StackPanel Orientation="Horizontal" Margin="0,4,0,8">
                             <controls:AnimatedNumber Value="{Binding Statistics.ProblemsSolved}" Style="{StaticResource StatValue}" />
                             <TextBlock Text="{Binding Statistics.ProblemsTotal, StringFormat=' / {0}'}"
@@ -106,7 +106,7 @@
 
                 <Border Grid.Column="2" Style="{StaticResource StatCard}">
                     <StackPanel>
-                        <TextBlock Text="TEORIA" Style="{StaticResource LabelText}" />
+                        <TextBlock Text="{loc:Tr StatsTheory}" Style="{StaticResource LabelText}" />
                         <StackPanel Orientation="Horizontal" Margin="0,4,0,8">
                             <controls:AnimatedNumber Value="{Binding Statistics.TheorySolved}" Style="{StaticResource StatValue}" />
                             <TextBlock Text="{Binding Statistics.TheoryTotal, StringFormat=' / {0}'}"
@@ -118,7 +118,7 @@
 
                 <Border Grid.Column="4" Style="{StaticResource StatCard}">
                     <StackPanel>
-                        <TextBlock Text="MÓDULOS PASSADOS" Style="{StaticResource LabelText}" />
+                        <TextBlock Text="{loc:Tr StatsModulesPassed}" Style="{StaticResource LabelText}" />
                         <StackPanel Orientation="Horizontal" Margin="0,4,0,8">
                             <controls:AnimatedNumber Value="{Binding Statistics.ModulesPassed}" Style="{StaticResource StatValue}" />
                             <TextBlock Text="{Binding Statistics.ModulesTotal, StringFormat=' / {0}'}"
@@ -129,90 +129,9 @@
                 </Border>
             </Grid>
 
-            <!-- Aparencia: tema e cor de destaque -->
-            <TextBlock Text="{loc:Tr StatsAppearance}" Style="{StaticResource EyebrowText}" Margin="0,12,0,10" />
-            <Border Style="{StaticResource Card}" Padding="20,18" Margin="0,0,0,16">
-                <StackPanel>
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <StackPanel Grid.Column="0">
-                            <TextBlock Text="{loc:Tr StatsTheme}" FontWeight="SemiBold" FontSize="14" Foreground="{StaticResource TextBrush}" />
-                            <TextBlock Text="{loc:Tr StatsThemeHint}" Style="{StaticResource MutedText}"
-                                       FontSize="11" Margin="0,2,0,0" />
-                        </StackPanel>
-                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                            <Button Content="{Binding DarkThemeLabel}" Style="{StaticResource FlatButton}"
-                                    Command="{Binding SetDarkThemeCommand}" />
-                            <Button Content="{Binding LightThemeLabel}" Style="{StaticResource FlatButton}" Margin="8,0,0,0"
-                                    Command="{Binding SetLightThemeCommand}" />
-                        </StackPanel>
-                    </Grid>
-
-                    <TextBlock Text="{loc:Tr StatsAccent}" FontWeight="SemiBold" FontSize="14"
-                               Foreground="{StaticResource TextBrush}" Margin="0,18,0,2" />
-                    <TextBlock Text="{Binding AccentText}" Style="{StaticResource MutedText}"
-                               FontSize="11" Margin="0,0,0,10" />
-                    <ItemsControl ItemsSource="{Binding AccentSwatches}">
-                        <ItemsControl.ItemsPanel>
-                            <ItemsPanelTemplate>
-                                <WrapPanel />
-                            </ItemsPanelTemplate>
-                        </ItemsControl.ItemsPanel>
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate>
-                                <Button Command="{Binding DataContext.ChooseAccentCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                                        CommandParameter="{Binding Hex}"
-                                        Width="34" Height="34" Margin="0,0,8,8"
-                                        ToolTip="{Binding Name}"
-                                        AutomationProperties.Name="{Binding Name}">
-                                    <Button.Template>
-                                        <ControlTemplate TargetType="Button">
-                                            <Border x:Name="chip" CornerRadius="17" Background="{Binding Preview}"
-                                                    BorderBrush="{StaticResource LineBrush}" BorderThickness="1" />
-                                            <ControlTemplate.Triggers>
-                                                <Trigger Property="IsMouseOver" Value="True">
-                                                    <Setter TargetName="chip" Property="BorderBrush" Value="{StaticResource TextBrush}" />
-                                                </Trigger>
-                                                <Trigger Property="IsKeyboardFocused" Value="True">
-                                                    <Setter TargetName="chip" Property="BorderBrush" Value="{StaticResource TextBrush}" />
-                                                    <Setter TargetName="chip" Property="BorderThickness" Value="2" />
-                                                </Trigger>
-                                            </ControlTemplate.Triggers>
-                                        </ControlTemplate>
-                                    </Button.Template>
-                                </Button>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-                    <Grid Margin="0,18,0,0">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <StackPanel Grid.Column="0">
-                            <TextBlock Text="{loc:Tr StatsLanguage}" FontWeight="SemiBold" FontSize="14"
-                                       Foreground="{StaticResource TextBrush}" />
-                            <TextBlock Text="{loc:Tr StatsLanguageHint}" Style="{StaticResource MutedText}"
-                                       FontSize="11" Margin="0,2,0,0" />
-                        </StackPanel>
-                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                            <Button Content="{Binding PortugueseLabel}" Style="{StaticResource FlatButton}"
-                                    Command="{Binding SetPortugueseCommand}" />
-                            <Button Content="{Binding EnglishLabel}" Style="{StaticResource FlatButton}" Margin="8,0,0,0"
-                                    Command="{Binding SetEnglishCommand}" />
-                        </StackPanel>
-                    </Grid>
-
-                    <TextBlock Text="{Binding AppearanceStatus}" Style="{StaticResource MutedText}" FontSize="11" Margin="0,8,0,0" />
-                </StackPanel>
-            </Border>
-
             <!-- Badges: vitrine de troféus -->
             <Grid Margin="0,20,0,10">
-                <TextBlock Text="BADGES" Style="{StaticResource EyebrowText}" Margin="0" VerticalAlignment="Center" />
+                <TextBlock Text="{loc:Tr StatsBadges}" Style="{StaticResource EyebrowText}" Margin="0" VerticalAlignment="Center" />
                 <TextBlock Text="{Binding AchievementsText}" Style="{StaticResource MutedText}"
                            HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="11" />
             </Grid>
@@ -297,7 +216,7 @@
             </ItemsControl>
 
             <!-- Frameworks (a pagina e comum aos dois modos e agrega tudo) -->
-            <TextBlock Text="FRAMEWORKS" Style="{StaticResource EyebrowText}" Margin="0,12,0,10" />
+            <TextBlock Text="{loc:Tr StatsFrameworks}" Style="{StaticResource EyebrowText}" Margin="0,12,0,10" />
             <ItemsControl ItemsSource="{Binding Frameworks}" Margin="0,0,0,8">
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
@@ -345,7 +264,7 @@
             </ItemsControl>
 
             <!-- Linguagens -->
-            <TextBlock Text="LINGUAGENS" Style="{StaticResource EyebrowText}" Margin="0,12,0,10" />
+            <TextBlock Text="{loc:Tr StatsLanguages}" Style="{StaticResource EyebrowText}" Margin="0,12,0,10" />
             <ItemsControl ItemsSource="{Binding Languages}" Margin="0,0,0,8" Opacity="0">
                 <ItemsControl.Triggers>
                     <EventTrigger RoutedEvent="Loaded">
@@ -402,11 +321,11 @@
             </ItemsControl>
 
             <!-- Backup: ações secundárias -->
-            <TextBlock Text="BACKUP" Style="{StaticResource EyebrowText}" Margin="0,12,0,8" />
+            <TextBlock Text="{loc:Tr StatsBackup}" Style="{StaticResource EyebrowText}" Margin="0,12,0,8" />
             <StackPanel Orientation="Horizontal">
-                <Button Content="Exportar progresso" Style="{StaticResource FlatButton}"
+                <Button Content="{loc:Tr StatsExport}" Style="{StaticResource FlatButton}"
                         Command="{Binding ExportProgressCommand}" />
-                <Button Content="Importar progresso" Style="{StaticResource FlatButton}" Margin="8,0,0,0"
+                <Button Content="{loc:Tr StatsImport}" Style="{StaticResource FlatButton}" Margin="8,0,0,0"
                         Command="{Binding ImportProgressCommand}" />
             </StackPanel>
             <TextBlock Text="{Binding TransferStatus}" Style="{StaticResource MutedText}" Margin="0,6,0,0" />

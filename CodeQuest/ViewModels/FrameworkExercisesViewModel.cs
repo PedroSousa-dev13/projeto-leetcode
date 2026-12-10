@@ -76,8 +76,8 @@ public partial class FrameworkExercisesViewModel : ObservableObject
                 framework.Language,
                 available,
                 items.Count == 0
-                    ? $"{framework.Language} · ainda sem exercícios executáveis"
-                    : $"{framework.Language} · {solved}/{items.Count} resolvidos",
+                    ? LocalizationService.Format("FwExercisesNoProblemsInline", framework.Language)
+                    : LocalizationService.Format("FwExercisesSolved", framework.Language, solved, items.Count),
                 solved,
                 items.Count,
                 items,
@@ -113,7 +113,7 @@ public partial class FrameworkExercisesViewModel : ObservableObject
         return new GuidedProjectItem(
             track.Project.Title,
             track.Project.Summary,
-            $"{done} de {steps.Count} passos verificados",
+            LocalizationService.Format("FwProjectProgress", done, steps.Count),
             done,
             steps.Count,
             steps);

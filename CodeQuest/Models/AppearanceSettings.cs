@@ -17,8 +17,17 @@ public sealed partial record AppearanceSettings(bool Light, string AccentHex)
     /// <summary>O latão original da app.</summary>
     public const string DefaultAccentHex = "#E3A857";
 
+    /// <summary>Cor secundária por omissão (azul-aço) do índice das páginas Aprender.</summary>
+    public const string DefaultSectionHex = "#8AA5B8";
+
     /// <summary>Idioma da interface: "pt" (por omissão) ou "en".</summary>
     public string Language { get; init; } = "pt";
+
+    /// <summary>
+    /// Cor secundária: fundo do botão da secção que está a ser lida (Porquê, Onde se
+    /// usa, …). É independente do acento, com paleta própria nas Definições.
+    /// </summary>
+    public string SectionHex { get; init; } = DefaultSectionHex;
 
     public AppLanguage AppLanguage => AppLanguageExtensions.FromSetting(Language);
 
@@ -34,6 +43,17 @@ public sealed partial record AppearanceSettings(bool Light, string AccentHex)
         new Swatch("#3D8B8B", "Turquesa"),
     };
 
+    /// <summary>Paleta secundária: tons de estado, distintos do acento.</summary>
+    public static IReadOnlyList<Swatch> SectionSwatches { get; } = new[]
+    {
+        new Swatch("#8AA5B8", "Azul-aço"),
+        new Swatch("#8FB39A", "Sálvia"),
+        new Swatch("#B49BC9", "Malva"),
+        new Swatch("#C9A97C", "Areia"),
+        new Swatch("#C98C86", "Coral"),
+        new Swatch("#9AA3A8", "Ardósia"),
+    };
+
     [GeneratedRegex(@"^#[0-9A-Fa-f]{6}$")]
     private static partial Regex HexRegex();
 
@@ -44,6 +64,7 @@ public sealed partial record AppearanceSettings(bool Light, string AccentHex)
         new(settings.Light, IsValidHex(settings.AccentHex) ? settings.AccentHex : DefaultAccentHex)
         {
             Language = settings.AppLanguage.ToSetting(),
+            SectionHex = IsValidHex(settings.SectionHex) ? settings.SectionHex : DefaultSectionHex,
         };
 
     /// <summary>Cor do estado "hover": mais clara no escuro, mais escura no claro.</summary>
@@ -51,6 +72,12 @@ public sealed partial record AppearanceSettings(bool Light, string AccentHex)
 
     /// <summary>Fundo suave do acento (cartões de desafio, badges).</summary>
     public string SoftHex => Blend(AccentHex, Light ? "#F4F1EA" : "#0E0F11", Light ? 0.82 : 0.80);
+
+    /// <summary>
+    /// Fundo suave da secção ativa. Mais denso que o <see cref="SoftHex"/>: a cor
+    /// secundária é dessaturada e a 80 % desaparecia no fundo escuro.
+    /// </summary>
+    public string SectionSoftHex => Blend(SectionHex, Light ? "#F4F1EA" : "#0E0F11", Light ? 0.72 : 0.60);
 
     /// <summary>Texto sobre o acento: escuro sobre cores claras, branco sobre escuras.</summary>
     public string OnAccentHex => Luminance(AccentHex) > 0.45 ? "#14110B" : "#FFFFFF";

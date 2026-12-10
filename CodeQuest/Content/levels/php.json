@@ -7454,6 +7454,508 @@
           "xpReward": 15
         }
       ]
+    },
+    {
+      "id": 15,
+      "title": "Queues",
+      "description": "Arrivals join the back and leave through the front. That one rule drives buffers, schedulers and the level-by-level visit that makes breadth-first search correct.",
+      "xpReward": 140,
+      "problems": [
+        {
+          "id": "php-15-1",
+          "title": "Queue Operations",
+          "description": "Read n followed by n operations. Each operation is either push X, which puts X at the back, or pop, which removes the element at the front. For every pop print the value removed, or empty when there is nothing to remove. Print each answer on its own line.",
+          "starterCode": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$n = (int)$data[0];\n$queue = [];\n// TODO: run the operations and print each popped value\n",
+          "xpReward": 30,
+          "testCases": [
+            {
+              "input": "5\npush 1\npush 2\npop\npop\npop\n",
+              "expectedOutput": "1\n2\nempty\n"
+            },
+            {
+              "input": "3\npop\npush 9\npop\n",
+              "expectedOutput": "empty\n9\n"
+            },
+            {
+              "input": "4\npush 5\npush 6\npush 7\npop\n",
+              "expectedOutput": "5\n"
+            },
+            {
+              "input": "6\npush 1\npop\npush 2\npop\npush 3\npop\n",
+              "expectedOutput": "1\n2\n3\n"
+            },
+            {
+              "input": "7\npush 10\npush 20\npop\npush 30\npop\npop\npop\n",
+              "hidden": true
+            }
+          ],
+          "hints": [
+            "A pop with no elements must print empty instead of failing.",
+            "push is followed by its value, so the reader must consume two tokens."
+          ],
+          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$n = (int)$data[0];\n$queue = [];\n$out = [];\n$i = 1;\nfor ($q = 0; $q < $n; $q++) {\n    $op = $data[$i];\n    $i++;\n    if ($op === 'push') {\n        $queue[] = (int)$data[$i];\n        $i++;\n    } else {\n        if (count($queue) === 0) {\n            $out[] = 'empty';\n        } else {\n            $out[] = (string)array_shift($queue);\n        }\n    }\n}\necho implode(\"\\n\", $out) . \"\\n\";\n"
+        },
+        {
+          "id": "php-15-2",
+          "title": "Hot Potato",
+          "description": "Read n, then k, then n names. The names stand in a circle and every k-th one is eliminated, starting the count at the first name. Print the last name remaining. Passing the potato is a queue rotation: move k-1 names to the back, then remove the one at the front.",
+          "starterCode": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$n = (int)$data[0];\n$k = (int)$data[1];\n$names = array_slice($data, 2, $n);\n$queue = $names;\n// TODO: rotate and eliminate until one name is left\nprint(\"?\\n\");\n",
+          "xpReward": 30,
+          "testCases": [
+            {
+              "input": "3 2\nana bruno carla\n",
+              "expectedOutput": "carla\n"
+            },
+            {
+              "input": "1 5\nso\n",
+              "expectedOutput": "so\n"
+            },
+            {
+              "input": "2 3\na b\n",
+              "expectedOutput": "b\n"
+            },
+            {
+              "input": "5 3\na b c d e\n",
+              "expectedOutput": "d\n"
+            },
+            {
+              "input": "4 2\nw x y z\n",
+              "hidden": true
+            }
+          ],
+          "hints": [
+            "Rotating k-1 times and then removing the front gives the same elimination order as counting.",
+            "Stop when a single name is left; that name is the answer."
+          ],
+          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$n = (int)$data[0];\n$k = (int)$data[1];\n$names = array_slice($data, 2, $n);\n$queue = $names;\nwhile (count($queue) > 1) {\n    for ($r = 0; $r < $k - 1; $r++) {\n        $queue[] = array_shift($queue);\n    }\n    array_shift($queue);\n}\necho $queue[0] . \"\\n\";\n"
+        },
+        {
+          "id": "php-15-3",
+          "title": "First Unique Character",
+          "description": "Read one word and print the first character that appears exactly once in it, or a single dash when every character repeats. Counting is the queue-friendly part: a first pass tallies occurrences, a second pass takes the first character whose tally is one.",
+          "starterCode": "<?php\n$tokens = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$word = $tokens[0] ?? '';\n// TODO: find the first character that appears exactly once\nprint(\"-\\n\");\n",
+          "xpReward": 30,
+          "testCases": [
+            {
+              "input": "aabbc\n",
+              "expectedOutput": "c\n"
+            },
+            {
+              "input": "abcabd\n",
+              "expectedOutput": "c\n"
+            },
+            {
+              "input": "aabb\n",
+              "expectedOutput": "-\n"
+            },
+            {
+              "input": "zzz\n",
+              "expectedOutput": "-\n"
+            },
+            {
+              "input": "aabbccddeeffg\n",
+              "hidden": true
+            }
+          ],
+          "hints": [
+            "Two passes are enough: count, then look for the first character with a count of one.",
+            "When nothing is unique, the answer is a single dash."
+          ],
+          "referenceSolution": "<?php\n$tokens = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$word = $tokens[0] ?? '';\n$counts = array_count_values(str_split($word));\n$answer = '-';\nfor ($i = 0; $i < strlen($word); $i++) {\n    $ch = $word[$i];\n    if ($counts[$ch] === 1) {\n        $answer = $ch;\n        break;\n    }\n}\necho $answer . \"\\n\";\n"
+        }
+      ],
+      "theory": [
+        {
+          "id": "php-15-t1",
+          "prompt": "In what order does a queue hand elements back?",
+          "choices": [
+            "First in, first out",
+            "Last in, first out",
+            "Largest value first",
+            "Random order"
+          ],
+          "correctIndex": 0,
+          "explanation": "Elements leave through the front in the same order they arrived at the back.",
+          "xpReward": 15
+        },
+        {
+          "id": "php-15-t2",
+          "prompt": "Where does an enqueue put the new element?",
+          "choices": [
+            "At the front of the queue",
+            "At the back of the queue",
+            "In sorted position",
+            "Wherever there is space"
+          ],
+          "correctIndex": 1,
+          "explanation": "Arrivals join the back so that older elements keep their place at the front.",
+          "xpReward": 15
+        },
+        {
+          "id": "php-15-t3",
+          "prompt": "What does dequeue do?",
+          "choices": [
+            "Removes the element at the back",
+            "Returns the back element without removing it",
+            "Removes and returns the element at the front",
+            "Empties the whole queue"
+          ],
+          "correctIndex": 2,
+          "explanation": "The front is the oldest element, so removing it preserves arrival order.",
+          "xpReward": 15
+        },
+        {
+          "id": "php-15-t4",
+          "prompt": "Which algorithm relies on a queue to visit level by level?",
+          "choices": [
+            "Depth-first search",
+            "Binary search",
+            "Quicksort",
+            "Breadth-first search"
+          ],
+          "correctIndex": 3,
+          "explanation": "BFS discovers neighbours in rings, and a first-in-first-out queue keeps those rings in order.",
+          "xpReward": 15
+        },
+        {
+          "id": "php-15-t5",
+          "prompt": "What is a circular buffer used for?",
+          "choices": [
+            "Reusing a fixed array as a queue without shifting elements",
+            "Storing elements in sorted order",
+            "Avoiding all memory allocation",
+            "Keeping a stack of recent calls"
+          ],
+          "correctIndex": 0,
+          "explanation": "Two indices wrap around the array, so the front moves without any element being copied.",
+          "xpReward": 15
+        },
+        {
+          "id": "php-15-t6",
+          "prompt": "What is the cost of enqueue and dequeue in a well-implemented queue?",
+          "choices": [
+            "O(n)",
+            "O(1)",
+            "O(log n)",
+            "O(n^2)"
+          ],
+          "correctIndex": 1,
+          "explanation": "Both ends are tracked directly, so neither operation depends on how many elements are stored.",
+          "xpReward": 15
+        },
+        {
+          "id": "php-15-t7",
+          "prompt": "Why is removing from the front of an array-based queue expensive?",
+          "choices": [
+            "The array must be sorted again",
+            "The front element is the largest",
+            "Every remaining element has to shift one position",
+            "Arrays cannot store duplicates"
+          ],
+          "correctIndex": 2,
+          "explanation": "Shifting n elements turns a constant operation into linear work, which is why circular buffers exist.",
+          "xpReward": 15
+        },
+        {
+          "id": "php-15-t8",
+          "prompt": "What is a deque?",
+          "choices": [
+            "A queue with two priorities",
+            "Two separate queues joined together",
+            "A queue that stores only integers",
+            "A queue that allows insertion and removal at both ends"
+          ],
+          "correctIndex": 3,
+          "explanation": "Double-ended queue: both the front and the back accept pushes and pops.",
+          "xpReward": 15
+        },
+        {
+          "id": "php-15-t9",
+          "prompt": "How does a priority queue differ from an ordinary queue?",
+          "choices": [
+            "The next element is chosen by priority, not by arrival",
+            "It stores more elements",
+            "It never blocks",
+            "It is always faster"
+          ],
+          "correctIndex": 0,
+          "explanation": "An ordinary queue is first-in, first-out; a priority queue serves the highest-priority element regardless of age.",
+          "xpReward": 15
+        },
+        {
+          "id": "php-15-t10",
+          "prompt": "What does the front operation do?",
+          "choices": [
+            "Removes the oldest element",
+            "Returns the oldest element without removing it",
+            "Returns the newest element",
+            "Reverses the queue"
+          ],
+          "correctIndex": 1,
+          "explanation": "Inspection is separate from removal, exactly like peek on a stack.",
+          "xpReward": 15
+        },
+        {
+          "id": "php-15-t11",
+          "prompt": "Which real-world system behaves like a queue?",
+          "choices": [
+            "A pile of plates",
+            "A sorted bookshelf",
+            "A checkout line",
+            "A set of keys"
+          ],
+          "correctIndex": 2,
+          "explanation": "Whoever arrived first is served first, which is the queue contract.",
+          "xpReward": 15
+        },
+        {
+          "id": "php-15-t12",
+          "prompt": "What should dequeue do when the queue is empty?",
+          "choices": [
+            "Return zero",
+            "Return the last element removed",
+            "Block forever without a way out",
+            "Report or handle the underflow"
+          ],
+          "correctIndex": 3,
+          "explanation": "There is no front element, so the caller must be told rather than handed a made-up value.",
+          "xpReward": 15
+        },
+        {
+          "id": "php-15-t13",
+          "prompt": "What is the space cost of a queue holding n elements?",
+          "choices": [
+            "O(n)",
+            "O(1)",
+            "O(log n)",
+            "O(n^2)"
+          ],
+          "correctIndex": 0,
+          "explanation": "Each element occupies one slot, so memory grows with the number stored.",
+          "xpReward": 15
+        },
+        {
+          "id": "php-15-t14",
+          "prompt": "Why does a breadth-first search find the shortest path in an unweighted graph?",
+          "choices": [
+            "It sorts the edges by weight",
+            "It visits nodes in order of distance from the start",
+            "It tries every path at once",
+            "It visits the farthest nodes first"
+          ],
+          "correctIndex": 1,
+          "explanation": "Because the queue releases nearer nodes first, the first time a node is reached it is by a shortest route.",
+          "xpReward": 15
+        },
+        {
+          "id": "php-15-t15",
+          "prompt": "What happens to an element's position when a new element is enqueued?",
+          "choices": [
+            "It moves one step forward",
+            "It is re-sorted",
+            "It keeps its place and waits",
+            "It is removed"
+          ],
+          "correctIndex": 2,
+          "explanation": "Enqueue only touches the back, so everything already waiting is untouched.",
+          "xpReward": 15
+        },
+        {
+          "id": "php-15-t16",
+          "prompt": "What is a blocking queue used for?",
+          "choices": [
+            "Sorting elements as they arrive",
+            "Storing values without any limit",
+            "Replacing a stack",
+            "Coordinating producers and consumers that run at different speeds"
+          ],
+          "correctIndex": 3,
+          "explanation": "When the queue is full or empty, the caller waits instead of failing, which paces the two sides.",
+          "xpReward": 15
+        },
+        {
+          "id": "php-15-t17",
+          "prompt": "Which structure would you use to simulate a printer that handles jobs in order?",
+          "choices": [
+            "A queue",
+            "A stack",
+            "A heap",
+            "A hash table"
+          ],
+          "correctIndex": 0,
+          "explanation": "Jobs are printed in the order they were submitted, which is first-in, first-out.",
+          "xpReward": 15
+        },
+        {
+          "id": "php-15-t18",
+          "prompt": "What is the difference between a queue and a stack in one sentence?",
+          "choices": [
+            "A queue is faster than a stack",
+            "A queue removes the oldest element, a stack the newest",
+            "A stack stores only numbers",
+            "They are the same structure"
+          ],
+          "correctIndex": 1,
+          "explanation": "The removal end is the whole difference: front for a queue, top for a stack.",
+          "xpReward": 15
+        },
+        {
+          "id": "php-15-t19",
+          "prompt": "Why does a sliding-window maximum use a deque?",
+          "choices": [
+            "It needs sorted storage",
+            "It must store every value forever",
+            "It keeps candidates at both ends, dropping the useless ones",
+            "It avoids comparisons"
+          ],
+          "correctIndex": 2,
+          "explanation": "New values enter at the back and expired values leave at the front, so the maximum stays at one end.",
+          "xpReward": 15
+        },
+        {
+          "id": "php-15-t20",
+          "prompt": "What is a queue's head also called?",
+          "choices": [
+            "The top",
+            "The root",
+            "The tail",
+            "The front"
+          ],
+          "correctIndex": 3,
+          "explanation": "The front is where elements leave; the back, or tail, is where they arrive.",
+          "xpReward": 15
+        },
+        {
+          "id": "php-15-t21",
+          "prompt": "What does it mean that a queue is a fair structure?",
+          "choices": [
+            "Every element waits for the same amount of turns",
+            "It uses the least memory",
+            "It never rejects an element",
+            "It sorts by value"
+          ],
+          "correctIndex": 0,
+          "explanation": "Arrival order is respected, so no element is served ahead of one that has waited longer.",
+          "xpReward": 15
+        },
+        {
+          "id": "php-15-t22",
+          "prompt": "When is a queue a poor fit?",
+          "choices": [
+            "When order of arrival matters",
+            "When the most recent item must be handled first",
+            "When work must be buffered",
+            "When levels must be visited in order"
+          ],
+          "correctIndex": 1,
+          "explanation": "Handling the newest first is last-in, first-out, which is what a stack provides.",
+          "xpReward": 15
+        },
+        {
+          "id": "php-15-t23",
+          "prompt": "How many elements does dequeue change?",
+          "choices": [
+            "Every remaining element moves",
+            "Nothing, it only reads",
+            "One: the element at the front is removed",
+            "Two: front and back"
+          ],
+          "correctIndex": 2,
+          "explanation": "A proper queue removes one element; shifting the rest is the array implementation's mistake.",
+          "xpReward": 15
+        },
+        {
+          "id": "php-15-t24",
+          "prompt": "What is the result of enqueueing 1, 2, 3 and then dequeueing twice?",
+          "choices": [
+            "The values 3 and 2, in that order",
+            "The value 3 twice",
+            "Nothing, the queue is empty",
+            "The values 1 and 2, in that order"
+          ],
+          "correctIndex": 3,
+          "explanation": "First in, first out: the oldest two elements are the ones that leave.",
+          "xpReward": 15
+        },
+        {
+          "id": "php-15-t25",
+          "prompt": "Why does a task scheduler often use a queue?",
+          "choices": [
+            "Tasks should run in the order they were submitted",
+            "Tasks must run by priority only",
+            "Tasks must run in reverse order",
+            "Tasks must never wait"
+          ],
+          "correctIndex": 0,
+          "explanation": "A fair first-come, first-served policy is exactly the queue discipline.",
+          "xpReward": 15
+        },
+        {
+          "id": "php-15-t26",
+          "prompt": "What does it mean when a queue is bounded?",
+          "choices": [
+            "It can only store numbers",
+            "It has a maximum number of elements",
+            "It is stored on disk",
+            "It has no front"
+          ],
+          "correctIndex": 1,
+          "explanation": "A bounded queue must decide what to do when full: reject the new element or make the caller wait.",
+          "xpReward": 15
+        },
+        {
+          "id": "php-15-t27",
+          "prompt": "Which operation reads the back of the queue?",
+          "choices": [
+            "Removing the last element added",
+            "Removing the first element added",
+            "Inspecting the last element added, without removing it",
+            "Sorting the queue"
+          ],
+          "correctIndex": 2,
+          "explanation": "The back is the most recent arrival, and inspecting it leaves the queue unchanged.",
+          "xpReward": 15
+        },
+        {
+          "id": "php-15-t28",
+          "prompt": "What is the main advantage of a linked list queue over an array queue?",
+          "choices": [
+            "It uses less memory per element",
+            "It keeps elements sorted",
+            "It allows random access",
+            "Removing from the front needs no shifting"
+          ],
+          "correctIndex": 3,
+          "explanation": "A linked list simply moves the head pointer, while an array must move every remaining element.",
+          "xpReward": 15
+        },
+        {
+          "id": "php-15-t29",
+          "prompt": "What does a queue guarantee about two elements enqueued in order?",
+          "choices": [
+            "The first one is dequeued first",
+            "The larger one is dequeued first",
+            "The newer one is dequeued first",
+            "Their order is undefined"
+          ],
+          "correctIndex": 0,
+          "explanation": "That ordering guarantee is the defining property of a queue.",
+          "xpReward": 15
+        },
+        {
+          "id": "php-15-t30",
+          "prompt": "Why can a queue be used to buffer input that arrives faster than it is processed?",
+          "choices": [
+            "It discards the extra input",
+            "It holds the arrivals in order until the consumer catches up",
+            "It speeds up the producer",
+            "It sorts the input by size"
+          ],
+          "correctIndex": 1,
+          "explanation": "The queue absorbs the burst, and the consumer drains it in the original order.",
+          "xpReward": 15
+        }
+      ]
     }
   ]
 }

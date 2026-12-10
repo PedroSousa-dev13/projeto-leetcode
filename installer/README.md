@@ -105,10 +105,15 @@ e um "Verificar outra vez" que relê o PATH **da máquina** sem reiniciar a app.
 
 ## Assinatura de código
 
-O instalador não está assinado. Sem certificado, o Windows SmartScreen mostra
-"O Windows protegeu o seu PC" no primeiro arranque (Mais informações → Executar
-mesmo assim). Para eliminar o aviso é preciso um certificado de assinatura de
-código e `SignTool` configurado no Inno Setup.
+**Decisão (2026-12-10): o instalador não é assinado, e o aviso fica documentado.**
+Sem certificado, o Windows SmartScreen mostra "O Windows protegeu o seu PC" no
+primeiro arranque. Quem instala segue **Mais informações → Executar mesmo assim**.
+O aviso aparece uma vez por versão descarregada, não em cada arranque.
+
+O texto da release repete o aviso, para ninguém o descobrir sozinho (ver
+`.github/workflows/release.yml`). Para o eliminar no futuro é preciso um
+certificado de assinatura de código e `SignTool` configurado no Inno Setup;
+nessa altura a decisão muda e esta secção fica desactualizada.
 
 ## Estado da release
 

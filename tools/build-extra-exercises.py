@@ -28,8 +28,8 @@ _spec = importlib.util.spec_from_file_location(
     "build_framework_exercises", HERE / "build-framework-exercises.py")
 _build = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_build)
-run_csharp, run_java, run_python, run_rust = (
-    _build.run_csharp, _build.run_java, _build.run_python, _build.run_rust)
+run_csharp, run_java, run_python, run_rust, run_php = (
+    _build.run_csharp, _build.run_java, _build.run_python, _build.run_rust, _build.run_php)
 
 OUT = ROOT / "CodeQuest" / "Content" / "framework-exercises.json"
 SCHEMA = ROOT / "CodeQuest" / "Content" / "sql" / "schema.sql"
@@ -39,7 +39,14 @@ RUNNERS = {
     "java": run_java,
     "csharp": run_csharp,
     "rust": run_rust,
+    "php": run_php,
 }
+
+FWEX = HERE / "framework_exercises"
+LARAVEL_1 = (FWEX / "fw-laravel-1.php").read_text(encoding="utf-8")
+LARAVEL_2 = (FWEX / "fw-laravel-2.php").read_text(encoding="utf-8")
+SYMFONY_1 = (FWEX / "fw-symfony-1.php").read_text(encoding="utf-8")
+SYMFONY_2 = (FWEX / "fw-symfony-2.php").read_text(encoding="utf-8")
 
 
 def problem(pid, title, description, starter, xp, hints, reference, inputs):
@@ -472,6 +479,74 @@ NEW_TRACKS = [
                 "    cout << endl;\n"
                 "}\n",
                 ["3\n1:low\n5:high\n5:alsoHigh", "2\n0:a\n9:b"],
+            ),
+        ],
+    },
+    {
+        "frameworkId": "laravel", "language": "php",
+        "problems": [
+            problem(
+                "fw-laravel-1", "URL resolver",
+                "Laravel routes a request by matching the path against the patterns in routes/web.php. "
+                "Read N patterns (one per line) and then a path. Print the first pattern that "
+                "matches, followed by its captured parameters as name=value pairs separated by "
+                "spaces. <int:name> captures digits; <str:name> captures anything without a slash. "
+                "Print 404 when nothing matches.",
+                "<?php\n\n// le a entrada, resolve a rota e imprime o resultado\n", 40,
+                ["Turn each pattern into a regular expression, keeping the converters in order.",
+                 "Compare the patterns in the order they were given - the first match wins."],
+                LARAVEL_1,
+                ["3\narticles/<int:pk>/\narticles/new/\nabout/\narticles/42/",
+                 "2\nusers/<int:id>/\nusers/me/\nusers/me/",
+                 "1\nsearch/<str:q>\nsearch/hello world",
+                 "2\nfiles/<str:name>\nfiles/a/b\n"],
+            ),
+            problem(
+                "fw-laravel-2", "Blade render",
+                "A Blade template renders {{ name }} placeholders from a context. Read a template "
+                "line, then context lines in the form name=value. Print the rendered line: every "
+                "placeholder that has a value is replaced, an unknown placeholder is left as it is.",
+                "<?php\n\n// le o template e o contexto e imprime o resultado\n", 35,
+                ["preg_replace_callback lets you decide per placeholder.",
+                 "Split each context line on the first '=' only - values may contain '='."],
+                LARAVEL_2,
+                ["Hello {{ name }}, you are {{ age }}!\nname=Ada\nage=36",
+                 "Total: {{ total }} {{ currency }}\ntotal=42",
+                 "No placeholders here\nname=Ada",
+                 "{{ a }}{{ b }}\na=1\nb=2"],
+            ),
+        ],
+    },
+    {
+        "frameworkId": "symfony", "language": "php",
+        "problems": [
+            problem(
+                "fw-symfony-1", "Router",
+                "Symfony routes a request by matching the method and the path. Read route lines "
+                "'METHOD /path=handler' and then a request line 'METHOD /path'. Print the handler "
+                "of the first matching route, or 404. Paths match exactly.",
+                "<?php\n\n// le as rotas e o pedido e imprime o handler ou 404\n", 40,
+                ["Split a route line on the first '=' - the left side is the method and the path.",
+                 "The request is the last line without '='."],
+                SYMFONY_1,
+                ["GET /users=list_users\nPOST /users=create_user\nGET /users",
+                 "GET /health=health\nPOST /health=write_health\nPOST /health",
+                 "GET /a=first\nGET /a=second\nGET /a",
+                 "GET /x=handler\nGET /y"],
+            ),
+            problem(
+                "fw-symfony-2", "Twig render",
+                "A Twig template renders {{ name }} placeholders from a context. Read a template "
+                "line, then context lines in the form name=value. Print the rendered line: every "
+                "placeholder that has a value is replaced, an unknown placeholder is left as it is.",
+                "<?php\n\n// le o template e o contexto e imprime o resultado\n", 35,
+                ["preg_replace_callback lets you decide per placeholder.",
+                 "Split each context line on the first '=' only - values may contain '='."],
+                SYMFONY_2,
+                ["Hello {{ name }}, you are {{ age }}!\nname=Ada\nage=36",
+                 "Total: {{ total }} {{ currency }}\ntotal=42",
+                 "No placeholders here\nname=Ada",
+                 "{{ a }}{{ b }}\na=1\nb=2"],
             ),
         ],
     },

@@ -23,7 +23,8 @@
             "Use your language's print/output statement.",
             "Text goes inside quotes."
           ],
-          "referenceSolution": "#include <iostream>\n\nint main() {\n    std::cout << \"Hello, Coder!\" << std::endl;\n    return 0;\n}"
+          "referenceSolution": "#include <iostream>\n\nint main() {\n    std::cout << \"Hello, Coder!\" << std::endl;\n    return 0;\n}",
+          "difficulty": 2
         },
         {
           "id": "cpp-1-2",
@@ -65,7 +66,8 @@
             "Read a whole line, then build the greeting string.",
             "Concatenate or interpolate your strings."
           ],
-          "referenceSolution": "#include <iostream>\n#include <string>\n\nint main() {\n    std::string name;\n    std::getline(std::cin, name);\n    std::cout << \"Hello, \" << name << \"!\" << std::endl;\n    return 0;\n}"
+          "referenceSolution": "#include <iostream>\n#include <string>\n\nint main() {\n    std::string name;\n    std::getline(std::cin, name);\n    std::cout << \"Hello, \" << name << \"!\" << std::endl;\n    return 0;\n}",
+          "difficulty": 3
         },
         {
           "id": "cpp-1-3",
@@ -82,7 +84,8 @@
           "hints": [
             "One print statement per line."
           ],
-          "referenceSolution": "#include <iostream>\n\nint main() {\n    std::cout << \"Hello!\" << std::endl;\n    std::cout << \"How are you?\" << std::endl;\n    return 0;\n}"
+          "referenceSolution": "#include <iostream>\n\nint main() {\n    std::cout << \"Hello!\" << std::endl;\n    std::cout << \"How are you?\" << std::endl;\n    return 0;\n}",
+          "difficulty": 1
         },
         {
           "id": "cpp-1-4",
@@ -123,7 +126,8 @@
           "hints": [
             "Read the word once, then use it twice."
           ],
-          "referenceSolution": "#include <iostream>\n#include <string>\n\nint main() {\n    std::string word;\n    std::getline(std::cin, word);\n    std::cout << word << std::endl;\n    std::cout << word << std::endl;\n    return 0;\n}"
+          "referenceSolution": "#include <iostream>\n#include <string>\n\nint main() {\n    std::string word;\n    std::getline(std::cin, word);\n    std::cout << word << std::endl;\n    std::cout << word << std::endl;\n    return 0;\n}",
+          "difficulty": 2
         }
       ],
       "theory": [
@@ -565,7 +569,8 @@
             "split() turns one line into pieces.",
             "int(...) converts text into a whole number."
           ],
-          "referenceSolution": "#include <iostream>\n\nint main() {\n    long long a, b;\n    std::cin >> a >> b;\n    std::cout << a + b << std::endl;\n    return 0;\n}"
+          "referenceSolution": "#include <iostream>\n\nint main() {\n    long long a, b;\n    std::cin >> a >> b;\n    std::cout << a + b << std::endl;\n    return 0;\n}",
+          "difficulty": 3
         },
         {
           "id": "cpp-2-2",
@@ -606,7 +611,8 @@
           "hints": [
             "Multiplication uses the * operator."
           ],
-          "referenceSolution": "#include <iostream>\n\nint main() {\n    long long n;\n    std::cin >> n;\n    std::cout << n * 2 << std::endl;\n    return 0;\n}"
+          "referenceSolution": "#include <iostream>\n\nint main() {\n    long long n;\n    std::cin >> n;\n    std::cout << n * 2 << std::endl;\n    return 0;\n}",
+          "difficulty": 1
         },
         {
           "id": "cpp-2-3",
@@ -648,7 +654,8 @@
             "n * n is the square of n.",
             "A negative times a negative is positive."
           ],
-          "referenceSolution": "#include <iostream>\n\nint main() {\n    long long n;\n    std::cin >> n;\n    std::cout << n * n << std::endl;\n    return 0;\n}"
+          "referenceSolution": "#include <iostream>\n\nint main() {\n    long long n;\n    std::cin >> n;\n    std::cout << n * n << std::endl;\n    return 0;\n}",
+          "difficulty": 2
         },
         {
           "id": "cpp-2-4",
@@ -689,7 +696,8 @@
           "hints": [
             "Subtraction uses the - operator, and the order matters."
           ],
-          "referenceSolution": "#include <iostream>\n\nint main() {\n    long long a, b;\n    std::cin >> a >> b;\n    std::cout << a - b << std::endl;\n    return 0;\n}"
+          "referenceSolution": "#include <iostream>\n\nint main() {\n    long long a, b;\n    std::cin >> a >> b;\n    std::cout << a - b << std::endl;\n    return 0;\n}",
+          "difficulty": 2
         }
       ],
       "theory": [
@@ -1131,7 +1139,8 @@
             "The % operator gives the remainder of a division.",
             "An even number has a remainder of 0 when divided by 2."
           ],
-          "referenceSolution": "#include <iostream>\n\nint main() {\n    long long n;\n    std::cin >> n;\n    std::cout << (n % 2 == 0 ? \"Even\" : \"Odd\") << std::endl;\n    return 0;\n}"
+          "referenceSolution": "#include <iostream>\n\nint main() {\n    long long n;\n    std::cin >> n;\n    std::cout << (n % 2 == 0 ? \"Even\" : \"Odd\") << std::endl;\n    return 0;\n}",
+          "difficulty": 1
         },
         {
           "id": "cpp-3-2",
@@ -1172,7 +1181,8 @@
           "hints": [
             "A built-in or if/else comparisons both work."
           ],
-          "referenceSolution": "#include <iostream>\n#include <algorithm>\n\nint main() {\n    long long a, b, c;\n    std::cin >> a >> b >> c;\n    std::cout << std::max(a, std::max(b, c)) << std::endl;\n    return 0;\n}"
+          "referenceSolution": "#include <iostream>\n#include <algorithm>\n\nint main() {\n    long long a, b, c;\n    std::cin >> a >> b >> c;\n    std::cout << std::max(a, std::max(b, c)) << std::endl;\n    return 0;\n}",
+          "difficulty": 2
         },
         {
           "id": "cpp-3-3",
@@ -1213,7 +1223,8 @@
           "hints": [
             "You need three branches, not two."
           ],
-          "referenceSolution": "#include <iostream>\n\nint main() {\n    long long n;\n    std::cin >> n;\n    std::cout << (n > 0 ? \"Positive\" : n < 0 ? \"Negative\" : \"Zero\") << std::endl;\n    return 0;\n}"
+          "referenceSolution": "#include <iostream>\n\nint main() {\n    long long n;\n    std::cin >> n;\n    std::cout << (n > 0 ? \"Positive\" : n < 0 ? \"Negative\" : \"Zero\") << std::endl;\n    return 0;\n}",
+          "difficulty": 2
         },
         {
           "id": "cpp-3-4",
@@ -1254,7 +1265,8 @@
           "hints": [
             "60 passes, 59 does not: check >= 60, not > 60."
           ],
-          "referenceSolution": "#include <iostream>\n\nint main() {\n    long long s;\n    std::cin >> s;\n    std::cout << (s >= 60 ? \"Pass\" : \"Fail\") << std::endl;\n    return 0;\n}"
+          "referenceSolution": "#include <iostream>\n\nint main() {\n    long long s;\n    std::cin >> s;\n    std::cout << (s >= 60 ? \"Pass\" : \"Fail\") << std::endl;\n    return 0;\n}",
+          "difficulty": 2
         },
         {
           "id": "cpp-3-2-fix",
@@ -1297,7 +1309,8 @@
             "Count how many values the maximum call receives.",
             "Three inputs need two nested comparisons."
           ],
-          "referenceSolution": "#include <iostream>\n#include <algorithm>\n\nint main() {\n    long long a, b, c;\n    std::cin >> a >> b >> c;\n    std::cout << std::max(a, std::max(b, c)) << std::endl;\n    return 0;\n}"
+          "referenceSolution": "#include <iostream>\n#include <algorithm>\n\nint main() {\n    long long a, b, c;\n    std::cin >> a >> b >> c;\n    std::cout << std::max(a, std::max(b, c)) << std::endl;\n    return 0;\n}",
+          "difficulty": 3
         }
       ],
       "theory": [
@@ -1739,7 +1752,8 @@
             "A loop repeats an action; a for loop counts.",
             "Start at 1 and stop after n."
           ],
-          "referenceSolution": "#include <iostream>\n\nint main() {\n    long long n;\n    std::cin >> n;\n    for (long long i = 1; i <= n; i++) std::cout << i << std::endl;\n    return 0;\n}"
+          "referenceSolution": "#include <iostream>\n\nint main() {\n    long long n;\n    std::cin >> n;\n    for (long long i = 1; i <= n; i++) std::cout << i << std::endl;\n    return 0;\n}",
+          "difficulty": 2
         },
         {
           "id": "cpp-4-2",
@@ -1780,7 +1794,8 @@
           "hints": [
             "Keep a running total while the loop runs."
           ],
-          "referenceSolution": "#include <iostream>\n\nint main() {\n    long long n;\n    std::cin >> n;\n    long long total = 0;\n    for (long long i = 1; i <= n; i++) total += i;\n    std::cout << total << std::endl;\n    return 0;\n}"
+          "referenceSolution": "#include <iostream>\n\nint main() {\n    long long n;\n    std::cin >> n;\n    long long total = 0;\n    for (long long i = 1; i <= n; i++) total += i;\n    std::cout << total << std::endl;\n    return 0;\n}",
+          "difficulty": 1
         },
         {
           "id": "cpp-4-3",
@@ -1822,7 +1837,8 @@
             "The loop runs five times, for k = 1 to 5.",
             "Build each line by joining the pieces."
           ],
-          "referenceSolution": "#include <iostream>\n\nint main() {\n    long long n;\n    std::cin >> n;\n    for (long long i = 1; i <= 5; i++) std::cout << n << \" x \" << i << \" = \" << n * i << std::endl;\n    return 0;\n}"
+          "referenceSolution": "#include <iostream>\n\nint main() {\n    long long n;\n    std::cin >> n;\n    for (long long i = 1; i <= 5; i++) std::cout << n << \" x \" << i << \" = \" << n * i << std::endl;\n    return 0;\n}",
+          "difficulty": 3
         }
       ],
       "theory": [
@@ -2263,7 +2279,8 @@
           "hints": [
             "Every language has a way to ask a string for its length."
           ],
-          "referenceSolution": "#include <iostream>\n#include <string>\n\nint main() {\n    std::string s;\n    std::getline(std::cin, s);\n    std::cout << s.size() << std::endl;\n    return 0;\n}"
+          "referenceSolution": "#include <iostream>\n#include <string>\n\nint main() {\n    std::string s;\n    std::getline(std::cin, s);\n    std::cout << s.size() << std::endl;\n    return 0;\n}",
+          "difficulty": 2
         },
         {
           "id": "cpp-5-2",
@@ -2304,7 +2321,8 @@
           "hints": [
             "There is a built-in way to change case in every language."
           ],
-          "referenceSolution": "#include <iostream>\n#include <cctype>\n#include <string>\n\nint main() {\n    std::string s;\n    std::getline(std::cin, s);\n    for (char& c : s) c = std::toupper(static_cast<unsigned char>(c));\n    std::cout << s << std::endl;\n    return 0;\n}"
+          "referenceSolution": "#include <iostream>\n#include <cctype>\n#include <string>\n\nint main() {\n    std::string s;\n    std::getline(std::cin, s);\n    for (char& c : s) c = std::toupper(static_cast<unsigned char>(c));\n    std::cout << s << std::endl;\n    return 0;\n}",
+          "difficulty": 1
         },
         {
           "id": "cpp-5-3",
@@ -2346,7 +2364,8 @@
             "Positions in a string start at zero.",
             "Index 0 is the first character."
           ],
-          "referenceSolution": "#include <iostream>\n#include <string>\n\nint main() {\n    std::string s;\n    std::getline(std::cin, s);\n    std::cout << s[0] << std::endl;\n    return 0;\n}"
+          "referenceSolution": "#include <iostream>\n#include <string>\n\nint main() {\n    std::string s;\n    std::getline(std::cin, s);\n    std::cout << s[0] << std::endl;\n    return 0;\n}",
+          "difficulty": 3
         }
       ],
       "theory": [
@@ -2787,7 +2806,8 @@
           "hints": [
             "Read until the input ends, keeping a running total."
           ],
-          "referenceSolution": "#include <iostream>\n\nint main() {\n    long long x, total = 0;\n    while (std::cin >> x) total += x;\n    std::cout << total << std::endl;\n    return 0;\n}"
+          "referenceSolution": "#include <iostream>\n\nint main() {\n    long long x, total = 0;\n    while (std::cin >> x) total += x;\n    std::cout << total << std::endl;\n    return 0;\n}",
+          "difficulty": 2
         },
         {
           "id": "cpp-6-2",
@@ -2824,7 +2844,8 @@
           "hints": [
             "Keep the biggest number seen so far as you go."
           ],
-          "referenceSolution": "#include <iostream>\n#include <limits>\n\nint main() {\n    long long x, best = std::numeric_limits<long long>::min();\n    while (std::cin >> x) best = std::max(best, x);\n    std::cout << best << std::endl;\n    return 0;\n}"
+          "referenceSolution": "#include <iostream>\n#include <limits>\n\nint main() {\n    long long x, best = std::numeric_limits<long long>::min();\n    while (std::cin >> x) best = std::max(best, x);\n    std::cout << best << std::endl;\n    return 0;\n}",
+          "difficulty": 1
         },
         {
           "id": "cpp-6-3",
@@ -2866,7 +2887,8 @@
             "Count only the numbers that pass the test.",
             "Greater than 10, not 10 itself."
           ],
-          "referenceSolution": "#include <iostream>\n\nint main() {\n    long long x;\n    int count = 0;\n    while (std::cin >> x) if (x > 10) count++;\n    std::cout << count << std::endl;\n    return 0;\n}"
+          "referenceSolution": "#include <iostream>\n\nint main() {\n    long long x;\n    int count = 0;\n    while (std::cin >> x) if (x > 10) count++;\n    std::cout << count << std::endl;\n    return 0;\n}",
+          "difficulty": 2
         },
         {
           "id": "cpp-6-2-fix",
@@ -2905,7 +2927,8 @@
             "What value does the accumulator start at?",
             "A maximum needs a starting point below every input."
           ],
-          "referenceSolution": "#include <iostream>\n#include <limits>\n\nint main() {\n    long long x, best = std::numeric_limits<long long>::min();\n    while (std::cin >> x) best = std::max(best, x);\n    std::cout << best << std::endl;\n    return 0;\n}"
+          "referenceSolution": "#include <iostream>\n#include <limits>\n\nint main() {\n    long long x, best = std::numeric_limits<long long>::min();\n    while (std::cin >> x) best = std::max(best, x);\n    std::cout << best << std::endl;\n    return 0;\n}",
+          "difficulty": 3
         }
       ],
       "theory": [
@@ -3347,7 +3370,8 @@
             "A function can return an expression directly.",
             "Call the function with the two values you read."
           ],
-          "referenceSolution": "#include <iostream>\n\nint area(int w, int h) {\n    return w * h;\n}\n\nint main() {\n    int w, h;\n    std::cin >> w >> h;\n    std::cout << area(w, h) << std::endl;\n    return 0;\n}"
+          "referenceSolution": "#include <iostream>\n\nint area(int w, int h) {\n    return w * h;\n}\n\nint main() {\n    int w, h;\n    std::cin >> w >> h;\n    std::cout << area(w, h) << std::endl;\n    return 0;\n}",
+          "difficulty": 2
         },
         {
           "id": "cpp-7-2",
@@ -3389,7 +3413,8 @@
             "Return the text, do not print inside the function.",
             "The caller prints the returned value."
           ],
-          "referenceSolution": "#include <iostream>\n#include <string>\n\nstd::string greet(const std::string& name) {\n    return \"Hello, \" + name + \"!\";\n}\n\nint main() {\n    std::string name;\n    std::getline(std::cin, name);\n    std::cout << greet(name) << std::endl;\n    return 0;\n}"
+          "referenceSolution": "#include <iostream>\n#include <string>\n\nstd::string greet(const std::string& name) {\n    return \"Hello, \" + name + \"!\";\n}\n\nint main() {\n    std::string name;\n    std::getline(std::cin, name);\n    std::cout << greet(name) << std::endl;\n    return 0;\n}",
+          "difficulty": 3
         },
         {
           "id": "cpp-7-3",
@@ -3431,7 +3456,8 @@
             "Compare the two parameters inside the function.",
             "When they are equal, either value is fine."
           ],
-          "referenceSolution": "#include <iostream>\n\nint maxOf(int a, int b) {\n    return a > b ? a : b;\n}\n\nint main() {\n    int a, b;\n    std::cin >> a >> b;\n    std::cout << maxOf(a, b) << std::endl;\n    return 0;\n}"
+          "referenceSolution": "#include <iostream>\n\nint maxOf(int a, int b) {\n    return a > b ? a : b;\n}\n\nint main() {\n    int a, b;\n    std::cin >> a >> b;\n    std::cout << maxOf(a, b) << std::endl;\n    return 0;\n}",
+          "difficulty": 1
         }
       ],
       "theory": [
@@ -3873,7 +3899,8 @@
             "A set drops duplicates automatically.",
             "Split the line into words first."
           ],
-          "referenceSolution": "#include <iostream>\n#include <set>\n#include <sstream>\n#include <string>\n\nint main() {\n    std::string line;\n    std::getline(std::cin, line);\n    std::istringstream in(line);\n    std::set<std::string> words;\n    std::string w;\n    while (in >> w) words.insert(w);\n    std::cout << words.size() << std::endl;\n    return 0;\n}"
+          "referenceSolution": "#include <iostream>\n#include <set>\n#include <sstream>\n#include <string>\n\nint main() {\n    std::string line;\n    std::getline(std::cin, line);\n    std::istringstream in(line);\n    std::set<std::string> words;\n    std::string w;\n    while (in >> w) words.insert(w);\n    std::cout << words.size() << std::endl;\n    return 0;\n}",
+          "difficulty": 1
         },
         {
           "id": "cpp-8-2",
@@ -3915,7 +3942,8 @@
             "Walk the values once, remembering what you have seen.",
             "A set answers 'have I seen this?' instantly."
           ],
-          "referenceSolution": "#include <iostream>\n#include <unordered_set>\n#include <sstream>\n#include <string>\n\nint main() {\n    std::string line;\n    std::getline(std::cin, line);\n    std::istringstream in(line);\n    std::unordered_set<int> seen;\n    int n;\n    while (in >> n) {\n        if (!seen.insert(n).second) {\n            std::cout << n << std::endl;\n            return 0;\n        }\n    }\n    std::cout << \"none\" << std::endl;\n    return 0;\n}"
+          "referenceSolution": "#include <iostream>\n#include <unordered_set>\n#include <sstream>\n#include <string>\n\nint main() {\n    std::string line;\n    std::getline(std::cin, line);\n    std::istringstream in(line);\n    std::unordered_set<int> seen;\n    int n;\n    while (in >> n) {\n        if (!seen.insert(n).second) {\n            std::cout << n << std::endl;\n            return 0;\n        }\n    }\n    std::cout << \"none\" << std::endl;\n    return 0;\n}",
+          "difficulty": 3
         },
         {
           "id": "cpp-8-3",
@@ -3957,7 +3985,8 @@
             "Count each value once while you read the line.",
             "A missing key should count as zero."
           ],
-          "referenceSolution": "#include <iostream>\n#include <map>\n#include <sstream>\n#include <string>\n\nint main() {\n    std::string line;\n    std::getline(std::cin, line);\n    std::istringstream in(line);\n    std::map<int, int> counts;\n    int n;\n    while (in >> n) {\n        counts[n]++;\n    }\n    int query;\n    std::cin >> query;\n    std::cout << counts[query] << std::endl;\n    return 0;\n}"
+          "referenceSolution": "#include <iostream>\n#include <map>\n#include <sstream>\n#include <string>\n\nint main() {\n    std::string line;\n    std::getline(std::cin, line);\n    std::istringstream in(line);\n    std::map<int, int> counts;\n    int n;\n    while (in >> n) {\n        counts[n]++;\n    }\n    int query;\n    std::cin >> query;\n    std::cout << counts[query] << std::endl;\n    return 0;\n}",
+          "difficulty": 2
         }
       ],
       "theory": [
@@ -4383,7 +4412,8 @@
             "factorial(0) is 1 - that is your base case.",
             "Otherwise n! = n * (n-1)!."
           ],
-          "referenceSolution": "#include <iostream>\n\nint fact(int n) {\n    if (n <= 1) return 1;\n    return n * fact(n - 1);\n}\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::cout << fact(n) << std::endl;\n    return 0;\n}"
+          "referenceSolution": "#include <iostream>\n\nint fact(int n) {\n    if (n <= 1) return 1;\n    return n * fact(n - 1);\n}\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::cout << fact(n) << std::endl;\n    return 0;\n}",
+          "difficulty": 2
         },
         {
           "id": "cpp-9-2",
@@ -4409,7 +4439,8 @@
             "The sum of nothing is 0.",
             "sum(n) = n + sum(n - 1)."
           ],
-          "referenceSolution": "#include <iostream>\n\nint total(int n) {\n    if (n <= 0) return 0;\n    return n + total(n - 1);\n}\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::cout << total(n) << std::endl;\n    return 0;\n}"
+          "referenceSolution": "#include <iostream>\n\nint total(int n) {\n    if (n <= 0) return 0;\n    return n + total(n - 1);\n}\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::cout << total(n) << std::endl;\n    return 0;\n}",
+          "difficulty": 1
         },
         {
           "id": "cpp-9-3",
@@ -4439,7 +4470,8 @@
             "Two base cases: 0 and 1.",
             "fib(n) = fib(n-1) + fib(n-2)."
           ],
-          "referenceSolution": "#include <iostream>\n\nint fib(int n) {\n    if (n <= 1) return n;\n    return fib(n - 1) + fib(n - 2);\n}\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::cout << fib(n) << std::endl;\n    return 0;\n}"
+          "referenceSolution": "#include <iostream>\n\nint fib(int n) {\n    if (n <= 1) return n;\n    return fib(n - 1) + fib(n - 2);\n}\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::cout << fib(n) << std::endl;\n    return 0;\n}",
+          "difficulty": 3
         }
       ],
       "theory": [
@@ -4881,7 +4913,8 @@
             "Every language has a built-in sort - use it.",
             "Join the sorted values with a single space."
           ],
-          "referenceSolution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <sstream>\n#include <string>\n\nint main() {\n    std::string line;\n    std::getline(std::cin, line);\n    std::istringstream in(line);\n    std::vector<int> nums;\n    int n;\n    while (in >> n) nums.push_back(n);\n    std::sort(nums.begin(), nums.end());\n    for (int i = 0; i < (int)nums.size(); i++) std::cout << (i ? \" \" : \"\") << nums[i];\n    std::cout << std::endl;\n    return 0;\n}"
+          "referenceSolution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <sstream>\n#include <string>\n\nint main() {\n    std::string line;\n    std::getline(std::cin, line);\n    std::istringstream in(line);\n    std::vector<int> nums;\n    int n;\n    while (in >> n) nums.push_back(n);\n    std::sort(nums.begin(), nums.end());\n    for (int i = 0; i < (int)nums.size(); i++) std::cout << (i ? \" \" : \"\") << nums[i];\n    std::cout << std::endl;\n    return 0;\n}",
+          "difficulty": 2
         },
         {
           "id": "cpp-10-2",
@@ -4923,7 +4956,8 @@
             "Keep a low and a high index and look at the middle.",
             "Halve the range each step: that is why it is fast."
           ],
-          "referenceSolution": "#include <iostream>\n#include <vector>\n#include <sstream>\n#include <string>\n\nint main() {\n    std::string line;\n    std::getline(std::cin, line);\n    std::istringstream in(line);\n    std::vector<int> nums;\n    int n;\n    while (in >> n) nums.push_back(n);\n    int target;\n    std::cin >> target;\n    int lo = 0, hi = (int)nums.size() - 1, answer = -1;\n    while (lo <= hi) {\n        int mid = (lo + hi) / 2;\n        if (nums[mid] == target) { answer = mid; break; }\n        if (nums[mid] < target) lo = mid + 1;\n        else hi = mid - 1;\n    }\n    std::cout << answer << std::endl;\n    return 0;\n}"
+          "referenceSolution": "#include <iostream>\n#include <vector>\n#include <sstream>\n#include <string>\n\nint main() {\n    std::string line;\n    std::getline(std::cin, line);\n    std::istringstream in(line);\n    std::vector<int> nums;\n    int n;\n    while (in >> n) nums.push_back(n);\n    int target;\n    std::cin >> target;\n    int lo = 0, hi = (int)nums.size() - 1, answer = -1;\n    while (lo <= hi) {\n        int mid = (lo + hi) / 2;\n        if (nums[mid] == target) { answer = mid; break; }\n        if (nums[mid] < target) lo = mid + 1;\n        else hi = mid - 1;\n    }\n    std::cout << answer << std::endl;\n    return 0;\n}",
+          "difficulty": 3
         },
         {
           "id": "cpp-10-3",
@@ -4965,7 +4999,8 @@
             "Duplicates do not count as a second value.",
             "Sorting and removing duplicates makes it easy."
           ],
-          "referenceSolution": "#include <iostream>\n#include <set>\n#include <sstream>\n#include <string>\n\nint main() {\n    std::string line;\n    std::getline(std::cin, line);\n    std::istringstream in(line);\n    std::set<int> nums;\n    int n;\n    while (in >> n) nums.insert(n);\n    if (nums.size() >= 2) { auto it = nums.rbegin(); ++it; std::cout << *it << std::endl; }\n    else std::cout << \"none\" << std::endl;\n    return 0;\n}"
+          "referenceSolution": "#include <iostream>\n#include <set>\n#include <sstream>\n#include <string>\n\nint main() {\n    std::string line;\n    std::getline(std::cin, line);\n    std::istringstream in(line);\n    std::set<int> nums;\n    int n;\n    while (in >> n) nums.insert(n);\n    if (nums.size() >= 2) { auto it = nums.rbegin(); ++it; std::cout << *it << std::endl; }\n    else std::cout << \"none\" << std::endl;\n    return 0;\n}",
+          "difficulty": 1
         }
       ],
       "theory": [
@@ -5407,7 +5442,8 @@
             "The constructor stores the two values in fields.",
             "The method multiplies the fields."
           ],
-          "referenceSolution": "#include <iostream>\n\nclass Rectangle {\n    int w;\n    int h;\npublic:\n    Rectangle(int w, int h) : w(w), h(h) {}\n    int area() const { return w * h; }\n};\n\nint main() {\n    int w, h;\n    std::cin >> w >> h;\n    Rectangle r(w, h);\n    std::cout << r.area() << std::endl;\n    return 0;\n}"
+          "referenceSolution": "#include <iostream>\n\nclass Rectangle {\n    int w;\n    int h;\npublic:\n    Rectangle(int w, int h) : w(w), h(h) {}\n    int area() const { return w * h; }\n};\n\nint main() {\n    int w, h;\n    std::cin >> w >> h;\n    Rectangle r(w, h);\n    std::cout << r.area() << std::endl;\n    return 0;\n}",
+          "difficulty": 2
         },
         {
           "id": "cpp-11-2",
@@ -5449,7 +5485,8 @@
             "The counter starts at zero.",
             "increment() adds one to a field."
           ],
-          "referenceSolution": "#include <iostream>\n\nclass Counter {\n    int count = 0;\npublic:\n    void increment() { count++; }\n    int value() const { return count; }\n};\n\nint main() {\n    int n;\n    std::cin >> n;\n    Counter c;\n    for (int i = 0; i < n; i++) c.increment();\n    std::cout << c.value() << std::endl;\n    return 0;\n}"
+          "referenceSolution": "#include <iostream>\n\nclass Counter {\n    int count = 0;\npublic:\n    void increment() { count++; }\n    int value() const { return count; }\n};\n\nint main() {\n    int n;\n    std::cin >> n;\n    Counter c;\n    for (int i = 0; i < n; i++) c.increment();\n    std::cout << c.value() << std::endl;\n    return 0;\n}",
+          "difficulty": 1
         },
         {
           "id": "cpp-11-3",
@@ -5487,7 +5524,8 @@
             "Create one object per line and keep the best so far.",
             "Compare scores as you read."
           ],
-          "referenceSolution": "#include <iostream>\n#include <string>\n\nclass Student {\npublic:\n    std::string name;\n    int score;\n    Student(const std::string& n, int s) : name(n), score(s) {}\n};\n\nint main() {\n    int n;\n    std::cin >> n;\n    Student* best = nullptr;\n    for (int i = 0; i < n; i++) {\n        std::string name; int score;\n        std::cin >> name >> score;\n        if (!best || score > best->score) best = new Student(name, score);\n    }\n    std::cout << (best ? best->name : \"none\") << std::endl;\n    return 0;\n}"
+          "referenceSolution": "#include <iostream>\n#include <string>\n\nclass Student {\npublic:\n    std::string name;\n    int score;\n    Student(const std::string& n, int s) : name(n), score(s) {}\n};\n\nint main() {\n    int n;\n    std::cin >> n;\n    Student* best = nullptr;\n    for (int i = 0; i < n; i++) {\n        std::string name; int score;\n        std::cin >> name >> score;\n        if (!best || score > best->score) best = new Student(name, score);\n    }\n    std::cout << (best ? best->name : \"none\") << std::endl;\n    return 0;\n}",
+          "difficulty": 3
         }
       ],
       "theory": [
@@ -5929,7 +5967,8 @@
             "Check the divisor or catch the exception.",
             "C++ needs an explicit check: integer division by zero is undefined behaviour."
           ],
-          "referenceSolution": "#include <iostream>\n\nint main() {\n    int a, b;\n    std::cin >> a >> b;\n    if (b == 0) {\n        std::cout << \"error\" << std::endl;\n    } else {\n        std::cout << a / b << std::endl;\n    }\n    return 0;\n}"
+          "referenceSolution": "#include <iostream>\n\nint main() {\n    int a, b;\n    std::cin >> a >> b;\n    if (b == 0) {\n        std::cout << \"error\" << std::endl;\n    } else {\n        std::cout << a / b << std::endl;\n    }\n    return 0;\n}",
+          "difficulty": 1
         },
         {
           "id": "cpp-12-2",
@@ -5971,7 +6010,8 @@
             "Parsing throws on bad text.",
             "There is often a Try variant that returns a flag instead."
           ],
-          "referenceSolution": "#include <iostream>\n#include <string>\n#include <stdexcept>\n\nint main() {\n    std::string text;\n    std::getline(std::cin, text);\n    try {\n        std::cout << std::stoi(text) << std::endl;\n    } catch (const std::exception&) {\n        std::cout << \"invalid\" << std::endl;\n    }\n    return 0;\n}"
+          "referenceSolution": "#include <iostream>\n#include <string>\n#include <stdexcept>\n\nint main() {\n    std::string text;\n    std::getline(std::cin, text);\n    try {\n        std::cout << std::stoi(text) << std::endl;\n    } catch (const std::exception&) {\n        std::cout << \"invalid\" << std::endl;\n    }\n    return 0;\n}",
+          "difficulty": 2
         },
         {
           "id": "cpp-12-3",
@@ -6013,7 +6053,8 @@
             "A negative or too-large index is invalid.",
             "Prefer checking the bounds to catching the exception."
           ],
-          "referenceSolution": "#include <iostream>\n#include <vector>\n#include <sstream>\n#include <string>\n\nint main() {\n    std::string line;\n    std::getline(std::cin, line);\n    std::istringstream in(line);\n    std::vector<int> nums;\n    int n;\n    while (in >> n) nums.push_back(n);\n    int i;\n    std::cin >> i;\n    if (i >= 0 && i < (int)nums.size()) {\n        std::cout << nums[i] << std::endl;\n    } else {\n        std::cout << \"out of range\" << std::endl;\n    }\n    return 0;\n}"
+          "referenceSolution": "#include <iostream>\n#include <vector>\n#include <sstream>\n#include <string>\n\nint main() {\n    std::string line;\n    std::getline(std::cin, line);\n    std::istringstream in(line);\n    std::vector<int> nums;\n    int n;\n    while (in >> n) nums.push_back(n);\n    int i;\n    std::cin >> i;\n    if (i >= 0 && i < (int)nums.size()) {\n        std::cout << nums[i] << std::endl;\n    } else {\n        std::cout << \"out of range\" << std::endl;\n    }\n    return 0;\n}",
+          "difficulty": 3
         }
       ],
       "theory": [
@@ -6447,7 +6488,8 @@
             "Count before or after halving, but be consistent.",
             "n = 1 needs one step; n = 0 needs none."
           ],
-          "referenceSolution": "#include <iostream>\n\nint main() {\n    long long n;\n    std::cin >> n;\n    int steps = 0;\n    while (n > 0) {\n        n /= 2;\n        steps++;\n    }\n    std::cout << steps << std::endl;\n    return 0;\n}\n"
+          "referenceSolution": "#include <iostream>\n\nint main() {\n    long long n;\n    std::cin >> n;\n    int steps = 0;\n    while (n > 0) {\n        n /= 2;\n        steps++;\n    }\n    std::cout << steps << std::endl;\n    return 0;\n}\n",
+          "difficulty": 3
         },
         {
           "id": "cpp-13-2",
@@ -6477,7 +6519,8 @@
             "Each pair is chosen once, so divide the ordered count by two.",
             "With n = 3 there are three pairs."
           ],
-          "referenceSolution": "#include <iostream>\n\nint main() {\n    long long n;\n    std::cin >> n;\n    std::cout << n * (n - 1) / 2 << std::endl;\n    return 0;\n}\n"
+          "referenceSolution": "#include <iostream>\n\nint main() {\n    long long n;\n    std::cin >> n;\n    std::cout << n * (n - 1) / 2 << std::endl;\n    return 0;\n}\n",
+          "difficulty": 1
         },
         {
           "id": "cpp-13-3",
@@ -6511,7 +6554,8 @@
             "The closed form is n(n + 1)(2n + 1) / 6.",
             "Use a 64-bit integer: n = 1000 gives a result above a billion."
           ],
-          "referenceSolution": "#include <iostream>\n\nint main() {\n    long long n;\n    std::cin >> n;\n    std::cout << n * (n + 1) * (2 * n + 1) / 6 << std::endl;\n    return 0;\n}\n"
+          "referenceSolution": "#include <iostream>\n\nint main() {\n    long long n;\n    std::cin >> n;\n    std::cout << n * (n + 1) * (2 * n + 1) / 6 << std::endl;\n    return 0;\n}\n",
+          "difficulty": 2
         }
       ],
       "theory": [
@@ -6945,7 +6989,8 @@
             "Push every opening bracket; a closing bracket must match the element on top.",
             "The string is balanced only if the stack is empty at the end as well."
           ],
-          "referenceSolution": "#include <iostream>\n#include <string>\n#include <vector>\n\nint main() {\n    std::string s;\n    std::cin >> s;\n    std::vector<char> stack;\n    bool ok = true;\n    for (char ch : s) {\n        if (ch == '(' || ch == '[' || ch == '{') {\n            stack.push_back(ch);\n        } else {\n            if (stack.empty()) { ok = false; break; }\n            char top = stack.back();\n            stack.pop_back();\n            if ((ch == ')' && top != '(') || (ch == ']' && top != '[') || (ch == '}' && top != '{')) {\n                ok = false;\n                break;\n            }\n        }\n    }\n    if (!stack.empty()) ok = false;\n    std::cout << (ok ? \"yes\" : \"no\") << std::endl;\n    return 0;\n}\n"
+          "referenceSolution": "#include <iostream>\n#include <string>\n#include <vector>\n\nint main() {\n    std::string s;\n    std::cin >> s;\n    std::vector<char> stack;\n    bool ok = true;\n    for (char ch : s) {\n        if (ch == '(' || ch == '[' || ch == '{') {\n            stack.push_back(ch);\n        } else {\n            if (stack.empty()) { ok = false; break; }\n            char top = stack.back();\n            stack.pop_back();\n            if ((ch == ')' && top != '(') || (ch == ']' && top != '[') || (ch == '}' && top != '{')) {\n                ok = false;\n                break;\n            }\n        }\n    }\n    if (!stack.empty()) ok = false;\n    std::cout << (ok ? \"yes\" : \"no\") << std::endl;\n    return 0;\n}\n",
+          "difficulty": 1
         },
         {
           "id": "cpp-14-2",
@@ -6979,7 +7024,8 @@
             "Keep the positions that are still waiting for a greater value, in decreasing value order.",
             "When the current value is greater than the top, it answers that position; pop and repeat."
           ],
-          "referenceSolution": "#include <iostream>\n#include <vector>\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::vector<int> values(n);\n    for (int i = 0; i < n; i++) std::cin >> values[i];\n    std::vector<int> result(n, -1);\n    std::vector<int> stack;\n    for (int i = 0; i < n; i++) {\n        while (!stack.empty() && values[stack.back()] < values[i]) {\n            result[stack.back()] = values[i];\n            stack.pop_back();\n        }\n        stack.push_back(i);\n    }\n    for (int i = 0; i < n; i++) {\n        if (i) std::cout << ' ';\n        std::cout << result[i];\n    }\n    std::cout << std::endl;\n    return 0;\n}\n"
+          "referenceSolution": "#include <iostream>\n#include <vector>\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::vector<int> values(n);\n    for (int i = 0; i < n; i++) std::cin >> values[i];\n    std::vector<int> result(n, -1);\n    std::vector<int> stack;\n    for (int i = 0; i < n; i++) {\n        while (!stack.empty() && values[stack.back()] < values[i]) {\n            result[stack.back()] = values[i];\n            stack.pop_back();\n        }\n        stack.push_back(i);\n    }\n    for (int i = 0; i < n; i++) {\n        if (i) std::cout << ' ';\n        std::cout << result[i];\n    }\n    std::cout << std::endl;\n    return 0;\n}\n",
+          "difficulty": 3
         },
         {
           "id": "cpp-14-3",
@@ -7013,7 +7059,8 @@
             "Numbers are pushed; an operator pops two values, computes, and pushes the result back.",
             "The second value popped is the left operand: order matters for subtraction."
           ],
-          "referenceSolution": "#include <iostream>\n#include <string>\n#include <vector>\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::vector<long long> stack;\n    for (int i = 0; i < n; i++) {\n        std::string token;\n        std::cin >> token;\n        if (token == \"+\" || token == \"-\" || token == \"*\") {\n            long long b = stack.back(); stack.pop_back();\n            long long a = stack.back(); stack.pop_back();\n            if (token == \"+\") stack.push_back(a + b);\n            else if (token == \"-\") stack.push_back(a - b);\n            else stack.push_back(a * b);\n        } else {\n            stack.push_back(std::stoll(token));\n        }\n    }\n    std::cout << stack.back() << std::endl;\n    return 0;\n}\n"
+          "referenceSolution": "#include <iostream>\n#include <string>\n#include <vector>\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::vector<long long> stack;\n    for (int i = 0; i < n; i++) {\n        std::string token;\n        std::cin >> token;\n        if (token == \"+\" || token == \"-\" || token == \"*\") {\n            long long b = stack.back(); stack.pop_back();\n            long long a = stack.back(); stack.pop_back();\n            if (token == \"+\") stack.push_back(a + b);\n            else if (token == \"-\") stack.push_back(a - b);\n            else stack.push_back(a * b);\n        } else {\n            stack.push_back(std::stoll(token));\n        }\n    }\n    std::cout << stack.back() << std::endl;\n    return 0;\n}\n",
+          "difficulty": 2
         }
       ],
       "theory": [
@@ -7447,7 +7494,8 @@
             "A pop with no elements must print empty instead of failing.",
             "push is followed by its value, so the reader must consume two tokens."
           ],
-          "referenceSolution": "#include <iostream>\n#include <string>\n#include <deque>\n#include <vector>\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::deque<int> queue;\n    std::vector<std::string> out;\n    for (int i = 0; i < n; i++) {\n        std::string op;\n        std::cin >> op;\n        if (op == \"push\") {\n            int value;\n            std::cin >> value;\n            queue.push_back(value);\n        } else {\n            if (queue.empty()) {\n                out.push_back(\"empty\");\n            } else {\n                out.push_back(std::to_string(queue.front()));\n                queue.pop_front();\n            }\n        }\n    }\n    for (size_t i = 0; i < out.size(); i++) {\n        if (i) std::cout << '\\n';\n        std::cout << out[i];\n    }\n    std::cout << std::endl;\n    return 0;\n}\n"
+          "referenceSolution": "#include <iostream>\n#include <string>\n#include <deque>\n#include <vector>\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::deque<int> queue;\n    std::vector<std::string> out;\n    for (int i = 0; i < n; i++) {\n        std::string op;\n        std::cin >> op;\n        if (op == \"push\") {\n            int value;\n            std::cin >> value;\n            queue.push_back(value);\n        } else {\n            if (queue.empty()) {\n                out.push_back(\"empty\");\n            } else {\n                out.push_back(std::to_string(queue.front()));\n                queue.pop_front();\n            }\n        }\n    }\n    for (size_t i = 0; i < out.size(); i++) {\n        if (i) std::cout << '\\n';\n        std::cout << out[i];\n    }\n    std::cout << std::endl;\n    return 0;\n}\n",
+          "difficulty": 1
         },
         {
           "id": "cpp-15-2",
@@ -7481,7 +7529,8 @@
             "Rotating k-1 times and then removing the front gives the same elimination order as counting.",
             "Stop when a single name is left; that name is the answer."
           ],
-          "referenceSolution": "#include <iostream>\n#include <string>\n#include <deque>\n\nint main() {\n    int n, k;\n    std::cin >> n >> k;\n    std::deque<std::string> queue;\n    for (int i = 0; i < n; i++) {\n        std::string name;\n        std::cin >> name;\n        queue.push_back(name);\n    }\n    while (queue.size() > 1) {\n        for (int i = 0; i < k - 1; i++) {\n            queue.push_back(queue.front());\n            queue.pop_front();\n        }\n        queue.pop_front();\n    }\n    std::cout << queue.front() << std::endl;\n    return 0;\n}\n"
+          "referenceSolution": "#include <iostream>\n#include <string>\n#include <deque>\n\nint main() {\n    int n, k;\n    std::cin >> n >> k;\n    std::deque<std::string> queue;\n    for (int i = 0; i < n; i++) {\n        std::string name;\n        std::cin >> name;\n        queue.push_back(name);\n    }\n    while (queue.size() > 1) {\n        for (int i = 0; i < k - 1; i++) {\n            queue.push_back(queue.front());\n            queue.pop_front();\n        }\n        queue.pop_front();\n    }\n    std::cout << queue.front() << std::endl;\n    return 0;\n}\n",
+          "difficulty": 3
         },
         {
           "id": "cpp-15-3",
@@ -7515,7 +7564,8 @@
             "Two passes are enough: count, then look for the first character with a count of one.",
             "When nothing is unique, the answer is a single dash."
           ],
-          "referenceSolution": "#include <iostream>\n#include <string>\n#include <map>\n\nint main() {\n    std::string word;\n    std::cin >> word;\n    std::map<char, int> counts;\n    for (char ch : word) counts[ch]++;\n    char answer = '-';\n    for (char ch : word) {\n        if (counts[ch] == 1) { answer = ch; break; }\n    }\n    std::cout << answer << std::endl;\n    return 0;\n}\n"
+          "referenceSolution": "#include <iostream>\n#include <string>\n#include <map>\n\nint main() {\n    std::string word;\n    std::cin >> word;\n    std::map<char, int> counts;\n    for (char ch : word) counts[ch]++;\n    char answer = '-';\n    for (char ch : word) {\n        if (counts[ch] == 1) { answer = ch; break; }\n    }\n    std::cout << answer << std::endl;\n    return 0;\n}\n",
+          "difficulty": 2
         }
       ],
       "theory": [
@@ -7949,7 +7999,8 @@
             "Attach children in pairs as you walk the level-order values with a queue.",
             "The height of a missing child is 0, so a leaf is 1 plus two zeros."
           ],
-          "referenceSolution": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <algorithm>\n\nstd::vector<int> leftChild, rightChild;\n\nint height(int node) {\n    if (node == -1) return 0;\n    return 1 + std::max(height(leftChild[node]), height(rightChild[node]));\n}\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::vector<int> values(n);\n    for (int i = 0; i < n; i++) std::cin >> values[i];\n    leftChild.assign(n, -1);\n    rightChild.assign(n, -1);\n    std::queue<int> q;\n    q.push(0);\n    int count = 1;\n    int i = 1;\n    while (!q.empty() && i < n) {\n        int node = q.front(); q.pop();\n        if (i < n) {\n            if (values[i] != -1) { leftChild[node] = count; q.push(count); count++; }\n            i++;\n        }\n        if (i < n) {\n            if (values[i] != -1) { rightChild[node] = count; q.push(count); count++; }\n            i++;\n        }\n    }\n    std::cout << height(0) << std::endl;\n    return 0;\n}\n"
+          "referenceSolution": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <algorithm>\n\nstd::vector<int> leftChild, rightChild;\n\nint height(int node) {\n    if (node == -1) return 0;\n    return 1 + std::max(height(leftChild[node]), height(rightChild[node]));\n}\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::vector<int> values(n);\n    for (int i = 0; i < n; i++) std::cin >> values[i];\n    leftChild.assign(n, -1);\n    rightChild.assign(n, -1);\n    std::queue<int> q;\n    q.push(0);\n    int count = 1;\n    int i = 1;\n    while (!q.empty() && i < n) {\n        int node = q.front(); q.pop();\n        if (i < n) {\n            if (values[i] != -1) { leftChild[node] = count; q.push(count); count++; }\n            i++;\n        }\n        if (i < n) {\n            if (values[i] != -1) { rightChild[node] = count; q.push(count); count++; }\n            i++;\n        }\n    }\n    std::cout << height(0) << std::endl;\n    return 0;\n}\n",
+          "difficulty": 2
         },
         {
           "id": "cpp-16-2",
@@ -7983,7 +8034,8 @@
             "Build the tree exactly as in Tree Height: a queue hands out the next free child slot.",
             "A node counts as a leaf only when both child slots are empty."
           ],
-          "referenceSolution": "#include <iostream>\n#include <vector>\n#include <queue>\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::vector<int> values(n);\n    for (int i = 0; i < n; i++) std::cin >> values[i];\n    std::vector<int> leftChild(n, -1);\n    std::vector<int> rightChild(n, -1);\n    std::queue<int> q;\n    q.push(0);\n    int count = 1;\n    int i = 1;\n    while (!q.empty() && i < n) {\n        int node = q.front(); q.pop();\n        if (i < n) {\n            if (values[i] != -1) { leftChild[node] = count; q.push(count); count++; }\n            i++;\n        }\n        if (i < n) {\n            if (values[i] != -1) { rightChild[node] = count; q.push(count); count++; }\n            i++;\n        }\n    }\n    int leaves = 0;\n    for (int node = 0; node < count; node++) {\n        if (leftChild[node] == -1 && rightChild[node] == -1) leaves++;\n    }\n    std::cout << leaves << std::endl;\n    return 0;\n}\n"
+          "referenceSolution": "#include <iostream>\n#include <vector>\n#include <queue>\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::vector<int> values(n);\n    for (int i = 0; i < n; i++) std::cin >> values[i];\n    std::vector<int> leftChild(n, -1);\n    std::vector<int> rightChild(n, -1);\n    std::queue<int> q;\n    q.push(0);\n    int count = 1;\n    int i = 1;\n    while (!q.empty() && i < n) {\n        int node = q.front(); q.pop();\n        if (i < n) {\n            if (values[i] != -1) { leftChild[node] = count; q.push(count); count++; }\n            i++;\n        }\n        if (i < n) {\n            if (values[i] != -1) { rightChild[node] = count; q.push(count); count++; }\n            i++;\n        }\n    }\n    int leaves = 0;\n    for (int node = 0; node < count; node++) {\n        if (leftChild[node] == -1 && rightChild[node] == -1) leaves++;\n    }\n    std::cout << leaves << std::endl;\n    return 0;\n}\n",
+          "difficulty": 1
         },
         {
           "id": "cpp-16-3",
@@ -8017,7 +8069,8 @@
             "Push every node while descending left; when there is nothing left, pop and print.",
             "After printing a node, continue from its right child."
           ],
-          "referenceSolution": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <string>\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::vector<int> values(n);\n    for (int i = 0; i < n; i++) std::cin >> values[i];\n    std::vector<int> leftChild(n, -1);\n    std::vector<int> rightChild(n, -1);\n    std::queue<int> q;\n    q.push(0);\n    int count = 1;\n    int i = 1;\n    while (!q.empty() && i < n) {\n        int node = q.front(); q.pop();\n        if (i < n) {\n            if (values[i] != -1) { leftChild[node] = count; q.push(count); count++; }\n            i++;\n        }\n        if (i < n) {\n            if (values[i] != -1) { rightChild[node] = count; q.push(count); count++; }\n            i++;\n        }\n    }\n    std::vector<int> stack;\n    std::vector<std::string> out;\n    int current = 0;\n    while (!stack.empty() || current != -1) {\n        while (current != -1) {\n            stack.push_back(current);\n            current = leftChild[current];\n        }\n        current = stack.back(); stack.pop_back();\n        out.push_back(std::to_string(values[current]));\n        current = rightChild[current];\n    }\n    for (size_t k = 0; k < out.size(); k++) {\n        if (k) std::cout << ' ';\n        std::cout << out[k];\n    }\n    std::cout << std::endl;\n    return 0;\n}\n"
+          "referenceSolution": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <string>\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::vector<int> values(n);\n    for (int i = 0; i < n; i++) std::cin >> values[i];\n    std::vector<int> leftChild(n, -1);\n    std::vector<int> rightChild(n, -1);\n    std::queue<int> q;\n    q.push(0);\n    int count = 1;\n    int i = 1;\n    while (!q.empty() && i < n) {\n        int node = q.front(); q.pop();\n        if (i < n) {\n            if (values[i] != -1) { leftChild[node] = count; q.push(count); count++; }\n            i++;\n        }\n        if (i < n) {\n            if (values[i] != -1) { rightChild[node] = count; q.push(count); count++; }\n            i++;\n        }\n    }\n    std::vector<int> stack;\n    std::vector<std::string> out;\n    int current = 0;\n    while (!stack.empty() || current != -1) {\n        while (current != -1) {\n            stack.push_back(current);\n            current = leftChild[current];\n        }\n        current = stack.back(); stack.pop_back();\n        out.push_back(std::to_string(values[current]));\n        current = rightChild[current];\n    }\n    for (size_t k = 0; k < out.size(); k++) {\n        if (k) std::cout << ' ';\n        std::cout << out[k];\n    }\n    std::cout << std::endl;\n    return 0;\n}\n",
+          "difficulty": 3
         }
       ],
       "theory": [
@@ -8451,7 +8504,8 @@
             "An undirected edge touches two vertices, so increment both counters.",
             "A graph with no edges still has n vertices, all with degree zero."
           ],
-          "referenceSolution": "#include <iostream>\n#include <vector>\n\nint main() {\n    int n, m;\n    std::cin >> n >> m;\n    std::vector<int> degrees(n + 1, 0);\n    for (int e = 0; e < m; e++) {\n        int a, b;\n        std::cin >> a >> b;\n        degrees[a]++;\n        degrees[b]++;\n    }\n    for (int i = 1; i <= n; i++) {\n        if (i > 1) std::cout << ' ';\n        std::cout << degrees[i];\n    }\n    std::cout << std::endl;\n    return 0;\n}\n"
+          "referenceSolution": "#include <iostream>\n#include <vector>\n\nint main() {\n    int n, m;\n    std::cin >> n >> m;\n    std::vector<int> degrees(n + 1, 0);\n    for (int e = 0; e < m; e++) {\n        int a, b;\n        std::cin >> a >> b;\n        degrees[a]++;\n        degrees[b]++;\n    }\n    for (int i = 1; i <= n; i++) {\n        if (i > 1) std::cout << ' ';\n        std::cout << degrees[i];\n    }\n    std::cout << std::endl;\n    return 0;\n}\n",
+          "difficulty": 2
         },
         {
           "id": "cpp-17-2",
@@ -8485,7 +8539,8 @@
             "Begin with the answer equal to n, one component per vertex.",
             "An edge only reduces the count when its endpoints were in different sets."
           ],
-          "referenceSolution": "#include <iostream>\n#include <vector>\n#include <numeric>\n\nstd::vector<int> parent;\n\nint find(int x) {\n    while (parent[x] != x) {\n        parent[x] = parent[parent[x]];\n        x = parent[x];\n    }\n    return x;\n}\n\nint main() {\n    int n, m;\n    std::cin >> n >> m;\n    parent.resize(n + 1);\n    std::iota(parent.begin(), parent.end(), 0);\n    int components = n;\n    for (int e = 0; e < m; e++) {\n        int a, b;\n        std::cin >> a >> b;\n        int ra = find(a), rb = find(b);\n        if (ra != rb) {\n            parent[ra] = rb;\n            components--;\n        }\n    }\n    std::cout << components << std::endl;\n    return 0;\n}\n"
+          "referenceSolution": "#include <iostream>\n#include <vector>\n#include <numeric>\n\nstd::vector<int> parent;\n\nint find(int x) {\n    while (parent[x] != x) {\n        parent[x] = parent[parent[x]];\n        x = parent[x];\n    }\n    return x;\n}\n\nint main() {\n    int n, m;\n    std::cin >> n >> m;\n    parent.resize(n + 1);\n    std::iota(parent.begin(), parent.end(), 0);\n    int components = n;\n    for (int e = 0; e < m; e++) {\n        int a, b;\n        std::cin >> a >> b;\n        int ra = find(a), rb = find(b);\n        if (ra != rb) {\n            parent[ra] = rb;\n            components--;\n        }\n    }\n    std::cout << components << std::endl;\n    return 0;\n}\n",
+          "difficulty": 3
         },
         {
           "id": "cpp-17-3",
@@ -8519,7 +8574,8 @@
             "Only edges that join two different sets keep the graph acyclic.",
             "A graph with no edges is a forest, so the answer is no."
           ],
-          "referenceSolution": "#include <iostream>\n#include <vector>\n#include <numeric>\n\nstd::vector<int> parent;\n\nint find(int x) {\n    while (parent[x] != x) {\n        parent[x] = parent[parent[x]];\n        x = parent[x];\n    }\n    return x;\n}\n\nint main() {\n    int n, m;\n    std::cin >> n >> m;\n    parent.resize(n + 1);\n    std::iota(parent.begin(), parent.end(), 0);\n    bool cycle = false;\n    for (int e = 0; e < m; e++) {\n        int a, b;\n        std::cin >> a >> b;\n        int ra = find(a), rb = find(b);\n        if (ra == rb) cycle = true;\n        else parent[ra] = rb;\n    }\n    std::cout << (cycle ? \"yes\" : \"no\") << std::endl;\n    return 0;\n}\n"
+          "referenceSolution": "#include <iostream>\n#include <vector>\n#include <numeric>\n\nstd::vector<int> parent;\n\nint find(int x) {\n    while (parent[x] != x) {\n        parent[x] = parent[parent[x]];\n        x = parent[x];\n    }\n    return x;\n}\n\nint main() {\n    int n, m;\n    std::cin >> n >> m;\n    parent.resize(n + 1);\n    std::iota(parent.begin(), parent.end(), 0);\n    bool cycle = false;\n    for (int e = 0; e < m; e++) {\n        int a, b;\n        std::cin >> a >> b;\n        int ra = find(a), rb = find(b);\n        if (ra == rb) cycle = true;\n        else parent[ra] = rb;\n    }\n    std::cout << (cycle ? \"yes\" : \"no\") << std::endl;\n    return 0;\n}\n",
+          "difficulty": 1
         }
       ],
       "theory": [
@@ -8953,7 +9009,8 @@
             "After the scan the heap holds the k largest values, and its root is the smallest of them.",
             "A min-heap is the right choice here even though the question asks for the largest."
           ],
-          "referenceSolution": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <functional>\n\nint main() {\n    int n, k;\n    std::cin >> n >> k;\n    std::priority_queue<int, std::vector<int>, std::greater<int>> heap;\n    for (int i = 0; i < n; i++) {\n        int value;\n        std::cin >> value;\n        heap.push(value);\n        if ((int)heap.size() > k) heap.pop();\n    }\n    std::cout << heap.top() << std::endl;\n    return 0;\n}\n"
+          "referenceSolution": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <functional>\n\nint main() {\n    int n, k;\n    std::cin >> n >> k;\n    std::priority_queue<int, std::vector<int>, std::greater<int>> heap;\n    for (int i = 0; i < n; i++) {\n        int value;\n        std::cin >> value;\n        heap.push(value);\n        if ((int)heap.size() > k) heap.pop();\n    }\n    std::cout << heap.top() << std::endl;\n    return 0;\n}\n",
+          "difficulty": 2
         },
         {
           "id": "cpp-18-2",
@@ -8987,7 +9044,8 @@
             "For each index i, the children are 2i+1 and 2i+2, and they only exist while below n.",
             "One violation is enough to answer no."
           ],
-          "referenceSolution": "#include <iostream>\n#include <vector>\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::vector<int> values(n);\n    for (int i = 0; i < n; i++) std::cin >> values[i];\n    bool ok = true;\n    for (int i = 0; i < n; i++) {\n        int left = 2 * i + 1;\n        int right = 2 * i + 2;\n        if (left < n && values[left] < values[i]) { ok = false; break; }\n        if (right < n && values[right] < values[i]) { ok = false; break; }\n    }\n    std::cout << (ok ? \"yes\" : \"no\") << std::endl;\n    return 0;\n}\n"
+          "referenceSolution": "#include <iostream>\n#include <vector>\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::vector<int> values(n);\n    for (int i = 0; i < n; i++) std::cin >> values[i];\n    bool ok = true;\n    for (int i = 0; i < n; i++) {\n        int left = 2 * i + 1;\n        int right = 2 * i + 2;\n        if (left < n && values[left] < values[i]) { ok = false; break; }\n        if (right < n && values[right] < values[i]) { ok = false; break; }\n    }\n    std::cout << (ok ? \"yes\" : \"no\") << std::endl;\n    return 0;\n}\n",
+          "difficulty": 1
         },
         {
           "id": "cpp-18-3",
@@ -9021,7 +9079,8 @@
             "Sift down starting at index (n-2)/2 and walking back to zero.",
             "After each swap the sorted part grows at the end, and the heap part shrinks."
           ],
-          "referenceSolution": "#include <iostream>\n#include <vector>\n\nstd::vector<int> values;\n\nvoid sift(int start, int end) {\n    int root = start;\n    while (2 * root + 1 <= end) {\n        int child = 2 * root + 1;\n        if (child + 1 <= end && values[child] < values[child + 1]) child++;\n        if (values[root] < values[child]) {\n            std::swap(values[root], values[child]);\n            root = child;\n        } else {\n            return;\n        }\n    }\n}\n\nint main() {\n    int n;\n    std::cin >> n;\n    values.resize(n);\n    for (int i = 0; i < n; i++) std::cin >> values[i];\n    for (int start = (n - 2) / 2; start >= 0; start--) sift(start, n - 1);\n    for (int end = n - 1; end > 0; end--) {\n        std::swap(values[0], values[end]);\n        sift(0, end - 1);\n    }\n    for (int i = 0; i < n; i++) {\n        if (i) std::cout << ' ';\n        std::cout << values[i];\n    }\n    std::cout << std::endl;\n    return 0;\n}\n"
+          "referenceSolution": "#include <iostream>\n#include <vector>\n\nstd::vector<int> values;\n\nvoid sift(int start, int end) {\n    int root = start;\n    while (2 * root + 1 <= end) {\n        int child = 2 * root + 1;\n        if (child + 1 <= end && values[child] < values[child + 1]) child++;\n        if (values[root] < values[child]) {\n            std::swap(values[root], values[child]);\n            root = child;\n        } else {\n            return;\n        }\n    }\n}\n\nint main() {\n    int n;\n    std::cin >> n;\n    values.resize(n);\n    for (int i = 0; i < n; i++) std::cin >> values[i];\n    for (int start = (n - 2) / 2; start >= 0; start--) sift(start, n - 1);\n    for (int end = n - 1; end > 0; end--) {\n        std::swap(values[0], values[end]);\n        sift(0, end - 1);\n    }\n    for (int i = 0; i < n; i++) {\n        if (i) std::cout << ' ';\n        std::cout << values[i];\n    }\n    std::cout << std::endl;\n    return 0;\n}\n",
+          "difficulty": 3
         }
       ],
       "theory": [
@@ -9455,7 +9514,8 @@
             "Seed the queue with the start and store the distance of each cell as you discover it.",
             "A cell is discovered once; revisiting it can never improve the distance."
           ],
-          "referenceSolution": "#include <iostream>\n#include <vector>\n#include <queue>\n\nint main() {\n    int rows, cols;\n    std::cin >> rows >> cols;\n    std::vector<int> grid(rows * cols);\n    for (int i = 0; i < rows * cols; i++) std::cin >> grid[i];\n    int sr, sc0, tr, tc;\n    std::cin >> sr >> sc0 >> tr >> tc;\n    std::vector<std::vector<int>> distance(rows, std::vector<int>(cols, -1));\n    int dr[4] = {1, -1, 0, 0};\n    int dc[4] = {0, 0, 1, -1};\n    if (grid[sr * cols + sc0] == 0) {\n        distance[sr][sc0] = 0;\n        std::queue<std::pair<int, int>> q;\n        q.push({sr, sc0});\n        while (!q.empty()) {\n            auto cell = q.front(); q.pop();\n            for (int d = 0; d < 4; d++) {\n                int nr = cell.first + dr[d];\n                int nc = cell.second + dc[d];\n                if (nr >= 0 && nr < rows && nc >= 0 && nc < cols\n                    && grid[nr * cols + nc] == 0 && distance[nr][nc] == -1) {\n                    distance[nr][nc] = distance[cell.first][cell.second] + 1;\n                    q.push({nr, nc});\n                }\n            }\n        }\n    }\n    std::cout << distance[tr][tc] << std::endl;\n    return 0;\n}\n"
+          "referenceSolution": "#include <iostream>\n#include <vector>\n#include <queue>\n\nint main() {\n    int rows, cols;\n    std::cin >> rows >> cols;\n    std::vector<int> grid(rows * cols);\n    for (int i = 0; i < rows * cols; i++) std::cin >> grid[i];\n    int sr, sc0, tr, tc;\n    std::cin >> sr >> sc0 >> tr >> tc;\n    std::vector<std::vector<int>> distance(rows, std::vector<int>(cols, -1));\n    int dr[4] = {1, -1, 0, 0};\n    int dc[4] = {0, 0, 1, -1};\n    if (grid[sr * cols + sc0] == 0) {\n        distance[sr][sc0] = 0;\n        std::queue<std::pair<int, int>> q;\n        q.push({sr, sc0});\n        while (!q.empty()) {\n            auto cell = q.front(); q.pop();\n            for (int d = 0; d < 4; d++) {\n                int nr = cell.first + dr[d];\n                int nc = cell.second + dc[d];\n                if (nr >= 0 && nr < rows && nc >= 0 && nc < cols\n                    && grid[nr * cols + nc] == 0 && distance[nr][nc] == -1) {\n                    distance[nr][nc] = distance[cell.first][cell.second] + 1;\n                    q.push({nr, nc});\n                }\n            }\n        }\n    }\n    std::cout << distance[tr][tc] << std::endl;\n    return 0;\n}\n",
+          "difficulty": 3
         },
         {
           "id": "cpp-19-2",
@@ -9489,7 +9549,8 @@
             "A flood fill is a traversal that only moves into cells holding a 1.",
             "Mark cells as soon as they are queued so they are not counted twice."
           ],
-          "referenceSolution": "#include <iostream>\n#include <vector>\n#include <queue>\n\nint main() {\n    int rows, cols;\n    std::cin >> rows >> cols;\n    std::vector<int> grid(rows * cols);\n    for (int i = 0; i < rows * cols; i++) std::cin >> grid[i];\n    std::vector<bool> seen(rows * cols, false);\n    int dr[4] = {1, -1, 0, 0};\n    int dc[4] = {0, 0, 1, -1};\n    int islands = 0;\n    for (int start = 0; start < rows * cols; start++) {\n        if (grid[start] != 1 || seen[start]) continue;\n        islands++;\n        seen[start] = true;\n        std::queue<int> q;\n        q.push(start);\n        while (!q.empty()) {\n            int cell = q.front(); q.pop();\n            int r = cell / cols, c = cell % cols;\n            for (int d = 0; d < 4; d++) {\n                int nr = r + dr[d], nc = c + dc[d];\n                if (nr < 0 || nr >= rows || nc < 0 || nc >= cols) continue;\n                int next = nr * cols + nc;\n                if (grid[next] == 1 && !seen[next]) {\n                    seen[next] = true;\n                    q.push(next);\n                }\n            }\n        }\n    }\n    std::cout << islands << std::endl;\n    return 0;\n}\n"
+          "referenceSolution": "#include <iostream>\n#include <vector>\n#include <queue>\n\nint main() {\n    int rows, cols;\n    std::cin >> rows >> cols;\n    std::vector<int> grid(rows * cols);\n    for (int i = 0; i < rows * cols; i++) std::cin >> grid[i];\n    std::vector<bool> seen(rows * cols, false);\n    int dr[4] = {1, -1, 0, 0};\n    int dc[4] = {0, 0, 1, -1};\n    int islands = 0;\n    for (int start = 0; start < rows * cols; start++) {\n        if (grid[start] != 1 || seen[start]) continue;\n        islands++;\n        seen[start] = true;\n        std::queue<int> q;\n        q.push(start);\n        while (!q.empty()) {\n            int cell = q.front(); q.pop();\n            int r = cell / cols, c = cell % cols;\n            for (int d = 0; d < 4; d++) {\n                int nr = r + dr[d], nc = c + dc[d];\n                if (nr < 0 || nr >= rows || nc < 0 || nc >= cols) continue;\n                int next = nr * cols + nc;\n                if (grid[next] == 1 && !seen[next]) {\n                    seen[next] = true;\n                    q.push(next);\n                }\n            }\n        }\n    }\n    std::cout << islands << std::endl;\n    return 0;\n}\n",
+          "difficulty": 1
         },
         {
           "id": "cpp-19-3",
@@ -9523,7 +9584,8 @@
             "Sort each adjacency list before pushing, then push in reverse so the smallest pops first.",
             "Mark a vertex as visited when it is popped, and skip it if it was already visited."
           ],
-          "referenceSolution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <string>\n\nint main() {\n    int n, m;\n    std::cin >> n >> m;\n    std::vector<std::vector<int>> adj(n + 1);\n    for (int e = 0; e < m; e++) {\n        int a, b;\n        std::cin >> a >> b;\n        adj[a].push_back(b);\n    }\n    int start;\n    std::cin >> start;\n    for (auto& neighbours : adj) std::sort(neighbours.begin(), neighbours.end());\n    std::vector<bool> seen(n + 1, false);\n    std::vector<int> stack;\n    stack.push_back(start);\n    std::vector<std::string> order;\n    while (!stack.empty()) {\n        int node = stack.back(); stack.pop_back();\n        if (seen[node]) continue;\n        seen[node] = true;\n        order.push_back(std::to_string(node));\n        for (int k = (int)adj[node].size() - 1; k >= 0; k--) {\n            int next = adj[node][k];\n            if (!seen[next]) stack.push_back(next);\n        }\n    }\n    for (size_t k = 0; k < order.size(); k++) {\n        if (k) std::cout << ' ';\n        std::cout << order[k];\n    }\n    std::cout << std::endl;\n    return 0;\n}\n"
+          "referenceSolution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <string>\n\nint main() {\n    int n, m;\n    std::cin >> n >> m;\n    std::vector<std::vector<int>> adj(n + 1);\n    for (int e = 0; e < m; e++) {\n        int a, b;\n        std::cin >> a >> b;\n        adj[a].push_back(b);\n    }\n    int start;\n    std::cin >> start;\n    for (auto& neighbours : adj) std::sort(neighbours.begin(), neighbours.end());\n    std::vector<bool> seen(n + 1, false);\n    std::vector<int> stack;\n    stack.push_back(start);\n    std::vector<std::string> order;\n    while (!stack.empty()) {\n        int node = stack.back(); stack.pop_back();\n        if (seen[node]) continue;\n        seen[node] = true;\n        order.push_back(std::to_string(node));\n        for (int k = (int)adj[node].size() - 1; k >= 0; k--) {\n            int next = adj[node][k];\n            if (!seen[next]) stack.push_back(next);\n        }\n    }\n    for (size_t k = 0; k < order.size(); k++) {\n        if (k) std::cout << ' ';\n        std::cout << order[k];\n    }\n    std::cout << std::endl;\n    return 0;\n}\n",
+          "difficulty": 2
         }
       ],
       "theory": [
@@ -9957,7 +10019,8 @@
             "One step has one way and two steps have two ways; those are the base cases.",
             "You only need the last two values, not the whole table."
           ],
-          "referenceSolution": "#include <iostream>\n\nint main() {\n    int n;\n    std::cin >> n;\n    if (n <= 2) {\n        std::cout << n << std::endl;\n        return 0;\n    }\n    long long previous = 1, current = 2;\n    for (int step = 3; step <= n; step++) {\n        long long next = previous + current;\n        previous = current;\n        current = next;\n    }\n    std::cout << current << std::endl;\n    return 0;\n}\n"
+          "referenceSolution": "#include <iostream>\n\nint main() {\n    int n;\n    std::cin >> n;\n    if (n <= 2) {\n        std::cout << n << std::endl;\n        return 0;\n    }\n    long long previous = 1, current = 2;\n    for (int step = 3; step <= n; step++) {\n        long long next = previous + current;\n        previous = current;\n        current = next;\n    }\n    std::cout << current << std::endl;\n    return 0;\n}\n",
+          "difficulty": 1
         },
         {
           "id": "cpp-20-2",
@@ -9991,7 +10054,8 @@
             "The answer for amount zero is zero coins; every other amount starts unreachable.",
             "For each amount, try every coin that fits and keep the smallest count plus one."
           ],
-          "referenceSolution": "#include <iostream>\n#include <vector>\n\nint main() {\n    int amount, k;\n    std::cin >> amount >> k;\n    std::vector<int> coins(k);\n    for (int i = 0; i < k; i++) std::cin >> coins[i];\n    int infinity = amount + 1;\n    std::vector<int> best(amount + 1, infinity);\n    best[0] = 0;\n    for (int value = 1; value <= amount; value++) {\n        for (int coin : coins) {\n            if (coin <= value && best[value - coin] + 1 < best[value]) {\n                best[value] = best[value - coin] + 1;\n            }\n        }\n    }\n    std::cout << (best[amount] == infinity ? -1 : best[amount]) << std::endl;\n    return 0;\n}\n"
+          "referenceSolution": "#include <iostream>\n#include <vector>\n\nint main() {\n    int amount, k;\n    std::cin >> amount >> k;\n    std::vector<int> coins(k);\n    for (int i = 0; i < k; i++) std::cin >> coins[i];\n    int infinity = amount + 1;\n    std::vector<int> best(amount + 1, infinity);\n    best[0] = 0;\n    for (int value = 1; value <= amount; value++) {\n        for (int coin : coins) {\n            if (coin <= value && best[value - coin] + 1 < best[value]) {\n                best[value] = best[value - coin] + 1;\n            }\n        }\n    }\n    std::cout << (best[amount] == infinity ? -1 : best[amount]) << std::endl;\n    return 0;\n}\n",
+          "difficulty": 2
         },
         {
           "id": "cpp-20-3",
@@ -10025,7 +10089,8 @@
             "For each position, look back at every earlier position holding a smaller value.",
             "The answer is the largest value in the table, not the value in the last cell."
           ],
-          "referenceSolution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::vector<int> values(n);\n    for (int i = 0; i < n; i++) std::cin >> values[i];\n    std::vector<int> best(n, 1);\n    int answer = 1;\n    for (int i = 0; i < n; i++) {\n        for (int j = 0; j < i; j++) {\n            if (values[j] < values[i] && best[j] + 1 > best[i]) {\n                best[i] = best[j] + 1;\n            }\n        }\n        answer = std::max(answer, best[i]);\n    }\n    std::cout << answer << std::endl;\n    return 0;\n}\n"
+          "referenceSolution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::vector<int> values(n);\n    for (int i = 0; i < n; i++) std::cin >> values[i];\n    std::vector<int> best(n, 1);\n    int answer = 1;\n    for (int i = 0; i < n; i++) {\n        for (int j = 0; j < i; j++) {\n            if (values[j] < values[i] && best[j] + 1 > best[i]) {\n                best[i] = best[j] + 1;\n            }\n        }\n        answer = std::max(answer, best[i]);\n    }\n    std::cout << answer << std::endl;\n    return 0;\n}\n",
+          "difficulty": 3
         }
       ],
       "theory": [
@@ -10851,7 +10916,8 @@
             "Keep a running total instead of storing the values",
             "Print the total once, after the loop"
           ],
-          "referenceSolution": "#include <iostream>\n\nint main() {\n    int n;\n    std::cin >> n;\n    long long total = 0;\n    for (int i = 0; i < n; i++) {\n        long long value;\n        std::cin >> value;\n        total += value;\n    }\n    std::cout << total << std::endl;\n    return 0;\n}\n"
+          "referenceSolution": "#include <iostream>\n\nint main() {\n    int n;\n    std::cin >> n;\n    long long total = 0;\n    for (int i = 0; i < n; i++) {\n        long long value;\n        std::cin >> value;\n        total += value;\n    }\n    std::cout << total << std::endl;\n    return 0;\n}\n",
+          "difficulty": 2
         },
         {
           "id": "cpp-22-2",
@@ -10878,7 +10944,8 @@
             "Add each value as it arrives, no count needed",
             "Print the total once the input is exhausted"
           ],
-          "referenceSolution": "#include <iostream>\n\nint main() {\n    long long total = 0;\n    long long value;\n    while (std::cin >> value) {\n        total += value;\n    }\n    std::cout << total << std::endl;\n    return 0;\n}\n"
+          "referenceSolution": "#include <iostream>\n\nint main() {\n    long long total = 0;\n    long long value;\n    while (std::cin >> value) {\n        total += value;\n    }\n    std::cout << total << std::endl;\n    return 0;\n}\n",
+          "difficulty": 1
         },
         {
           "id": "cpp-22-3",
@@ -10905,7 +10972,8 @@
             "Pad the name with spaces on the right up to 10 columns",
             "Pad the number with spaces on the left up to 5 columns"
           ],
-          "referenceSolution": "#include <iostream>\n#include <iomanip>\n#include <string>\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::cin.ignore();\n    for (int i = 0; i < n; i++) {\n        std::string line;\n        std::getline(std::cin, line);\n        std::size_t space = line.find(' ');\n        std::string name = line.substr(0, space);\n        int value = std::stoi(line.substr(space + 1));\n        std::cout << std::left << std::setw(10) << name << \"|\"\n                  << std::right << std::setw(5) << value << std::endl;\n    }\n    return 0;\n}\n"
+          "referenceSolution": "#include <iostream>\n#include <iomanip>\n#include <string>\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::cin.ignore();\n    for (int i = 0; i < n; i++) {\n        std::string line;\n        std::getline(std::cin, line);\n        std::size_t space = line.find(' ');\n        std::string name = line.substr(0, space);\n        int value = std::stoi(line.substr(space + 1));\n        std::cout << std::left << std::setw(10) << name << \"|\"\n                  << std::right << std::setw(5) << value << std::endl;\n    }\n    return 0;\n}\n",
+          "difficulty": 3
         }
       ],
       "theory": [
@@ -11348,7 +11416,8 @@
             "Look closely at where the range or the loop condition ends.",
             "An inclusive bound needs <= or ..=; the exclusive form stops one value early."
           ],
-          "referenceSolution": "#include <iostream>\n\nint main() {\n    long long n;\n    std::cin >> n;\n    for (long long i = 1; i <= n; i++) std::cout << i << std::endl;\n    return 0;\n}"
+          "referenceSolution": "#include <iostream>\n\nint main() {\n    long long n;\n    std::cin >> n;\n    for (long long i = 1; i <= n; i++) std::cout << i << std::endl;\n    return 0;\n}",
+          "difficulty": 3
         },
         {
           "id": "cpp-23-2",
@@ -11391,7 +11460,8 @@
             "What does the remainder of an even number equal?",
             "Check which comparison the Even branch uses."
           ],
-          "referenceSolution": "#include <iostream>\n\nint main() {\n    long long n;\n    std::cin >> n;\n    std::cout << (n % 2 == 0 ? \"Even\" : \"Odd\") << std::endl;\n    return 0;\n}"
+          "referenceSolution": "#include <iostream>\n\nint main() {\n    long long n;\n    std::cin >> n;\n    std::cout << (n % 2 == 0 ? \"Even\" : \"Odd\") << std::endl;\n    return 0;\n}",
+          "difficulty": 2
         },
         {
           "id": "cpp-23-3",
@@ -11430,7 +11500,8 @@
             "What value does the accumulator start at?",
             "A maximum needs a starting point below every input."
           ],
-          "referenceSolution": "#include <iostream>\n#include <limits>\n\nint main() {\n    long long x, best = std::numeric_limits<long long>::min();\n    while (std::cin >> x) best = std::max(best, x);\n    std::cout << best << std::endl;\n    return 0;\n}"
+          "referenceSolution": "#include <iostream>\n#include <limits>\n\nint main() {\n    long long x, best = std::numeric_limits<long long>::min();\n    while (std::cin >> x) best = std::max(best, x);\n    std::cout << best << std::endl;\n    return 0;\n}",
+          "difficulty": 1
         }
       ],
       "theory": [
@@ -11857,7 +11928,8 @@
             "A map applies one expression to every value",
             "Print one result per line"
           ],
-          "referenceSolution": "#include <algorithm>\n#include <iostream>\n#include <vector>\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::vector<long long> values(n);\n    for (auto& v : values) std::cin >> v;\n    std::for_each(values.begin(), values.end(), [](long long v) { std::cout << 2 * v << \"\\n\"; });\n    return 0;\n}\n"
+          "referenceSolution": "#include <algorithm>\n#include <iostream>\n#include <vector>\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::vector<long long> values(n);\n    for (auto& v : values) std::cin >> v;\n    std::for_each(values.begin(), values.end(), [](long long v) { std::cout << 2 * v << \"\\n\"; });\n    return 0;\n}\n",
+          "difficulty": 2
         },
         {
           "id": "cpp-24-2",
@@ -11884,7 +11956,8 @@
             "A filter keeps the values whose predicate is true",
             "Keep the original order and print one per line"
           ],
-          "referenceSolution": "#include <algorithm>\n#include <iostream>\n#include <iterator>\n#include <vector>\n\nint main() {\n    int n;\n    std::cin >> n;\n    long long threshold;\n    std::cin >> threshold;\n    std::vector<long long> values(n);\n    for (auto& v : values) std::cin >> v;\n    std::copy_if(values.begin(), values.end(),\n                 std::ostream_iterator<long long>(std::cout, \"\\n\"),\n                 [threshold](long long v) { return v >= threshold; });\n    return 0;\n}\n"
+          "referenceSolution": "#include <algorithm>\n#include <iostream>\n#include <iterator>\n#include <vector>\n\nint main() {\n    int n;\n    std::cin >> n;\n    long long threshold;\n    std::cin >> threshold;\n    std::vector<long long> values(n);\n    for (auto& v : values) std::cin >> v;\n    std::copy_if(values.begin(), values.end(),\n                 std::ostream_iterator<long long>(std::cout, \"\\n\"),\n                 [threshold](long long v) { return v >= threshold; });\n    return 0;\n}\n",
+          "difficulty": 3
         },
         {
           "id": "cpp-24-3",
@@ -11911,7 +11984,8 @@
             "A fold or a reduce accumulates a single number",
             "Pick a type wide enough: squares outgrow 32 bits quickly"
           ],
-          "referenceSolution": "#include <iostream>\n#include <numeric>\n#include <vector>\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::vector<long long> values(n);\n    for (auto& v : values) std::cin >> v;\n    std::cout << std::accumulate(values.begin(), values.end(), 0LL,\n                                 [](long long acc, long long v) { return acc + v * v; })\n              << \"\\n\";\n    return 0;\n}\n"
+          "referenceSolution": "#include <iostream>\n#include <numeric>\n#include <vector>\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::vector<long long> values(n);\n    for (auto& v : values) std::cin >> v;\n    std::cout << std::accumulate(values.begin(), values.end(), 0LL,\n                                 [](long long acc, long long v) { return acc + v * v; })\n              << \"\\n\";\n    return 0;\n}\n",
+          "difficulty": 1
         }
       ],
       "theory": [
@@ -12737,7 +12811,8 @@
             "Too small means move the left pointer; too big means move the right one",
             "Each element is visited once, so the scan is linear"
           ],
-          "referenceSolution": "#include <iostream>\n#include <vector>\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::vector<long long> values(n);\n    for (auto& v : values) std::cin >> v;\n    long long target;\n    std::cin >> target;\n    int left = 0;\n    int right = n - 1;\n    bool found = false;\n    while (left < right) {\n        long long total = values[left] + values[right];\n        if (total == target) {\n            std::cout << values[left] << \" \" << values[right] << \"\\n\";\n            found = true;\n            break;\n        }\n        if (total < target) left++;\n        else right--;\n    }\n    if (!found) std::cout << \"none\\n\";\n    return 0;\n}\n"
+          "referenceSolution": "#include <iostream>\n#include <vector>\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::vector<long long> values(n);\n    for (auto& v : values) std::cin >> v;\n    long long target;\n    std::cin >> target;\n    int left = 0;\n    int right = n - 1;\n    bool found = false;\n    while (left < right) {\n        long long total = values[left] + values[right];\n        if (total == target) {\n            std::cout << values[left] << \" \" << values[right] << \"\\n\";\n            found = true;\n            break;\n        }\n        if (total < target) left++;\n        else right--;\n    }\n    if (!found) std::cout << \"none\\n\";\n    return 0;\n}\n",
+          "difficulty": 3
         },
         {
           "id": "cpp-26-2",
@@ -12764,7 +12839,8 @@
             "Each step adds the entering number and drops the leaving one",
             "If k is larger than N there is no window at all"
           ],
-          "referenceSolution": "#include <iostream>\n#include <vector>\n\nint main() {\n    int n, k;\n    std::cin >> n >> k;\n    std::vector<long long> values(n);\n    for (auto& v : values) std::cin >> v;\n    if (k > n) {\n        std::cout << \"none\\n\";\n        return 0;\n    }\n    long long window = 0;\n    for (int i = 0; i < k; i++) window += values[i];\n    long long best = window;\n    for (int i = k; i < n; i++) {\n        window += values[i] - values[i - k];\n        if (window > best) best = window;\n    }\n    std::cout << best << \"\\n\";\n    return 0;\n}\n"
+          "referenceSolution": "#include <iostream>\n#include <vector>\n\nint main() {\n    int n, k;\n    std::cin >> n >> k;\n    std::vector<long long> values(n);\n    for (auto& v : values) std::cin >> v;\n    if (k > n) {\n        std::cout << \"none\\n\";\n        return 0;\n    }\n    long long window = 0;\n    for (int i = 0; i < k; i++) window += values[i];\n    long long best = window;\n    for (int i = k; i < n; i++) {\n        window += values[i] - values[i - k];\n        if (window > best) best = window;\n    }\n    std::cout << best << \"\\n\";\n    return 0;\n}\n",
+          "difficulty": 2
         },
         {
           "id": "cpp-26-3",
@@ -12791,7 +12867,8 @@
             "Mismatch means no; meeting in the middle means yes",
             "A single letter is a palindrome of itself"
           ],
-          "referenceSolution": "#include <iostream>\n#include <string>\n\nint main() {\n    std::string word;\n    std::getline(std::cin, word);\n    if (word.empty()) {\n        std::cout << \"yes\\n\";\n        return 0;\n    }\n    std::size_t left = 0;\n    std::size_t right = word.size() - 1;\n    std::string answer = \"yes\";\n    while (left < right) {\n        if (word[left] != word[right]) {\n            answer = \"no\";\n            break;\n        }\n        left++;\n        right--;\n    }\n    std::cout << answer << \"\\n\";\n    return 0;\n}\n"
+          "referenceSolution": "#include <iostream>\n#include <string>\n\nint main() {\n    std::string word;\n    std::getline(std::cin, word);\n    if (word.empty()) {\n        std::cout << \"yes\\n\";\n        return 0;\n    }\n    std::size_t left = 0;\n    std::size_t right = word.size() - 1;\n    std::string answer = \"yes\";\n    while (left < right) {\n        if (word[left] != word[right]) {\n            answer = \"no\";\n            break;\n        }\n        left++;\n        right--;\n    }\n    std::cout << answer << \"\\n\";\n    return 0;\n}\n",
+          "difficulty": 1
         }
       ],
       "theory": [
@@ -13218,7 +13295,8 @@
             "Keep the first interval that starts at or after the end of the last one taken",
             "The count of kept intervals is the answer"
           ],
-          "referenceSolution": "#include <algorithm>\n#include <iostream>\n#include <utility>\n#include <vector>\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::vector<std::pair<long long, long long>> intervals(n);\n    for (auto& iv : intervals) std::cin >> iv.first >> iv.second;\n    std::sort(intervals.begin(), intervals.end(),\n        [](const std::pair<long long, long long>& a,\n           const std::pair<long long, long long>& b) { return a.second < b.second; });\n    long long count = 0;\n    long long lastEnd = -1;\n    bool first = true;\n    for (const auto& iv : intervals) {\n        if (first || iv.first >= lastEnd) {\n            count++;\n            lastEnd = iv.second;\n            first = false;\n        }\n    }\n    std::cout << count << \"\\n\";\n    return 0;\n}\n"
+          "referenceSolution": "#include <algorithm>\n#include <iostream>\n#include <utility>\n#include <vector>\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::vector<std::pair<long long, long long>> intervals(n);\n    for (auto& iv : intervals) std::cin >> iv.first >> iv.second;\n    std::sort(intervals.begin(), intervals.end(),\n        [](const std::pair<long long, long long>& a,\n           const std::pair<long long, long long>& b) { return a.second < b.second; });\n    long long count = 0;\n    long long lastEnd = -1;\n    bool first = true;\n    for (const auto& iv : intervals) {\n        if (first || iv.first >= lastEnd) {\n            count++;\n            lastEnd = iv.second;\n            first = false;\n        }\n    }\n    std::cout << count << \"\\n\";\n    return 0;\n}\n",
+          "difficulty": 3
         },
         {
           "id": "cpp-27-2",
@@ -13245,7 +13323,8 @@
             "Walk both lists at once: an arrival before the next departure needs a new platform",
             "The peak of the running count is the answer"
           ],
-          "referenceSolution": "#include <algorithm>\n#include <iostream>\n#include <vector>\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::vector<long long> arrivals(n), departures(n);\n    for (auto& v : arrivals) std::cin >> v;\n    for (auto& v : departures) std::cin >> v;\n    std::sort(arrivals.begin(), arrivals.end());\n    std::sort(departures.begin(), departures.end());\n    long long used = 0;\n    long long peak = 0;\n    size_t i = 0;\n    size_t j = 0;\n    while (i < static_cast<size_t>(n)) {\n        if (j < static_cast<size_t>(n) && departures[j] < arrivals[i]) {\n            used--;\n            j++;\n        } else {\n            used++;\n            i++;\n            if (used > peak) peak = used;\n        }\n    }\n    std::cout << peak << \"\\n\";\n    return 0;\n}\n"
+          "referenceSolution": "#include <algorithm>\n#include <iostream>\n#include <vector>\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::vector<long long> arrivals(n), departures(n);\n    for (auto& v : arrivals) std::cin >> v;\n    for (auto& v : departures) std::cin >> v;\n    std::sort(arrivals.begin(), arrivals.end());\n    std::sort(departures.begin(), departures.end());\n    long long used = 0;\n    long long peak = 0;\n    size_t i = 0;\n    size_t j = 0;\n    while (i < static_cast<size_t>(n)) {\n        if (j < static_cast<size_t>(n) && departures[j] < arrivals[i]) {\n            used--;\n            j++;\n        } else {\n            used++;\n            i++;\n            if (used > peak) peak = used;\n        }\n    }\n    std::cout << peak << \"\\n\";\n    return 0;\n}\n",
+          "difficulty": 2
         },
         {
           "id": "cpp-27-3",
@@ -13272,7 +13351,8 @@
             "Square the result of the smaller power, then multiply by the base if the exponent was odd",
             "Apply the modulus at every step to keep the numbers small"
           ],
-          "referenceSolution": "#include <iostream>\n\nint main() {\n    long long a, b, m;\n    std::cin >> a >> b >> m;\n    long long result = 1 % m;\n    long long base = a % m;\n    long long exp = b;\n    while (exp > 0) {\n        if (exp % 2 == 1) result = (result * base) % m;\n        base = (base * base) % m;\n        exp /= 2;\n    }\n    std::cout << result << \"\\n\";\n    return 0;\n}\n"
+          "referenceSolution": "#include <iostream>\n\nint main() {\n    long long a, b, m;\n    std::cin >> a >> b >> m;\n    long long result = 1 % m;\n    long long base = a % m;\n    long long exp = b;\n    while (exp > 0) {\n        if (exp % 2 == 1) result = (result * base) % m;\n        base = (base * base) % m;\n        exp /= 2;\n    }\n    std::cout << result << \"\\n\";\n    return 0;\n}\n",
+          "difficulty": 1
         }
       ],
       "theory": [

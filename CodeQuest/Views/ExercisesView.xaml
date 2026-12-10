@@ -227,8 +227,13 @@
                                                             </Path>
 
                                                             <StackPanel Grid.Column="1" Margin="4,0,12,0">
-                                                                <TextBlock Text="{Binding Problem.Title}" FontSize="13" FontWeight="SemiBold"
-                                                                           Foreground="{StaticResource TextBrush}" />
+                                                                <StackPanel Orientation="Horizontal">
+                                                                    <TextBlock Text="{Binding Problem.Title}" FontSize="13" FontWeight="SemiBold"
+                                                                               Foreground="{StaticResource TextBrush}" />
+                                                                    <TextBlock Text="{Binding DifficultyDots, Mode=OneWay}" FontSize="7"
+                                                                               Margin="8,0,0,0" VerticalAlignment="Center"
+                                                                               Foreground="{StaticResource MutedBrush}" />
+                                                                </StackPanel>
                                                                 <TextBlock Style="{StaticResource MutedText}" Text="{Binding Problem.Description}"
                                                                            Margin="0,2,0,0" MaxHeight="32" TextTrimming="CharacterEllipsis" />
                                                             </StackPanel>

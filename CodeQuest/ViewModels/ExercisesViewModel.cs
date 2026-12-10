@@ -6,7 +6,11 @@ using CommunityToolkit.Mvvm.Input;
 
 namespace CodeQuest.ViewModels;
 
-public record ExerciseItem(CodingLanguage Language, Problem Problem, bool Solved, bool Unlocked);
+public record ExerciseItem(CodingLanguage Language, Problem Problem, bool Solved, bool Unlocked)
+{
+    /// <summary>One to three dots, so the row says why the list is in this order.</summary>
+    public string DifficultyDots => new string('●', Math.Clamp(Problem.Difficulty, 1, 3));
+}
 
 /// <summary>
 /// One level of a language: a clickable header and its problem rows. A level that has
@@ -79,7 +83,11 @@ public partial class ExercisesViewModel : ObservableObject
             var levels = ProgressOverview.BuildLevels(content, snapshot);
             var groups = levels.Select(l =>
             {
-                var items = l.Problems.Select(p => new ExerciseItem(content.Language, p.Problem, p.Solved, p.Unlocked)).ToList();
+                // Easy first, and the authored order stays inside the same difficulty.
+                var items = l.Problems
+                    .OrderBy(p => p.Problem.Difficulty)
+                    .Select(p => new ExerciseItem(content.Language, p.Problem, p.Solved, p.Unlocked))
+                    .ToList();
                 return new ExerciseLevelGroup(
                     l.Id,
                     LocalizationService.Format("HomeLevelTitle", l.Id, l.Title),

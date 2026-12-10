@@ -81,7 +81,8 @@ public class LevelCatalog : ILevelCatalog
                         p.TestCases.Select(t => new TestCase(t.Input, t.ExpectedOutput, t.Hidden)).ToList(),
                         p.Hints.ToList(),
                         p.ReferenceSolution,
-                        ParseKind(p.Kind))).ToList(),
+                        ParseKind(p.Kind),
+                        ParseDifficulty(p.Difficulty))).ToList(),
                     l.Theory.Select(q => new TheoryQuestion(
                         q.Id,
                         q.Prompt,
@@ -132,6 +133,9 @@ public class LevelCatalog : ILevelCatalog
 
         /// <summary>"fix" marks a debugging task; anything else (or absent) is a write task.</summary>
         public string? Kind { get; set; }
+
+        /// <summary>1 easy, 2 medium, 3 hard. Absent (or out of range) becomes medium.</summary>
+        public int? Difficulty { get; set; }
     }
 
     private sealed class TestCaseDto
@@ -146,4 +150,7 @@ public class LevelCatalog : ILevelCatalog
 
     private static ProblemKind ParseKind(string? kind) =>
         string.Equals(kind, "fix", StringComparison.OrdinalIgnoreCase) ? ProblemKind.Fix : ProblemKind.Write;
+
+    /// <summary>Keeps a bad value in the content from reaching the UI.</summary>
+    private static int ParseDifficulty(int? difficulty) => Math.Clamp(difficulty ?? 2, 1, 3);
 }

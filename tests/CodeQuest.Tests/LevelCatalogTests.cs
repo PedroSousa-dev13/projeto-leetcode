@@ -146,6 +146,27 @@ public class LevelCatalogTests
     }
 
     [Fact]
+    public void Every_problem_has_a_difficulty_from_one_to_three()
+    {
+        var catalog = new LevelCatalog();
+
+        foreach (var language in Enum.GetValues<CodingLanguage>())
+        {
+            foreach (var level in catalog.Get(language).Levels)
+            {
+                foreach (var problem in level.Problems)
+                    Assert.InRange(problem.Difficulty, 1, 3);
+            }
+        }
+
+        // A level with more than one problem has to mix difficulties, otherwise the
+        // ordering in the Exercises list would never change.
+        Assert.Contains(
+            catalog.Get(CodingLanguage.Python).Levels,
+            level => level.Problems.Select(p => p.Difficulty).Distinct().Count() > 1);
+    }
+
+    [Fact]
     public void Unknown_language_throws_instead_of_returning_null()
     {
         var catalog = new LevelCatalog();

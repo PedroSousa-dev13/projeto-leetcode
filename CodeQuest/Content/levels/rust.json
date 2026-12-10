@@ -23,7 +23,8 @@
             "Use the println! macro with a string literal.",
             "The text must match exactly, including capital letters."
           ],
-          "referenceSolution": "fn main() {\n    println!(\"Hello, Coder!\");\n}"
+          "referenceSolution": "fn main() {\n    println!(\"Hello, Coder!\");\n}",
+          "difficulty": 2
         },
         {
           "id": "ps-1-2",
@@ -65,7 +66,8 @@
             "Read stdin into a mutable String with read_line and trim it.",
             "Use a {} placeholder in println!."
           ],
-          "referenceSolution": "use std::io::{self, BufRead};\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().lock().read_line(&mut line).unwrap();\n    let name = line.trim();\n    println!(\"Hello, {}!\", name);\n}"
+          "referenceSolution": "use std::io::{self, BufRead};\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().lock().read_line(&mut line).unwrap();\n    let name = line.trim();\n    println!(\"Hello, {}!\", name);\n}",
+          "difficulty": 3
         },
         {
           "id": "ps-1-3",
@@ -83,7 +85,8 @@
             "One println! per line.",
             "Check the question mark and the exclamation marks."
           ],
-          "referenceSolution": "fn main() {\n    println!(\"Hello!\");\n    println!(\"How are you?\");\n}"
+          "referenceSolution": "fn main() {\n    println!(\"Hello!\");\n    println!(\"How are you?\");\n}",
+          "difficulty": 1
         }
       ],
       "theory": [
@@ -521,7 +524,8 @@
             "Parse each trimmed line with .parse::<i32>().",
             "The sum of 2 and 3 is printed as a single number."
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().lock().read_to_string(&mut input).unwrap();\n    let nums: Vec<i32> = input.split_whitespace()\n        .map(|s| s.parse().unwrap()).collect();\n    println!(\"{}\", nums[0] + nums[1]);\n}"
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().lock().read_to_string(&mut input).unwrap();\n    let nums: Vec<i32> = input.split_whitespace()\n        .map(|s| s.parse().unwrap()).collect();\n    println!(\"{}\", nums[0] + nums[1]);\n}",
+          "difficulty": 1
         },
         {
           "id": "ps-2-2",
@@ -563,7 +567,8 @@
             "Both values can be stored as i32.",
             "Multiplication uses the * operator."
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let nums: Vec<i32> = input.split_whitespace()\n        .map(|s| s.parse().unwrap()).collect();\n    println!(\"{}\", nums[0] * nums[1]);\n}"
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let nums: Vec<i32> = input.split_whitespace()\n        .map(|s| s.parse().unwrap()).collect();\n    println!(\"{}\", nums[0] * nums[1]);\n}",
+          "difficulty": 3
         },
         {
           "id": "ps-2-3",
@@ -601,7 +606,8 @@
             "Keep each trimmed line in its own binding.",
             "The two println! calls can be in any order you like."
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let words: Vec<&str> = input.split_whitespace().collect();\n    println!(\"{}\", words[1]);\n    println!(\"{}\", words[0]);\n}"
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let words: Vec<&str> = input.split_whitespace().collect();\n    println!(\"{}\", words[1]);\n    println!(\"{}\", words[0]);\n}",
+          "difficulty": 2
         }
       ],
       "theory": [
@@ -1043,7 +1049,8 @@
             "The remainder operator is %.",
             "Compare the remainder with zero using ==."
           ],
-          "referenceSolution": "use std::io::{self, BufRead};\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().lock().read_line(&mut line).unwrap();\n    let n: i32 = line.trim().parse().unwrap();\n    if n % 2 == 0 {\n        println!(\"even\");\n    } else {\n        println!(\"odd\");\n    }\n}"
+          "referenceSolution": "use std::io::{self, BufRead};\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().lock().read_line(&mut line).unwrap();\n    let n: i32 = line.trim().parse().unwrap();\n    if n % 2 == 0 {\n        println!(\"even\");\n    } else {\n        println!(\"odd\");\n    }\n}",
+          "difficulty": 2
         },
         {
           "id": "ps-3-2",
@@ -1081,7 +1088,8 @@
             "You can use if / else if / else or the max method.",
             "Print only the number, not a sentence."
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let nums: Vec<i32> = input.split_whitespace()\n        .map(|s| s.parse().unwrap()).collect();\n    let biggest = nums[0].max(nums[1]).max(nums[2]);\n    println!(\"{}\", biggest);\n}"
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let nums: Vec<i32> = input.split_whitespace()\n        .map(|s| s.parse().unwrap()).collect();\n    let biggest = nums[0].max(nums[1]).max(nums[2]);\n    println!(\"{}\", biggest);\n}",
+          "difficulty": 1
         },
         {
           "id": "ps-3-3",
@@ -1123,7 +1131,8 @@
             "Check the highest band first.",
             "Use else if for the remaining bands."
           ],
-          "referenceSolution": "use std::io::{self, BufRead};\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().lock().read_line(&mut line).unwrap();\n    let score: i32 = line.trim().parse().unwrap();\n    let grade = if score >= 90 { \"A\" }\n                else if score >= 70 { \"B\" }\n                else { \"C\" };\n    println!(\"{}\", grade);\n}"
+          "referenceSolution": "use std::io::{self, BufRead};\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().lock().read_line(&mut line).unwrap();\n    let score: i32 = line.trim().parse().unwrap();\n    let grade = if score >= 90 { \"A\" }\n                else if score >= 70 { \"B\" }\n                else { \"C\" };\n    println!(\"{}\", grade);\n}",
+          "difficulty": 2
         },
         {
           "id": "ps-3-1-fix",
@@ -1166,7 +1175,8 @@
             "Which remainder does an even number leave?",
             "The comparison operator is the defect."
           ],
-          "referenceSolution": "use std::io::{self, BufRead};\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().lock().read_line(&mut line).unwrap();\n    let n: i32 = line.trim().parse().unwrap();\n    if n % 2 == 0 {\n        println!(\"even\");\n    } else {\n        println!(\"odd\");\n    }\n}"
+          "referenceSolution": "use std::io::{self, BufRead};\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().lock().read_line(&mut line).unwrap();\n    let n: i32 = line.trim().parse().unwrap();\n    if n % 2 == 0 {\n        println!(\"even\");\n    } else {\n        println!(\"odd\");\n    }\n}",
+          "difficulty": 3
         }
       ],
       "theory": [
@@ -1608,7 +1618,8 @@
             "A for loop over a range is the simplest approach.",
             "Remember that 1..=n includes its upper bound."
           ],
-          "referenceSolution": "use std::io::{self, BufRead};\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().lock().read_line(&mut line).unwrap();\n    let n: i32 = line.trim().parse().unwrap();\n    for x in (1..=n).rev() {\n        println!(\"{}\", x);\n    }\n}"
+          "referenceSolution": "use std::io::{self, BufRead};\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().lock().read_line(&mut line).unwrap();\n    let n: i32 = line.trim().parse().unwrap();\n    for x in (1..=n).rev() {\n        println!(\"{}\", x);\n    }\n}",
+          "difficulty": 1
         },
         {
           "id": "ps-4-2",
@@ -1650,7 +1661,8 @@
             "An inclusive range 1..=n includes n.",
             "Start the accumulator at zero."
           ],
-          "referenceSolution": "use std::io::{self, BufRead};\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().lock().read_line(&mut line).unwrap();\n    let n: i32 = line.trim().parse().unwrap();\n    let mut total = 0;\n    for x in 1..=n {\n        total += x;\n    }\n    println!(\"{}\", total);\n}"
+          "referenceSolution": "use std::io::{self, BufRead};\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().lock().read_line(&mut line).unwrap();\n    let n: i32 = line.trim().parse().unwrap();\n    let mut total = 0;\n    for x in 1..=n {\n        total += x;\n    }\n    println!(\"{}\", total);\n}",
+          "difficulty": 2
         },
         {
           "id": "ps-4-3",
@@ -1692,7 +1704,8 @@
             "The word may contain any non-space characters.",
             "Use a range of 0..count."
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let parts: Vec<&str> = input.split_whitespace().collect();\n    let count: i32 = parts[1].parse().unwrap();\n    for _ in 0..count {\n        println!(\"{}\", parts[0]);\n    }\n}"
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let parts: Vec<&str> = input.split_whitespace().collect();\n    let count: i32 = parts[1].parse().unwrap();\n    for _ in 0..count {\n        println!(\"{}\", parts[0]);\n    }\n}",
+          "difficulty": 2
         },
         {
           "id": "ps-4-1-fix",
@@ -1735,7 +1748,8 @@
             "Look at the range, not the reversal.",
             "Rust ranges are half-open at the top."
           ],
-          "referenceSolution": "use std::io::{self, BufRead};\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().lock().read_line(&mut line).unwrap();\n    let n: i32 = line.trim().parse().unwrap();\n    for x in (1..=n).rev() {\n        println!(\"{}\", x);\n    }\n}"
+          "referenceSolution": "use std::io::{self, BufRead};\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().lock().read_line(&mut line).unwrap();\n    let n: i32 = line.trim().parse().unwrap();\n    for x in (1..=n).rev() {\n        println!(\"{}\", x);\n    }\n}",
+          "difficulty": 3
         }
       ],
       "theory": [
@@ -2177,7 +2191,8 @@
             "Read the line and drop the trailing newline.",
             "chars().count() counts characters, not bytes."
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut text = String::new();\n    io::stdin().read_to_string(&mut text).unwrap();\n    let line = text.trim_end_matches(['\\n', '\\r']);\n    println!(\"{}\", line.chars().count());\n}\n"
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut text = String::new();\n    io::stdin().read_to_string(&mut text).unwrap();\n    let line = text.trim_end_matches(['\\n', '\\r']);\n    println!(\"{}\", line.chars().count());\n}\n",
+          "difficulty": 3
         },
         {
           "id": "ps-5-2",
@@ -2219,7 +2234,8 @@
             "to_uppercase returns a new String.",
             "Keep only the line, without the newline."
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut text = String::new();\n    io::stdin().read_to_string(&mut text).unwrap();\n    let line = text.trim_end_matches(['\\n', '\\r']);\n    println!(\"{}\", line.to_uppercase());\n}\n"
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut text = String::new();\n    io::stdin().read_to_string(&mut text).unwrap();\n    let line = text.trim_end_matches(['\\n', '\\r']);\n    println!(\"{}\", line.to_uppercase());\n}\n",
+          "difficulty": 1
         },
         {
           "id": "ps-5-3",
@@ -2261,7 +2277,8 @@
             "chars() turns the text into characters.",
             "next() gives the first one as an Option."
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut text = String::new();\n    io::stdin().read_to_string(&mut text).unwrap();\n    let line = text.trim_end_matches(['\\n', '\\r']);\n    if let Some(first) = line.chars().next() {\n        println!(\"{}\", first);\n    }\n}\n"
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut text = String::new();\n    io::stdin().read_to_string(&mut text).unwrap();\n    let line = text.trim_end_matches(['\\n', '\\r']);\n    if let Some(first) = line.chars().next() {\n        println!(\"{}\", first);\n    }\n}\n",
+          "difficulty": 2
         }
       ],
       "theory": [
@@ -2703,7 +2720,8 @@
             "split_whitespace ignores any run of spaces and newlines.",
             "parse each part and let sum add them."
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let sum: i64 = input.split_whitespace()\n        .map(|part| part.parse::<i64>().unwrap())\n        .sum();\n    println!(\"{}\", sum);\n}\n"
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let sum: i64 = input.split_whitespace()\n        .map(|part| part.parse::<i64>().unwrap())\n        .sum();\n    println!(\"{}\", sum);\n}\n",
+          "difficulty": 2
         },
         {
           "id": "ps-6-2",
@@ -2741,7 +2759,8 @@
             "Parse the line into numbers.",
             "The iterator has a max method."
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let biggest = input.split_whitespace()\n        .map(|part| part.parse::<i64>().unwrap())\n        .max()\n        .unwrap();\n    println!(\"{}\", biggest);\n}\n"
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let biggest = input.split_whitespace()\n        .map(|part| part.parse::<i64>().unwrap())\n        .max()\n        .unwrap();\n    println!(\"{}\", biggest);\n}\n",
+          "difficulty": 1
         },
         {
           "id": "ps-6-3",
@@ -2783,7 +2802,8 @@
             "filter keeps only the values that pass the test.",
             "10 itself does not count."
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let count = input.split_whitespace()\n        .map(|part| part.parse::<i64>().unwrap())\n        .filter(|value| *value > 10)\n        .count();\n    println!(\"{}\", count);\n}\n"
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let count = input.split_whitespace()\n        .map(|part| part.parse::<i64>().unwrap())\n        .filter(|value| *value > 10)\n        .count();\n    println!(\"{}\", count);\n}\n",
+          "difficulty": 3
         }
       ],
       "theory": [
@@ -3225,7 +3245,8 @@
             "The last expression is returned without a semicolon.",
             "Call area with the two parsed values."
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nfn area(w: i64, h: i64) -> i64 {\n    w * h\n}\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let nums: Vec<i64> = input.split_whitespace()\n        .map(|part| part.parse().unwrap()).collect();\n    println!(\"{}\", area(nums[0], nums[1]));\n}\n"
+          "referenceSolution": "use std::io::{self, Read};\n\nfn area(w: i64, h: i64) -> i64 {\n    w * h\n}\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let nums: Vec<i64> = input.split_whitespace()\n        .map(|part| part.parse().unwrap()).collect();\n    println!(\"{}\", area(nums[0], nums[1]));\n}\n",
+          "difficulty": 3
         },
         {
           "id": "ps-7-2",
@@ -3267,7 +3288,8 @@
             "Return the text instead of printing inside the function.",
             "format! builds the greeting as a new String."
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nfn greet(name: &str) -> String {\n    format!(\"Hello, {}!\", name)\n}\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let name = input.trim_end_matches(['\\n', '\\r']);\n    println!(\"{}\", greet(name));\n}\n"
+          "referenceSolution": "use std::io::{self, Read};\n\nfn greet(name: &str) -> String {\n    format!(\"Hello, {}!\", name)\n}\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let name = input.trim_end_matches(['\\n', '\\r']);\n    println!(\"{}\", greet(name));\n}\n",
+          "difficulty": 1
         },
         {
           "id": "ps-7-3",
@@ -3309,7 +3331,8 @@
             "Compare the two parameters inside the function.",
             "When they are equal, either value is fine."
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nfn max_of(a: i64, b: i64) -> i64 {\n    if a > b { a } else { b }\n}\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let nums: Vec<i64> = input.split_whitespace()\n        .map(|part| part.parse().unwrap()).collect();\n    println!(\"{}\", max_of(nums[0], nums[1]));\n}\n"
+          "referenceSolution": "use std::io::{self, Read};\n\nfn max_of(a: i64, b: i64) -> i64 {\n    if a > b { a } else { b }\n}\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let nums: Vec<i64> = input.split_whitespace()\n        .map(|part| part.parse().unwrap()).collect();\n    println!(\"{}\", max_of(nums[0], nums[1]));\n}\n",
+          "difficulty": 2
         }
       ],
       "theory": [
@@ -3751,7 +3774,8 @@
             "split_whitespace gives the words.",
             "A HashSet drops duplicates automatically."
           ],
-          "referenceSolution": "use std::collections::HashSet;\nuse std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let words: HashSet<&str> = input.split_whitespace().collect();\n    println!(\"{}\", words.len());\n}\n"
+          "referenceSolution": "use std::collections::HashSet;\nuse std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let words: HashSet<&str> = input.split_whitespace().collect();\n    println!(\"{}\", words.len());\n}\n",
+          "difficulty": 1
         },
         {
           "id": "ps-8-2",
@@ -3793,7 +3817,8 @@
             "insert returns false when the value was already there.",
             "Print the first repeat and return immediately."
           ],
-          "referenceSolution": "use std::collections::HashSet;\nuse std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let nums: Vec<i64> = input.split_whitespace()\n        .map(|part| part.parse().unwrap()).collect();\n    let mut seen = HashSet::new();\n    for value in nums {\n        if !seen.insert(value) {\n            println!(\"{}\", value);\n            return;\n        }\n    }\n    println!(\"none\");\n}\n"
+          "referenceSolution": "use std::collections::HashSet;\nuse std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let nums: Vec<i64> = input.split_whitespace()\n        .map(|part| part.parse().unwrap()).collect();\n    let mut seen = HashSet::new();\n    for value in nums {\n        if !seen.insert(value) {\n            println!(\"{}\", value);\n            return;\n        }\n    }\n    println!(\"none\");\n}\n",
+          "difficulty": 2
         },
         {
           "id": "ps-8-3",
@@ -3835,7 +3860,8 @@
             "The query is the last number on the input.",
             "entry(...).or_insert(0) is the counting pattern."
           ],
-          "referenceSolution": "use std::collections::HashMap;\nuse std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let nums: Vec<i64> = input.split_whitespace()\n        .map(|part| part.parse().unwrap()).collect();\n    let query = *nums.last().unwrap();\n    let mut counts = HashMap::new();\n    for value in &nums[..nums.len() - 1] {\n        *counts.entry(*value).or_insert(0) += 1;\n    }\n    println!(\"{}\", counts.get(&query).copied().unwrap_or(0));\n}\n"
+          "referenceSolution": "use std::collections::HashMap;\nuse std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let nums: Vec<i64> = input.split_whitespace()\n        .map(|part| part.parse().unwrap()).collect();\n    let query = *nums.last().unwrap();\n    let mut counts = HashMap::new();\n    for value in &nums[..nums.len() - 1] {\n        *counts.entry(*value).or_insert(0) += 1;\n    }\n    println!(\"{}\", counts.get(&query).copied().unwrap_or(0));\n}\n",
+          "difficulty": 3
         }
       ],
       "theory": [
@@ -4261,7 +4287,8 @@
             "factorial(0) is 1, the base case.",
             "Otherwise n! is n times (n-1)!."
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nfn fact(n: i64) -> i64 {\n    if n <= 1 {\n        return 1;\n    }\n    n * fact(n - 1)\n}\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let n: i64 = input.trim().parse().unwrap();\n    println!(\"{}\", fact(n));\n}\n"
+          "referenceSolution": "use std::io::{self, Read};\n\nfn fact(n: i64) -> i64 {\n    if n <= 1 {\n        return 1;\n    }\n    n * fact(n - 1)\n}\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let n: i64 = input.trim().parse().unwrap();\n    println!(\"{}\", fact(n));\n}\n",
+          "difficulty": 2
         },
         {
           "id": "ps-9-2",
@@ -4287,7 +4314,8 @@
             "The sum of nothing is 0.",
             "total(n) = n + total(n - 1)."
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nfn total(n: i64) -> i64 {\n    if n <= 0 {\n        return 0;\n    }\n    n + total(n - 1)\n}\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let n: i64 = input.trim().parse().unwrap();\n    println!(\"{}\", total(n));\n}\n"
+          "referenceSolution": "use std::io::{self, Read};\n\nfn total(n: i64) -> i64 {\n    if n <= 0 {\n        return 0;\n    }\n    n + total(n - 1)\n}\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let n: i64 = input.trim().parse().unwrap();\n    println!(\"{}\", total(n));\n}\n",
+          "difficulty": 1
         },
         {
           "id": "ps-9-3",
@@ -4317,7 +4345,8 @@
             "Two base cases: 0 and 1.",
             "fib(n) = fib(n-1) + fib(n-2)."
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nfn fib(n: u32) -> u64 {\n    if n <= 1 {\n        return n as u64;\n    }\n    fib(n - 1) + fib(n - 2)\n}\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let n: u32 = input.trim().parse().unwrap();\n    println!(\"{}\", fib(n));\n}\n"
+          "referenceSolution": "use std::io::{self, Read};\n\nfn fib(n: u32) -> u64 {\n    if n <= 1 {\n        return n as u64;\n    }\n    fib(n - 1) + fib(n - 2)\n}\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let n: u32 = input.trim().parse().unwrap();\n    println!(\"{}\", fib(n));\n}\n",
+          "difficulty": 3
         }
       ],
       "theory": [
@@ -4759,7 +4788,8 @@
             "sort orders the Vec in place.",
             "join turns the values into one line with single spaces."
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut nums: Vec<i64> = input.split_whitespace()\n        .map(|part| part.parse().unwrap()).collect();\n    nums.sort();\n    let parts: Vec<String> = nums.iter().map(|value| value.to_string()).collect();\n    println!(\"{}\", parts.join(\" \"));\n}\n"
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut nums: Vec<i64> = input.split_whitespace()\n        .map(|part| part.parse().unwrap()).collect();\n    nums.sort();\n    let parts: Vec<String> = nums.iter().map(|value| value.to_string()).collect();\n    println!(\"{}\", parts.join(\" \"));\n}\n",
+          "difficulty": 1
         },
         {
           "id": "ps-10-2",
@@ -4801,7 +4831,8 @@
             "Keep a low and a high index and look at the middle.",
             "Halve the range each step."
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let nums: Vec<i64> = input.split_whitespace()\n        .map(|part| part.parse().unwrap()).collect();\n    let target = *nums.last().unwrap();\n    let values = &nums[..nums.len() - 1];\n    let mut lo = 0usize;\n    let mut hi = values.len() as isize - 1;\n    let mut answer = -1isize;\n    while lo as isize <= hi {\n        let mid = ((lo as isize + hi) / 2) as usize;\n        if values[mid] == target {\n            answer = mid as isize;\n            break;\n        } else if values[mid] < target {\n            lo = mid + 1;\n        } else {\n            hi = mid as isize - 1;\n        }\n    }\n    println!(\"{}\", answer);\n}\n"
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let nums: Vec<i64> = input.split_whitespace()\n        .map(|part| part.parse().unwrap()).collect();\n    let target = *nums.last().unwrap();\n    let values = &nums[..nums.len() - 1];\n    let mut lo = 0usize;\n    let mut hi = values.len() as isize - 1;\n    let mut answer = -1isize;\n    while lo as isize <= hi {\n        let mid = ((lo as isize + hi) / 2) as usize;\n        if values[mid] == target {\n            answer = mid as isize;\n            break;\n        } else if values[mid] < target {\n            lo = mid + 1;\n        } else {\n            hi = mid as isize - 1;\n        }\n    }\n    println!(\"{}\", answer);\n}\n",
+          "difficulty": 3
         },
         {
           "id": "ps-10-3",
@@ -4843,7 +4874,8 @@
             "Duplicates do not count as a second value.",
             "Sort, dedup, then take the element before the last."
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut nums: Vec<i64> = input.split_whitespace()\n        .map(|part| part.parse().unwrap()).collect();\n    nums.sort();\n    nums.dedup();\n    if nums.len() >= 2 {\n        println!(\"{}\", nums[nums.len() - 2]);\n    } else {\n        println!(\"none\");\n    }\n}\n"
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut nums: Vec<i64> = input.split_whitespace()\n        .map(|part| part.parse().unwrap()).collect();\n    nums.sort();\n    nums.dedup();\n    if nums.len() >= 2 {\n        println!(\"{}\", nums[nums.len() - 2]);\n    } else {\n        println!(\"none\");\n    }\n}\n",
+          "difficulty": 2
         }
       ],
       "theory": [
@@ -5285,7 +5317,8 @@
             "new is an associated function returning Self.",
             "area borrows the rectangle with &self."
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nstruct Rectangle {\n    w: i64,\n    h: i64,\n}\n\nimpl Rectangle {\n    fn new(w: i64, h: i64) -> Self {\n        Self { w, h }\n    }\n\n    fn area(&self) -> i64 {\n        self.w * self.h\n    }\n}\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let nums: Vec<i64> = input.split_whitespace()\n        .map(|part| part.parse().unwrap()).collect();\n    let rectangle = Rectangle::new(nums[0], nums[1]);\n    println!(\"{}\", rectangle.area());\n}\n"
+          "referenceSolution": "use std::io::{self, Read};\n\nstruct Rectangle {\n    w: i64,\n    h: i64,\n}\n\nimpl Rectangle {\n    fn new(w: i64, h: i64) -> Self {\n        Self { w, h }\n    }\n\n    fn area(&self) -> i64 {\n        self.w * self.h\n    }\n}\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let nums: Vec<i64> = input.split_whitespace()\n        .map(|part| part.parse().unwrap()).collect();\n    let rectangle = Rectangle::new(nums[0], nums[1]);\n    println!(\"{}\", rectangle.area());\n}\n",
+          "difficulty": 3
         },
         {
           "id": "ps-11-2",
@@ -5327,7 +5360,8 @@
             "value starts at zero in new().",
             "increment needs &mut self to change the field."
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nstruct Counter {\n    value: i64,\n}\n\nimpl Counter {\n    fn new() -> Self {\n        Self { value: 0 }\n    }\n\n    fn increment(&mut self) {\n        self.value += 1;\n    }\n}\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let n: i64 = input.trim().parse().unwrap();\n    let mut counter = Counter::new();\n    for _ in 0..n {\n        counter.increment();\n    }\n    println!(\"{}\", counter.value);\n}\n"
+          "referenceSolution": "use std::io::{self, Read};\n\nstruct Counter {\n    value: i64,\n}\n\nimpl Counter {\n    fn new() -> Self {\n        Self { value: 0 }\n    }\n\n    fn increment(&mut self) {\n        self.value += 1;\n    }\n}\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let n: i64 = input.trim().parse().unwrap();\n    let mut counter = Counter::new();\n    for _ in 0..n {\n        counter.increment();\n    }\n    println!(\"{}\", counter.value);\n}\n",
+          "difficulty": 1
         },
         {
           "id": "ps-11-3",
@@ -5365,7 +5399,8 @@
             "Create one Student per pair and keep the best so far.",
             "Use > so the first student wins ties."
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nstruct Student {\n    name: String,\n    score: i64,\n}\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut parts = input.split_whitespace();\n    let n: usize = parts.next().unwrap().parse().unwrap();\n    let mut best: Option<Student> = None;\n    for _ in 0..n {\n        let name = parts.next().unwrap().to_string();\n        let score: i64 = parts.next().unwrap().parse().unwrap();\n        let student = Student { name, score };\n        if best.as_ref().map_or(true, |current| student.score > current.score) {\n            best = Some(student);\n        }\n    }\n    match best {\n        Some(student) => println!(\"{}\", student.name),\n        None => println!(\"none\"),\n    }\n}\n"
+          "referenceSolution": "use std::io::{self, Read};\n\nstruct Student {\n    name: String,\n    score: i64,\n}\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut parts = input.split_whitespace();\n    let n: usize = parts.next().unwrap().parse().unwrap();\n    let mut best: Option<Student> = None;\n    for _ in 0..n {\n        let name = parts.next().unwrap().to_string();\n        let score: i64 = parts.next().unwrap().parse().unwrap();\n        let student = Student { name, score };\n        if best.as_ref().map_or(true, |current| student.score > current.score) {\n            best = Some(student);\n        }\n    }\n    match best {\n        Some(student) => println!(\"{}\", student.name),\n        None => println!(\"none\"),\n    }\n}\n",
+          "difficulty": 2
         }
       ],
       "theory": [
@@ -5807,7 +5842,8 @@
             "Check the divisor before dividing.",
             "Integer division by zero would panic in Rust."
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let nums: Vec<i64> = input.split_whitespace()\n        .map(|part| part.parse().unwrap()).collect();\n    let (a, b) = (nums[0], nums[1]);\n    if b == 0 {\n        println!(\"error\");\n    } else {\n        println!(\"{}\", a / b);\n    }\n}\n"
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let nums: Vec<i64> = input.split_whitespace()\n        .map(|part| part.parse().unwrap()).collect();\n    let (a, b) = (nums[0], nums[1]);\n    if b == 0 {\n        println!(\"error\");\n    } else {\n        println!(\"{}\", a / b);\n    }\n}\n",
+          "difficulty": 2
         },
         {
           "id": "ps-12-2",
@@ -5849,7 +5885,8 @@
             "parse returns a Result.",
             "match Ok and Err to choose what to print."
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let line = input.trim_end_matches(['\\n', '\\r']);\n    match line.parse::<i64>() {\n        Ok(value) => println!(\"{}\", value),\n        Err(_) => println!(\"invalid\"),\n    }\n}\n"
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let line = input.trim_end_matches(['\\n', '\\r']);\n    match line.parse::<i64>() {\n        Ok(value) => println!(\"{}\", value),\n        Err(_) => println!(\"invalid\"),\n    }\n}\n",
+          "difficulty": 1
         },
         {
           "id": "ps-12-3",
@@ -5891,7 +5928,8 @@
             "A negative or too-large index is invalid.",
             "Check both bounds before indexing."
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let nums: Vec<i64> = input.split_whitespace()\n        .map(|part| part.parse().unwrap()).collect();\n    let index = *nums.last().unwrap();\n    let values = &nums[..nums.len() - 1];\n    if index >= 0 && (index as usize) < values.len() {\n        println!(\"{}\", values[index as usize]);\n    } else {\n        println!(\"out of range\");\n    }\n}\n"
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let nums: Vec<i64> = input.split_whitespace()\n        .map(|part| part.parse().unwrap()).collect();\n    let index = *nums.last().unwrap();\n    let values = &nums[..nums.len() - 1];\n    if index >= 0 && (index as usize) < values.len() {\n        println!(\"{}\", values[index as usize]);\n    } else {\n        println!(\"out of range\");\n    }\n}\n",
+          "difficulty": 3
         }
       ],
       "theory": [
@@ -6325,7 +6363,8 @@
             "Count before or after halving, but be consistent.",
             "n = 1 needs one step; n = 0 needs none."
           ],
-          "referenceSolution": "use std::io::{self, BufRead};\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().lock().read_line(&mut line).unwrap();\n    let mut n: i64 = line.trim().parse().unwrap();\n    let mut steps = 0;\n    while n > 0 {\n        n /= 2;\n        steps += 1;\n    }\n    println!(\"{}\", steps);\n}\n"
+          "referenceSolution": "use std::io::{self, BufRead};\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().lock().read_line(&mut line).unwrap();\n    let mut n: i64 = line.trim().parse().unwrap();\n    let mut steps = 0;\n    while n > 0 {\n        n /= 2;\n        steps += 1;\n    }\n    println!(\"{}\", steps);\n}\n",
+          "difficulty": 3
         },
         {
           "id": "ps-13-2",
@@ -6355,7 +6394,8 @@
             "Each pair is chosen once, so divide the ordered count by two.",
             "With n = 3 there are three pairs."
           ],
-          "referenceSolution": "use std::io::{self, BufRead};\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().lock().read_line(&mut line).unwrap();\n    let n: i64 = line.trim().parse().unwrap();\n    println!(\"{}\", n * (n - 1) / 2);\n}\n"
+          "referenceSolution": "use std::io::{self, BufRead};\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().lock().read_line(&mut line).unwrap();\n    let n: i64 = line.trim().parse().unwrap();\n    println!(\"{}\", n * (n - 1) / 2);\n}\n",
+          "difficulty": 1
         },
         {
           "id": "ps-13-3",
@@ -6389,7 +6429,8 @@
             "The closed form is n(n + 1)(2n + 1) / 6.",
             "Use a 64-bit integer: n = 1000 gives a result above a billion."
           ],
-          "referenceSolution": "use std::io::{self, BufRead};\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().lock().read_line(&mut line).unwrap();\n    let n: i64 = line.trim().parse().unwrap();\n    println!(\"{}\", n * (n + 1) * (2 * n + 1) / 6);\n}\n"
+          "referenceSolution": "use std::io::{self, BufRead};\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().lock().read_line(&mut line).unwrap();\n    let n: i64 = line.trim().parse().unwrap();\n    println!(\"{}\", n * (n + 1) * (2 * n + 1) / 6);\n}\n",
+          "difficulty": 2
         }
       ],
       "theory": [
@@ -6823,7 +6864,8 @@
             "Push every opening bracket; a closing bracket must match the element on top.",
             "The string is balanced only if the stack is empty at the end as well."
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let s = input.split_whitespace().next().unwrap_or(\"\");\n    let mut stack: Vec<char> = Vec::new();\n    let mut ok = true;\n    for ch in s.chars() {\n        if ch == '(' || ch == '[' || ch == '{' {\n            stack.push(ch);\n        } else {\n            match stack.pop() {\n                Some(top) if (ch == ')' && top == '(')\n                    || (ch == ']' && top == '[')\n                    || (ch == '}' && top == '{') => {}\n                _ => { ok = false; break; }\n            }\n        }\n    }\n    if !stack.is_empty() { ok = false; }\n    println!(\"{}\", if ok { \"yes\" } else { \"no\" });\n}\n"
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let s = input.split_whitespace().next().unwrap_or(\"\");\n    let mut stack: Vec<char> = Vec::new();\n    let mut ok = true;\n    for ch in s.chars() {\n        if ch == '(' || ch == '[' || ch == '{' {\n            stack.push(ch);\n        } else {\n            match stack.pop() {\n                Some(top) if (ch == ')' && top == '(')\n                    || (ch == ']' && top == '[')\n                    || (ch == '}' && top == '{') => {}\n                _ => { ok = false; break; }\n            }\n        }\n    }\n    if !stack.is_empty() { ok = false; }\n    println!(\"{}\", if ok { \"yes\" } else { \"no\" });\n}\n",
+          "difficulty": 1
         },
         {
           "id": "ps-14-2",
@@ -6857,7 +6899,8 @@
             "Keep the positions that are still waiting for a greater value, in decreasing value order.",
             "When the current value is greater than the top, it answers that position; pop and repeat."
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let values: Vec<i64> = it.take(n).map(|v| v.parse().unwrap()).collect();\n    let mut result = vec![-1i64; n];\n    let mut stack: Vec<usize> = Vec::new();\n    for i in 0..n {\n        while let Some(&top) = stack.last() {\n            if values[top] < values[i] {\n                result[top] = values[i];\n                stack.pop();\n            } else {\n                break;\n            }\n        }\n        stack.push(i);\n    }\n    let parts: Vec<String> = result.iter().map(|v| v.to_string()).collect();\n    println!(\"{}\", parts.join(\" \"));\n}\n"
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let values: Vec<i64> = it.take(n).map(|v| v.parse().unwrap()).collect();\n    let mut result = vec![-1i64; n];\n    let mut stack: Vec<usize> = Vec::new();\n    for i in 0..n {\n        while let Some(&top) = stack.last() {\n            if values[top] < values[i] {\n                result[top] = values[i];\n                stack.pop();\n            } else {\n                break;\n            }\n        }\n        stack.push(i);\n    }\n    let parts: Vec<String> = result.iter().map(|v| v.to_string()).collect();\n    println!(\"{}\", parts.join(\" \"));\n}\n",
+          "difficulty": 3
         },
         {
           "id": "ps-14-3",
@@ -6891,7 +6934,8 @@
             "Numbers are pushed; an operator pops two values, computes, and pushes the result back.",
             "The second value popped is the left operand: order matters for subtraction."
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let mut stack: Vec<i64> = Vec::new();\n    for _ in 0..n {\n        let token = it.next().unwrap().to_string();\n        match token.as_str() {\n            \"+\" | \"-\" | \"*\" => {\n                let b = stack.pop().unwrap();\n                let a = stack.pop().unwrap();\n                let value = match token.as_str() {\n                    \"+\" => a + b,\n                    \"-\" => a - b,\n                    _ => a * b,\n                };\n                stack.push(value);\n            }\n            other => stack.push(other.parse().unwrap()),\n        }\n    }\n    println!(\"{}\", stack.pop().unwrap());\n}\n"
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let mut stack: Vec<i64> = Vec::new();\n    for _ in 0..n {\n        let token = it.next().unwrap().to_string();\n        match token.as_str() {\n            \"+\" | \"-\" | \"*\" => {\n                let b = stack.pop().unwrap();\n                let a = stack.pop().unwrap();\n                let value = match token.as_str() {\n                    \"+\" => a + b,\n                    \"-\" => a - b,\n                    _ => a * b,\n                };\n                stack.push(value);\n            }\n            other => stack.push(other.parse().unwrap()),\n        }\n    }\n    println!(\"{}\", stack.pop().unwrap());\n}\n",
+          "difficulty": 2
         }
       ],
       "theory": [
@@ -7325,7 +7369,8 @@
             "A pop with no elements must print empty instead of failing.",
             "push is followed by its value, so the reader must consume two tokens."
           ],
-          "referenceSolution": "use std::collections::VecDeque;\nuse std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let mut queue: VecDeque<i64> = VecDeque::new();\n    let mut out: Vec<String> = Vec::new();\n    for _ in 0..n {\n        let op = it.next().unwrap().to_string();\n        if op == \"push\" {\n            queue.push_back(it.next().unwrap().parse().unwrap());\n        } else {\n            out.push(match queue.pop_front() {\n                Some(v) => v.to_string(),\n                None => \"empty\".to_string(),\n            });\n        }\n    }\n    println!(\"{}\", out.join(\"\\n\"));\n}\n"
+          "referenceSolution": "use std::collections::VecDeque;\nuse std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let mut queue: VecDeque<i64> = VecDeque::new();\n    let mut out: Vec<String> = Vec::new();\n    for _ in 0..n {\n        let op = it.next().unwrap().to_string();\n        if op == \"push\" {\n            queue.push_back(it.next().unwrap().parse().unwrap());\n        } else {\n            out.push(match queue.pop_front() {\n                Some(v) => v.to_string(),\n                None => \"empty\".to_string(),\n            });\n        }\n    }\n    println!(\"{}\", out.join(\"\\n\"));\n}\n",
+          "difficulty": 2
         },
         {
           "id": "ps-15-2",
@@ -7359,7 +7404,8 @@
             "Rotating k-1 times and then removing the front gives the same elimination order as counting.",
             "Stop when a single name is left; that name is the answer."
           ],
-          "referenceSolution": "use std::collections::VecDeque;\nuse std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let k: usize = it.next().unwrap().parse().unwrap();\n    let mut queue: VecDeque<String> = (0..n).map(|_| it.next().unwrap().to_string()).collect();\n    while queue.len() > 1 {\n        for _ in 0..k - 1 {\n            if let Some(front) = queue.pop_front() {\n                queue.push_back(front);\n            }\n        }\n        queue.pop_front();\n    }\n    println!(\"{}\", queue.front().unwrap());\n}\n"
+          "referenceSolution": "use std::collections::VecDeque;\nuse std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let k: usize = it.next().unwrap().parse().unwrap();\n    let mut queue: VecDeque<String> = (0..n).map(|_| it.next().unwrap().to_string()).collect();\n    while queue.len() > 1 {\n        for _ in 0..k - 1 {\n            if let Some(front) = queue.pop_front() {\n                queue.push_back(front);\n            }\n        }\n        queue.pop_front();\n    }\n    println!(\"{}\", queue.front().unwrap());\n}\n",
+          "difficulty": 3
         },
         {
           "id": "ps-15-3",
@@ -7393,7 +7439,8 @@
             "Two passes are enough: count, then look for the first character with a count of one.",
             "When nothing is unique, the answer is a single dash."
           ],
-          "referenceSolution": "use std::collections::HashMap;\nuse std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let word = input.split_whitespace().next().unwrap_or(\"\");\n    let mut counts: HashMap<char, usize> = HashMap::new();\n    for ch in word.chars() {\n        *counts.entry(ch).or_insert(0) += 1;\n    }\n    let mut answer = '-';\n    for ch in word.chars() {\n        if counts[&ch] == 1 {\n            answer = ch;\n            break;\n        }\n    }\n    println!(\"{}\", answer);\n}\n"
+          "referenceSolution": "use std::collections::HashMap;\nuse std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let word = input.split_whitespace().next().unwrap_or(\"\");\n    let mut counts: HashMap<char, usize> = HashMap::new();\n    for ch in word.chars() {\n        *counts.entry(ch).or_insert(0) += 1;\n    }\n    let mut answer = '-';\n    for ch in word.chars() {\n        if counts[&ch] == 1 {\n            answer = ch;\n            break;\n        }\n    }\n    println!(\"{}\", answer);\n}\n",
+          "difficulty": 1
         }
       ],
       "theory": [
@@ -7827,7 +7874,8 @@
             "Attach children in pairs as you walk the level-order values with a queue.",
             "The height of a missing child is 0, so a leaf is 1 plus two zeros."
           ],
-          "referenceSolution": "use std::collections::VecDeque;\nuse std::io::{self, Read};\n\nfn height(node: i64, left: &Vec<i64>, right: &Vec<i64>) -> i64 {\n    if node == -1 {\n        return 0;\n    }\n    let index = node as usize;\n    let l = height(left[index], left, right);\n    let r = height(right[index], left, right);\n    1 + l.max(r)\n}\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let values: Vec<i64> = it.take(n).map(|v| v.parse().unwrap()).collect();\n    let mut left = vec![-1i64; n];\n    let mut right = vec![-1i64; n];\n    let mut queue: VecDeque<i64> = VecDeque::new();\n    queue.push_back(0);\n    let mut count: i64 = 1;\n    let mut i = 1usize;\n    while let Some(node) = queue.pop_front() {\n        if i >= n { break; }\n        if values[i] != -1 {\n            left[node as usize] = count;\n            queue.push_back(count);\n            count += 1;\n        }\n        i += 1;\n        if i >= n { break; }\n        if values[i] != -1 {\n            right[node as usize] = count;\n            queue.push_back(count);\n            count += 1;\n        }\n        i += 1;\n    }\n    println!(\"{}\", height(0, &left, &right));\n}\n"
+          "referenceSolution": "use std::collections::VecDeque;\nuse std::io::{self, Read};\n\nfn height(node: i64, left: &Vec<i64>, right: &Vec<i64>) -> i64 {\n    if node == -1 {\n        return 0;\n    }\n    let index = node as usize;\n    let l = height(left[index], left, right);\n    let r = height(right[index], left, right);\n    1 + l.max(r)\n}\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let values: Vec<i64> = it.take(n).map(|v| v.parse().unwrap()).collect();\n    let mut left = vec![-1i64; n];\n    let mut right = vec![-1i64; n];\n    let mut queue: VecDeque<i64> = VecDeque::new();\n    queue.push_back(0);\n    let mut count: i64 = 1;\n    let mut i = 1usize;\n    while let Some(node) = queue.pop_front() {\n        if i >= n { break; }\n        if values[i] != -1 {\n            left[node as usize] = count;\n            queue.push_back(count);\n            count += 1;\n        }\n        i += 1;\n        if i >= n { break; }\n        if values[i] != -1 {\n            right[node as usize] = count;\n            queue.push_back(count);\n            count += 1;\n        }\n        i += 1;\n    }\n    println!(\"{}\", height(0, &left, &right));\n}\n",
+          "difficulty": 2
         },
         {
           "id": "ps-16-2",
@@ -7861,7 +7909,8 @@
             "Build the tree exactly as in Tree Height: a queue hands out the next free child slot.",
             "A node counts as a leaf only when both child slots are empty."
           ],
-          "referenceSolution": "use std::collections::VecDeque;\nuse std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let values: Vec<i64> = it.take(n).map(|v| v.parse().unwrap()).collect();\n    let mut left = vec![-1i64; n];\n    let mut right = vec![-1i64; n];\n    let mut queue: VecDeque<i64> = VecDeque::new();\n    queue.push_back(0);\n    let mut count: i64 = 1;\n    let mut i = 1usize;\n    while let Some(node) = queue.pop_front() {\n        if i >= n { break; }\n        if values[i] != -1 {\n            left[node as usize] = count;\n            queue.push_back(count);\n            count += 1;\n        }\n        i += 1;\n        if i >= n { break; }\n        if values[i] != -1 {\n            right[node as usize] = count;\n            queue.push_back(count);\n            count += 1;\n        }\n        i += 1;\n    }\n    let mut leaves = 0;\n    for node in 0..count as usize {\n        if left[node] == -1 && right[node] == -1 {\n            leaves += 1;\n        }\n    }\n    println!(\"{}\", leaves);\n}\n"
+          "referenceSolution": "use std::collections::VecDeque;\nuse std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let values: Vec<i64> = it.take(n).map(|v| v.parse().unwrap()).collect();\n    let mut left = vec![-1i64; n];\n    let mut right = vec![-1i64; n];\n    let mut queue: VecDeque<i64> = VecDeque::new();\n    queue.push_back(0);\n    let mut count: i64 = 1;\n    let mut i = 1usize;\n    while let Some(node) = queue.pop_front() {\n        if i >= n { break; }\n        if values[i] != -1 {\n            left[node as usize] = count;\n            queue.push_back(count);\n            count += 1;\n        }\n        i += 1;\n        if i >= n { break; }\n        if values[i] != -1 {\n            right[node as usize] = count;\n            queue.push_back(count);\n            count += 1;\n        }\n        i += 1;\n    }\n    let mut leaves = 0;\n    for node in 0..count as usize {\n        if left[node] == -1 && right[node] == -1 {\n            leaves += 1;\n        }\n    }\n    println!(\"{}\", leaves);\n}\n",
+          "difficulty": 1
         },
         {
           "id": "ps-16-3",
@@ -7895,7 +7944,8 @@
             "Push every node while descending left; when there is nothing left, pop and print.",
             "After printing a node, continue from its right child."
           ],
-          "referenceSolution": "use std::collections::VecDeque;\nuse std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let values: Vec<i64> = it.take(n).map(|v| v.parse().unwrap()).collect();\n    let mut left = vec![-1i64; n];\n    let mut right = vec![-1i64; n];\n    let mut queue: VecDeque<i64> = VecDeque::new();\n    queue.push_back(0);\n    let mut count: i64 = 1;\n    let mut i = 1usize;\n    while let Some(node) = queue.pop_front() {\n        if i >= n { break; }\n        if values[i] != -1 {\n            left[node as usize] = count;\n            queue.push_back(count);\n            count += 1;\n        }\n        i += 1;\n        if i >= n { break; }\n        if values[i] != -1 {\n            right[node as usize] = count;\n            queue.push_back(count);\n            count += 1;\n        }\n        i += 1;\n    }\n    let mut stack: Vec<i64> = Vec::new();\n    let mut out: Vec<String> = Vec::new();\n    let mut current: i64 = 0;\n    while !stack.is_empty() || current != -1 {\n        while current != -1 {\n            stack.push(current);\n            current = left[current as usize];\n        }\n        current = stack.pop().unwrap();\n        out.push(values[current as usize].to_string());\n        current = right[current as usize];\n    }\n    println!(\"{}\", out.join(\" \"));\n}\n"
+          "referenceSolution": "use std::collections::VecDeque;\nuse std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let values: Vec<i64> = it.take(n).map(|v| v.parse().unwrap()).collect();\n    let mut left = vec![-1i64; n];\n    let mut right = vec![-1i64; n];\n    let mut queue: VecDeque<i64> = VecDeque::new();\n    queue.push_back(0);\n    let mut count: i64 = 1;\n    let mut i = 1usize;\n    while let Some(node) = queue.pop_front() {\n        if i >= n { break; }\n        if values[i] != -1 {\n            left[node as usize] = count;\n            queue.push_back(count);\n            count += 1;\n        }\n        i += 1;\n        if i >= n { break; }\n        if values[i] != -1 {\n            right[node as usize] = count;\n            queue.push_back(count);\n            count += 1;\n        }\n        i += 1;\n    }\n    let mut stack: Vec<i64> = Vec::new();\n    let mut out: Vec<String> = Vec::new();\n    let mut current: i64 = 0;\n    while !stack.is_empty() || current != -1 {\n        while current != -1 {\n            stack.push(current);\n            current = left[current as usize];\n        }\n        current = stack.pop().unwrap();\n        out.push(values[current as usize].to_string());\n        current = right[current as usize];\n    }\n    println!(\"{}\", out.join(\" \"));\n}\n",
+          "difficulty": 3
         }
       ],
       "theory": [
@@ -8329,7 +8379,8 @@
             "An undirected edge touches two vertices, so increment both counters.",
             "A graph with no edges still has n vertices, all with degree zero."
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let m: usize = it.next().unwrap().parse().unwrap();\n    let mut degrees = vec![0i64; n + 1];\n    for _ in 0..m {\n        let a: usize = it.next().unwrap().parse().unwrap();\n        let b: usize = it.next().unwrap().parse().unwrap();\n        degrees[a] += 1;\n        degrees[b] += 1;\n    }\n    let parts: Vec<String> = (1..=n).map(|i| degrees[i].to_string()).collect();\n    println!(\"{}\", parts.join(\" \"));\n}\n"
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let m: usize = it.next().unwrap().parse().unwrap();\n    let mut degrees = vec![0i64; n + 1];\n    for _ in 0..m {\n        let a: usize = it.next().unwrap().parse().unwrap();\n        let b: usize = it.next().unwrap().parse().unwrap();\n        degrees[a] += 1;\n        degrees[b] += 1;\n    }\n    let parts: Vec<String> = (1..=n).map(|i| degrees[i].to_string()).collect();\n    println!(\"{}\", parts.join(\" \"));\n}\n",
+          "difficulty": 3
         },
         {
           "id": "ps-17-2",
@@ -8363,7 +8414,8 @@
             "Begin with the answer equal to n, one component per vertex.",
             "An edge only reduces the count when its endpoints were in different sets."
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nfn find(parent: &mut Vec<usize>, mut x: usize) -> usize {\n    while parent[x] != x {\n        parent[x] = parent[parent[x]];\n        x = parent[x];\n    }\n    x\n}\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let m: usize = it.next().unwrap().parse().unwrap();\n    let mut parent: Vec<usize> = (0..=n).collect();\n    let mut components = n as i64;\n    for _ in 0..m {\n        let a: usize = it.next().unwrap().parse().unwrap();\n        let b: usize = it.next().unwrap().parse().unwrap();\n        let ra = find(&mut parent, a);\n        let rb = find(&mut parent, b);\n        if ra != rb {\n            parent[ra] = rb;\n            components -= 1;\n        }\n    }\n    println!(\"{}\", components);\n}\n"
+          "referenceSolution": "use std::io::{self, Read};\n\nfn find(parent: &mut Vec<usize>, mut x: usize) -> usize {\n    while parent[x] != x {\n        parent[x] = parent[parent[x]];\n        x = parent[x];\n    }\n    x\n}\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let m: usize = it.next().unwrap().parse().unwrap();\n    let mut parent: Vec<usize> = (0..=n).collect();\n    let mut components = n as i64;\n    for _ in 0..m {\n        let a: usize = it.next().unwrap().parse().unwrap();\n        let b: usize = it.next().unwrap().parse().unwrap();\n        let ra = find(&mut parent, a);\n        let rb = find(&mut parent, b);\n        if ra != rb {\n            parent[ra] = rb;\n            components -= 1;\n        }\n    }\n    println!(\"{}\", components);\n}\n",
+          "difficulty": 2
         },
         {
           "id": "ps-17-3",
@@ -8397,7 +8449,8 @@
             "Only edges that join two different sets keep the graph acyclic.",
             "A graph with no edges is a forest, so the answer is no."
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nfn find(parent: &mut Vec<usize>, mut x: usize) -> usize {\n    while parent[x] != x {\n        parent[x] = parent[parent[x]];\n        x = parent[x];\n    }\n    x\n}\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let m: usize = it.next().unwrap().parse().unwrap();\n    let mut parent: Vec<usize> = (0..=n).collect();\n    let mut cycle = false;\n    for _ in 0..m {\n        let a: usize = it.next().unwrap().parse().unwrap();\n        let b: usize = it.next().unwrap().parse().unwrap();\n        let ra = find(&mut parent, a);\n        let rb = find(&mut parent, b);\n        if ra == rb {\n            cycle = true;\n        } else {\n            parent[ra] = rb;\n        }\n    }\n    println!(\"{}\", if cycle { \"yes\" } else { \"no\" });\n}\n"
+          "referenceSolution": "use std::io::{self, Read};\n\nfn find(parent: &mut Vec<usize>, mut x: usize) -> usize {\n    while parent[x] != x {\n        parent[x] = parent[parent[x]];\n        x = parent[x];\n    }\n    x\n}\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let m: usize = it.next().unwrap().parse().unwrap();\n    let mut parent: Vec<usize> = (0..=n).collect();\n    let mut cycle = false;\n    for _ in 0..m {\n        let a: usize = it.next().unwrap().parse().unwrap();\n        let b: usize = it.next().unwrap().parse().unwrap();\n        let ra = find(&mut parent, a);\n        let rb = find(&mut parent, b);\n        if ra == rb {\n            cycle = true;\n        } else {\n            parent[ra] = rb;\n        }\n    }\n    println!(\"{}\", if cycle { \"yes\" } else { \"no\" });\n}\n",
+          "difficulty": 1
         }
       ],
       "theory": [
@@ -8831,7 +8884,8 @@
             "After the scan the heap holds the k largest values, and its root is the smallest of them.",
             "A min-heap is the right choice here even though the question asks for the largest."
           ],
-          "referenceSolution": "use std::cmp::Reverse;\nuse std::collections::BinaryHeap;\nuse std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let k: usize = it.next().unwrap().parse().unwrap();\n    let mut heap: BinaryHeap<Reverse<i64>> = BinaryHeap::new();\n    for _ in 0..n {\n        let value: i64 = it.next().unwrap().parse().unwrap();\n        heap.push(Reverse(value));\n        if heap.len() > k {\n            heap.pop();\n        }\n    }\n    println!(\"{}\", heap.peek().unwrap().0);\n}\n"
+          "referenceSolution": "use std::cmp::Reverse;\nuse std::collections::BinaryHeap;\nuse std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let k: usize = it.next().unwrap().parse().unwrap();\n    let mut heap: BinaryHeap<Reverse<i64>> = BinaryHeap::new();\n    for _ in 0..n {\n        let value: i64 = it.next().unwrap().parse().unwrap();\n        heap.push(Reverse(value));\n        if heap.len() > k {\n            heap.pop();\n        }\n    }\n    println!(\"{}\", heap.peek().unwrap().0);\n}\n",
+          "difficulty": 2
         },
         {
           "id": "ps-18-2",
@@ -8865,7 +8919,8 @@
             "For each index i, the children are 2i+1 and 2i+2, and they only exist while below n.",
             "One violation is enough to answer no."
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let values: Vec<i64> = it.take(n).map(|v| v.parse().unwrap()).collect();\n    let mut ok = true;\n    for i in 0..n {\n        let left = 2 * i + 1;\n        let right = 2 * i + 2;\n        if left < n && values[left] < values[i] { ok = false; break; }\n        if right < n && values[right] < values[i] { ok = false; break; }\n    }\n    println!(\"{}\", if ok { \"yes\" } else { \"no\" });\n}\n"
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let values: Vec<i64> = it.take(n).map(|v| v.parse().unwrap()).collect();\n    let mut ok = true;\n    for i in 0..n {\n        let left = 2 * i + 1;\n        let right = 2 * i + 2;\n        if left < n && values[left] < values[i] { ok = false; break; }\n        if right < n && values[right] < values[i] { ok = false; break; }\n    }\n    println!(\"{}\", if ok { \"yes\" } else { \"no\" });\n}\n",
+          "difficulty": 1
         },
         {
           "id": "ps-18-3",
@@ -8899,7 +8954,8 @@
             "Sift down starting at index (n-2)/2 and walking back to zero.",
             "After each swap the sorted part grows at the end, and the heap part shrinks."
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nfn sift(values: &mut Vec<i64>, start: usize, end: usize) {\n    let mut root = start;\n    while 2 * root + 1 <= end {\n        let mut child = 2 * root + 1;\n        if child + 1 <= end && values[child] < values[child + 1] {\n            child += 1;\n        }\n        if values[root] < values[child] {\n            values.swap(root, child);\n            root = child;\n        } else {\n            return;\n        }\n    }\n}\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let mut values: Vec<i64> = it.take(n).map(|v| v.parse().unwrap()).collect();\n    if n > 1 {\n        let mut start = (n - 2) / 2;\n        loop {\n            sift(&mut values, start, n - 1);\n            if start == 0 { break; }\n            start -= 1;\n        }\n    }\n    let mut end = n;\n    while end > 1 {\n        end -= 1;\n        values.swap(0, end);\n        if end > 0 {\n            sift(&mut values, 0, end - 1);\n        }\n    }\n    let parts: Vec<String> = values.iter().map(|v| v.to_string()).collect();\n    println!(\"{}\", parts.join(\" \"));\n}\n"
+          "referenceSolution": "use std::io::{self, Read};\n\nfn sift(values: &mut Vec<i64>, start: usize, end: usize) {\n    let mut root = start;\n    while 2 * root + 1 <= end {\n        let mut child = 2 * root + 1;\n        if child + 1 <= end && values[child] < values[child + 1] {\n            child += 1;\n        }\n        if values[root] < values[child] {\n            values.swap(root, child);\n            root = child;\n        } else {\n            return;\n        }\n    }\n}\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let mut values: Vec<i64> = it.take(n).map(|v| v.parse().unwrap()).collect();\n    if n > 1 {\n        let mut start = (n - 2) / 2;\n        loop {\n            sift(&mut values, start, n - 1);\n            if start == 0 { break; }\n            start -= 1;\n        }\n    }\n    let mut end = n;\n    while end > 1 {\n        end -= 1;\n        values.swap(0, end);\n        if end > 0 {\n            sift(&mut values, 0, end - 1);\n        }\n    }\n    let parts: Vec<String> = values.iter().map(|v| v.to_string()).collect();\n    println!(\"{}\", parts.join(\" \"));\n}\n",
+          "difficulty": 3
         }
       ],
       "theory": [
@@ -9333,7 +9389,8 @@
             "Seed the queue with the start and store the distance of each cell as you discover it.",
             "A cell is discovered once; revisiting it can never improve the distance."
           ],
-          "referenceSolution": "use std::collections::VecDeque;\nuse std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let rows: usize = it.next().unwrap().parse().unwrap();\n    let cols: usize = it.next().unwrap().parse().unwrap();\n    let grid: Vec<i64> = (0..rows * cols).map(|_| it.next().unwrap().parse().unwrap()).collect();\n    let sr: usize = it.next().unwrap().parse().unwrap();\n    let sc0: usize = it.next().unwrap().parse().unwrap();\n    let tr: usize = it.next().unwrap().parse().unwrap();\n    let tc: usize = it.next().unwrap().parse().unwrap();\n    let mut distance = vec![vec![-1i64; cols]; rows];\n    let dr: [i64; 4] = [1, -1, 0, 0];\n    let dc: [i64; 4] = [0, 0, 1, -1];\n    if grid[sr * cols + sc0] == 0 {\n        distance[sr][sc0] = 0;\n        let mut queue: VecDeque<(usize, usize)> = VecDeque::new();\n        queue.push_back((sr, sc0));\n        while let Some((r, c)) = queue.pop_front() {\n            for d in 0..4 {\n                let nr = r as i64 + dr[d];\n                let nc = c as i64 + dc[d];\n                if nr >= 0 && nc >= 0 && (nr as usize) < rows && (nc as usize) < cols {\n                    let (nr, nc) = (nr as usize, nc as usize);\n                    if grid[nr * cols + nc] == 0 && distance[nr][nc] == -1 {\n                        distance[nr][nc] = distance[r][c] + 1;\n                        queue.push_back((nr, nc));\n                    }\n                }\n            }\n        }\n    }\n    println!(\"{}\", distance[tr][tc]);\n}\n"
+          "referenceSolution": "use std::collections::VecDeque;\nuse std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let rows: usize = it.next().unwrap().parse().unwrap();\n    let cols: usize = it.next().unwrap().parse().unwrap();\n    let grid: Vec<i64> = (0..rows * cols).map(|_| it.next().unwrap().parse().unwrap()).collect();\n    let sr: usize = it.next().unwrap().parse().unwrap();\n    let sc0: usize = it.next().unwrap().parse().unwrap();\n    let tr: usize = it.next().unwrap().parse().unwrap();\n    let tc: usize = it.next().unwrap().parse().unwrap();\n    let mut distance = vec![vec![-1i64; cols]; rows];\n    let dr: [i64; 4] = [1, -1, 0, 0];\n    let dc: [i64; 4] = [0, 0, 1, -1];\n    if grid[sr * cols + sc0] == 0 {\n        distance[sr][sc0] = 0;\n        let mut queue: VecDeque<(usize, usize)> = VecDeque::new();\n        queue.push_back((sr, sc0));\n        while let Some((r, c)) = queue.pop_front() {\n            for d in 0..4 {\n                let nr = r as i64 + dr[d];\n                let nc = c as i64 + dc[d];\n                if nr >= 0 && nc >= 0 && (nr as usize) < rows && (nc as usize) < cols {\n                    let (nr, nc) = (nr as usize, nc as usize);\n                    if grid[nr * cols + nc] == 0 && distance[nr][nc] == -1 {\n                        distance[nr][nc] = distance[r][c] + 1;\n                        queue.push_back((nr, nc));\n                    }\n                }\n            }\n        }\n    }\n    println!(\"{}\", distance[tr][tc]);\n}\n",
+          "difficulty": 3
         },
         {
           "id": "ps-19-2",
@@ -9367,7 +9424,8 @@
             "A flood fill is a traversal that only moves into cells holding a 1.",
             "Mark cells as soon as they are queued so they are not counted twice."
           ],
-          "referenceSolution": "use std::collections::VecDeque;\nuse std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let rows: usize = it.next().unwrap().parse().unwrap();\n    let cols: usize = it.next().unwrap().parse().unwrap();\n    let grid: Vec<i64> = (0..rows * cols).map(|_| it.next().unwrap().parse().unwrap()).collect();\n    let mut seen = vec![false; rows * cols];\n    let dr: [i64; 4] = [1, -1, 0, 0];\n    let dc: [i64; 4] = [0, 0, 1, -1];\n    let mut islands = 0;\n    for start in 0..rows * cols {\n        if grid[start] != 1 || seen[start] { continue; }\n        islands += 1;\n        seen[start] = true;\n        let mut queue: VecDeque<usize> = VecDeque::new();\n        queue.push_back(start);\n        while let Some(cell) = queue.pop_front() {\n            let r = (cell / cols) as i64;\n            let c = (cell % cols) as i64;\n            for d in 0..4 {\n                let nr = r + dr[d];\n                let nc = c + dc[d];\n                if nr < 0 || nc < 0 || nr as usize >= rows || nc as usize >= cols { continue; }\n                let next = nr as usize * cols + nc as usize;\n                if grid[next] == 1 && !seen[next] {\n                    seen[next] = true;\n                    queue.push_back(next);\n                }\n            }\n        }\n    }\n    println!(\"{}\", islands);\n}\n"
+          "referenceSolution": "use std::collections::VecDeque;\nuse std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let rows: usize = it.next().unwrap().parse().unwrap();\n    let cols: usize = it.next().unwrap().parse().unwrap();\n    let grid: Vec<i64> = (0..rows * cols).map(|_| it.next().unwrap().parse().unwrap()).collect();\n    let mut seen = vec![false; rows * cols];\n    let dr: [i64; 4] = [1, -1, 0, 0];\n    let dc: [i64; 4] = [0, 0, 1, -1];\n    let mut islands = 0;\n    for start in 0..rows * cols {\n        if grid[start] != 1 || seen[start] { continue; }\n        islands += 1;\n        seen[start] = true;\n        let mut queue: VecDeque<usize> = VecDeque::new();\n        queue.push_back(start);\n        while let Some(cell) = queue.pop_front() {\n            let r = (cell / cols) as i64;\n            let c = (cell % cols) as i64;\n            for d in 0..4 {\n                let nr = r + dr[d];\n                let nc = c + dc[d];\n                if nr < 0 || nc < 0 || nr as usize >= rows || nc as usize >= cols { continue; }\n                let next = nr as usize * cols + nc as usize;\n                if grid[next] == 1 && !seen[next] {\n                    seen[next] = true;\n                    queue.push_back(next);\n                }\n            }\n        }\n    }\n    println!(\"{}\", islands);\n}\n",
+          "difficulty": 1
         },
         {
           "id": "ps-19-3",
@@ -9401,7 +9459,8 @@
             "Sort each adjacency list before pushing, then push in reverse so the smallest pops first.",
             "Mark a vertex as visited when it is popped, and skip it if it was already visited."
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let m: usize = it.next().unwrap().parse().unwrap();\n    let mut adj: Vec<Vec<usize>> = vec![Vec::new(); n + 1];\n    for _ in 0..m {\n        let a: usize = it.next().unwrap().parse().unwrap();\n        let b: usize = it.next().unwrap().parse().unwrap();\n        adj[a].push(b);\n    }\n    let start: usize = it.next().unwrap().parse().unwrap();\n    for neighbours in adj.iter_mut() {\n        neighbours.sort();\n    }\n    let mut seen = vec![false; n + 1];\n    let mut stack: Vec<usize> = vec![start];\n    let mut order: Vec<String> = Vec::new();\n    while let Some(node) = stack.pop() {\n        if seen[node] { continue; }\n        seen[node] = true;\n        order.push(node.to_string());\n        for &next in adj[node].iter().rev() {\n            if !seen[next] {\n                stack.push(next);\n            }\n        }\n    }\n    println!(\"{}\", order.join(\" \"));\n}\n"
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let m: usize = it.next().unwrap().parse().unwrap();\n    let mut adj: Vec<Vec<usize>> = vec![Vec::new(); n + 1];\n    for _ in 0..m {\n        let a: usize = it.next().unwrap().parse().unwrap();\n        let b: usize = it.next().unwrap().parse().unwrap();\n        adj[a].push(b);\n    }\n    let start: usize = it.next().unwrap().parse().unwrap();\n    for neighbours in adj.iter_mut() {\n        neighbours.sort();\n    }\n    let mut seen = vec![false; n + 1];\n    let mut stack: Vec<usize> = vec![start];\n    let mut order: Vec<String> = Vec::new();\n    while let Some(node) = stack.pop() {\n        if seen[node] { continue; }\n        seen[node] = true;\n        order.push(node.to_string());\n        for &next in adj[node].iter().rev() {\n            if !seen[next] {\n                stack.push(next);\n            }\n        }\n    }\n    println!(\"{}\", order.join(\" \"));\n}\n",
+          "difficulty": 2
         }
       ],
       "theory": [
@@ -9835,7 +9894,8 @@
             "One step has one way and two steps have two ways; those are the base cases.",
             "You only need the last two values, not the whole table."
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let n: i64 = input.split_whitespace().next().unwrap().parse().unwrap();\n    if n <= 2 {\n        println!(\"{}\", n);\n        return;\n    }\n    let mut previous: i64 = 1;\n    let mut current: i64 = 2;\n    for _ in 3..=n {\n        let next = previous + current;\n        previous = current;\n        current = next;\n    }\n    println!(\"{}\", current);\n}\n"
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let n: i64 = input.split_whitespace().next().unwrap().parse().unwrap();\n    if n <= 2 {\n        println!(\"{}\", n);\n        return;\n    }\n    let mut previous: i64 = 1;\n    let mut current: i64 = 2;\n    for _ in 3..=n {\n        let next = previous + current;\n        previous = current;\n        current = next;\n    }\n    println!(\"{}\", current);\n}\n",
+          "difficulty": 1
         },
         {
           "id": "ps-20-2",
@@ -9869,7 +9929,8 @@
             "The answer for amount zero is zero coins; every other amount starts unreachable.",
             "For each amount, try every coin that fits and keep the smallest count plus one."
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let amount: usize = it.next().unwrap().parse().unwrap();\n    let k: usize = it.next().unwrap().parse().unwrap();\n    let coins: Vec<usize> = (0..k).map(|_| it.next().unwrap().parse().unwrap()).collect();\n    let infinity = amount + 1;\n    let mut best = vec![infinity; amount + 1];\n    best[0] = 0;\n    for value in 1..=amount {\n        for &coin in coins.iter() {\n            if coin <= value && best[value - coin] + 1 < best[value] {\n                best[value] = best[value - coin] + 1;\n            }\n        }\n    }\n    println!(\"{}\", if best[amount] == infinity { -1 } else { best[amount] as i64 });\n}\n"
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let amount: usize = it.next().unwrap().parse().unwrap();\n    let k: usize = it.next().unwrap().parse().unwrap();\n    let coins: Vec<usize> = (0..k).map(|_| it.next().unwrap().parse().unwrap()).collect();\n    let infinity = amount + 1;\n    let mut best = vec![infinity; amount + 1];\n    best[0] = 0;\n    for value in 1..=amount {\n        for &coin in coins.iter() {\n            if coin <= value && best[value - coin] + 1 < best[value] {\n                best[value] = best[value - coin] + 1;\n            }\n        }\n    }\n    println!(\"{}\", if best[amount] == infinity { -1 } else { best[amount] as i64 });\n}\n",
+          "difficulty": 3
         },
         {
           "id": "ps-20-3",
@@ -9903,7 +9964,8 @@
             "For each position, look back at every earlier position holding a smaller value.",
             "The answer is the largest value in the table, not the value in the last cell."
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let values: Vec<i64> = it.take(n).map(|v| v.parse().unwrap()).collect();\n    let mut best = vec![1i64; n];\n    let mut answer: i64 = 1;\n    for i in 0..n {\n        for j in 0..i {\n            if values[j] < values[i] && best[j] + 1 > best[i] {\n                best[i] = best[j] + 1;\n            }\n        }\n        answer = answer.max(best[i]);\n    }\n    println!(\"{}\", answer);\n}\n"
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let values: Vec<i64> = it.take(n).map(|v| v.parse().unwrap()).collect();\n    let mut best = vec![1i64; n];\n    let mut answer: i64 = 1;\n    for i in 0..n {\n        for j in 0..i {\n            if values[j] < values[i] && best[j] + 1 > best[i] {\n                best[i] = best[j] + 1;\n            }\n        }\n        answer = answer.max(best[i]);\n    }\n    println!(\"{}\", answer);\n}\n",
+          "difficulty": 2
         }
       ],
       "theory": [
@@ -10729,7 +10791,8 @@
             "Keep a running total instead of storing the values",
             "Print the total once, after the loop"
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let mut total: i64 = 0;\n    for _ in 0..n {\n        let value: i64 = it.next().unwrap().parse().unwrap();\n        total += value;\n    }\n    println!(\"{}\", total);\n}\n"
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let mut total: i64 = 0;\n    for _ in 0..n {\n        let value: i64 = it.next().unwrap().parse().unwrap();\n        total += value;\n    }\n    println!(\"{}\", total);\n}\n",
+          "difficulty": 2
         },
         {
           "id": "ps-22-2",
@@ -10756,7 +10819,8 @@
             "Add each value as it arrives, no count needed",
             "Print the total once the input is exhausted"
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut total: i64 = 0;\n    for token in input.split_whitespace() {\n        total += token.parse::<i64>().unwrap();\n    }\n    println!(\"{}\", total);\n}\n"
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut total: i64 = 0;\n    for token in input.split_whitespace() {\n        total += token.parse::<i64>().unwrap();\n    }\n    println!(\"{}\", total);\n}\n",
+          "difficulty": 1
         },
         {
           "id": "ps-22-3",
@@ -10783,7 +10847,8 @@
             "Pad the name with spaces on the right up to 10 columns",
             "Pad the number with spaces on the left up to 5 columns"
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut lines = input.lines();\n    let n: usize = lines.next().unwrap().parse().unwrap();\n    for _ in 0..n {\n        let line = lines.next().unwrap();\n        let mut parts = line.split_whitespace();\n        let name = parts.next().unwrap();\n        let value: i64 = parts.next().unwrap().parse().unwrap();\n        println!(\"{:<10}|{:>5}\", name, value);\n    }\n}\n"
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut lines = input.lines();\n    let n: usize = lines.next().unwrap().parse().unwrap();\n    for _ in 0..n {\n        let line = lines.next().unwrap();\n        let mut parts = line.split_whitespace();\n        let name = parts.next().unwrap();\n        let value: i64 = parts.next().unwrap().parse().unwrap();\n        println!(\"{:<10}|{:>5}\", name, value);\n    }\n}\n",
+          "difficulty": 3
         }
       ],
       "theory": [
@@ -11226,7 +11291,8 @@
             "Look at the range, not the reversal.",
             "Rust ranges are half-open at the top unless they carry the ="
           ],
-          "referenceSolution": "use std::io::{self, BufRead};\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().lock().read_line(&mut line).unwrap();\n    let n: i32 = line.trim().parse().unwrap();\n    for x in (1..=n).rev() {\n        println!(\"{}\", x);\n    }\n}"
+          "referenceSolution": "use std::io::{self, BufRead};\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().lock().read_line(&mut line).unwrap();\n    let n: i32 = line.trim().parse().unwrap();\n    for x in (1..=n).rev() {\n        println!(\"{}\", x);\n    }\n}",
+          "difficulty": 2
         },
         {
           "id": "ps-23-2",
@@ -11269,7 +11335,8 @@
             "What does the remainder of an even number equal?",
             "Check which comparison the Even branch uses."
           ],
-          "referenceSolution": "use std::io::{self, BufRead};\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().lock().read_line(&mut line).unwrap();\n    let n: i32 = line.trim().parse().unwrap();\n    if n % 2 == 0 {\n        println!(\"even\");\n    } else {\n        println!(\"odd\");\n    }\n}"
+          "referenceSolution": "use std::io::{self, BufRead};\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().lock().read_line(&mut line).unwrap();\n    let n: i32 = line.trim().parse().unwrap();\n    if n % 2 == 0 {\n        println!(\"even\");\n    } else {\n        println!(\"odd\");\n    }\n}",
+          "difficulty": 3
         },
         {
           "id": "ps-23-3",
@@ -11312,7 +11379,8 @@
             "Print the total before the loop and after it.",
             "Check the initial value of the accumulator."
           ],
-          "referenceSolution": "use std::io::{self, BufRead};\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().lock().read_line(&mut line).unwrap();\n    let n: i32 = line.trim().parse().unwrap();\n    let mut total = 0;\n    for x in 1..=n {\n        total += x;\n    }\n    println!(\"{}\", total);\n}"
+          "referenceSolution": "use std::io::{self, BufRead};\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().lock().read_line(&mut line).unwrap();\n    let n: i32 = line.trim().parse().unwrap();\n    let mut total = 0;\n    for x in 1..=n {\n        total += x;\n    }\n    println!(\"{}\", total);\n}",
+          "difficulty": 1
         }
       ],
       "theory": [
@@ -11739,7 +11807,8 @@
             "A map applies one expression to every value",
             "Print one result per line"
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let values: Vec<i64> = (0..n).map(|_| it.next().unwrap().parse().unwrap()).collect();\n    for doubled in values.iter().map(|v| v * 2) {\n        println!(\"{}\", doubled);\n    }\n}\n"
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let values: Vec<i64> = (0..n).map(|_| it.next().unwrap().parse().unwrap()).collect();\n    for doubled in values.iter().map(|v| v * 2) {\n        println!(\"{}\", doubled);\n    }\n}\n",
+          "difficulty": 2
         },
         {
           "id": "ps-24-2",
@@ -11766,7 +11835,8 @@
             "A filter keeps the values whose predicate is true",
             "Keep the original order and print one per line"
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let threshold: i64 = it.next().unwrap().parse().unwrap();\n    let values: Vec<i64> = (0..n).map(|_| it.next().unwrap().parse().unwrap()).collect();\n    for kept in values.iter().filter(|v| **v >= threshold) {\n        println!(\"{}\", kept);\n    }\n}\n"
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let threshold: i64 = it.next().unwrap().parse().unwrap();\n    let values: Vec<i64> = (0..n).map(|_| it.next().unwrap().parse().unwrap()).collect();\n    for kept in values.iter().filter(|v| **v >= threshold) {\n        println!(\"{}\", kept);\n    }\n}\n",
+          "difficulty": 3
         },
         {
           "id": "ps-24-3",
@@ -11793,7 +11863,8 @@
             "A fold or a reduce accumulates a single number",
             "Pick a type wide enough: squares outgrow 32 bits quickly"
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let values: Vec<i64> = (0..n).map(|_| it.next().unwrap().parse().unwrap()).collect();\n    let total: i64 = values.iter().map(|v| v * v).sum();\n    println!(\"{}\", total);\n}\n"
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let values: Vec<i64> = (0..n).map(|_| it.next().unwrap().parse().unwrap()).collect();\n    let total: i64 = values.iter().map(|v| v * v).sum();\n    println!(\"{}\", total);\n}\n",
+          "difficulty": 1
         }
       ],
       "theory": [
@@ -12619,7 +12690,8 @@
             "Too small means move the left pointer; too big means move the right one",
             "Each element is visited once, so the scan is linear"
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let nums: Vec<i64> = input.split_whitespace()\n        .map(|s| s.parse().unwrap()).collect();\n    let n = nums[0] as usize;\n    let values: Vec<i64> = nums[1..1 + n].to_vec();\n    let target = nums[1 + n];\n    let mut left = 0usize;\n    let mut right = n - 1;\n    let mut found = false;\n    while left < right {\n        let total = values[left] + values[right];\n        if total == target {\n            println!(\"{} {}\", values[left], values[right]);\n            found = true;\n            break;\n        }\n        if total < target {\n            left += 1;\n        } else {\n            right -= 1;\n        }\n    }\n    if !found {\n        println!(\"none\");\n    }\n}\n"
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let nums: Vec<i64> = input.split_whitespace()\n        .map(|s| s.parse().unwrap()).collect();\n    let n = nums[0] as usize;\n    let values: Vec<i64> = nums[1..1 + n].to_vec();\n    let target = nums[1 + n];\n    let mut left = 0usize;\n    let mut right = n - 1;\n    let mut found = false;\n    while left < right {\n        let total = values[left] + values[right];\n        if total == target {\n            println!(\"{} {}\", values[left], values[right]);\n            found = true;\n            break;\n        }\n        if total < target {\n            left += 1;\n        } else {\n            right -= 1;\n        }\n    }\n    if !found {\n        println!(\"none\");\n    }\n}\n",
+          "difficulty": 3
         },
         {
           "id": "ps-26-2",
@@ -12646,7 +12718,8 @@
             "Each step adds the entering number and drops the leaving one",
             "If k is larger than N there is no window at all"
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let nums: Vec<i64> = input.split_whitespace()\n        .map(|s| s.parse().unwrap()).collect();\n    let n = nums[0] as usize;\n    let k = nums[1] as usize;\n    let values: Vec<i64> = nums[2..2 + n].to_vec();\n    if k > n {\n        println!(\"none\");\n        return;\n    }\n    let mut window: i64 = values[..k].iter().sum();\n    let mut best = window;\n    for i in k..n {\n        window += values[i] - values[i - k];\n        if window > best {\n            best = window;\n        }\n    }\n    println!(\"{}\", best);\n}\n"
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let nums: Vec<i64> = input.split_whitespace()\n        .map(|s| s.parse().unwrap()).collect();\n    let n = nums[0] as usize;\n    let k = nums[1] as usize;\n    let values: Vec<i64> = nums[2..2 + n].to_vec();\n    if k > n {\n        println!(\"none\");\n        return;\n    }\n    let mut window: i64 = values[..k].iter().sum();\n    let mut best = window;\n    for i in k..n {\n        window += values[i] - values[i - k];\n        if window > best {\n            best = window;\n        }\n    }\n    println!(\"{}\", best);\n}\n",
+          "difficulty": 2
         },
         {
           "id": "ps-26-3",
@@ -12673,7 +12746,8 @@
             "Mismatch means no; meeting in the middle means yes",
             "A single letter is a palindrome of itself"
           ],
-          "referenceSolution": "use std::io::{self, BufRead};\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().lock().read_line(&mut line).unwrap();\n    let word: Vec<char> = line.trim().chars().collect();\n    let mut left = 0usize;\n    let mut right = word.len().saturating_sub(1);\n    let mut answer = \"yes\";\n    while left < right {\n        if word[left] != word[right] {\n            answer = \"no\";\n            break;\n        }\n        left += 1;\n        right -= 1;\n    }\n    println!(\"{}\", answer);\n}\n"
+          "referenceSolution": "use std::io::{self, BufRead};\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().lock().read_line(&mut line).unwrap();\n    let word: Vec<char> = line.trim().chars().collect();\n    let mut left = 0usize;\n    let mut right = word.len().saturating_sub(1);\n    let mut answer = \"yes\";\n    while left < right {\n        if word[left] != word[right] {\n            answer = \"no\";\n            break;\n        }\n        left += 1;\n        right -= 1;\n    }\n    println!(\"{}\", answer);\n}\n",
+          "difficulty": 1
         }
       ],
       "theory": [
@@ -13100,7 +13174,8 @@
             "Keep the first interval that starts at or after the end of the last one taken",
             "The count of kept intervals is the answer"
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let mut intervals: Vec<(i64, i64)> = (0..n)\n        .map(|_| (\n            it.next().unwrap().parse().unwrap(),\n            it.next().unwrap().parse().unwrap(),\n        ))\n        .collect();\n    intervals.sort_by_key(|iv| iv.1);\n    let mut count: i64 = 0;\n    let mut last_end = i64::MIN;\n    for (start, end) in intervals {\n        if start >= last_end {\n            count += 1;\n            last_end = end;\n        }\n    }\n    println!(\"{}\", count);\n}\n"
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let mut intervals: Vec<(i64, i64)> = (0..n)\n        .map(|_| (\n            it.next().unwrap().parse().unwrap(),\n            it.next().unwrap().parse().unwrap(),\n        ))\n        .collect();\n    intervals.sort_by_key(|iv| iv.1);\n    let mut count: i64 = 0;\n    let mut last_end = i64::MIN;\n    for (start, end) in intervals {\n        if start >= last_end {\n            count += 1;\n            last_end = end;\n        }\n    }\n    println!(\"{}\", count);\n}\n",
+          "difficulty": 3
         },
         {
           "id": "ps-27-2",
@@ -13127,7 +13202,8 @@
             "Walk both lists at once: an arrival before the next departure needs a new platform",
             "The peak of the running count is the answer"
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let mut arrivals: Vec<i64> = (0..n).map(|_| it.next().unwrap().parse().unwrap()).collect();\n    let mut departures: Vec<i64> = (0..n).map(|_| it.next().unwrap().parse().unwrap()).collect();\n    arrivals.sort();\n    departures.sort();\n    let mut used: i64 = 0;\n    let mut peak: i64 = 0;\n    let mut i = 0usize;\n    let mut j = 0usize;\n    while i < n {\n        if j < n && departures[j] < arrivals[i] {\n            used -= 1;\n            j += 1;\n        } else {\n            used += 1;\n            i += 1;\n            if used > peak {\n                peak = used;\n            }\n        }\n    }\n    println!(\"{}\", peak);\n}\n"
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let n: usize = it.next().unwrap().parse().unwrap();\n    let mut arrivals: Vec<i64> = (0..n).map(|_| it.next().unwrap().parse().unwrap()).collect();\n    let mut departures: Vec<i64> = (0..n).map(|_| it.next().unwrap().parse().unwrap()).collect();\n    arrivals.sort();\n    departures.sort();\n    let mut used: i64 = 0;\n    let mut peak: i64 = 0;\n    let mut i = 0usize;\n    let mut j = 0usize;\n    while i < n {\n        if j < n && departures[j] < arrivals[i] {\n            used -= 1;\n            j += 1;\n        } else {\n            used += 1;\n            i += 1;\n            if used > peak {\n                peak = used;\n            }\n        }\n    }\n    println!(\"{}\", peak);\n}\n",
+          "difficulty": 2
         },
         {
           "id": "ps-27-3",
@@ -13154,7 +13230,8 @@
             "Square the result of the smaller power, then multiply by the base if the exponent was odd",
             "Apply the modulus at every step to keep the numbers small"
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let a: u64 = it.next().unwrap().parse().unwrap();\n    let b: u64 = it.next().unwrap().parse().unwrap();\n    let m: u64 = it.next().unwrap().parse().unwrap();\n    let mut result: u64 = 1 % m;\n    let mut base: u64 = a % m;\n    let mut exp: u64 = b;\n    while exp > 0 {\n        if exp % 2 == 1 result = (result * base) % m;\n        base = (base * base) % m;\n        exp /= 2;\n    }\n    println!(\"{}\", result);\n}\n"
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let a: u64 = it.next().unwrap().parse().unwrap();\n    let b: u64 = it.next().unwrap().parse().unwrap();\n    let m: u64 = it.next().unwrap().parse().unwrap();\n    let mut result: u64 = 1 % m;\n    let mut base: u64 = a % m;\n    let mut exp: u64 = b;\n    while exp > 0 {\n        if exp % 2 == 1 result = (result * base) % m;\n        base = (base * base) % m;\n        exp /= 2;\n    }\n    println!(\"{}\", result);\n}\n",
+          "difficulty": 1
         }
       ],
       "theory": [

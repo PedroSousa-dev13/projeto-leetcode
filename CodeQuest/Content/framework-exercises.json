@@ -8,7 +8,7 @@
           "id": "fw-django-1",
           "title": "URL resolver",
           "description": "Django routes a request by matching the path against the patterns in urls.py. Read N patterns (one per line) and then a path. Print the first pattern that matches, followed by its captured parameters as name=value pairs separated by spaces. <int:name> captures digits and prints an integer; <str:name> captures anything without a slash. Print 404 when nothing matches.",
-          "starterCode": "import re\nimport sys\n\n# le a entrada, resolve a rota e imprime o resultado\n",
+          "starterCode": "import re\nimport sys\n\n# read the input, resolve the route and print the result\n",
           "xpReward": 40,
           "testCases": [
             {
@@ -38,7 +38,7 @@
           "id": "fw-django-2",
           "title": "Template render",
           "description": "A template renders {{ name }} placeholders from a context. Read a template line, then context lines in the form name=value. Print the rendered line: every placeholder that has a value is replaced, an unknown placeholder is left as it is, and context entries nobody asked for are ignored.",
-          "starterCode": "import re\nimport sys\n\n# le o template e o contexto e imprime o resultado\n",
+          "starterCode": "import re\nimport sys\n\n# read the template and the context, then print the result\n",
           "xpReward": 35,
           "testCases": [
             {
@@ -68,7 +68,7 @@
           "id": "fw-django-3",
           "title": "QuerySet filter",
           "description": "Read a number of records 'name|year' and then a minimum year. Print the names whose year is at least the minimum, in alphabetical order, one per line.",
-          "starterCode": "# le os registos e o ano minimo; imprime os nomes\n",
+          "starterCode": "# read the records and the minimum year, then print the names\n",
           "xpReward": 40,
           "testCases": [
             {
@@ -85,7 +85,7 @@
             }
           ],
           "hints": [
-            "A QuerySet filtra antes de ordenar.",
+            "A QuerySet filters before it sorts.",
             "Split each record on '|' and compare the year as an integer."
           ],
           "referenceSolution": "import sys\n\nlines = sys.stdin.read().split('\\n')\nn = int(lines[0])\nrecords = [(lines[1+i].split('|')[0], int(lines[1+i].split('|')[1])) for i in range(n)]\nminimum = int(lines[1+n])\nfor name, year in sorted(records):\n    if year >= minimum:\n        print(name)\n"
@@ -94,7 +94,7 @@
           "id": "fw-django-4",
           "title": "Form validation",
           "description": "Read lines of text. Print valid for a line that contains exactly one '@', a dot after it, and no spaces; invalid otherwise. Stop at an empty line.",
-          "starterCode": "# valida cada linha como se fosse um email\n",
+          "starterCode": "# validate each line as if it were an email\n",
           "xpReward": 35,
           "testCases": [
             {
@@ -122,7 +122,7 @@
           "id": "fw-fastapi-1",
           "title": "Path validation",
           "description": "FastAPI validates a path parameter from its type annotation. Read a route with exactly one parameter, the declared type (int or str) and a path. Print '200 <value>' when the segment converts (int must be a whole number, str accepts anything without a slash) or '422 <route>' when it does not.",
-          "starterCode": "import re\nimport sys\n\n# le rota, tipo e caminho; imprime 200 <valor> ou 422 <rota>\n",
+          "starterCode": "import re\nimport sys\n\n# read the route, the type and the path; print 200 <value> or 422 <route>\n",
           "xpReward": 40,
           "testCases": [
             {
@@ -152,7 +152,7 @@
           "id": "fw-fastapi-2",
           "title": "Dependency chain",
           "description": "A dependency may depend on other dependencies. Read lines 'name=dep1,dep2' and print the creation order: every dependency is created after the ones it needs. When two beans are independent, keep the order they were declared in.",
-          "starterCode": "import sys\n\n# le as dependencias e imprime a ordem de criacao\n",
+          "starterCode": "import sys\n\n# read the dependencies and print the creation order\n",
           "xpReward": 45,
           "testCases": [
             {
@@ -182,7 +182,7 @@
           "id": "fw-fastapi-3",
           "title": "Status code",
           "description": "Read an operation name (create, delete, get or update) and print the HTTP status FastAPI would normally use: create=201, delete=204, get=200, update=200, otherwise 400.",
-          "starterCode": "# imprime o codigo de status da operacao\n",
+          "starterCode": "# print the status code of the operation\n",
           "xpReward": 30,
           "testCases": [
             {
@@ -212,7 +212,7 @@
           "id": "fw-fastapi-4",
           "title": "Query string",
           "description": "Read a query string such as page=2&sort=name and print the pairs sorted by key, separated by spaces. Ignore empty pairs.",
-          "starterCode": "# analisa a query string e imprime os pares ordenados\n",
+          "starterCode": "# parse the query string and print the sorted pairs\n",
           "xpReward": 35,
           "testCases": [
             {
@@ -857,7 +857,7 @@
           "id": "fw-flask-1",
           "title": "Route decorator",
           "description": "Read route declarations '@app.route(\"/path\")' one per line. Print the paths in declaration order, one per line.",
-          "starterCode": "# extrai os caminhos dos decoradores\n",
+          "starterCode": "# extract the paths from the decorators\n",
           "xpReward": 35,
           "testCases": [
             {
@@ -879,7 +879,7 @@
           "id": "fw-flask-2",
           "title": "Request args",
           "description": "Read a query string and a key. Print the value for that key, or none when absent.",
-          "starterCode": "# le a query string e a chave\n",
+          "starterCode": "# read the query string and the key\n",
           "xpReward": 30,
           "testCases": [
             {

@@ -36,6 +36,10 @@ Regras práticas:
   empréstimo, `Rc`/`Arc` e `RefCell`; em C++ a Regra dos Três/Cinco, RAII e `unique_ptr`;
   em C# e Java `struct` vs `class`, `==` vs `Equals`, boxing e o coletor; em Python
   referências, cópias rasas e `is` vs `==`.
+- **Tradução do conteúdo**: os **55 módulos de framework** (11 tracks) passam a ter
+  `frameworks.pt.json` completo — o gerador já tinha os ficheiros `*_pt.py`, faltava
+  correr o `build-framework-modules.py`. Os **41 exercícios de framework** também
+  ficam com títulos, enunciados e dicas em pt-PT.
 - **Paridade do Rust nos níveis 1–4**: um problema novo em cada nível (repetir a palavra,
   dobrar o número, positivo/negativo/zero, tabuada do 5). O Rust passa a **81
   problemas**, como Python, C# e Java; o C++ tem 80.

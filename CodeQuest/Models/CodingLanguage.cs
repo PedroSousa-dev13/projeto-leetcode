@@ -6,7 +6,11 @@ public enum CodingLanguage
     Java,
     CSharp,
     Cpp,
-    Rust
+    Rust,
+
+    /// <summary>Fica no fim: a ordem do enum e a ordem dos separadores, e os valores
+    /// ja guardados no progresso usam o slug, nao o indice.</summary>
+    Php
 }
 
 public static class CodingLanguageExtensions
@@ -18,6 +22,7 @@ public static class CodingLanguageExtensions
         CodingLanguage.CSharp => "C#",
         CodingLanguage.Cpp => "C++",
         CodingLanguage.Rust => "Rust",
+        CodingLanguage.Php => "PHP",
         _ => lang.ToString()
     };
 
@@ -28,6 +33,7 @@ public static class CodingLanguageExtensions
         CodingLanguage.CSharp => "csharp",
         CodingLanguage.Cpp => "cpp",
         CodingLanguage.Rust => "rust",
+        CodingLanguage.Php => "php",
         _ => "unknown"
     };
 
@@ -38,6 +44,7 @@ public static class CodingLanguageExtensions
         CodingLanguage.CSharp => "Program.cs",
         CodingLanguage.Cpp => "main.cpp",
         CodingLanguage.Rust => "main.rs",
+        CodingLanguage.Php => "main.php",
         _ => "main.txt"
     };
 
@@ -54,6 +61,7 @@ public static class CodingLanguageExtensions
         CodingLanguage.CSharp => "#68217A",
         CodingLanguage.Cpp => "#00599C",
         CodingLanguage.Rust => "#DEA584",
+        CodingLanguage.Php => "#777BB4",
         _ => "#0078D7"
     };
 }

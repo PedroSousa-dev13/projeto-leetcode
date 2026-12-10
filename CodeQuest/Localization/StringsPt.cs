@@ -17,6 +17,7 @@ public static class StringsPt
             ["RuntimeMissingCSharp"] = "O SDK .NET não está instalado ou não está no PATH. Instala o SDK .NET 8+ de dotnet.microsoft.com e confirma que 'dotnet' funciona no terminal.",
             ["RuntimeMissingCpp"] = "Não foi encontrado um compilador de C++. Instala o MinGW-w64 (g++) ou o Visual Studio com a carga de trabalho 'Desenvolvimento para Desktop com C++', e garante que o compilador está no PATH.",
             ["RuntimeMissingRust"] = "O compilador Rust não está no PATH. Instala o rustup em rustup.rs e confirma que 'rustc --version' funciona no terminal.",
+            ["RuntimeMissingPhp"] = "O PHP não está instalado ou não está no PATH. Instala o PHP 8 a partir de windows.php.net (ou XAMPP/Laragon) e confirma que 'php --version' funciona no terminal.",
             ["RuntimeMissingGeneric"] = "O runtime necessário não está instalado.",
 
             // ---- shell ----
@@ -44,7 +45,7 @@ public static class StringsPt
             ["HomeOnboardingTitle"] = "Bem-vindo ao CodeQuest",
             ["HomeOnboardingSubtitle"] = "Aprende a programar a jogar. Três passos e estás dentro.",
             ["HomeStep1Title"] = "Escolhe uma linguagem",
-            ["HomeStep1Text"] = "Python, Java, C# ou C++ - a mesma teoria, sintaxe na tua linguagem.",
+            ["HomeStep1Text"] = "A mesma teoria em todas as linguagens, na sintaxe que queres praticar.",
             ["HomeStep2Title"] = "Faz um exercício",
             ["HomeStep2Text"] = "Escreve código de verdade e corre-o contra testes escondidos.",
             ["HomeStep3Title"] = "Passa o quiz",

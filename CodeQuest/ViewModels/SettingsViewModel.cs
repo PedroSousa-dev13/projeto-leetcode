@@ -248,6 +248,7 @@ public partial class SettingsViewModel : ObservableObject
         CodingLanguage.CSharp => "https://dotnet.microsoft.com/download",
         CodingLanguage.Cpp => "https://winlibs.com/",
         CodingLanguage.Rust => "https://rustup.rs/",
+        CodingLanguage.Php => "https://windows.php.net/download/",
         _ => ""
     };
 
@@ -258,6 +259,7 @@ public partial class SettingsViewModel : ObservableObject
         CodingLanguage.CSharp => "winget install Microsoft.DotNet.SDK.8",
         CodingLanguage.Cpp => "winget install BrechtSanders.WinLibs.POSIX.UCRT",
         CodingLanguage.Rust => "winget install Rustlang.Rustup",
+        CodingLanguage.Php => "winget install PHP.PHP",
         _ => ""
     };
 }

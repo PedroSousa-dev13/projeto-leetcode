@@ -48,6 +48,7 @@ public class RuntimeDetector : IRuntimeDetector
             CodingLanguage.CSharp => "RuntimeMissingCSharp",
             CodingLanguage.Cpp => "RuntimeMissingCpp",
             CodingLanguage.Rust => "RuntimeMissingRust",
+            CodingLanguage.Php => "RuntimeMissingPhp",
             _ => "RuntimeMissingGeneric"
         });
 
@@ -58,7 +59,29 @@ public class RuntimeDetector : IRuntimeDetector
         [CodingLanguage.CSharp] = FindFirst("dotnet.exe", "dotnet"),
         [CodingLanguage.Cpp] = FindFirst("g++.exe", "g++", "cl.exe", "clang++.exe", "clang++"),
         [CodingLanguage.Rust] = FindFirst("rustc.exe", "rustc"),
+        [CodingLanguage.Php] = FindPhp(),
     };
+
+    /// <summary>
+    /// O php.exe raramente esta no PATH: o XAMPP e o Laragon instalam-no dentro da
+    /// propria pasta. FindFirst cobre o PATH e as pastas conhecidas; o Laragon
+    /// acrescenta um nivel de versao (bin\php\php-8.x\php.exe).
+    /// </summary>
+    private string? FindPhp()
+    {
+        var onPath = FindFirst("php.exe", "php");
+        if (onPath is not null || !_machineSources)
+            return onPath;
+
+        foreach (var root in new[] { @"C:\laragon\bin\php", @"C:\tools\php" })
+        {
+            var nested = SearchOneLevelDeep(root, "php.exe");
+            if (nested is not null)
+                return nested;
+        }
+
+        return null;
+    }
 
     private string? FindFirst(params string[] executables)
     {
@@ -184,6 +207,9 @@ public class RuntimeDetector : IRuntimeDetector
             @"C:\msys64\mingw64\bin",
             Path.Combine(programData, "mingw64", "bin"),
             Path.Combine(programData, "chocolatey", "bin"),
+            @"C:\xampp\php",
+            @"C:\php",
+            Path.Combine(programFiles, "PHP"),
         };
 
         foreach (var dir in candidates)

@@ -139,8 +139,9 @@ public static class ContentTranslator
 
     /// <summary>
     /// Traduz uma string: primeiro a frase inteira, depois só a primeira linha quando
-    /// o resto é código (os enunciados "O que imprime isto?" seguidos do excerto).
-    /// Devolve null quando não há tradução, para o original ficar intacto.
+    /// o resto é código (os enunciados "O que imprime isto?" seguidos do excerto) e,
+    /// por fim, só a última linha quando o enunciado começa com código e acaba numa
+    /// pergunta. Devolve null quando não há tradução, para o original ficar intacto.
     /// </summary>
     private static string? TranslateText(string text, Dictionary<string, string> table)
     {
@@ -152,8 +153,17 @@ public static class ContentTranslator
             return null;
 
         var header = text[..newline];
-        return table.TryGetValue(header, out var headerPt)
-            ? headerPt + text[newline..]
+        if (table.TryGetValue(header, out var headerPt))
+            return headerPt + text[newline..];
+
+        // Enunciados que abrem com código e fecham com a pergunta em prosa.
+        var lastBreak = text.LastIndexOf('\n');
+        if (lastBreak <= newline)
+            return null;
+
+        var footer = text[(lastBreak + 1)..];
+        return table.TryGetValue(footer, out var footerPt)
+            ? text[..(lastBreak + 1)] + footerPt
             : null;
     }
 }

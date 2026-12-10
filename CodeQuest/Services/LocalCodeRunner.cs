@@ -163,6 +163,18 @@ public class LocalCodeRunner(IRuntimeDetector detector) : ICodeRunner
                 return new Preparation(new PreparedRun(exe, "", workDir), null);
             }
 
+            case CodingLanguage.Php:
+            {
+                // PHP nao compila: o interpretador le o ficheiro e corre-o. A pasta do
+                // php.exe entra no PATH do run para o binario encontrar as suas DLLs
+                // quando o XAMPP ou o Laragon o instalam fora do PATH.
+                var file = Path.Combine(workDir, language.FileName());
+                await File.WriteAllTextAsync(file, code, ct);
+                var php = detector.GetExecutablePath(language);
+                return new Preparation(
+                    new PreparedRun(php, Quote(file), workDir, Path.GetDirectoryName(php)), null);
+            }
+
             default:
                 return new Preparation(null, RunResult.MissingRuntime(LocalizationService.T("RunUnsupportedLanguage")));
         }

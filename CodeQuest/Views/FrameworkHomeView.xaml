@@ -5,83 +5,268 @@
              xmlns:loc="clr-namespace:CodeQuest.Localization">
     <ScrollViewer Style="{StaticResource PageScroll}">
         <StackPanel Style="{StaticResource PageContent}">
-            <TextBlock Text="Frameworks" Style="{StaticResource PageTitle}" />
-            <TextBlock Text="O que se usa no mercado, por linguagem: lê o módulo, pratica com o quiz e resolve os exercícios."
-                       Style="{StaticResource MutedText}" Margin="0,0,0,12" TextWrapping="Wrap" />
-            <TextBlock Text="{Binding HeadlineText}" Style="{StaticResource SectionTitle}" Margin="0,0,0,20" />
 
-            <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
-                <Button Content="{loc:Tr ShellNavLearn}" Style="{StaticResource AccentButton}" Command="{Binding OpenLearnCommand}" />
-                <Button Content="{loc:Tr ShellNavQuizzes}" Style="{StaticResource FlatButton}" Margin="8,0,0,0" Command="{Binding OpenQuizzesCommand}" />
-                <Button Content="{loc:Tr ShellNavExercises}" Style="{StaticResource FlatButton}" Margin="4,0,0,0" Command="{Binding OpenExercisesCommand}" />
+            <!-- Linha de topo: cumprimento, streak e progresso de nível -->
+            <Grid Margin="0,0,0,28">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                    <TextBlock Text="{loc:Tr HomeGreeting}" Style="{StaticResource HeroTitle}" />
+                    <TextBlock Text="{loc:Tr FwHomeSubtitle}"
+                               Style="{StaticResource MutedText}" Margin="0,0,0,12" MaxWidth="560" HorizontalAlignment="Left"
+                               TextWrapping="Wrap" />
+                    <StackPanel Orientation="Horizontal">
+                        <Border Background="{StaticResource AccentSoftBrush}" CornerRadius="4" Padding="10,5">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource IconFlame}" Fill="{StaticResource AccentBrush}"
+                                      Width="12" Height="12" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,6,0" />
+                                <TextBlock Text="{Binding StreakText}" FontSize="12"
+                                           Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="24,0,0,0">
+                    <Grid Width="60" Height="60">
+                        <controls:ProgressRing Value="{Binding Player.IntoLevel}"
+                                               Maximum="{Binding Player.Span}"
+                                               Thickness="3"
+                                               TrackBrush="{StaticResource LineBrush}"
+                                               ProgressBrush="{StaticResource AccentBrush}" />
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding Player.Level}"
+                                       FontSize="20" FontWeight="Bold" Foreground="{StaticResource AccentBrush}"
+                                       HorizontalAlignment="Center" />
+                            <TextBlock Text="{loc:Tr CommonLevel}" FontFamily="{StaticResource MonoFont}" FontSize="8"
+                                       Foreground="{StaticResource FaintBrush}" HorizontalAlignment="Center" />
+                        </StackPanel>
+                    </Grid>
+
+                    <StackPanel Margin="14,0,0,0" VerticalAlignment="Center" Width="220">
+                        <TextBlock Text="{loc:Tr HomeXpTotal}" Style="{StaticResource LabelText}" Margin="0,0,0,2" />
+                        <StackPanel Orientation="Horizontal">
+                            <controls:AnimatedNumber Value="{Binding Player.TotalXp}"
+                                                     FontFamily="{StaticResource MonoFont}" FontSize="22" FontWeight="SemiBold"
+                                                     Foreground="{StaticResource TextBrush}" />
+                            <TextBlock Text=" XP" FontFamily="{StaticResource MonoFont}" FontSize="12"
+                                       Foreground="{StaticResource MutedBrush}" VerticalAlignment="Bottom" Margin="0,0,0,3" />
+                        </StackPanel>
+                        <TextBlock Text="{Binding HeadlineText}"
+                                   Style="{StaticResource MutedText}" FontSize="11" TextWrapping="Wrap" />
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+
+            <!-- Continuar + próximo passo, escondidos no primeiro arranque -->
+            <StackPanel Visibility="{Binding ShowContinue, Converter={StaticResource BoolToVisibility}}">
+                <Border Style="{StaticResource Card}" Padding="24" Margin="0,0,0,12"
+                        Visibility="{Binding HasContinue, Converter={StaticResource BoolToVisibility}}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Width="52" Height="52" CornerRadius="4"
+                                Background="{StaticResource AccentSoftBrush}" BorderBrush="{Binding Continue.AccentColor}"
+                                BorderThickness="1" VerticalAlignment="Center">
+                            <Image Style="{StaticResource TechnologyIcon}" Source="{Binding Continue.Icon}"
+                                   Width="34" Height="34" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+
+                        <StackPanel Grid.Column="1" Margin="16,0,12,0" VerticalAlignment="Center">
+                            <TextBlock Text="{loc:Tr HomeContinue}" Style="{StaticResource LabelText}" Margin="0,0,0,2" />
+                            <TextBlock Text="{Binding Continue.Title}" FontSize="18" FontWeight="SemiBold"
+                                       Foreground="{StaticResource TextBrush}" TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding Continue.Detail}" Style="{StaticResource MutedText}" Margin="0,2,0,0" />
+                        </StackPanel>
+
+                        <Button Grid.Column="2" Content="{Binding Continue.ActionLabel}" Style="{StaticResource AccentButton}"
+                                Padding="22,10" VerticalAlignment="Center" Command="{Binding ResumeQuizCommand}" />
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0,0,0,12"
+                        Visibility="{Binding HasNextStep, Converter={StaticResource BoolToVisibility}}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="{Binding NextStep.Icon}" Foreground="{StaticResource MutedBrush}"
+                                   FontFamily="{StaticResource MonoFont}" FontWeight="Bold" FontSize="16"
+                                   VerticalAlignment="Center" Margin="0,0,14,0" />
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding NextStep.Title}" FontSize="13" FontWeight="SemiBold"
+                                       Foreground="{StaticResource TextBrush}" />
+                            <TextBlock Text="{Binding NextStep.Detail}" Style="{StaticResource MutedText}" />
+                        </StackPanel>
+                        <Button Grid.Column="2" Content="{Binding NextStep.ActionLabel}" Style="{StaticResource FlatButton}"
+                                VerticalAlignment="Center" Command="{Binding OpenNextStepCommand}" />
+                    </Grid>
+                </Border>
             </StackPanel>
 
-            <ItemsControl ItemsSource="{Binding Cards}" AlternationCount="2">
-                <ItemsControl.ItemContainerStyle>
-                    <Style TargetType="ContentPresenter">
-                        <Setter Property="Margin" Value="0,0,12,12" />
-                        <Style.Triggers>
-                            <Trigger Property="ItemsControl.AlternationIndex" Value="1">
-                                <Setter Property="Margin" Value="0,0,0,12" />
-                            </Trigger>
-                        </Style.Triggers>
-                    </Style>
-                </ItemsControl.ItemContainerStyle>
-                <ItemsControl.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <UniformGrid Columns="2" />
-                    </ItemsPanelTemplate>
-                </ItemsControl.ItemsPanel>
+            <!-- Onboarding: o primeiro arranque é uma entrada, não um erro -->
+            <Border Style="{StaticResource Card}" Padding="28,24" Margin="0,0,0,12"
+                    Visibility="{Binding ShowOnboarding, Converter={StaticResource BoolToVisibility}}">
+                <StackPanel>
+                    <TextBlock Text="{loc:Tr FwHomeOnboardingTitle}" FontSize="20" FontWeight="SemiBold"
+                               Foreground="{StaticResource TextBrush}" Margin="0,0,0,4" />
+                    <TextBlock Text="{loc:Tr FwHomeOnboardingSubtitle}"
+                               Style="{StaticResource MutedText}" Margin="0,0,0,18" TextWrapping="Wrap" />
+
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" Width="26" Height="26" CornerRadius="13"
+                                Background="{StaticResource AccentSoftBrush}" VerticalAlignment="Top">
+                            <TextBlock Text="1" Foreground="{StaticResource AccentBrush}" FontWeight="Bold" FontSize="12"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                            <TextBlock Text="{loc:Tr FwHomeStep1Title}" FontSize="14" FontWeight="SemiBold"
+                                       Foreground="{StaticResource TextBrush}" />
+                            <TextBlock Text="{loc:Tr FwHomeStep1Text}" Style="{StaticResource MutedText}" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" Width="26" Height="26" CornerRadius="13"
+                                Background="{StaticResource AccentSoftBrush}" VerticalAlignment="Top">
+                            <TextBlock Text="2" Foreground="{StaticResource AccentBrush}" FontWeight="Bold" FontSize="12"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                            <TextBlock Text="{loc:Tr FwHomeStep2Title}" FontSize="14" FontWeight="SemiBold"
+                                       Foreground="{StaticResource TextBrush}" />
+                            <TextBlock Text="{loc:Tr FwHomeStep2Text}" Style="{StaticResource MutedText}" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid Margin="0,0,0,20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" Width="26" Height="26" CornerRadius="13"
+                                Background="{StaticResource AccentSoftBrush}" VerticalAlignment="Top">
+                            <TextBlock Text="3" Foreground="{StaticResource AccentBrush}" FontWeight="Bold" FontSize="12"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                            <TextBlock Text="{loc:Tr FwHomeStep3Title}" FontSize="14" FontWeight="SemiBold"
+                                       Foreground="{StaticResource TextBrush}" />
+                            <TextBlock Text="{loc:Tr FwHomeStep3Text}" Style="{StaticResource MutedText}" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Grid>
+
+                    <Button Content="{loc:Tr FwHomeStart}" Style="{StaticResource AccentButton}" HorizontalAlignment="Left"
+                            Padding="22,10" Command="{Binding StartCommand}" />
+                </StackPanel>
+            </Border>
+
+            <!-- Próxima conquista, com anel de progresso -->
+            <Border Style="{StaticResource Card}" Margin="0,0,0,12"
+                    Visibility="{Binding HasFeaturedAchievement, Converter={StaticResource BoolToVisibility}}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <Grid Grid.Column="0" Width="48" Height="48" VerticalAlignment="Center">
+                        <controls:ProgressRing Value="{Binding FeaturedAchievement.Progress}"
+                                               Maximum="{Binding FeaturedAchievement.Target}"
+                                               Thickness="2"
+                                               TrackBrush="{StaticResource LineBrush}"
+                                               ProgressBrush="{StaticResource AccentBrush}" />
+                        <Image Source="{Binding FeaturedAchievement.Icon}" Width="22" Height="22"
+                               Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Grid>
+
+                    <StackPanel Grid.Column="1" Margin="14,0,12,0" VerticalAlignment="Center">
+                        <TextBlock Text="{loc:Tr HomeNextAchievement}" Style="{StaticResource LabelText}" Margin="0,0,0,2" />
+                        <TextBlock Text="{Binding FeaturedAchievement.Title}" FontSize="15" FontWeight="SemiBold"
+                                   Foreground="{StaticResource TextBrush}" />
+                        <TextBlock Text="{Binding FeaturedAchievement.Description}" Style="{StaticResource MutedText}" />
+                    </StackPanel>
+
+                    <TextBlock Grid.Column="2" Text="{Binding FeaturedAchievement.ProgressText}"
+                               FontFamily="{StaticResource MonoFont}" FontSize="11"
+                               Foreground="{StaticResource FaintBrush}" VerticalAlignment="Center" />
+                </Grid>
+            </Border>
+
+            <!-- Últimos 7 dias -->
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="{loc:Tr HomeLast7Days}" Style="{StaticResource LabelText}" Margin="0,0,0,8" />
+                    <controls:StreakDots Streak="{Binding CurrentStreak}"
+                                         ActiveToday="{Binding ActiveToday}"
+                                         DotBrush="{StaticResource AccentBrush}"
+                                         TrackBrush="{StaticResource LineBrush}"
+                                         TodayBrush="{StaticResource MutedBrush}"
+                                         HorizontalAlignment="Left" />
+                    <TextBlock Text="{loc:Tr HomeLast7DaysHint}"
+                               Style="{StaticResource MutedText}" FontSize="11" Margin="0,8,0,0" />
+                </StackPanel>
+            </Border>
+
+            <!-- Explorar frameworks: agrupadas pela linguagem (FW-4) -->
+            <TextBlock Text="{loc:Tr FwHomeExplore}" Style="{StaticResource EyebrowText}" Margin="0,12,0,8" />
+            <ItemsControl ItemsSource="{Binding Groups}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Border Style="{StaticResource Card}" Padding="18,16" BorderBrush="{Binding AccentColor}">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="Auto" />
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="40" />
-                                </Grid.ColumnDefinitions>
+                        <StackPanel Margin="0,0,0,12">
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                <Image Style="{StaticResource TechnologyIcon}" Source="{Binding Icon}"
+                                       Width="16" Height="16" VerticalAlignment="Center" Margin="0,0,6,0" />
+                                <TextBlock Text="{Binding Name}" FontSize="12" FontWeight="SemiBold"
+                                           Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" />
+                            </StackPanel>
 
-                                <Border Grid.Column="0" Width="44" Height="44" CornerRadius="4"
-                                        Background="{StaticResource ElevatedBrush}"
-                                        BorderBrush="{Binding AccentColor}" BorderThickness="1.5"
-                                        VerticalAlignment="Center">
-                                    <Image Style="{StaticResource TechnologyIcon}" Source="{Binding Icon}"
-                                           Width="30" Height="30" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                </Border>
-
-                                <StackPanel Grid.Column="1" Margin="12,0,10,0" VerticalAlignment="Center">
-                                    <TextBlock Text="{Binding Name}" FontSize="18" FontWeight="SemiBold"
-                                               FontFamily="{StaticResource DisplayFont}"
-                                               Foreground="{StaticResource TextBrush}"
-                                               TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
-                                    <TextBlock Text="{Binding Tagline}" Style="{StaticResource MutedText}" FontSize="11"
-                                               TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
-                                    <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
-                                        <Border Style="{StaticResource Badge}">
-                                            <TextBlock Text="{Binding ModulesText}" FontFamily="{StaticResource MonoFont}"
-                                                       FontSize="10" Foreground="{StaticResource MutedBrush}" />
-                                        </Border>
-                                        <Border Style="{StaticResource Badge}" Margin="6,0,0,0">
-                                            <TextBlock Text="{Binding ExercisesText}" FontFamily="{StaticResource MonoFont}"
-                                                       FontSize="10" Foreground="{StaticResource MutedBrush}" />
-                                        </Border>
-                                    </StackPanel>
-                                    <TextBlock Text="{Binding NextStepText}" Style="{StaticResource MutedText}" FontSize="11"
-                                               Margin="0,6,0,0" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
-                                </StackPanel>
-
-                                <Grid Grid.Column="2" Width="40" Height="40" VerticalAlignment="Center">
-                                    <controls:ProgressRing Value="{Binding ProgressValue}" Maximum="{Binding TotalModules}"
-                                                           Thickness="3"
-                                                           TrackBrush="{StaticResource LineBrush}"
-                                                           ProgressBrush="{Binding AccentColor}" />
-                                    <TextBlock Text="{Binding PassedModules}" FontFamily="{StaticResource MonoFont}"
-                                               FontSize="11" Foreground="{StaticResource TextBrush}"
-                                               HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                </Grid>
-                            </Grid>
-                        </Border>
+                            <ItemsControl ItemsSource="{Binding Frameworks}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <UniformGrid Columns="4" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Button Style="{StaticResource CardButton}" Padding="14,12" Margin="0,0,10,0"
+                                                AutomationProperties.Name="{Binding Name}"
+                                                Command="{Binding DataContext.OpenFrameworkCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                CommandParameter="{Binding}">
+                                            <StackPanel>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Image Style="{StaticResource TechnologyIcon}" Source="{Binding Icon}"
+                                                           Width="22" Height="22" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                                    <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="SemiBold"
+                                                               Foreground="{StaticResource TextBrush}" VerticalAlignment="Center"
+                                                               TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
+                                                </StackPanel>
+                                                <TextBlock Text="{Binding ModulesText}" FontFamily="{StaticResource MonoFont}"
+                                                           FontSize="10" Foreground="{StaticResource FaintBrush}" Margin="0,6,0,0" />
+                                            </StackPanel>
+                                        </Button>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>

@@ -1,3 +1,4 @@
+using CodeQuest.Localization;
 using CodeQuest.Models;
 using CodeQuest.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -82,6 +83,20 @@ public partial class FrameworkExercisesViewModel : ObservableObject
                 items,
                 project);
         }).ToList();
+
+        Languages = Sections
+            .GroupBy(s => s.LanguageName)
+            .Select(group => new FrameworkLanguageCard(
+                group.Key,
+                FrameworkLanguageIndex.IconFor(group.Key),
+                FrameworkLanguageIndex.AccentColorFor(group.Key),
+                group.Count(),
+                LocalizationService.Format(
+                    "FrameworksLanguageExercises",
+                    group.Count(),
+                    group.Sum(s => s.SolvedCount),
+                    group.Sum(s => s.TotalProblems))))
+            .ToList();
     }
 
     /// <summary>Turns the project metadata into rows, resolving each step's completion.</summary>
@@ -106,19 +121,48 @@ public partial class FrameworkExercisesViewModel : ObservableObject
 
     public IReadOnlyList<FrameworkExerciseSection> Sections { get; }
 
+    /// <summary>First level of the picker: one card per language, in file order.</summary>
+    public IReadOnlyList<FrameworkLanguageCard> Languages { get; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowLanguages))]
+    [NotifyPropertyChangedFor(nameof(ShowPicker))]
+    [NotifyPropertyChangedFor(nameof(LanguageSections))]
+    [NotifyPropertyChangedFor(nameof(LanguageBackText))]
+    private FrameworkLanguageCard? _selectedLanguage;
+
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ShowDetail))]
     [NotifyPropertyChangedFor(nameof(ShowPicker))]
     private FrameworkExerciseSection? _selected;
 
+    public bool ShowLanguages => SelectedLanguage is null;
+
+    public IReadOnlyList<FrameworkExerciseSection> LanguageSections =>
+        SelectedLanguage is null
+            ? []
+            : Sections.Where(s => s.LanguageName == SelectedLanguage.Name).ToList();
+
+    public string LanguageBackText =>
+        SelectedLanguage is null ? "" : LocalizationService.Format("FrameworksBackLanguage", SelectedLanguage.Name);
+
     public bool ShowDetail => Selected is not null;
-    public bool ShowPicker => Selected is null;
+    public bool ShowPicker => SelectedLanguage is not null && Selected is null;
+
+    [RelayCommand]
+    private void SelectLanguage(FrameworkLanguageCard language) => SelectedLanguage = language;
 
     [RelayCommand]
     private void SelectFramework(FrameworkExerciseSection section) => Selected = section;
 
     [RelayCommand]
-    private void Back() => Selected = null;
+    private void Back()
+    {
+        if (Selected is not null)
+            Selected = null;
+        else
+            SelectedLanguage = null;
+    }
 
     [RelayCommand]
     private void OpenProblem(FrameworkExerciseItem item)

@@ -60,7 +60,22 @@ public class FrameworkCatalog : IFrameworkCatalog
                     q.Choices.ToList(),
                     q.CorrectIndex,
                     q.Explanation,
-                    q.XpReward)).ToList())).ToList())).ToList();
+                    q.XpReward)).ToList(),
+                m.WhyItMatters,
+                m.UseCases.Select(u => new FrameworkUseCase(u.Title, u.Text)).ToList(),
+                m.Sections.Select(s => new FrameworkLessonSection(
+                    s.Title,
+                    s.Text,
+                    s.Code is null ? null : new FrameworkExample(s.Code, s.Output ?? ""))).ToList(),
+                m.CommonMistakes.Select(x => new FrameworkMistake(x.Mistake, x.Why, x.Fix)).ToList(),
+                m.Challenge is null
+                    ? null
+                    : new FrameworkChallenge(
+                        m.Challenge.Title,
+                        m.Challenge.Statement,
+                        m.Challenge.Hint,
+                        m.Challenge.Expected),
+                m.KeyPoints.ToList())).ToList())).ToList();
     }
 
     private sealed class CatalogDto
@@ -86,6 +101,41 @@ public class FrameworkCatalog : IFrameworkCatalog
         public string Description { get; set; } = "";
         public List<string> Reading { get; set; } = [];
         public List<TheoryDto> Questions { get; set; } = [];
+        public string WhyItMatters { get; set; } = "";
+        public List<UseCaseDto> UseCases { get; set; } = [];
+        public List<SectionDto> Sections { get; set; } = [];
+        public List<MistakeDto> CommonMistakes { get; set; } = [];
+        public ChallengeDto? Challenge { get; set; }
+        public List<string> KeyPoints { get; set; } = [];
+    }
+
+    private sealed class UseCaseDto
+    {
+        public string Title { get; set; } = "";
+        public string Text { get; set; } = "";
+    }
+
+    private sealed class SectionDto
+    {
+        public string Title { get; set; } = "";
+        public string Text { get; set; } = "";
+        public string? Code { get; set; }
+        public string? Output { get; set; }
+    }
+
+    private sealed class MistakeDto
+    {
+        public string Mistake { get; set; } = "";
+        public string Why { get; set; } = "";
+        public string Fix { get; set; } = "";
+    }
+
+    private sealed class ChallengeDto
+    {
+        public string Title { get; set; } = "";
+        public string Statement { get; set; } = "";
+        public string Hint { get; set; } = "";
+        public string Expected { get; set; } = "";
     }
 
     private sealed class TheoryDto

@@ -107,9 +107,13 @@ def main(argv: list[str]) -> int:
         sys.exit(f"pasta não encontrada: {folder}")
 
     rows: list[tuple[str, str, int]] = []
+    missing: list[str] = []
     for slug, label in VIEWS:
         path = folder / f"{slug}.png"
         if not path.exists():
+            # uma captura em falta esconde uma vista que não abriu: o ficheiro
+            # antigo (se existir) mediria bem e a regressão passaria.
+            missing.append(label)
             print(f"  {label:<14} (sem captura)")
             continue
         edge = content_edge(path)
@@ -117,6 +121,11 @@ def main(argv: list[str]) -> int:
             print(f"  {label:<14} (sem borda detectável)")
             continue
         rows.append((label, slug, edge))
+
+    if missing:
+        print()
+        print(f"FALHOU: sem captura para {len(missing)} vista(s): {', '.join(missing)}")
+        return 1
 
     if len(rows) < 3:
         sys.exit("capturas insuficientes para medir a dispersão")

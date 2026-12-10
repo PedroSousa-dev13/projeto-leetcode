@@ -117,11 +117,15 @@ def main() -> None:
     modules = [m for f in frameworks for m in f["modules"]]
     reading = [words(r) for m in modules for r in m["reading"]]
     questions = [q for m in modules for q in m["questions"]]
-    no_code = sum(1 for m in modules
-                  if not any("\n" in q["prompt"] or "(" in q["prompt"] for q in m["questions"]))
+    with_blocks = sum(1 for m in modules if m.get("whyItMatters"))
+    sections = [s for m in modules for s in m.get("sections", [])]
+    with_code = sum(1 for s in sections if s.get("code"))
+    key_points = [len(m.get("keyPoints", [])) for m in modules]
     print(f"tracks ......................... {len(frameworks)}  modulos={len(modules)}  questoes={len(questions)}")
+    print(f"modulos no formato novo ........ {with_blocks}/{len(modules)}")
+    print(f"seccoes com exemplo de codigo .. {with_code}/{len(sections)}")
+    print(f"pontos-chave por modulo ........ media {st.mean(key_points):.1f}" if key_points else "pontos-chave por modulo ........ 0")
     print(f"palavras de leitura por modulo . media {st.mean(reading) * len(reading) / len(modules):.0f}")
-    print(f"modulos sem um excerto de codigo {no_code}/{len(modules)}")
     print(f"explicacao mediana ............. {st.median([len(q['explanation'].split()) for q in questions]):.0f}p")
     fw_ex = json.loads((CONTENT / "framework-exercises.json").read_text(encoding="utf-8"))["tracks"]
     exs = [p for t in fw_ex for p in t["problems"]]

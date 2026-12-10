@@ -48,6 +48,9 @@ if (-not $Exe) { $Exe = Join-Path $root "CodeQuest\bin\Debug\net8.0-windows\Code
 if (-not $OutDir) { $OutDir = Join-Path $root ".ui-check" }
 if (-not (Test-Path $Exe)) { throw "exe não encontrado: $Exe (corre 'dotnet build' primeiro)" }
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
+# As capturas são saída descartável: limpar no início garante que uma vista que
+# não abriu aparece como "sem captura" em vez de reaproveitar a imagem de ontem.
+Get-ChildItem -Path $OutDir -Filter *.png -ErrorAction SilentlyContinue | Remove-Item -Force
 
 # A janela é procurada pelo pid do processo: o shell é recriado quando o tema
 # muda e o elemento apanhado no arranque pode ficar sem handle (a conversão
@@ -63,7 +66,10 @@ function Resolve-Shell($shell) {
     }
     $deadline = (Get-Date).AddSeconds(20)
     while ((Get-Date) -lt $deadline) {
-        foreach ($candidate in $ae::RootElement.FindAll([System.Windows.Automation.TreeScope]::Children, $All)) {
+        $windows = $null
+        try { $windows = $ae::RootElement.FindAll([System.Windows.Automation.TreeScope]::Children, $All) }
+        catch { Start-Sleep -Milliseconds 400; continue }
+        foreach ($candidate in $windows) {
             if ($candidate.Current.ProcessId -eq $script:TargetPid -and
                 $candidate.Current.ControlType -eq $WindowType -and
                 $candidate.Current.NativeWindowHandle -gt 0) { return $candidate }
@@ -73,7 +79,16 @@ function Resolve-Shell($shell) {
     throw "a janela principal desapareceu (o processo ainda está vivo?)"
 }
 
-function Elems($shell) { $shell.FindAll([System.Windows.Automation.TreeScope]::Descendants, $All) }
+function Elems($shell) {
+    # FindAll falha com E_UNEXPECTED quando a árvore de automação muda a meio da
+    # enumeração (outra instância a arrancar, a janela a ser recriada). A árvore
+    # fica boa de imediato, por isso repetir é suficiente.
+    for ($attempt = 0; $attempt -lt 8; $attempt++) {
+        try { return $shell.FindAll([System.Windows.Automation.TreeScope]::Descendants, $All) }
+        catch { Start-Sleep -Milliseconds 400 }
+    }
+    throw "a árvore de automação não respondeu"
+}
 function FindEl($shell, [scriptblock]$match) {
     foreach ($e in (Elems $shell)) {
         if ($e.Current.BoundingRectangle.Width -gt 2 -and (& $match $e)) { return $e }
@@ -130,12 +145,22 @@ function ClickAt($shell, $x, $y) {
     [CodeQuestUiCheck.Native]::mouse_event(0x0004, 0, 0, 0, 0)
     Start-Sleep -Milliseconds 1200
 }
-# Cartões que são Border (sem InvokePattern) precisam de clique físico.
+# Cartões que são Border (sem InvokePattern) precisam de clique físico; um Button
+# aceita Invoke, que não depende de a janela estar à frente nem da posição do rato.
 function ClickCard($shell, $element, [scriptblock]$marker, $seconds = 12) {
     for ($i = 0; $i -lt 5; $i++) {
-        $rect = $element.Current.BoundingRectangle
-        if ($rect.Width -lt 2) { Start-Sleep -Milliseconds 300; continue }
-        ClickAt $shell ($rect.X + $rect.Width / 2) ($rect.Y + $rect.Height / 2)
+        $invoked = $false
+        try {
+            $pattern = $element.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern)
+            if ($pattern) { $pattern.Invoke(); $invoked = $true }
+        }
+        catch { $invoked = $false }
+
+        if (-not $invoked) {
+            $rect = $element.Current.BoundingRectangle
+            if ($rect.Width -lt 2) { Start-Sleep -Milliseconds 300; continue }
+            ClickAt $shell ($rect.X + $rect.Width / 2) ($rect.Y + $rect.Height / 2)
+        }
         $deadline = (Get-Date).AddSeconds($seconds)
         while ((Get-Date) -lt $deadline) {
             if (FindEl $shell $marker) { return $true }
@@ -151,6 +176,15 @@ function Nav($shell, $pattern) {
     # um eixo diferente do real
     Start-Sleep -Milliseconds 1500
 }
+# O modo (Linguagens/Frameworks) vem do perfil: fixá-lo no início torna a corrida
+# independente do que ficou guardado e de outro harness a mexer na mesma sessão.
+function Ensure-Mode($shell, $name) {
+    $button = FindEl $shell { param($e) $e.Current.ControlType -eq $Btn -and $e.Current.Name -eq $name }
+    if ($button) {
+        InvokeEl $button
+        Start-Sleep -Milliseconds 1200
+    }
+}
 function Shot($shell, $name) {
     # trazer a janela para a frente: se outra janela a tapar, o CopyFromScreen
     # captura o que estiver por cima. TOPMOST garante-o mesmo com um video em
@@ -160,6 +194,15 @@ function Shot($shell, $name) {
     [void][CodeQuestUiCheck.Native]::SetWindowPos($handle, [IntPtr](-1), 0, 0, 0, 0, 0x0003)
     Start-Sleep -Milliseconds 400
     $rect = $shell.Current.BoundingRectangle
+    # uma janela minimizada ou ainda sem geometria dá um bitmap inválido
+    for ($attempt = 0; $attempt -lt 10 -and ($rect.Width -lt 50 -or $rect.Height -lt 50); $attempt++) {
+        Start-Sleep -Milliseconds 500
+        $shell = Resolve-Shell $shell
+        $rect = $shell.Current.BoundingRectangle
+    }
+    if ($rect.Width -lt 50 -or $rect.Height -lt 50) {
+        throw "a janela não tem geometria para capturar ($($rect.Width)x$($rect.Height))"
+    }
     $bmp = New-Object System.Drawing.Bitmap([int]$rect.Width, [int]$rect.Height)
     $gfx = [System.Drawing.Graphics]::FromImage($bmp)
     $gfx.CopyFromScreen([int]$rect.X, [int]$rect.Y, 0, 0, $bmp.Size)
@@ -174,7 +217,15 @@ $warnings = New-Object System.Collections.Generic.List[string]
 $process = $null
 try {
     $env:CODEQUEST_DATA_DIR = Join-Path $env:TEMP ("cq-ui-check-" + (Get-Random))
-    Get-Process -Name "CodeQuest" -ErrorAction SilentlyContinue | Stop-Process -Force
+    # Uma instância de outra sessão (elevada, por exemplo) não pode ser fechada
+    # daqui; nesse caso segue-se, porque a janela deste harness é encontrada
+    # pelo pid e todas as pesquisas ficam dentro dela.
+    try {
+        Get-Process -Name "CodeQuest" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction Stop
+    }
+    catch {
+        Write-Host "aviso: há uma instância de CodeQuest que não pode ser fechada; a corrida continua na própria janela"
+    }
     $process = Start-Process -FilePath $Exe -PassThru
     $script:TargetPid = $process.Id
 
@@ -194,6 +245,7 @@ try {
     Place $shell $Width $Height
     Start-Sleep -Milliseconds 600
 
+    Ensure-Mode $shell "Modo linguagens"
     Shot $shell "01-home"
 
     Nav $shell "*Aprender*"
@@ -234,13 +286,17 @@ try {
     Shot $shell "09-quizzes"
 
     # modo frameworks: as mesmas cinco entradas, outras paginas
-    $modeButton = WaitEl $shell { param($e) $e.Current.ControlType -eq $Btn -and $e.Current.Name -eq "Modo frameworks" } 20 "switch frameworks"
-    InvokeEl $modeButton
-    Start-Sleep -Milliseconds 1200
+    Ensure-Mode $shell "Modo frameworks"
+    # a troca de modo mantém o separador ativo (aqui, Quizzes); a home é outra entrada
+    Nav $shell "*In*cio*"
     Shot $shell "12-fw-home"
 
     Nav $shell "*Aprender*"
-    $fwCard = FindEl $shell { param($e) $e.Current.Name -ceq "Django" }
+    # FW-4: a pagina abre na escolha da linguagem; so depois se escolhe a framework
+    $fwLanguage = FindEl $shell { param($e) $e.Current.ControlType -eq $Btn -and $e.Current.Name -ceq "Python" }
+    if ($fwLanguage -and (ClickCard $shell $fwLanguage { param($e) $e.Current.Name -ceq "Django" })) {
+        $fwCard = FindEl $shell { param($e) $e.Current.Name -ceq "Django" }
+    } else { $fwCard = $null; $warnings.Add("frameworks: cartǜo da linguagem nǜo abriu") }
     if ($fwCard -and (ClickCard $shell $fwCard { param($e) $e.Current.Name -like "*Request to response*" })) {
         $fwModule = FindEl $shell { param($e) $e.Current.ControlType -eq $Btn -and $e.Current.Name -like "*Request to response*" }
         if ($fwModule) {
@@ -339,7 +395,7 @@ catch {
     exit 1
 }
 finally {
-    if (-not $KeepOpen) {
-        Get-Process -Name "CodeQuest" -ErrorAction SilentlyContinue | Stop-Process -Force
+    if (-not $KeepOpen -and $process -and -not $process.HasExited) {
+        try { Stop-Process -Id $process.Id -Force -ErrorAction Stop } catch { }
     }
 }

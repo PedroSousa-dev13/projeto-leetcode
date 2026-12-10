@@ -26,6 +26,44 @@ Regras práticas:
 - **Uma tag publicada não se move.** Se sair algo errado, publica-se `1.0.1`; não se
   reescreve `v1.0.0` (quem já descarregou ficaria com outra coisa).
 
+## [1.3.0] — 2026-12-10
+
+As frameworks passam a ser um percurso completo: uma entrada por linguagem, uma home
+própria e **55 módulos** no mesmo formato das lições, com quiz e exercícios. Compatível
+com o progresso anterior — nenhum id de nível, problema ou questão de linguagem mudou.
+
+### Conteúdo
+
+- **55 módulos de framework** (5 por track, 8 questões cada, **440 questões**): Django,
+  FastAPI, Flask, ASP.NET Core, Blazor, Spring Boot, Quarkus, Axum, Actix Web,
+  PostgreSQL e Qt. Cada módulo responde a seis perguntas: porquê, onde se usa, dois
+  exemplos com código e saída, dois erros comuns, um desafio e os pontos-chave.
+- O conteúdo é gerado por `tools/build-framework-modules.py` a partir de
+  `tools/framework_content/<track>.py`; o gerador valida o formato e recusa-se a
+  escrever com um módulo incompleto, tal como o `build-dsa-levels.py`.
+- `FrameworkCatalogTests` passou a exigir 5–6 módulos por track, os seis blocos, quatro
+  opções distintas por pergunta, as posições 0–3 todas usadas e ids únicos.
+
+### Interface
+
+- **As quatro superfícies das frameworks abrem num nível de linguagem** (Python, C#,
+  Java, Rust, SQL, C++) e só depois listam as frameworks dessa linguagem; o voltar sobe
+  um nível de cada vez. PostgreSQL aparece em SQL, com o ícone certo.
+- **A home das frameworks fica em paridade com a das linguagens**: streak, nível/XP,
+  Continuar, próximo passo, onboarding, próxima conquista, últimos 7 dias e explorar
+  agrupado por linguagem.
+- **A página de módulo ganhou o formato de leitura**: índice fixo com os seis blocos,
+  barra de progresso de leitura, botão de copiar em cada exemplo e barra de ação
+  (Praticar / Topo / Módulos) sempre à vista.
+
+### Ferramentas
+
+- `tools/content-metrics.py` conta módulos no formato novo, secções com exemplo e
+  pontos-chave por módulo.
+- `tools/ui-check.ps1` força o modo, navega pelo nível de linguagem e captura a home
+  real; passou a usar InvokePattern nos cartões (mais estável do que cliques físicos),
+  a limpar as capturas no início e a falhar quando uma vista não foi capturada.
+
 ## [1.2.0] — 2026-12-09
 
 Fecha o que ficou de fora da 1.1.0: a tradução das últimas cinco vistas, o piloto do

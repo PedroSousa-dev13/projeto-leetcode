@@ -6,25 +6,58 @@ namespace CodeQuest.Tests;
 
 /// <summary>
 /// The Frameworks tab is content-driven: these tests keep the bundled
-/// frameworks.json honest (unique ids, four real choices, reading that teaches
-/// something) and prove the progress keys do not collide with the languages.
+/// frameworks.json honest (unique ids, four real choices, six teaching blocks,
+/// reading that teaches something) and prove the progress keys do not collide
+/// with the languages.
 /// </summary>
 public class FrameworkCatalogTests
 {
     private static FrameworkCatalog Catalog() => new();
 
     [Fact]
-    public void All_tracks_load_with_two_modules_each()
+    public void All_tracks_carry_five_or_six_modules_of_eight_questions()
     {
         var all = Catalog().GetAll();
 
         Assert.Equal(11, all.Count);
         Assert.All(all, framework =>
         {
-            Assert.Equal(2, framework.Modules.Count);
-            Assert.Equal(16, framework.AllQuestions.Count());
+            Assert.InRange(framework.Modules.Count, 5, 6);
+            Assert.Equal(framework.Modules.Count * 8, framework.AllQuestions.Count());
         });
-        Assert.Equal(176, all.Sum(f => f.AllQuestions.Count()));
+        Assert.InRange(all.Sum(f => f.AllQuestions.Count()), 440, 528);
+    }
+
+    [Fact]
+    public void Every_module_has_the_six_teaching_blocks()
+    {
+        foreach (var framework in Catalog().GetAll())
+        {
+            foreach (var module in framework.Modules)
+            {
+                Assert.True(module.HasLessonFormat, $"{module.Id}: without the six-block format");
+                Assert.True(module.WhyItMatters.Length > 80, $"{module.Id}: why does not explain anything");
+                Assert.True(module.UseCases!.Count >= 2, $"{module.Id}: fewer than 2 use cases");
+                Assert.True(module.Sections!.Count >= 2, $"{module.Id}: fewer than 2 example sections");
+                Assert.All(module.Sections, section =>
+                {
+                    Assert.False(string.IsNullOrWhiteSpace(section.Title));
+                    Assert.False(string.IsNullOrWhiteSpace(section.Text));
+                    Assert.True(section.HasExample, $"{module.Id}: section without a code example");
+                    Assert.False(string.IsNullOrWhiteSpace(section.Example!.Output));
+                });
+                Assert.True(module.CommonMistakes!.Count >= 2, $"{module.Id}: fewer than 2 common mistakes");
+                Assert.All(module.CommonMistakes, mistake =>
+                {
+                    Assert.False(string.IsNullOrWhiteSpace(mistake.Mistake));
+                    Assert.False(string.IsNullOrWhiteSpace(mistake.Why));
+                    Assert.False(string.IsNullOrWhiteSpace(mistake.Fix));
+                });
+                Assert.True(module.HasChallenge, $"{module.Id}: without a challenge");
+                Assert.False(string.IsNullOrWhiteSpace(module.Challenge!.Expected));
+                Assert.True(module.KeyPoints!.Count >= 3, $"{module.Id}: fewer than 3 key points");
+            }
+        }
     }
 
     [Fact]
@@ -73,7 +106,7 @@ public class FrameworkCatalogTests
 
             foreach (var module in framework.Modules)
             {
-                Assert.True(module.Reading.Count >= 4, $"{module.Id}: too little reading");
+                Assert.InRange(module.Reading.Count, 2, 4);
                 Assert.All(module.Reading, line => Assert.False(string.IsNullOrWhiteSpace(line)));
                 Assert.False(string.IsNullOrWhiteSpace(module.Title));
                 Assert.False(string.IsNullOrWhiteSpace(module.Description));

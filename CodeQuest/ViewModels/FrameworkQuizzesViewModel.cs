@@ -1,3 +1,4 @@
+using CodeQuest.Localization;
 using CodeQuest.Models;
 using CodeQuest.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -90,23 +91,68 @@ public partial class FrameworkQuizzesViewModel : ObservableObject
                 quizzes.Count,
                 quizzes);
         }).ToList();
+
+        Languages = Sections
+            .GroupBy(s => s.Language)
+            .Select(group => new FrameworkLanguageCard(
+                group.Key,
+                FrameworkLanguageIndex.IconFor(group.Key),
+                FrameworkLanguageIndex.AccentColorFor(group.Key),
+                group.Count(),
+                LocalizationService.Format(
+                    "FrameworksLanguageDetail",
+                    group.Count(),
+                    group.Sum(s => s.PassedModules),
+                    group.Sum(s => s.TotalModules))))
+            .ToList();
     }
 
     public IReadOnlyList<FrameworkQuizSection> Sections { get; }
+
+    /// <summary>First level of the picker: one card per language, in file order.</summary>
+    public IReadOnlyList<FrameworkLanguageCard> Languages { get; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowLanguages))]
+    [NotifyPropertyChangedFor(nameof(ShowPicker))]
+    [NotifyPropertyChangedFor(nameof(LanguageSections))]
+    [NotifyPropertyChangedFor(nameof(LanguageBackText))]
+    private FrameworkLanguageCard? _selectedLanguage;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ShowDetail))]
     [NotifyPropertyChangedFor(nameof(ShowPicker))]
     private FrameworkQuizSection? _selected;
 
+    /// <summary>Choose the language first; its quizzes come next.</summary>
+    public bool ShowLanguages => SelectedLanguage is null;
+
+    /// <summary>The frameworks of the chosen language.</summary>
+    public IReadOnlyList<FrameworkQuizSection> LanguageSections =>
+        SelectedLanguage is null
+            ? []
+            : Sections.Where(s => s.Language == SelectedLanguage.Name).ToList();
+
+    public string LanguageBackText =>
+        SelectedLanguage is null ? "" : LocalizationService.Format("FrameworksBackLanguage", SelectedLanguage.Name);
+
     public bool ShowDetail => Selected is not null;
-    public bool ShowPicker => Selected is null;
+    public bool ShowPicker => SelectedLanguage is not null && Selected is null;
+
+    [RelayCommand]
+    private void SelectLanguage(FrameworkLanguageCard language) => SelectedLanguage = language;
 
     [RelayCommand]
     private void SelectFramework(FrameworkQuizSection section) => Selected = section;
 
     [RelayCommand]
-    private void Back() => Selected = null;
+    private void Back()
+    {
+        if (Selected is not null)
+            Selected = null;
+        else
+            SelectedLanguage = null;
+    }
 
     [RelayCommand]
     private void OpenQuiz(FrameworkQuizItem item)

@@ -35,6 +35,9 @@ Add-Type -MemberDefinition @'
 [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, IntPtr p);
 [DllImport("user32.dll")] public static extern bool AttachThreadInput(uint a, uint b, bool f);
 [DllImport("kernel32.dll")] public static extern uint GetCurrentThreadId();
+[DllImport("user32.dll")] public static extern bool IsIconic(IntPtr h);
+[DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);
+public struct RECT { public int Left, Top, Right, Bottom; }
 '@ -Name Native -Namespace CodeQuestUiCheck
 
 $ae = [System.Windows.Automation.AutomationElement]
@@ -56,6 +59,25 @@ Get-ChildItem -Path $OutDir -Filter *.png -ErrorAction SilentlyContinue | Remove
 # muda e o elemento apanhado no arranque pode ficar sem handle (a conversão
 # para IntPtr falhava com "cannot convert null" a meio da corrida).
 $script:TargetPid = 0
+# Win32/MainWindowHandle em vez de enumerar a raiz da árvore de automação: a
+# enumeração da raiz pode devolver E_UNEXPECTED quando a janela está a ser
+# recriada, e ficar 20 s sem a encontrar mesmo depois de ela já existir.
+function Wait-MainWindow($timeoutSeconds) {
+    $deadline = (Get-Date).AddSeconds($timeoutSeconds)
+    while ((Get-Date) -lt $deadline) {
+        $owner = Get-Process -Id $script:TargetPid -ErrorAction SilentlyContinue
+        if (-not $owner) { throw "o processo do CodeQuest terminou a meio da corrida" }
+        if ($owner.MainWindowHandle -ne 0) {
+            try {
+                $candidate = $ae::FromHandle($owner.MainWindowHandle)
+                if ($candidate -and $candidate.Current.NativeWindowHandle -gt 0) { return $candidate }
+            }
+            catch { }
+        }
+        Start-Sleep -Milliseconds 300
+    }
+    return $null
+}
 function Resolve-Shell($shell) {
     if ($shell) {
         try {
@@ -64,18 +86,8 @@ function Resolve-Shell($shell) {
         }
         catch { }
     }
-    $deadline = (Get-Date).AddSeconds(20)
-    while ((Get-Date) -lt $deadline) {
-        $windows = $null
-        try { $windows = $ae::RootElement.FindAll([System.Windows.Automation.TreeScope]::Children, $All) }
-        catch { Start-Sleep -Milliseconds 400; continue }
-        foreach ($candidate in $windows) {
-            if ($candidate.Current.ProcessId -eq $script:TargetPid -and
-                $candidate.Current.ControlType -eq $WindowType -and
-                $candidate.Current.NativeWindowHandle -gt 0) { return $candidate }
-        }
-        Start-Sleep -Milliseconds 300
-    }
+    $resolved = Wait-MainWindow 60
+    if ($resolved) { return $resolved }
     throw "a janela principal desapareceu (o processo ainda está vivo?)"
 }
 
@@ -194,14 +206,29 @@ function Shot($shell, $name) {
     [void][CodeQuestUiCheck.Native]::SetWindowPos($handle, [IntPtr](-1), 0, 0, 0, 0, 0x0003)
     Start-Sleep -Milliseconds 400
     $rect = $shell.Current.BoundingRectangle
-    # uma janela minimizada ou ainda sem geometria dá um bitmap inválido
-    for ($attempt = 0; $attempt -lt 10 -and ($rect.Width -lt 50 -or $rect.Height -lt 50); $attempt++) {
-        Start-Sleep -Milliseconds 500
+    # uma janela minimizada ou ainda sem geometria dá um bitmap inválido. Não
+    # basta esperar: o WebView2 do problema pode deixar a janela minimizada, e
+    # nesse estado ela fica a 199x34 para sempre. Restaurar e repor o tamanho
+    # devolve a geometria antes de desistir.
+    for ($attempt = 0; $attempt -lt 20 -and ($rect.Width -lt 50 -or $rect.Height -lt 50); $attempt++) {
         $shell = Resolve-Shell $shell
+        $handle = [IntPtr][int]$shell.Current.NativeWindowHandle
+        [void][CodeQuestUiCheck.Native]::ShowWindow($handle, 9)
+        [void][CodeQuestUiCheck.Native]::SetWindowPos($handle, [IntPtr](-1), 60, 40, $Width, $Height, 0x0040)
+        Start-Sleep -Milliseconds 500
         $rect = $shell.Current.BoundingRectangle
     }
     if ($rect.Width -lt 50 -or $rect.Height -lt 50) {
-        throw "a janela não tem geometria para capturar ($($rect.Width)x$($rect.Height))"
+        # Diagnóstico: 199x34 é o rect de uma janela minimizada. Listar as janelas
+        # do processo distingue "minimizada" de "handle trocado".
+        $details = foreach ($c in $ae::RootElement.FindAll([System.Windows.Automation.TreeScope]::Children, $All)) {
+            if ($c.Current.ProcessId -ne $script:TargetPid) { continue }
+            $win = [IntPtr][int]$c.Current.NativeWindowHandle
+            $native = New-Object CodeQuestUiCheck.Native+RECT
+            $null = [CodeQuestUiCheck.Native]::GetWindowRect($win, [ref]$native)
+            "$($c.Current.ControlType.ProgrammaticName) '$($c.Current.Name)' hwnd=$win rect=$(($native.Right - $native.Left))x$(($native.Bottom - $native.Top)) iconic=$([CodeQuestUiCheck.Native]::IsIconic($win))"
+        }
+        throw "a janela não tem geometria para capturar ($($rect.Width)x$($rect.Height)): $($details -join ' | ')"
     }
     $bmp = New-Object System.Drawing.Bitmap([int]$rect.Width, [int]$rect.Height)
     $gfx = [System.Drawing.Graphics]::FromImage($bmp)
@@ -216,12 +243,26 @@ function Shot($shell, $name) {
 $warnings = New-Object System.Collections.Generic.List[string]
 $process = $null
 try {
+    # Um segundo harness (outra sessão de agente) a limpar/capturar a mesma pasta
+    # .ui-check e a matar os mesmos processos produz capturas trocadas e janelas
+    # que "desaparecem". O mutex serializa as corridas deste script.
+    $script:UiCheckMutex = New-Object System.Threading.Mutex($false, "Local\CodeQuestUiCheck")
+    if (-not $script:UiCheckMutex.WaitOne(0)) {
+        Write-Host "outro harness de UI está a correr; à espera que termine..."
+        if (-not $script:UiCheckMutex.WaitOne([TimeSpan]::FromMinutes(15))) {
+            throw "outro harness de UI não terminou em 15 minutos"
+        }
+    }
+
     $env:CODEQUEST_DATA_DIR = Join-Path $env:TEMP ("cq-ui-check-" + (Get-Random))
     # Uma instância de outra sessão (elevada, por exemplo) não pode ser fechada
     # daqui; nesse caso segue-se, porque a janela deste harness é encontrada
-    # pelo pid e todas as pesquisas ficam dentro dela.
+    # pelo pid e todas as pesquisas ficam dentro dela. Só se mata o processo do
+    # executável que este harness lança: com -Exe a apontar para uma cópia (nome
+    # diferente), as sondas de outra sessão não são interrompidas.
+    $exeName = [System.IO.Path]::GetFileNameWithoutExtension($Exe)
     try {
-        Get-Process -Name "CodeQuest" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction Stop
+        Get-Process -Name $exeName -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction Stop
     }
     catch {
         Write-Host "aviso: há uma instância de CodeQuest que não pode ser fechada; a corrida continua na própria janela"
@@ -229,18 +270,8 @@ try {
     $process = Start-Process -FilePath $Exe -PassThru
     $script:TargetPid = $process.Id
 
-    $shell = $null
-    $deadline = (Get-Date).AddSeconds(60)
-    while ((Get-Date) -lt $deadline -and -not $shell) {
-        foreach ($candidate in $ae::RootElement.FindAll([System.Windows.Automation.TreeScope]::Children, $All)) {
-            if ($candidate.Current.ProcessId -eq $process.Id -and $candidate.Current.ControlType -eq $WindowType) {
-                $shell = $candidate; break
-            }
-        }
-        if (-not $shell) { Start-Sleep -Milliseconds 400 }
-    }
+    $shell = Wait-MainWindow 90
     if (-not $shell) { throw "a janela não apareceu" }
-    $script:TargetPid = $process.Id
 
     Place $shell $Width $Height
     Start-Sleep -Milliseconds 600
@@ -292,11 +323,23 @@ try {
     Shot $shell "12-fw-home"
 
     Nav $shell "*Aprender*"
-    # FW-4: a pagina abre na escolha da linguagem; so depois se escolhe a framework
-    $fwLanguage = FindEl $shell { param($e) $e.Current.ControlType -eq $Btn -and $e.Current.Name -ceq "Python" }
-    if ($fwLanguage -and (ClickCard $shell $fwLanguage { param($e) $e.Current.Name -ceq "Django" })) {
-        $fwCard = FindEl $shell { param($e) $e.Current.Name -ceq "Django" }
-    } else { $fwCard = $null; $warnings.Add("frameworks: cartǜo da linguagem nǜo abriu") }
+    # FW-4: a pagina abre na escolha da linguagem; so depois se escolhe a framework.
+    # O cartao e relido a cada tentativa: um elemento apanhado antes da animacao da
+    # pagina pode ser invocado sem efeito. Se a lista de frameworks ja estiver
+    # aberta, a tentativa seguinte encontra Django diretamente.
+    $fwOpened = $false
+    for ($attempt = 0; $attempt -lt 3 -and -not $fwOpened; $attempt++) {
+        if (FindEl $shell { param($e) $e.Current.ControlType -eq $Btn -and $e.Current.Name -ceq "Django" }) {
+            $fwOpened = $true
+            break
+        }
+        $fwLanguage = FindEl $shell { param($e) $e.Current.ControlType -eq $Btn -and $e.Current.Name -ceq "Python" }
+        if (-not $fwLanguage) { Start-Sleep -Milliseconds 700; continue }
+        $fwOpened = ClickCard $shell $fwLanguage { param($e) $e.Current.Name -ceq "Django" } 12
+    }
+    if ($fwOpened) {
+        $fwCard = FindEl $shell { param($e) $e.Current.ControlType -eq $Btn -and $e.Current.Name -ceq "Django" }
+    } else { $fwCard = $null; $warnings.Add("frameworks: cartão da linguagem não abriu") }
     if ($fwCard -and (ClickCard $shell $fwCard { param($e) $e.Current.Name -like "*Request to response*" })) {
         $fwModule = FindEl $shell { param($e) $e.Current.ControlType -eq $Btn -and $e.Current.Name -like "*Request to response*" }
         if ($fwModule) {
@@ -334,16 +377,29 @@ try {
     Shot $shell "16-settings"
 
     # troca de idioma a quente (opcional): prova que os bindings de tradução
-    # refrescam. A secção de idioma vive nas Estatísticas, por isso volta-se lá
-    # depois de fotografar as Definições (que estão em português, como no arranque).
+    # refrescam. O seletor vive nas Definições; nas versões anteriores vivia nas
+    # Estatísticas, por isso procura-se nos dois sítios (o segundo só se o
+    # primeiro não tiver o botão).
     if ($Language -eq 'en') {
-        Nav $shell "*Estat*"
-        Start-Sleep -Milliseconds 600
         $english = FindEl $shell { param($e) $e.Current.ControlType -eq $Btn -and $e.Current.Name -like "English*" }
         if ($english) {
             InvokeEl $english
             Start-Sleep -Milliseconds 900
-            Shot $shell "12-stats-en"
+            Shot $shell "22-settings-en"
+        } else {
+            Nav $shell "*Estat*"
+            Start-Sleep -Milliseconds 600
+            $english = FindEl $shell { param($e) $e.Current.ControlType -eq $Btn -and $e.Current.Name -like "English*" }
+            if ($english) { InvokeEl $english; Start-Sleep -Milliseconds 900 }
+            else { $warnings.Add("idioma: botão English não encontrado") }
+        }
+
+        if ($english) {
+            # em inglês o rótulo é "Statistics"; em português "Estatísticas"
+            $statsNav = FindEl $shell { param($e) $e.Current.ControlType -eq $Btn -and ($e.Current.Name -like "*Estat*" -or $e.Current.Name -like "*Stat*") }
+            if ($statsNav) { InvokeEl $statsNav; Start-Sleep -Milliseconds 900; Shot $shell "12-stats-en" }
+            else { $warnings.Add("idioma: navegação Estatísticas/Statistics não encontrada") }
+
             # $home é automática e só de leitura: usar outro nome
             $homeItem = FindEl $shell { param($e) $e.Current.ControlType -eq $Btn -and ($e.Current.Name -like "Home*" -or $e.Current.Name -like "In*cio*") }
             if ($homeItem) { InvokeEl $homeItem; Start-Sleep -Milliseconds 1500; Shot $shell "13-home-en" }
@@ -372,7 +428,7 @@ try {
             Nav $shell "*Settings*"
             Start-Sleep -Milliseconds 900
             Shot $shell "22-settings-en"
-        } else { $warnings.Add("idioma: botão English não encontrado") }
+        }
     }
 
     Write-Host ""
@@ -397,5 +453,9 @@ catch {
 finally {
     if (-not $KeepOpen -and $process -and -not $process.HasExited) {
         try { Stop-Process -Id $process.Id -Force -ErrorAction Stop } catch { }
+    }
+    if ($script:UiCheckMutex) {
+        try { $script:UiCheckMutex.ReleaseMutex() } catch { }
+        $script:UiCheckMutex.Dispose()
     }
 }

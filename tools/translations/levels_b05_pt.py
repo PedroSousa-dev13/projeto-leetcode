@@ -169,8 +169,8 @@ STRINGS = {
         "As duas strings juntam-se ponta a ponta: 'hello!'.",
     "What does \"Hello\" == \"hello\" evaluate to?":
         "Quanto dá \"Hello\" == \"hello\"?",
-    "Two identical char values are equal, so == gives true.":
-        "Dois valores char iguais são iguais, por isso o == dá true.",
+    "\"Hello\" and \"hello\" differ in case, so the comparison is false.":
+        "\"Hello\" e \"hello\" diferem nas maiúsculas, por isso a comparação é falsa.",
     "What does \"hello\"[4] give?":
         "Quanto é \"hello\"[4]?",
     "What does \"hello\".substr(5) give?":

@@ -213,8 +213,6 @@ STRINGS = {
     "Sorts the array in place": "Ordena o array no próprio sítio",
     "Array.Sort orders the elements in place, from smallest to largest.":
         "O Array.Sort ordena os elementos no próprio sítio, do menor para o maior.",
-    "Length gives the number of elements (3), and the extra value is added to it: 4.":
-        "O Length dá o número de elementos (3) e o valor extra é somado a ele: 4.",
     # ---- Java ----
     "With int[] a = {1, 2, 3}, what is a.length?":
         "Com int[] a = {1, 2, 3}, quanto é a.length?",
@@ -250,15 +248,15 @@ STRINGS = {
         "Uma fatia a começar em 1 perde um elemento.",
     "With nums = [10, 20, 30], what is nums[0]?":
         "Com nums = [10, 20, 30], quanto é nums[0]?",
-    "Arrays are zero-indexed, so index 0 holds the 1(ordinal-suffix) value: 10.":
+    "Lists are zero-indexed, so index 0 holds the first value: 10.":
         "As listas começam em zero, por isso a posição 0 tem o primeiro valor: 10.",
     "With nums = [10, 20, 30], what is nums[1]?":
         "Com nums = [10, 20, 30], quanto é nums[1]?",
-    "Arrays are zero-indexed, so index 1 holds the 2(ordinal-suffix) value: 20.":
+    "Lists are zero-indexed, so index 1 holds the second value: 20.":
         "As listas começam em zero, por isso a posição 1 tem o segundo valor: 20.",
     "With nums = [10, 20, 30], what is nums[2]?":
         "Com nums = [10, 20, 30], quanto é nums[2]?",
-    "Arrays are zero-indexed, so index 2 holds the 3(ordinal-suffix) value: 30.":
+    "Lists are zero-indexed, so index 2 holds the third value: 30.":
         "As listas começam em zero, por isso a posição 2 tem o terceiro valor: 30.",
     "With nums = [5, 10, 15], what is len(nums)?":
         "Com nums = [5, 10, 15], quanto é len(nums)?",

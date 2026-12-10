@@ -27,7 +27,7 @@ public class LevelCatalogTests
             {
                 // 4 originais + 8 modulos base (5-12) + Big-O (13) + 7 de Estruturas de Dados + piloto do formato (21) + I/O (22) + depuracao (23) + idiomas modernos (24) + concorrencia (25) + entrevista (26) + greedy (27)
                 Assert.Equal(27, content.Levels.Count);
-                Assert.Equal(77, content.Levels.Sum(l => l.Problems.Count));
+                Assert.Equal(81, content.Levels.Sum(l => l.Problems.Count));
                 Assert.Equal(810, content.Levels.Sum(l => l.TheoryQuestions.Count));
             }
             else

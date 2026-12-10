@@ -72,7 +72,7 @@
                         <Border Grid.Column="0" Width="52" Height="52" CornerRadius="4"
                                 Background="{StaticResource AccentSoftBrush}" BorderBrush="{StaticResource AccentBrush}"
                                 BorderThickness="1" VerticalAlignment="Center">
-                            <Image Style="{StaticResource TechnologyIcon}" Source="{Binding LastQuiz.Icon}"
+                            <Image Style="{DynamicResource TechnologyIcon}" Source="{Binding LastQuiz.Icon}"
                                    Width="34" Height="34" HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Border>
 
@@ -244,7 +244,7 @@
                                 CommandParameter="{Binding}">
                             <StackPanel>
                                 <StackPanel Orientation="Horizontal">
-                                    <Image Style="{StaticResource TechnologyIcon}" Source="{Binding Icon}"
+                                    <Image Style="{DynamicResource TechnologyIcon}" Source="{Binding Icon}"
                                            Width="22" Height="22" VerticalAlignment="Center" Margin="0,0,8,0" />
                                     <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="SemiBold"
                                                Foreground="{StaticResource TextBrush}" VerticalAlignment="Center" />

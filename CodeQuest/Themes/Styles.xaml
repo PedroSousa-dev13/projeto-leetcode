@@ -298,6 +298,30 @@
 
     <!-- O cartao clicavel (CardButton) ja existe na seccao "Cards", mais abaixo. -->
 
+    <!-- Cabecalho de nivel na lista de exercicios: abre/fecha os problemas, fundo so no hover -->
+    <Style x:Key="LevelHeaderButton" TargetType="Button">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Padding" Value="12,6" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="header" Background="{TemplateBinding Background}"
+                            CornerRadius="4" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="header" Property="Background" Value="{StaticResource SurfaceHoverBrush}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <!-- Linha de problema: desliza 2 px no hover, esbatida quando bloqueada -->
     <Style x:Key="ProblemRowButton" TargetType="Button">
         <Setter Property="Cursor" Value="Hand" />

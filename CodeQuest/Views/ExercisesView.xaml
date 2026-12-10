@@ -138,28 +138,60 @@
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
                                     <StackPanel Margin="0,0,0,14">
-                                        <Grid Margin="12,0,12,6">
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="Auto" />
-                                                <ColumnDefinition Width="Auto" />
-                                            </Grid.ColumnDefinitions>
-                                            <TextBlock Grid.Column="0" Text="{Binding Title}" FontSize="14" FontWeight="SemiBold"
-                                                       Foreground="{StaticResource TextBrush}" VerticalAlignment="Center"
-                                                       TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
-                                            <TextBlock Grid.Column="1" Text="{Binding ProgressText}" Style="{StaticResource MutedText}"
-                                                       VerticalAlignment="Center" Margin="0,0,10,0" />
-                                            <Border Grid.Column="2" Style="{StaticResource Badge}" Background="Transparent" Padding="4,2">
-                                                <TextBlock Text="{Binding StatusText}" FontFamily="{StaticResource MonoFont}" FontSize="10"
-                                                           Foreground="{StaticResource FaintBrush}" />
-                                            </Border>
-                                        </Grid>
+                                        <Button Style="{StaticResource LevelHeaderButton}"
+                                                AutomationProperties.Name="{Binding Title}"
+                                                Command="{Binding ToggleCommand}">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="14" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+
+                                                <!-- seta: aponta ao lado quando fechado, para baixo quando aberto -->
+                                                <Path Grid.Column="0" Width="9" Height="9" Stretch="Uniform"
+                                                      Data="{StaticResource IconArrow}" Fill="{StaticResource FaintBrush}"
+                                                      VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+                                                    <Path.Style>
+                                                        <Style TargetType="Path">
+                                                            <Setter Property="RenderTransform">
+                                                                <Setter.Value>
+                                                                    <RotateTransform Angle="0" />
+                                                                </Setter.Value>
+                                                            </Setter>
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding IsExpanded}" Value="True">
+                                                                    <Setter Property="RenderTransform">
+                                                                        <Setter.Value>
+                                                                            <RotateTransform Angle="90" />
+                                                                        </Setter.Value>
+                                                                    </Setter>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Path.Style>
+                                                </Path>
+
+                                                <TextBlock Grid.Column="1" Text="{Binding Title}" FontSize="14" FontWeight="SemiBold"
+                                                           Foreground="{StaticResource TextBrush}" VerticalAlignment="Center"
+                                                           TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Margin="8,0,0,0" />
+                                                <TextBlock Grid.Column="2" Text="{Binding ProgressText}" Style="{StaticResource MutedText}"
+                                                           VerticalAlignment="Center" Margin="0,0,10,0" />
+                                                <Border Grid.Column="3" Style="{StaticResource Badge}" Background="Transparent" Padding="4,2">
+                                                    <TextBlock Text="{Binding StatusText}" FontFamily="{StaticResource MonoFont}" FontSize="10"
+                                                               Foreground="{StaticResource FaintBrush}" />
+                                                </Border>
+                                            </Grid>
+                                        </Button>
 
                                         <!-- progresso do quiz do módulo -->
                                         <ProgressBar Style="{StaticResource SlimProgress}" Height="3" Margin="12,0,12,8"
-                                                     Maximum="{Binding TheoryQuestions.Count}" Value="{Binding TheorySolvedCount}" />
+                                                     Maximum="{Binding TheoryQuestionCount, Mode=OneWay}"
+                                                     Value="{Binding TheorySolvedCount, Mode=OneWay}" />
 
-                                        <ItemsControl ItemsSource="{Binding Problems}">
+                                        <ItemsControl ItemsSource="{Binding Problems}"
+                                                      Visibility="{Binding IsExpanded, Converter={StaticResource BoolToVisibility}}">
                                             <ItemsControl.ItemTemplate>
                                                 <DataTemplate>
                                                     <Button Style="{StaticResource ProblemRowButton}"

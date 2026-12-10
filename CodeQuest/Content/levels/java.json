@@ -12752,6 +12752,487 @@
           "xpReward": 15
         }
       ]
+    },
+    {
+      "id": 26,
+      "title": "Interview Practice",
+      "description": "Two pointers and sliding windows: the two patterns that turn a quadratic interview into a linear one. Add the method - examples first, brute force second, complexity said out loud - and the practice problems follow the same shape a whiteboard would ask for.",
+      "xpReward": 140,
+      "problems": [
+        {
+          "id": "java-26-1",
+          "title": "Pair with a Sum",
+          "description": "Read N, then N whole numbers in ascending order, then a target. If two of the numbers add up to the target, print them separated by a space, smaller first; when several pairs work, print the one with the smaller first element. If none works, print none. One pass, no nested loops.",
+          "starterCode": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        long[] values = new long[n];\n        for (int i = 0; i < n; i++) values[i] = sc.nextLong();\n        long target = sc.nextLong();\n        // TODO: scan from both ends; print the pair or 'none'\n    }\n}\n",
+          "xpReward": 30,
+          "testCases": [
+            {
+              "input": "4\n-3 -1 1 5\n0\n",
+              "expectedOutput": "-1 1\n"
+            },
+            {
+              "input": "5\n1 2 3 4 5\n9\n",
+              "expectedOutput": "4 5\n"
+            },
+            {
+              "input": "3\n1 2 3\n100\n",
+              "hidden": true
+            }
+          ],
+          "hints": [
+            "Start one pointer at each end of the sorted list",
+            "Too small means move the left pointer; too big means move the right one",
+            "Each element is visited once, so the scan is linear"
+          ],
+          "referenceSolution": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        long[] values = new long[n];\n        for (int i = 0; i < n; i++) values[i] = sc.nextLong();\n        long target = sc.nextLong();\n        int left = 0;\n        int right = n - 1;\n        boolean found = false;\n        while (left < right) {\n            long total = values[left] + values[right];\n            if (total == target) {\n                System.out.println(values[left] + \" \" + values[right]);\n                found = true;\n                break;\n            }\n            if (total < target) left++;\n            else right--;\n        }\n        if (!found) System.out.println(\"none\");\n    }\n}\n"
+        },
+        {
+          "id": "java-26-2",
+          "title": "Max Window Sum",
+          "description": "Read N, then k, then N whole numbers. Print the largest sum of any k consecutive numbers. If k is greater than N, print none. Slide the window instead of summing every range.",
+          "starterCode": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int k = sc.nextInt();\n        long[] values = new long[n];\n        for (int i = 0; i < n; i++) values[i] = sc.nextLong();\n        // TODO: slide a window of size k and print the largest sum, or 'none'\n    }\n}\n",
+          "xpReward": 30,
+          "testCases": [
+            {
+              "input": "5\n2\n1 3 -2 4 5\n",
+              "expectedOutput": "9\n"
+            },
+            {
+              "input": "4\n1\n7 -3 0 2\n",
+              "expectedOutput": "7\n"
+            },
+            {
+              "input": "3\n5\n1 2 3\n",
+              "hidden": true
+            }
+          ],
+          "hints": [
+            "Sum the first k numbers once as the seed",
+            "Each step adds the entering number and drops the leaving one",
+            "If k is larger than N there is no window at all"
+          ],
+          "referenceSolution": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int k = sc.nextInt();\n        long[] values = new long[n];\n        for (int i = 0; i < n; i++) values[i] = sc.nextLong();\n        if (k > n) {\n            System.out.println(\"none\");\n            return;\n        }\n        long window = 0;\n        for (int i = 0; i < k; i++) window += values[i];\n        long best = window;\n        for (int i = k; i < n; i++) {\n            window += values[i] - values[i - k];\n            if (window > best) best = window;\n        }\n        System.out.println(best);\n    }\n}\n"
+        },
+        {
+          "id": "java-26-3",
+          "title": "Palindrome Check",
+          "description": "Read a word made of lowercase letters. Print yes if it reads the same backwards, otherwise no. Compare from both ends instead of building the reverse.",
+          "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        String word = new Scanner(System.in).nextLine();\n        // TODO: compare from both ends and print 'yes' or 'no'\n    }\n}\n",
+          "xpReward": 30,
+          "testCases": [
+            {
+              "input": "level\n",
+              "expectedOutput": "yes\n"
+            },
+            {
+              "input": "world\n",
+              "expectedOutput": "no\n"
+            },
+            {
+              "input": "a\n",
+              "hidden": true
+            }
+          ],
+          "hints": [
+            "One pointer starts at the first letter, the other at the last",
+            "Mismatch means no; meeting in the middle means yes",
+            "A single letter is a palindrome of itself"
+          ],
+          "referenceSolution": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        String word = new Scanner(System.in).nextLine();\n        int left = 0;\n        int right = word.length() - 1;\n        String answer = \"yes\";\n        while (left < right) {\n            if (word.charAt(left) != word.charAt(right)) {\n                answer = \"no\";\n                break;\n            }\n            left++;\n            right--;\n        }\n        System.out.println(answer);\n    }\n}\n"
+        }
+      ],
+      "theory": [
+        {
+          "id": "java-26-t1",
+          "prompt": "What is the two pointers technique?",
+          "choices": [
+            "Two indexes that move toward each other or in step over a sorted structure, replacing a nested loop",
+            "Two variables that hold the same value",
+            "A pair of loops that run one inside the other",
+            "Two threads scanning the same array"
+          ],
+          "correctIndex": 0,
+          "explanation": "The pair replaces the inner loop, which usually turns quadratic work into linear.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-26-t2",
+          "prompt": "When does the two pointer technique apply to a sum problem on a sorted array?",
+          "choices": [
+            "Whenever the array has at least four elements",
+            "When moving the left or the right boundary predictably raises or lowers the sum",
+            "Only when every number is positive",
+            "Only when the target is an even number"
+          ],
+          "correctIndex": 1,
+          "explanation": "The order is what supplies the rule: too big means step one end inward.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-26-t3",
+          "prompt": "What does a sliding window keep?",
+          "choices": [
+            "Every element seen so far",
+            "The largest element at each position",
+            "A contiguous run of elements that grows and shrinks while the data is scanned once",
+            "A queue of all the visited indexes"
+          ],
+          "correctIndex": 2,
+          "explanation": "The window slides forward, so each element enters and leaves exactly once.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-26-t4",
+          "prompt": "What is the difference between a fixed and a variable window?",
+          "choices": [
+            "A fixed window is faster in every case",
+            "A variable window never shrinks",
+            "They are the same thing with different names",
+            "A fixed window has a set size; a variable one grows and shrinks to satisfy a condition"
+          ],
+          "correctIndex": 3,
+          "explanation": "Fixed size k slides; variable size stops to let the window adapt.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-26-t5",
+          "prompt": "Why does a sliding window beat the brute force of trying every range?",
+          "choices": [
+            "Each element is visited a constant number of times instead of once per range",
+            "It uses less memory for the input",
+            "It sorts the array first",
+            "It avoids comparisons altogether"
+          ],
+          "correctIndex": 0,
+          "explanation": "One pass instead of all pairs of ends turns quadratic work into linear.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-26-t6",
+          "prompt": "What is the first solution an interviewer expects to hear?",
+          "choices": [
+            "The optimal one, written in silence",
+            "A correct one, even if slow, with its complexity stated out loud",
+            "A recursive one, because recursion is elegant",
+            "A one-liner using the newest library"
+          ],
+          "correctIndex": 1,
+          "explanation": "Correct first, fast second: the brute force is the baseline every improvement is measured against.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-26-t7",
+          "prompt": "Why say the complexity of each version out loud?",
+          "choices": [
+            "It impresses the interviewer with vocabulary",
+            "It is required by the compiler",
+            "It shows the trade-off that the next change is meant to win",
+            "It makes the code run faster"
+          ],
+          "correctIndex": 2,
+          "explanation": "Naming the cost before and after turns an edit into an argument.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-26-t8",
+          "prompt": "What is the value of asking clarifying questions before coding?",
+          "choices": [
+            "It delays the coding so the interviewer talks more",
+            "It shows doubt about the problem",
+            "It removes the need to test",
+            "It pins down the input shape, the duplicates, and the size the solution must handle"
+          ],
+          "correctIndex": 3,
+          "explanation": "The answer to one question often halves the work.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-26-t9",
+          "prompt": "Why write examples before coding?",
+          "choices": [
+            "A worked example exposes the shape of the answer and the awkward cases",
+            "Examples make the code longer",
+            "The judge provides the examples anyway",
+            "Examples only help with strings"
+          ],
+          "correctIndex": 0,
+          "explanation": "An example with an answer is a test the code can be checked against.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-26-t10",
+          "prompt": "What should the first test of a new solution be?",
+          "choices": [
+            "The largest possible input",
+            "The example from the statement, traced by hand or run as a case",
+            "An empty input, always first",
+            "Random values, to be thorough"
+          ],
+          "correctIndex": 1,
+          "explanation": "If the example fails, nothing else matters yet.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-26-t11",
+          "prompt": "Why test the empty input?",
+          "choices": [
+            "It is the fastest case to run",
+            "The judge never uses empty inputs",
+            "The answer for nothing is defined, and many solutions skip it by accident",
+            "It proves the loop is correct"
+          ],
+          "correctIndex": 2,
+          "explanation": "Empty is the boundary where a loop that assumes one element shows its flaw.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-26-t12",
+          "prompt": "Why test a single element?",
+          "choices": [
+            "It checks the speed of the solution",
+            "It proves the input was read correctly",
+            "It removes the need for other tests",
+            "It is the smallest input a loop that pairs elements must still handle"
+          ],
+          "correctIndex": 3,
+          "explanation": "One element is where a second pointer runs off the end.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-26-t13",
+          "prompt": "What does an off-by-one in a window usually cost?",
+          "choices": [
+            "One element too many or too few, which only some inputs reveal",
+            "A crash on every input",
+            "It only shows up when the input has fewer than k elements",
+            "A wrong answer on empty inputs only"
+          ],
+          "correctIndex": 0,
+          "explanation": "Window bugs hide at the edges: the first run and the last.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-26-t14",
+          "prompt": "When is a hash table the better partner for a pair-sum problem?",
+          "choices": [
+            "When the array is sorted ascending",
+            "When the input is unsorted and the order does not matter",
+            "When duplicates must be reported",
+            "When memory is unlimited"
+          ],
+          "correctIndex": 1,
+          "explanation": "A hash map finds the complement in one step; two pointers need the order.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-26-t15",
+          "prompt": "What does monotonic mean in this context?",
+          "choices": [
+            "The values are all positive",
+            "The values never repeat",
+            "Moving in one direction never helps once the decision has been taken",
+            "The array is sorted descending"
+          ],
+          "correctIndex": 2,
+          "explanation": "Monotonicity is what lets a pointer move only forward.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-26-t16",
+          "prompt": "Why keep the brute force around while optimising?",
+          "choices": [
+            "The judge requires both versions",
+            "It documents the problem for readers",
+            "It makes the fast version compile",
+            "It is the oracle that checks the fast version on random inputs"
+          ],
+          "correctIndex": 3,
+          "explanation": "Comparing against a known-slow-and-correct version catches the subtle cases.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-26-t17",
+          "prompt": "What is the risk of optimising before the solution is correct?",
+          "choices": [
+            "The faster version is wrong in a new, harder-to-see way",
+            "The code becomes too short to read",
+            "The compiler rejects the change",
+            "The judge times out"
+          ],
+          "correctIndex": 0,
+          "explanation": "A fast wrong answer is still wrong, and now with fewer working parts to compare.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-26-t18",
+          "prompt": "What does it mean to talk through the code while writing it?",
+          "choices": [
+            "Reading every line out loud, character by character",
+            "Naming the intent of each step so the interviewer can follow the plan",
+            "Explaining the syntax of the language",
+            "Staying silent until the tests pass"
+          ],
+          "correctIndex": 1,
+          "explanation": "The explanation is half of the exercise; silence hides the reasoning.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-26-t19",
+          "prompt": "Why name variables by role rather than by letter?",
+          "choices": [
+            "Longer names compile to faster code",
+            "The judge checks the names",
+            "The name states what the pointer means, which is the whole point of the technique",
+            "Letters are reserved for loops"
+          ],
+          "correctIndex": 2,
+          "explanation": "left and right explain the invariant; i and j only enumerate it.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-26-t20",
+          "prompt": "What is the invariant of a two pointer scan?",
+          "choices": [
+            "The claim that the array is sorted",
+            "The count of steps taken so far",
+            "The sum of all the elements",
+            "The statement about the data that holds between the two pointers at every step"
+          ],
+          "correctIndex": 3,
+          "explanation": "The invariant is what makes each move correct rather than hopeful.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-26-t21",
+          "prompt": "When can a window be shrunk safely?",
+          "choices": [
+            "When the condition it broke can only be restored by dropping the leftmost element",
+            "Whenever an element leaves the window",
+            "Only after the whole array is scanned",
+            "Never; windows only grow"
+          ],
+          "correctIndex": 0,
+          "explanation": "Shrinking is the other half of the sweep, and it is what keeps the window valid.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-26-t22",
+          "prompt": "What does a fixed window of size k need before the first element is counted?",
+          "choices": [
+            "The sum of the previous window, carried over",
+            "The state of the first k elements, computed once as the seed",
+            "The sort of the whole array",
+            "The maximum element of the array"
+          ],
+          "correctIndex": 1,
+          "explanation": "The first window is the seed; after that, one element enters and one leaves.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-26-t23",
+          "prompt": "Why is a single pass usually enough for window problems?",
+          "choices": [
+            "The input is sorted",
+            "The window is small",
+            "The window carries the state, so nothing has to be recomputed from scratch",
+            "The answer fits in memory"
+          ],
+          "correctIndex": 2,
+          "explanation": "Enter and leave: one addition and one subtraction replace the whole inner loop.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-26-t24",
+          "prompt": "What is the best possible complexity for the maximum window sum?",
+          "choices": [
+            "Quadratic, because every window must be tried",
+            "Constant, because only one window matters",
+            "Logarithmic, because the windows halve",
+            "Linear in the size of the input"
+          ],
+          "correctIndex": 3,
+          "explanation": "Each element enters and leaves once, so the work is proportional to the input.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-26-t25",
+          "prompt": "When does the two pointer technique fail on an unsorted array?",
+          "choices": [
+            "The order that lets one pointer decide is missing, so both would have to move",
+            "It never fails; the pointers still work",
+            "Only when the array has duplicates",
+            "Only when the target is negative"
+          ],
+          "correctIndex": 0,
+          "explanation": "Without order, the rule for which end to move has no basis.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-26-t26",
+          "prompt": "What is the role of duplicates in a pair-sum problem?",
+          "choices": [
+            "They always break the technique",
+            "They must not break the pointer rule or produce the same pair twice",
+            "They are removed before the scan",
+            "They make the answer unique"
+          ],
+          "correctIndex": 1,
+          "explanation": "Decide the policy - any pair, the first pair - and the code follows it.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-26-t27",
+          "prompt": "Why report the answer as soon as a two pointer condition holds?",
+          "choices": [
+            "Reporting later would use more memory",
+            "The judge requires the earliest match",
+            "The first match is the earliest one in the scan, and the scan is already optimal",
+            "The pointers stop moving after that"
+          ],
+          "correctIndex": 2,
+          "explanation": "The scan visits the candidates in order, so the first hit finishes the job.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-26-t28",
+          "prompt": "What is a common mistake when moving pointers on the same side?",
+          "choices": [
+            "Moving the wrong pointer backwards",
+            "Comparing the pointers to each other",
+            "Reading past the end of the array",
+            "Advancing past a valid answer because the condition was checked too late"
+          ],
+          "correctIndex": 3,
+          "explanation": "Check the condition after every move, not after a batch of moves.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-26-t29",
+          "prompt": "What is the last step before declaring the solution finished?",
+          "choices": [
+            "Run it against the brute force on many random inputs and compare",
+            "Delete the brute force to keep the file clean",
+            "Rename the variables one last time",
+            "Add comments to every line"
+          ],
+          "correctIndex": 0,
+          "explanation": "Random testing against the oracle is what catches the case nobody thought of.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-26-t30",
+          "prompt": "What do interview problems mainly measure?",
+          "choices": [
+            "How many library functions you know",
+            "How you move from a vague request to a correct, tested, explained solution",
+            "How fast you can type",
+            "How few lines you can use"
+          ],
+          "correctIndex": 1,
+          "explanation": "The technique is the smallest part; the method is the job.",
+          "xpReward": 15
+        }
+      ]
     }
   ]
 }

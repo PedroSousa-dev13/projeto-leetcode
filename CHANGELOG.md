@@ -28,14 +28,31 @@ Regras práticas:
 
 ## [Unreleased]
 
+_Sem entradas — a próxima versão começa aqui._
+
+## [1.4.0] — 2026-12-10
+
+A sexta linguagem (**PHP**) e duas frameworks (**Laravel** e **Symfony**) entram no
+catálogo: **485 problemas**, 28 níveis por linguagem e **13 trilhos de framework**.
+Fecha também um crash no arranque das vistas com ícones de tecnologia. Tudo
+estritamente aditivo e compatível com o progresso anterior — nenhum id de nível,
+problema ou questão mudou de forma.
+
 ### Conteúdo
 
+- **PHP — sexta linguagem**: `Content/levels/php.json` com **28 níveis** e **81
+  problemas**, como Python, C#, Java e Rust (o C++ tem 80). Os níveis 16–28 saíram do
+  `tools/build-php-levels.py`, e as 12 lições passam a incluir exemplos de código PHP.
+- **Laravel e Symfony** — dois trilhos novos (**13** no total), cada um com **5
+  módulos** em `frameworks.json` e tradução pt-PT em `frameworks.pt.json`, mais **4
+  exercícios executáveis cada** em `Content/framework-exercises.json` (49 no total).
 - **Nível 28 — Memory & Lifetimes**, com **30 questões próprias em cada uma das cinco**
-  linguagens (150 no total). A decisão P2.2 foi a opção B: posse em Rust e referências
-  em Java não cabem nas mesmas frases. Em Rust as questões cobrem `String`/`&str`,
-  empréstimo, `Rc`/`Arc` e `RefCell`; em C++ a Regra dos Três/Cinco, RAII e `unique_ptr`;
-  em C# e Java `struct` vs `class`, `==` vs `Equals`, boxing e o coletor; em Python
-  referências, cópias rasas e `is` vs `==`.
+  linguagens (150 no total). A decisão P2.2 foi a opção B: posse em Rust e
+  referências em Java não cabem nas mesmas frases. Em Rust as questões cobrem
+  `String`/`&str`, empréstimo, `Rc`/`Arc` e `RefCell`; em C++ a Regra dos
+  Três/Cinco, RAII e `unique_ptr`; em C# e Java `struct` vs `class`, `==` vs
+  `Equals`, boxing e o coletor; em Python referências, cópias rasas e `is` vs
+  `==`.
 - **Tradução do conteúdo**: os **55 módulos de framework** (11 tracks) passam a ter
   `frameworks.pt.json` completo — o gerador já tinha os ficheiros `*_pt.py`, faltava
   correr o `build-framework-modules.py`. Os **41 exercícios de framework** também
@@ -51,6 +68,15 @@ Regras práticas:
   para o difícil e mostra o número de pontos na linha. Os valores nascem de
   `tools/build-difficulty.py` por heurística (enunciado, código de partida, casos e
   tarefas de depuração) e podem ser corrigidos à mão no JSON.
+
+### Correções
+
+- **Crash XAML nas vistas com ícones de tecnologia**: o estilo `TechnologyIcon` era
+  pedido com `StaticResource`, resolvido no arranque do XAML — quando o dicionário ainda
+  não estava disponível, a vista morria ao abrir. Passa a `DynamicResource` em 10 vistas
+  (Exercícios, Frameworks, Exercícios de framework, Home das frameworks, Quizzes de
+  framework, Home, Aprender, Problema, Quizzes e Estatísticas); o ícone acompanha agora
+  também a mudança de tema em execução.
 
 ### Decisões
 

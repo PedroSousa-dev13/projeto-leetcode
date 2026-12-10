@@ -77,4 +77,4 @@ jobs:
           gh release create $tag $setup.FullName `
             --title "CodeQuest ${{ steps.ver.outputs.version }}" `
             --generate-notes `
-            --notes "Instalador para Windows 10/11 (x64). Nao precisa de .NET nem de admin: instala em %LOCALAPPDATA%\Programs\CodeQuest."
+            --notes "Instalador para Windows 10/11 (x64). Nao precisa de .NET nem de admin: instala em %LOCALAPPDATA%\Programs\CodeQuest.`n`nO instalador nao esta assinado, por isso o SmartScreen mostra 'O Windows protegeu o seu PC' no primeiro arranque: escolhe 'Mais informacoes' e 'Executar mesmo assim'."

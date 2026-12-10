@@ -19,11 +19,12 @@ public record FrameworkHomeCard(
     int TotalExercises,
     string NextStepText)
 {
-    public string ModulesText => $"{PassedModules}/{TotalModules} módulos";
+    public string ModulesText =>
+        LocalizationService.Format("FwModulesCount", PassedModules, TotalModules);
 
     public string ExercisesText => TotalExercises == 0
         ? LocalizationService.T("FrameworksNoExercises")
-        : $"{SolvedExercises}/{TotalExercises} exercícios";
+        : LocalizationService.Format("FwExercisesCount", SolvedExercises, TotalExercises);
 
     public int ProgressValue => TotalModules == 0 ? 0 : PassedModules;
 }
@@ -79,8 +80,9 @@ public partial class FrameworkHomeViewModel : ObservableObject
         CurrentStreak = snapshot.CurrentStreak;
         ActiveToday = snapshot.LastActivityDate == DateOnly.FromDateTime(DateTime.Today);
         StreakText = snapshot.CurrentStreak <= 0
-            ? "Sem streak ainda - resolve algo hoje"
-            : $"{snapshot.CurrentStreak} dia{(snapshot.CurrentStreak == 1 ? "" : "s")} seguido{(snapshot.CurrentStreak == 1 ? "" : "s")}";
+            ? LocalizationService.T("HomeStreakNone")
+            : LocalizationService.Format(
+                snapshot.CurrentStreak == 1 ? "HomeStreakOne" : "HomeStreakMany", snapshot.CurrentStreak);
 
         Cards = allFrameworks.Select(framework =>
         {
@@ -134,9 +136,9 @@ public partial class FrameworkHomeViewModel : ObservableObject
             Continue = new FrameworkContinueCard(
                 framework.Icon,
                 framework.AccentColor,
-                $"{framework.Name} · Módulo {module.Number} · {module.Title}",
+                LocalizationService.Format("FwHomeContinueTitle", framework.Name, module.Number, module.Title),
                 LocalizationService.Format("FwHomeContinueDetail", target.PassedModules, target.TotalModules),
-                "Continuar →",
+                LocalizationService.T("FwHomeContinue"),
                 new FrameworkTheoryNavParam(
                     framework.Id,
                     module.Number,
@@ -152,7 +154,7 @@ public partial class FrameworkHomeViewModel : ObservableObject
         {
             NextStep = new FrameworkNextStepCard(
                 "▚",
-                $"{target.Name} · exercícios",
+                LocalizationService.Format("FwHomeNextExercises", target.Name),
                 LocalizationService.Format("FwHomeNextExercise", unsolved.Title),
                 LocalizationService.T("FwHomeOpenExercise"),
                 targetTrack.IsSql
@@ -169,7 +171,7 @@ public partial class FrameworkHomeViewModel : ObservableObject
                 NextStep = new FrameworkNextStepCard(
                     "🧠",
                     framework.Name,
-                    $"Módulo {module.Number} · {module.Title}",
+                    LocalizationService.Format("FwHomeNextModule", module.Number, module.Title),
                     LocalizationService.Format("FwHomeStartFramework", framework.Name),
                     new FrameworkTheoryNavParam(
                         framework.Id,
@@ -216,9 +218,12 @@ public partial class FrameworkHomeViewModel : ObservableObject
 
     public bool HasFrameworkProgress { get; }
 
-    public string HeadlineText =>
-        $"{Cards.Sum(c => c.PassedModules)}/{Cards.Sum(c => c.TotalModules)} módulos passados · " +
-        $"{Cards.Sum(c => c.SolvedExercises)}/{Cards.Sum(c => c.TotalExercises)} exercícios resolvidos";
+    public string HeadlineText => LocalizationService.Format(
+        "FwHomeHeadline",
+        Cards.Sum(c => c.PassedModules),
+        Cards.Sum(c => c.TotalModules),
+        Cards.Sum(c => c.SolvedExercises),
+        Cards.Sum(c => c.TotalExercises));
 
     [RelayCommand]
     private void ResumeQuiz()

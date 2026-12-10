@@ -5,8 +5,8 @@
              xmlns:loc="clr-namespace:CodeQuest.Localization">
     <ScrollViewer Style="{StaticResource PageScroll}">
         <StackPanel Style="{StaticResource PageContent}">
-            <TextBlock Text="Exercícios de frameworks" Style="{StaticResource PageTitle}" />
-            <TextBlock Text="Problemas executáveis que praticam o mecanismo de cada framework: resolver uma rota, injectar dependências, extrair parâmetros. Correm no mesmo judge dos exercícios de linguagens."
+            <TextBlock Text="{loc:Tr FwExercisesTitle}" Style="{StaticResource PageTitle}" />
+            <TextBlock Text="{loc:Tr FwExercisesSubtitle}"
                        Style="{StaticResource MutedText}" Margin="0,0,0,24" TextWrapping="Wrap" />
 
             <!-- ============ ESCOLHER LINGUAGEM ============ -->
@@ -165,7 +165,7 @@
                         </StackPanel>
 
                         <!-- ainda sem exercicios executaveis -->
-                        <TextBlock Text="Ainda não há exercícios executáveis para este framework."
+                        <TextBlock Text="{loc:Tr FwExercisesNoProblems}"
                                    Margin="0,16,0,0" TextWrapping="Wrap">
                             <TextBlock.Style>
                                 <Style TargetType="TextBlock" BasedOn="{StaticResource MutedText}">

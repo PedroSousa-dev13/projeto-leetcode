@@ -19,7 +19,9 @@ public class ViewLocalizationTests
     /// </summary>
     private static readonly string[] LocalisedViews =
     [
-        "ProblemView", "TheoryView", "FrameworksView", "SettingsView", "CodeEditor",
+        "MainWindow", "HomeView", "LearnView", "ExercisesView", "QuizzesView", "StatsView",
+        "ProblemView", "TheoryView", "FrameworksView", "FrameworkHomeView",
+        "FrameworkExercisesView", "FrameworkQuizzesView", "SettingsView", "CodeEditor",
     ];
 
     /// <summary>
@@ -29,6 +31,7 @@ public class ViewLocalizationTests
     private static readonly HashSet<string> NotTranslatable =
     [
         "Ctrl+Enter", "PROBLEM.md", "•", "// test cases", "// output", "XP", "SQL",
+        "CodeQuest", "Ctrl K", "1", "2", "3",
     ];
 
     private static string ViewsFolder
@@ -67,6 +70,27 @@ public class ViewLocalizationTests
     public void The_translation_tables_have_the_same_keys_in_the_same_order()
     {
         Assert.Equal(StringsPt.Table.Keys.ToList(), StringsEn.Table.Keys.ToList());
+    }
+
+    /// <summary>
+    /// Uma chave copiada de uma língua para a outra é uma tradução que faltou. Só os
+    /// termos técnicos e os nomes próprios podem ser iguais nos dois idiomas.
+    /// </summary>
+    [Fact]
+    public void Every_key_is_translated_except_technical_terms()
+    {
+        var identical = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "CommonXp", "CommonMenu", "ShellNavQuizzes", "ShellModeFrameworks",
+            "ShellModeFrameworksTooltip", "FrameworksTitle", "FrameworksBackLanguage",
+            "StatsFrameworks", "SwatchCoral",
+        };
+
+        var untranslated = StringsPt.Table.Keys
+            .Where(key => !identical.Contains(key) && StringsPt.Table[key] == StringsEn.Table[key])
+            .ToList();
+
+        Assert.Empty(untranslated);
     }
 
     [Fact]

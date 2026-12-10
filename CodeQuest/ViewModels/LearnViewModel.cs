@@ -1,3 +1,4 @@
+using CodeQuest.Localization;
 using CodeQuest.Models;
 using CodeQuest.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -14,7 +15,9 @@ public record LearnModuleItem(
     bool Unlocked,
     bool Completed)
 {
-    public string StatusText => Completed ? "Completo" : Unlocked ? "Em curso" : "Bloqueado";
+    public string StatusText => Completed
+        ? LocalizationService.T("ModuleStatusComplete")
+        : Unlocked ? LocalizationService.T("ModuleStatusInProgress") : LocalizationService.T("ModuleStatusLocked");
 }
 
 public record LearnLanguageCard(
@@ -71,7 +74,7 @@ public partial class LearnViewModel : ObservableObject
             var levelProgress = ProgressOverview.BuildLevels(content, snapshot);
             var modules = levelProgress.Select(l => new LearnModuleItem(
                 l.Id,
-                $"Módulo {l.Id:00}",
+                LocalizationService.Format("LearnModuleNumber", l.Id.ToString("00")),
                 l.Title,
                 l.Description,
                 _lessons.Get(l.Id)?.Tagline ?? l.Description,
@@ -83,8 +86,8 @@ public partial class LearnViewModel : ObservableObject
                 content.Language.DisplayName(),
                 content.Language.AccentColor(),
                 LanguageTab.IconFor(content.Language),
-                $"{modules.Count} módulos",
-                $"{modules.Count(m => m.Completed)}/{modules.Count} módulos completos",
+                LocalizationService.Format("LearnModulesCount", modules.Count),
+                LocalizationService.Format("LearnModulesComplete", modules.Count(m => m.Completed), modules.Count),
                 modules.Count(m => m.Completed),
                 modules.Count,
                 modules);

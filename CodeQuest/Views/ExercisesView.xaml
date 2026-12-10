@@ -7,7 +7,7 @@
         <StackPanel Style="{StaticResource PageContent}">
             <StackPanel Visibility="{Binding ShowDetail, Converter={StaticResource InverseBoolToVisibility}}">
                 <TextBlock Text="{loc:Tr ShellNavExercises}" Style="{StaticResource PageTitle}" />
-                <TextBlock Text="Escolhe uma linguagem para veres os problemas de código, agrupados por nível. Um nível desbloqueia quando o anterior está completo."
+                <TextBlock Text="{loc:Tr ExercisesSubtitle}"
                            Style="{StaticResource MutedText}" Margin="0,0,0,24" />
             </StackPanel>
 
@@ -239,7 +239,7 @@
                                                             </Border>
                                                             <Path Grid.Column="3" Margin="10,0,0,0" VerticalAlignment="Center"
                                                                   Width="13" Height="13" Stretch="Uniform"
-                                                                  ToolTip="Bloqueado - completa o nível anterior">
+                                                                  ToolTip="{loc:Tr CommonLockedPreviousLevel}">
                                                                 <Path.Style>
                                                                     <Style TargetType="Path">
                                                                         <Setter Property="Data" Value="{StaticResource IconArrow}" />

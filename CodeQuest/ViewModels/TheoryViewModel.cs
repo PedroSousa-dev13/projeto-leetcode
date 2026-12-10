@@ -18,20 +18,14 @@ public partial class TheoryViewModel : ObservableObject
     private readonly IProgressStore _progress;
     private readonly INavigationService _navigation;
 
-    /// <summary>
-    /// Um passo da ordem de jogo. Uma revisita repete uma pergunta já respondida
-    /// (opções reembaralhadas, sem XP, sem contar para a nota).
-    /// </summary>
-    private sealed record Step(TheoryQuestion Question, int QuestionIndex, int Block, bool IsRevisit);
+    /// <summary>Um passo da ordem de jogo: pergunta e bloco a que pertence.</summary>
+    private sealed record Step(TheoryQuestion Question, int Block);
 
     private readonly List<Step> _steps = [];
 
-    // Estado por bloco (o ritmo e a revisita vivem aqui, não no modelo de conteúdo).
-    private readonly List<int>[] _wrongInBlock = [[], [], []];
+    // Estado por bloco (o ritmo vive aqui, não no modelo de conteúdo).
     private readonly int[] _blockCorrect = new int[BlockCount];
     private readonly int[] _blockAnswered = new int[BlockCount];
-    private readonly int[] _revisitCorrect = new int[BlockCount];
-    private readonly bool[] _revisitsInserted = new bool[BlockCount];
     private readonly bool[] _blockPlayedFromStart = new bool[BlockCount];
     private DateTimeOffset _blockStarted = DateTimeOffset.Now;
 
@@ -68,7 +62,7 @@ public partial class TheoryViewModel : ObservableObject
     [ObservableProperty] private int _bestCorrect;
 
     /// <summary>Label of the "back" button: quizzes and frameworks open the same engine.</summary>
-    [ObservableProperty] private string _backLabel = "← Voltar aos quizzes";
+    [ObservableProperty] private string _backLabel = LocalizationService.T("TheoryBackQuizzes");
 
     // Combo: respostas certas seguidas dao XP extra; um erro reinicia a sequencia.
     // Desde o ritmo por blocos, a sequencia reinicia no inicio de cada bloco.
@@ -82,7 +76,6 @@ public partial class TheoryViewModel : ObservableObject
     private bool _blockSummaryVisible;
 
     [ObservableProperty] private string _blockSummaryText = "";
-    [ObservableProperty] private string _blockRevisitText = "";
 
     private readonly HashSet<string> _alreadySolved = [];
     private int _completionBonus;
@@ -95,12 +88,6 @@ public partial class TheoryViewModel : ObservableObject
 
     /// <summary>Where "back" returns to - Quizzes or Frameworks.</summary>
     private AppPage _backPage = AppPage.Quizzes;
-
-    /// <summary>
-    /// Only language quizzes are resumable: a QuizSession carries a CodingLanguage,
-    /// and a framework is not one. Framework attempts are simply not saved mid-way.
-    /// </summary>
-    private bool _resumable = true;
 
     /// <summary>Correct answers needed to pass (80%).</summary>
     public int NeededCorrect => (int)Math.Ceiling(Questions.Count * UserProgress.TheoryPassThreshold);
@@ -118,12 +105,12 @@ public partial class TheoryViewModel : ObservableObject
         : null;
 
     /// <summary>Quantas perguntas deste bloco, para o contador "Bloco 2 · 4/10".</summary>
-    private int BlockSizeOf(int block) => _steps.Count(s => s.Block == block && !s.IsRevisit);
+    private int BlockSizeOf(int block) => _steps.Count(s => s.Block == block);
 
     private int BlocksInPlay => Math.Clamp(Questions.Count, 1, BlockCount);
 
-    /// <summary>Segmentos preenchidos: só a primeira passagem conta (as revisitas são recapitulação).</summary>
-    public int SegmentProgress => _steps.Take(Math.Max(0, CurrentIndex)).Count(s => !s.IsRevisit);
+    /// <summary>Segmentos preenchidos: perguntas já respondidas na primeira passagem.</summary>
+    public int SegmentProgress => _steps.Take(Math.Max(0, CurrentIndex)).Count();
 
     public string ProgressText
     {
@@ -133,22 +120,14 @@ public partial class TheoryViewModel : ObservableObject
             if (step is null)
                 return Questions.Count == 0 ? LocalizationService.T("TheoryNoQuestions") : "";
 
-            if (step.IsRevisit)
-            {
-                var revisits = _steps.Where(s => s.Block == step.Block && s.IsRevisit).ToList();
-                return LocalizationService.Format(
-                    "QuizRevisitProgress", step.Block + 1, revisits.IndexOf(step) + 1, revisits.Count);
-            }
-
-            var position = _steps.Take(CurrentIndex).Count(s => s.Block == step.Block && !s.IsRevisit);
+            var position = _steps.Take(CurrentIndex).Count(s => s.Block == step.Block);
             return LocalizationService.Format(
                 "QuizBlockProgress", step.Block + 1, position + 1, BlockSizeOf(step.Block));
         }
     }
 
     /// <summary>
-    /// Linha de enquadramento que abre cada bloco (muda o registo), ou o aviso de
-    /// revisita quando as perguntas erradas voltam. Vazia no resto da sessão.
+    /// Linha de enquadramento que abre cada bloco (muda o registo). Vazia no resto da sessão.
     /// </summary>
     public string ContextLine
     {
@@ -158,13 +137,7 @@ public partial class TheoryViewModel : ObservableObject
             if (step is null)
                 return "";
 
-            if (step.IsRevisit)
-            {
-                var firstRevisit = _steps.FirstOrDefault(s => s.Block == step.Block && s.IsRevisit);
-                return ReferenceEquals(firstRevisit, step) ? LocalizationService.T("QuizRevisitIntro") : "";
-            }
-
-            var firstOfBlock = _steps.FirstOrDefault(s => s.Block == step.Block && !s.IsRevisit);
+            var firstOfBlock = _steps.FirstOrDefault(s => s.Block == step.Block);
             return ReferenceEquals(firstOfBlock, step)
                 ? LocalizationService.T($"QuizBlockIntro{step.Block + 1}")
                 : "";
@@ -180,8 +153,6 @@ public partial class TheoryViewModel : ObservableObject
             return step is null ? "" : LocalizationService.T($"QuizBlock{step.Block + 1}");
         }
     }
-
-    public bool IsRevisit => CurrentStep?.IsRevisit == true;
 
     /// <summary>
     /// Tom do feedback: o registo de formulário ("Certo!") troca por um que explica
@@ -228,10 +199,9 @@ public partial class TheoryViewModel : ObservableObject
     {
         Language = language;
         LevelId = levelId;
-        Title = $"{levelTitle} — Theory";
+        Title = LocalizationService.Format("TheoryTitleSuffix", levelTitle);
         _trackKey = language.Slug();
         _backPage = AppPage.Quizzes;
-        _resumable = true;
         BackLabel = LocalizationService.T("TheoryBackQuizzes");
         Start(completionBonus, questions);
     }
@@ -252,7 +222,6 @@ public partial class TheoryViewModel : ObservableObject
         Title = title;
         _trackKey = trackKey;
         _backPage = backPage;
-        _resumable = false;
         BackLabel = LocalizationService.T(backPage is AppPage.FrameworkQuizzes or AppPage.FrameworkLearn
             ? "TheoryBackFrameworks"
             : "TheoryBackQuizzes");
@@ -284,25 +253,21 @@ public partial class TheoryViewModel : ObservableObject
         BestCorrect = 0;
         BlockSummaryVisible = false;
         BlockSummaryText = "";
-        BlockRevisitText = "";
         CurrentIndex = 0;
         _blockPlayedFromStart[0] = true;
         _blockStarted = DateTimeOffset.Now;
         ResetQuestion();
 
         // resume an unfinished attempt at this module (saved by a previous session)
-        if (!_resumable)
-            return;
-
-        var saved = _progress.GetLastQuizSession();
-        if (saved is null || saved.Finished || saved.Language != Language || saved.LevelId != LevelId
+        var saved = _progress.GetLastQuizSession(_trackKey);
+        if (saved is null || saved.Finished || saved.LevelId != LevelId
             || Questions.Count == 0 || (saved.CurrentIndex <= 0 && saved.CorrectCount <= 0))
         {
             return;
         }
 
-        // CurrentIndex é guardado como "primeiras passagens respondidas", por isso
-        // retoma na próxima pergunta por responder (as revisitas ficam por fazer).
+        // CurrentIndex é guardado como "perguntas respondidas", por isso retoma na
+        // próxima pergunta por responder.
         CurrentIndex = Math.Clamp(saved.CurrentIndex, 0, Questions.Count - 1);
         CorrectCount = saved.CorrectCount;
         SessionXp = saved.SessionXp;
@@ -310,14 +275,14 @@ public partial class TheoryViewModel : ObservableObject
         // Um bloco só fecha com micro-resumo se foi jogado desde a primeira pergunta;
         // retomar a meio não pode inventar "3 de 4" para um bloco que já ia a meio.
         var block = _steps[CurrentIndex].Block;
-        var firstOfBlock = _steps.FindIndex(s => s.Block == block && !s.IsRevisit);
+        var firstOfBlock = _steps.FindIndex(s => s.Block == block);
         _blockPlayedFromStart[block] = CurrentIndex == firstOfBlock;
         _blockStarted = DateTimeOffset.Now;
     }
 
     private int BlockSize => BlocksInPlay == 0 ? 0 : (int)Math.Ceiling((double)Questions.Count / BlocksInPlay);
 
-    /// <summary>Primeira passagem: as 30 perguntas, intercaladas e cortadas em blocos.</summary>
+    /// <summary>As perguntas intercaladas por família e cortadas em blocos, cada uma uma só vez.</summary>
     private void BuildSteps()
     {
         _steps.Clear();
@@ -329,7 +294,7 @@ public partial class TheoryViewModel : ObservableObject
             var start = block * size;
             var end = Math.Min(Questions.Count, start + size);
             for (var i = start; i < end; i++)
-                _steps.Add(new Step(ShuffleChoices(Questions[i]), i, block, IsRevisit: false));
+                _steps.Add(new Step(ShuffleChoices(Questions[i]), block));
         }
     }
 
@@ -337,11 +302,8 @@ public partial class TheoryViewModel : ObservableObject
     {
         for (var i = 0; i < BlockCount; i++)
         {
-            _wrongInBlock[i].Clear();
             _blockCorrect[i] = 0;
             _blockAnswered[i] = 0;
-            _revisitCorrect[i] = 0;
-            _revisitsInserted[i] = false;
             _blockPlayedFromStart[i] = false;
         }
     }
@@ -363,11 +325,8 @@ public partial class TheoryViewModel : ObservableObject
     /// <summary>Persists the attempt so it can be resumed (and summarised on the Home page).</summary>
     private void SaveSession(bool finished = false, bool passed = false)
     {
-        if (!_resumable)
-            return;
-
         _progress.SaveQuizSession(new QuizSession(
-            Language, LevelId, SegmentProgress, CorrectCount, SessionXp, finished, passed, DateTimeOffset.Now));
+            _trackKey, LevelId, SegmentProgress, CorrectCount, SessionXp, finished, passed, DateTimeOffset.Now));
     }
 
     private void ResetQuestion()
@@ -388,7 +347,6 @@ public partial class TheoryViewModel : ObservableObject
         OnPropertyChanged(nameof(IsLastQuestion));
         OnPropertyChanged(nameof(ContextLine));
         OnPropertyChanged(nameof(BlockTitle));
-        OnPropertyChanged(nameof(IsRevisit));
         OnPropertyChanged(nameof(SegmentProgress));
         OnPropertyChanged(nameof(NextLabel));
     }
@@ -413,16 +371,6 @@ public partial class TheoryViewModel : ObservableObject
         FeedbackVisible = true;
         WasCorrect = chosen == Current.CorrectIndex;
         Explanation = Current.Explanation;
-
-        if (step.IsRevisit)
-        {
-            // A revisita não vale XP nem mexe na nota: só a primeira resposta conta.
-            if (WasCorrect)
-                _revisitCorrect[step.Block]++;
-
-            SaveSession();
-            return;
-        }
 
         _blockAnswered[step.Block]++;
 
@@ -452,7 +400,6 @@ public partial class TheoryViewModel : ObservableObject
         else
         {
             ComboStreak = 0;
-            _wrongInBlock[step.Block].Add(step.QuestionIndex);
         }
 
         SaveSession();
@@ -485,29 +432,9 @@ public partial class TheoryViewModel : ObservableObject
 
         var step = CurrentStep!;
 
-        if (step.IsRevisit)
+        // Fim do bloco: micro-resumo e segue (não há segunda oportunidade).
+        if (IsLastOfBlock(step.Block))
         {
-            if (IsLastRevisitOf(step.Block))
-            {
-                ShowBlockSummary(step.Block);
-                return;
-            }
-
-            Advance();
-            return;
-        }
-
-        // Fim da primeira passagem do bloco: as erradas voltam uma vez.
-        if (IsLastFirstPassOf(step.Block))
-        {
-            InsertRevisits(step.Block);
-
-            if (HasRevisitAfter(step.Block))
-            {
-                Advance();
-                return;
-            }
-
             ShowBlockSummary(step.Block);
             return;
         }
@@ -515,31 +442,8 @@ public partial class TheoryViewModel : ObservableObject
         Advance();
     }
 
-    private bool IsLastFirstPassOf(int block) =>
-        !_steps.Skip(CurrentIndex + 1).Any(s => s.Block == block && !s.IsRevisit);
-
-    private bool IsLastRevisitOf(int block) =>
-        !_steps.Skip(CurrentIndex + 1).Any(s => s.Block == block && s.IsRevisit);
-
-    private bool HasRevisitAfter(int block) =>
-        _steps.Skip(CurrentIndex + 1).Any(s => s.Block == block && s.IsRevisit);
-
-    /// <summary>
-    /// Põe as perguntas erradas do bloco de volta, uma vez, logo a seguir à última
-    /// pergunta desse bloco. Opções reembaralhadas e sem XP.
-    /// </summary>
-    private void InsertRevisits(int block)
-    {
-        if (_revisitsInserted[block] || _wrongInBlock[block].Count == 0)
-            return;
-
-        _revisitsInserted[block] = true;
-        var insertAt = _steps.FindLastIndex(s => s.Block == block && !s.IsRevisit) + 1;
-        var revisits = _wrongInBlock[block]
-            .Select(index => new Step(ShuffleChoices(Questions[index]), index, block, IsRevisit: true))
-            .ToList();
-        _steps.InsertRange(insertAt, revisits);
-    }
+    private bool IsLastOfBlock(int block) =>
+        !_steps.Skip(CurrentIndex + 1).Any(s => s.Block == block);
 
     private void Advance()
     {
@@ -553,7 +457,7 @@ public partial class TheoryViewModel : ObservableObject
         var step = _steps[CurrentIndex];
 
         // O combo é por bloco: reinicia quando começa um bloco novo.
-        if (!step.IsRevisit && _steps.Take(CurrentIndex).All(s => s.Block != step.Block))
+        if (_steps.Take(CurrentIndex).All(s => s.Block != step.Block))
         {
             ComboStreak = 0;
             _blockPlayedFromStart[step.Block] = true;
@@ -564,7 +468,7 @@ public partial class TheoryViewModel : ObservableObject
         SaveSession();
     }
 
-    /// <summary>Fecha o bloco com acertos, revisões e tempo — só se o bloco foi jogado de início.</summary>
+    /// <summary>Fecha o bloco com acertos e tempo — só se o bloco foi jogado de início.</summary>
     private void ShowBlockSummary(int block)
     {
         if (!_blockPlayedFromStart[block])
@@ -579,11 +483,6 @@ public partial class TheoryViewModel : ObservableObject
         var seconds = (int)Math.Max(0, (DateTimeOffset.Now - _blockStarted).TotalSeconds);
         BlockSummaryText = LocalizationService.Format(
             "QuizBlockSummary", block + 1, _blockCorrect[block], _blockAnswered[block], seconds);
-
-        var missed = _wrongInBlock[block].Count;
-        BlockRevisitText = missed > 0
-            ? LocalizationService.Format("QuizRevisitResult", _revisitCorrect[block], missed)
-            : "";
 
         FeedbackVisible = false; // esconde o painel de feedback para o resumo ficar visível
         BlockSummaryVisible = true;

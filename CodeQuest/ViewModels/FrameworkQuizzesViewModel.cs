@@ -22,7 +22,9 @@ public record FrameworkQuizItem(
 {
     public string StatusText => !Unlocked
         ? BlockedText
-        : Passed ? "✔ Passado" : $"{Answered}/{Total} respondidas · passar exige {CorrectNeeded}/{Total}";
+        : Passed
+            ? LocalizationService.T("QuizPassed")
+            : LocalizationService.Format("QuizAnswered", Answered, Total, CorrectNeeded, Total);
 
     public string ProgressText => $"{Answered}/{Total}";
 }
@@ -38,7 +40,8 @@ public record FrameworkQuizSection(
     int TotalModules,
     IReadOnlyList<FrameworkQuizItem> Quizzes)
 {
-    public string ProgressText => $"{Language} · {PassedModules}/{TotalModules} módulos passados";
+    public string ProgressText =>
+        LocalizationService.Format("FwTrackProgress", Language, PassedModules, TotalModules);
 }
 
 /// <summary>
@@ -68,7 +71,7 @@ public partial class FrameworkQuizzesViewModel : ObservableObject
                 return new FrameworkQuizItem(
                     framework.Id,
                     module.Number,
-                    $"Módulo {module.Number} · {module.Title}",
+                    LocalizationService.Format("FrameworksModuleTitle", module.Number, module.Title),
                     module.Description,
                     unlocked,
                     passed,
@@ -77,7 +80,7 @@ public partial class FrameworkQuizzesViewModel : ObservableObject
                     (int)Math.Ceiling(module.Questions.Count * UserProgress.TheoryPassThreshold),
                     ModuleCompletionBonus,
                     module.Questions,
-                    unlocked ? "" : "Bloqueado - passa o módulo anterior");
+                    unlocked ? "" : LocalizationService.T("FrameworksLocked"));
             }).ToList();
 
             return new FrameworkQuizSection(

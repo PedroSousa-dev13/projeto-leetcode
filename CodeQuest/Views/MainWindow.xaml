@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
         xmlns:controls="clr-namespace:CodeQuest.Controls"
-        Title="CodeQuest - Aprende a programar a jogar"
+        Title="{loc:Tr ShellWindowTitle}"
         Height="780" Width="1240" MinHeight="560" MinWidth="940"
         WindowStartupLocation="CenterScreen"
         PreviewKeyDown="Window_OnPreviewKeyDown"
@@ -137,16 +137,16 @@
                                     BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
                                     CornerRadius="6" Padding="3" Margin="0,0,0,10">
                                 <UniformGrid Columns="2">
-                                    <Button x:Name="ModeLanguages" Content="Linguagens"
+                                    <Button x:Name="ModeLanguages" Content="{loc:Tr ShellModeLanguages}"
                                             Style="{StaticResource ModeSegmentOff}"
                                             Command="{Binding SetLanguagesCommand}"
-                                            AutomationProperties.Name="Modo linguagens"
-                                            ToolTip="Linguagens (Alt+M)" />
-                                    <Button x:Name="ModeFrameworks" Content="Frameworks"
+                                            AutomationProperties.Name="{loc:Tr ShellModeLanguagesName}"
+                                            ToolTip="{loc:Tr ShellModeLanguagesTooltip}" />
+                                    <Button x:Name="ModeFrameworks" Content="{loc:Tr ShellModeFrameworks}"
                                             Style="{StaticResource ModeSegmentOn}"
                                             Command="{Binding SetFrameworksCommand}"
-                                            AutomationProperties.Name="Modo frameworks"
-                                            ToolTip="Frameworks (Alt+M)" />
+                                            AutomationProperties.Name="{loc:Tr ShellModeFrameworksName}"
+                                            ToolTip="{loc:Tr ShellModeFrameworksTooltip}" />
                                 </UniformGrid>
                             </Border>
 

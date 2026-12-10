@@ -1,3 +1,4 @@
+using CodeQuest.Localization;
 using CodeQuest.Models;
 using CodeQuest.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -80,8 +81,9 @@ public partial class HomeViewModel : ObservableObject
         }).ToList();
 
         StreakText = snapshot.CurrentStreak <= 0
-            ? "Sem streak ainda - resolve algo hoje"
-            : $"{snapshot.CurrentStreak} dia{(snapshot.CurrentStreak == 1 ? "" : "s")} seguido{(snapshot.CurrentStreak == 1 ? "" : "s")}";
+            ? LocalizationService.T("HomeStreakNone")
+            : LocalizationService.Format(
+                snapshot.CurrentStreak == 1 ? "HomeStreakOne" : "HomeStreakMany", snapshot.CurrentStreak);
 
         // a conquista mais próxima de ser desbloqueada (ou a última, se já foram todas)
         var achievements = AchievementCatalog.Evaluate(snapshot, allCatalogs);
@@ -93,28 +95,43 @@ public partial class HomeViewModel : ObservableObject
 
         NextStep = FindNextStep(allCatalogs, snapshot);
 
-        // the most recent quiz attempt: resume it or summarise it
+        // the most recent quiz attempt: resume it or summarise it. Framework sessions live
+        // in the same store, so if the newest one is a framework, fall back to the newest
+        // language attempt - the framework home shows its own Continue card.
         var last = progress.GetLastQuizSession();
-        if (last is null)
+        var content = last is null ? null : allCatalogs.FirstOrDefault(c => c.Language.Slug() == last.TrackKey);
+        if (content is null)
+        {
+            last = allCatalogs
+                .Select(c => progress.GetLastQuizSession(c.Language.Slug()))
+                .Where(s => s is not null)
+                .MaxBy(s => s!.UpdatedAt);
+            content = last is null ? null : allCatalogs.FirstOrDefault(c => c.Language.Slug() == last.TrackKey);
+        }
+
+        if (last is null || content is null)
             return;
 
-        var content = allCatalogs.FirstOrDefault(c => c.Language == last.Language);
-        var level = content?.Levels.FirstOrDefault(l => l.Id == last.LevelId);
-        if (content is null || level is null)
+        var level = content.Levels.FirstOrDefault(l => l.Id == last.LevelId);
+        if (level is null)
             return;
 
         var total = level.TheoryQuestions.Count;
         var detail = last.Finished
-            ? $"{last.CorrectCount}/{total} certas · {(last.Passed ? "módulo passado" : "ainda não passado")}"
-            : $"Pergunta {Math.Min(last.CurrentIndex + 1, total)} de {total} · {last.CorrectCount} certas até agora";
+            ? LocalizationService.Format(
+                last.Passed ? "HomeQuizFinishedPassed" : "HomeQuizFinishedFailed",
+                last.CorrectCount, total)
+            : LocalizationService.Format(
+                "HomeQuizInProgress", Math.Min(last.CurrentIndex + 1, total), total, last.CorrectCount);
         LastQuiz = new LastQuizCard(
             content.Language.DisplayName(),
             content.Language.AccentColor(),
             LanguageTab.IconFor(content.Language),
-            $"Nível {level.Id} · {level.Title}",
+            LocalizationService.Format("HomeLevelTitle", level.Id, level.Title),
             detail,
-            last.Finished ? "Tentar de novo →" : "Continuar →",
-            new TheoryNavParam(content.Language, level.Id, $"Nível {level.Id}: {level.Title}",
+            LocalizationService.T(last.Finished ? "HomeTryAgain" : "HomeContinueArrow"),
+            new TheoryNavParam(content.Language, level.Id,
+                LocalizationService.Format("HomeLevelTitleColon", level.Id, level.Title),
                 level.XpReward, level.TheoryQuestions));
         HasLastQuiz = true;
     }
@@ -134,9 +151,9 @@ public partial class HomeViewModel : ObservableObject
                 {
                     return new NextStepCard(
                         "▚",
-                        $"{content.Language.DisplayName()} · Nível {level.Id} · {level.Title}",
-                        $"Resolve: {problem.Problem.Title}",
-                        "Abrir exercício →",
+                        $"{content.Language.DisplayName()} · {LocalizationService.Format("HomeLevelTitle", level.Id, level.Title)}",
+                        LocalizationService.Format("HomeResolve", problem.Problem.Title),
+                        LocalizationService.T("HomeOpenExercise"),
                         null,
                         new ProblemNavParam(content.Language, problem.Problem));
                 }
@@ -145,10 +162,11 @@ public partial class HomeViewModel : ObservableObject
                 {
                     return new NextStepCard(
                         "🧠",
-                        $"{content.Language.DisplayName()} · Nível {level.Id} · {level.Title}",
-                        "Falta passar o quiz do módulo (80%).",
-                        "Abrir quiz →",
-                        new TheoryNavParam(content.Language, level.Id, $"Nível {level.Id}: {level.Title}",
+                        $"{content.Language.DisplayName()} · {LocalizationService.Format("HomeLevelTitle", level.Id, level.Title)}",
+                        LocalizationService.T("FwHomeQuizPending"),
+                        LocalizationService.T("HomeOpenQuiz"),
+                        new TheoryNavParam(content.Language, level.Id,
+                            LocalizationService.Format("HomeLevelTitleColon", level.Id, level.Title),
                             level.XpReward, level.TheoryQuestions),
                         null);
                 }

@@ -5,6 +5,7 @@ using Xunit;
 
 namespace CodeQuest.Tests;
 
+[Collection("Localization")]
 public class RuntimeDetectorTests
 {
     [Fact]

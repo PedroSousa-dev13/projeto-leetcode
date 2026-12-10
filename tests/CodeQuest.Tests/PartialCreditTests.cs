@@ -9,6 +9,7 @@ namespace CodeQuest.Tests;
 /// debugging task is repaired and the quiz is passed. Requiring every problem turned the
 /// last one into a wall and made the quiz redundant.
 /// </summary>
+[Collection("Localization")]
 public class PartialCreditTests
 {
     private static readonly LanguageCatalog Python = new LevelCatalog().Get(CodingLanguage.Python);

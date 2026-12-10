@@ -1,3 +1,5 @@
+using CodeQuest.Localization;
+
 namespace CodeQuest.Models;
 
 /// <summary>A badge derived from progress (never persisted: recomputed from the store).</summary>
@@ -5,7 +7,9 @@ public record Achievement(string Id, string Title, string Description, string Ic
 {
     public bool Earned => Progress >= Target;
 
-    public string ProgressText => Earned ? "Earned" : $"{Math.Clamp(Progress, 0, Target)}/{Target}";
+    public string ProgressText => Earned
+        ? LocalizationService.T("BadgeEarned")
+        : $"{Math.Clamp(Progress, 0, Target)}/{Target}";
 }
 
 /// <summary>Aggregate numbers shown on the Home page.</summary>
@@ -27,5 +31,6 @@ public record ProgressStatistics(
     public string ProblemsText => $"{ProblemsSolved} / {ProblemsTotal}";
     public string TheoryText => $"{TheorySolved} / {TheoryTotal}";
     public string ModulesText => $"{ModulesPassed} / {ModulesTotal}";
-    public string SummaryText => $"Nível {PlayerLevel} · {TotalXp} XP · streak de {CurrentStreak} dias";
+    public string SummaryText =>
+        LocalizationService.Format("StatsSummary", PlayerLevel, TotalXp, CurrentStreak);
 }

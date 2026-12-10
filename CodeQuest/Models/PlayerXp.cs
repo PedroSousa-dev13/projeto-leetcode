@@ -1,3 +1,5 @@
+using CodeQuest.Localization;
+
 namespace CodeQuest.Models;
 
 /// <summary>
@@ -20,6 +22,7 @@ public readonly record struct PlayerXp(int Level, int TotalXp, int IntoLevel, in
             progress.TotalXp,
             into,
             span,
-            $"{progress.TotalXp} XP · faltam {span - into} para o nível {progress.PlayerLevel + 1}");
+            LocalizationService.Format(
+                "XpProgress", progress.TotalXp, span - into, progress.PlayerLevel + 1));
     }
 }

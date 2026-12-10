@@ -1,6 +1,7 @@
 using System.IO;
 using System.Globalization;
 using System.Text.Json;
+using CodeQuest.Localization;
 using CodeQuest.Models;
 using Microsoft.Data.Sqlite;
 
@@ -194,9 +195,10 @@ public class SqliteProgressStore : IProgressStore
         {
             using var conn = Open(_dbPath);
             using var cmd = conn.CreateCommand();
-            cmd.CommandText = "SELECT key, value FROM settings WHERE key IN ('themeLight', 'accentHex', 'language')";
+            cmd.CommandText = "SELECT key, value FROM settings WHERE key IN ('themeLight', 'accentHex', 'sectionHex', 'language')";
             var light = false;
             var hex = AppearanceSettings.DefaultAccentHex;
+            var section = AppearanceSettings.DefaultSectionHex;
             var language = "pt";
             using var reader = cmd.ExecuteReader();
             while (reader.Read())
@@ -209,12 +211,15 @@ public class SqliteProgressStore : IProgressStore
                     case "accentHex":
                         hex = reader.GetString(1);
                         break;
+                    case "sectionHex":
+                        section = reader.GetString(1);
+                        break;
                     case "language":
                         language = reader.GetString(1);
                         break;
                 }
             }
-            return AppearanceSettings.Sanitize(new AppearanceSettings(light, hex) { Language = language });
+            return AppearanceSettings.Sanitize(new AppearanceSettings(light, hex) { Language = language, SectionHex = section });
         }
     }
 
@@ -227,6 +232,7 @@ public class SqliteProgressStore : IProgressStore
             using var tx = conn.BeginTransaction();
             SetSetting(conn, tx, "themeLight", clean.Light ? "1" : "0");
             SetSetting(conn, tx, "accentHex", clean.AccentHex);
+            SetSetting(conn, tx, "sectionHex", clean.SectionHex);
             SetSetting(conn, tx, "language", clean.AppLanguage.ToSetting());
             tx.Commit();
         }
@@ -349,7 +355,7 @@ public class SqliteProgressStore : IProgressStore
         }
     }
 
-    public QuizSession? GetLastQuizSession()
+    public QuizSession? GetLastQuizSession(string? trackKey = null)
     {
         lock (_dbLock)
         {
@@ -357,15 +363,16 @@ public class SqliteProgressStore : IProgressStore
             using var cmd = conn.CreateCommand();
             cmd.CommandText = """
                 SELECT lang, level_id, current_index, correct_count, session_xp, finished, passed, updated_at
-                FROM quiz_session ORDER BY updated_at DESC LIMIT 1
+                FROM quiz_session
+                WHERE $t IS NULL OR lang = $t
+                ORDER BY updated_at DESC LIMIT 1
                 """;
+            cmd.Parameters.AddWithValue("$t", (object?)trackKey ?? DBNull.Value);
             using var reader = cmd.ExecuteReader();
             if (!reader.Read())
                 return null;
-            if (!Enum.TryParse<CodingLanguage>(reader.GetString(0), ignoreCase: true, out var language))
-                return null;
             return new QuizSession(
-                language,
+                reader.GetString(0),
                 reader.GetInt32(1),
                 reader.GetInt32(2),
                 reader.GetInt32(3),
@@ -393,7 +400,7 @@ public class SqliteProgressStore : IProgressStore
                     passed = $p,
                     updated_at = $at;
                 """;
-            cmd.Parameters.AddWithValue("$l", session.Language.Slug());
+            cmd.Parameters.AddWithValue("$l", session.TrackKey);
             cmd.Parameters.AddWithValue("$v", session.LevelId);
             cmd.Parameters.AddWithValue("$i", session.CurrentIndex);
             cmd.Parameters.AddWithValue("$c", session.CorrectCount);
@@ -507,19 +514,19 @@ public class SqliteProgressStore : IProgressStore
         }
         catch (JsonException ex)
         {
-            throw new InvalidOperationException("The file is not valid progress JSON.", ex);
+            throw new InvalidOperationException(LocalizationService.T("ImportInvalidJson"), ex);
         }
 
         if (backup is null)
-            throw new InvalidOperationException("The progress file is empty.");
+            throw new InvalidOperationException(LocalizationService.T("ImportEmpty"));
         if (backup.Version != ProgressBackup.CurrentVersion)
-            throw new InvalidOperationException(
-                $"Unsupported progress version {backup.Version} (expected {ProgressBackup.CurrentVersion}).");
+            throw new InvalidOperationException(LocalizationService.Format(
+                "ImportUnsupportedVersion", backup.Version, ProgressBackup.CurrentVersion));
         if (backup.Settings is null || backup.Solved is null || backup.TheorySolved is null || backup.ModulePass is null)
-            throw new InvalidOperationException("The progress file is incomplete.");
+            throw new InvalidOperationException(LocalizationService.T("ImportIncomplete"));
         if (backup.Solved.Any(x => string.IsNullOrWhiteSpace(x.Id)) ||
             backup.TheorySolved.Any(x => string.IsNullOrWhiteSpace(x.Id)))
-            throw new InvalidOperationException("The progress file contains entries without an id.");
+            throw new InvalidOperationException(LocalizationService.T("ImportMissingIds"));
 
         return backup;
     }

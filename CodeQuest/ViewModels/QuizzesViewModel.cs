@@ -1,3 +1,4 @@
+using CodeQuest.Localization;
 using CodeQuest.Models;
 using CodeQuest.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -21,7 +22,9 @@ public record QuizItem(
 {
     public string StatusText => !Unlocked
         ? BlockedText
-        : Passed ? "✔ Passado" : $"{Answered}/{Total} respondidas · passar exige {CorrectNeeded}/{Total}";
+        : Passed
+            ? LocalizationService.T("QuizPassed")
+            : LocalizationService.Format("QuizAnswered", Answered, Total, CorrectNeeded, Total);
 
     public string ProgressText => $"{Answered}/{Total}";
 }
@@ -52,7 +55,7 @@ public partial class QuizzesViewModel : ObservableObject
             var quizzes = levels.Select(l => new QuizItem(
                 content.Language,
                 l.Id,
-                $"Nível {l.Id} · {l.Title}",
+                LocalizationService.Format("HomeLevelTitle", l.Id, l.Title),
                 l.Description,
                 l.QuizUnlocked,
                 l.ModulePassed,
@@ -68,7 +71,7 @@ public partial class QuizzesViewModel : ObservableObject
                 content.Language.DisplayName(),
                 content.Language.AccentColor(),
                 LanguageTab.IconFor(content.Language),
-                $"{quizzes.Count(q => q.Passed)}/{quizzes.Count} módulos passados",
+                LocalizationService.Format("QuizzesModulesPassed", quizzes.Count(q => q.Passed), quizzes.Count),
                 quizzes.Count(q => q.Passed),
                 quizzes.Count,
                 quizzes);
@@ -83,8 +86,8 @@ public partial class QuizzesViewModel : ObservableObject
     /// the previous level is unfinished, or this level has not been practised enough yet.
     /// </summary>
     private static string BlockedText(LevelProgress level) => !level.Unlocked
-        ? "Bloqueado - completa o nível anterior"
-        : $"Bloqueado - resolve {level.RequiredForQuiz} problemas do nível ({level.SolvedCount}/{level.RequiredForQuiz})";
+        ? LocalizationService.T("CommonLockedPreviousLevel")
+        : LocalizationService.Format("QuizBlockedPractice", level.RequiredForQuiz, level.SolvedCount);
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ShowDetail))]

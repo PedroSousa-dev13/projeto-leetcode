@@ -7,8 +7,8 @@ using Xunit;
 namespace CodeQuest.Tests;
 
 /// <summary>
-/// Ritmo do quiz: 30 perguntas em 3 blocos de 10, as erradas voltam uma vez no fim
-/// do bloco, e a nota continua a ser sobre as 30 (só a primeira resposta conta).
+/// Ritmo do quiz: 30 perguntas em 3 blocos de 10, uma só passagem (sem repetir
+/// perguntas), e a nota continua a ser sobre as 30.
 /// </summary>
 public class TheoryRhythmTests : IDisposable
 {
@@ -98,7 +98,7 @@ public class TheoryRhythmTests : IDisposable
     }
 
     [Fact]
-    public void Wrong_answers_come_back_once_at_the_end_of_the_block()
+    public void A_wrong_answer_is_not_repeated_and_the_block_ends_in_the_summary()
     {
         var vm = Start();
 
@@ -110,53 +110,47 @@ public class TheoryRhythmTests : IDisposable
             vm.NextCommand.Execute(null);
         }
 
-        // a errada volta, com as opções reembaralhadas
-        Assert.True(vm.IsRevisit);
-        Assert.Contains("revisão", vm.ProgressText);
-        Assert.Equal(9, vm.CorrectCount);
-
-        Answer(vm, correct: true);
-        vm.NextCommand.Execute(null);
-
+        // a errada não volta: o bloco fecha logo no resumo
         Assert.True(vm.BlockSummaryVisible);
-        Assert.Contains("1 de 1", vm.BlockRevisitText);
+        Assert.Equal(9, vm.CorrectCount);
+        Assert.Equal(30, vm.Questions.Count);
     }
 
     [Fact]
-    public void A_revisit_does_not_change_the_score()
+    public void A_failed_quiz_restarts_from_the_first_question()
     {
         var vm = Start();
+        Complete(vm, correct: false);
 
-        Answer(vm, correct: false);
-        vm.NextCommand.Execute(null);
-        for (var i = 1; i < 10; i++)
-        {
-            Answer(vm, correct: true);
-            vm.NextCommand.Execute(null);
-        }
+        Assert.True(vm.Finished);
+        Assert.False(vm.ModulePassed);
 
-        var before = vm.CorrectCount;
-        Answer(vm, correct: true); // revisita certa
-        Assert.Equal(before, vm.CorrectCount);
+        var again = Start();
+        Assert.Contains("1/10", again.ProgressText);
+        Assert.Equal(0, again.CorrectCount);
     }
 
     [Fact]
-    public void A_perfect_session_has_no_revisits_and_finishes_on_thirty()
+    public void A_perfect_session_blows_through_thirty_without_extras()
     {
         var vm = Start();
-
-        for (var i = 0; i < 30; i++)
-        {
-            Answer(vm, correct: true);
-            vm.NextCommand.Execute(null);
-            // o micro-resumo do bloco é um passo a mais, como o clique do utilizador
-            if (vm.BlockSummaryVisible)
-                vm.NextCommand.Execute(null);
-        }
+        Complete(vm, correct: true);
 
         Assert.True(vm.Finished);
         Assert.Equal(30, vm.CorrectCount);
         Assert.True(vm.ModulePassed);
+    }
+
+    /// <summary>Responde à sessão inteira, fechando os micro-resumos de bloco.</summary>
+    private static void Complete(TheoryViewModel vm, bool correct)
+    {
+        for (var i = 0; i < 30; i++)
+        {
+            Answer(vm, correct);
+            vm.NextCommand.Execute(null);
+            if (vm.BlockSummaryVisible)
+                vm.NextCommand.Execute(null);
+        }
     }
 
     [Fact]
@@ -177,8 +171,8 @@ public class TheoryRhythmTests : IDisposable
     {
         string[] bound =
         [
-            "SegmentProgress", "ContextLine", "BlockTitle", "IsRevisit",
-            "BlockSummaryVisible", "BlockSummaryText", "BlockRevisitText",
+            "SegmentProgress", "ContextLine", "BlockTitle",
+            "BlockSummaryVisible", "BlockSummaryText",
             "FeedbackHeadline", "NextLabel", "ProgressText", "Questions"
         ];
 

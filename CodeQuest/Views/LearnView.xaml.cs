@@ -5,6 +5,8 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Threading;
+using CodeQuest.Controls;
+using CodeQuest.Localization;
 using CodeQuest.ViewModels;
 
 namespace CodeQuest.Views;
@@ -15,6 +17,8 @@ public partial class LearnView : UserControl
     private DispatcherTimer? _copyTimer;
     private readonly List<FrameworkElement> _blocks = [];
     private readonly HashSet<FrameworkElement> _animated = [];
+    private IReadOnlyList<Button>? _tocButtons;
+    private int _activeSection = -1;
 
     public LearnView()
     {
@@ -56,6 +60,7 @@ public partial class LearnView : UserControl
             _blocks.Clear();
             _blocks.AddRange([WhyBlock, UseCaseBlock, ExamplesBlock, MistakesBlock, ChallengeBlock, KeyPointsBlock]);
             _animated.Clear();
+            _activeSection = -1;
 
             if (SystemParameters.ClientAreaAnimation)
             {
@@ -64,6 +69,7 @@ public partial class LearnView : UserControl
             }
 
             AnimateVisibleBlocks();
+            UpdateToc();
         }), DispatcherPriority.Loaded);
     }
 
@@ -109,6 +115,7 @@ public partial class LearnView : UserControl
         }
 
         AnimateVisibleBlocks();
+        UpdateToc();
     }
 
     private void CopyCode_OnClick(object sender, RoutedEventArgs e)
@@ -130,13 +137,13 @@ public partial class LearnView : UserControl
         if (sender is Button button && button.Content is TextBlock)
         {
             var label = (TextBlock)button.Content;
-            label.Text = "copiado!";
+            label.Text = LocalizationService.T("FwCopied");
 
             _copyTimer?.Stop();
             _copyTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(1400) };
             _copyTimer.Tick += (_, _) =>
             {
-                label.Text = "copiar";
+                label.Text = LocalizationService.T("FwCopy");
                 _copyTimer?.Stop();
             };
             _copyTimer.Start();
@@ -145,13 +152,30 @@ public partial class LearnView : UserControl
 
     private void Top_OnClick(object sender, RoutedEventArgs e) => PageScroll.ScrollToTop();
 
-    /// <summary>Índice da lição: faz scroll até à secção indicada no Tag do botão.</summary>
+    /// <summary>Índice da lição: leva a secção indicada no Tag ao topo do viewport.</summary>
     private void Toc_OnClick(object sender, RoutedEventArgs e)
     {
         if (sender is FrameworkElement { Tag: string targetName }
-            && FindName(targetName) is FrameworkElement target)
+            && FindName(targetName) is FrameworkElement { Visibility: Visibility.Visible } target)
         {
-            target.BringIntoView();
+            // 32 = padding do PageScroll; +24 deixa o rótulo da secção (eyebrow) à vista
+            var y = target.TranslatePoint(new Point(0, 0), PageScroll).Y + PageScroll.VerticalOffset;
+            PageScroll.ScrollToVerticalOffset(Math.Max(y - 56, 0));
         }
+    }
+
+    /// <summary>Marca no índice a secção que está à frente (clique ou scroll).</summary>
+    private void UpdateToc()
+    {
+        if (_vm?.ShowLesson != true)
+            return;
+
+        _tocButtons ??= SectionToc.Buttons(TocBar);
+        var index = SectionToc.ActiveIndex(_tocButtons, PageScroll, this);
+        if (index == _activeSection)
+            return;
+
+        _activeSection = index;
+        SectionToc.Apply(_tocButtons, this, index);
     }
 }

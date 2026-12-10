@@ -55,6 +55,18 @@ com o progresso anterior — nenhum id de nível, problema ou questão de lingua
 - **A página de módulo ganhou o formato de leitura**: índice fixo com os seis blocos,
   barra de progresso de leitura, botão de copiar em cada exemplo e barra de ação
   (Praticar / Topo / Módulos) sempre à vista.
+- **O índice das páginas Aprender mostra onde se está a ler**: o botão da secção atual
+  (Porquê, Onde se usa, …) fica com um fundo suave, que muda ao clicar e ao fazer scroll.
+  A cor vem de uma paleta própria — "Cor das secções", seis tons, por omissão azul-aço
+  (`sectionHex`) — independente do acento e escolhida nas Definições. Os estilos vivem em
+  `Themes/Toc.xaml` e o estado em `Controls/SectionToc.cs`, partilhados pelas duas vistas;
+  a barra das linguagens passou também a usar as chaves de tradução.
+- **Interface traduzida por inteiro em pt-PT e inglês**: as 14 vistas, o chrome da
+  janela, a paleta de comandos e o texto gerado por código (XP/níveis, conquistas,
+  mensagens do judge e do SQL, avisos de importação) passam pela tabela de tradução —
+  **348 chaves simétricas**. Só os termos técnicos ficam iguais nos dois idiomas (XP,
+  SQL, frameworks, nomes de runtimes e de ficheiros, atalhos). O conteúdo (enunciados,
+  lições, questões) continua em inglês por decisão de âmbito.
 
 ### Ferramentas
 

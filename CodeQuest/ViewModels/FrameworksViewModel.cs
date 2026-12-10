@@ -20,16 +20,22 @@ public record FrameworkModuleItem(
     public string StatusText => !Unlocked
         ? LocalizationService.T("FrameworksLocked")
         : Passed
-            ? "✔ Passado"
-            : $"{Answered}/{Total} respondidas · passar exige {CorrectNeeded}/{Total}";
+            ? LocalizationService.T("QuizPassed")
+            : LocalizationService.Format("QuizAnswered", Answered, Total, CorrectNeeded, Total);
 
     public int CorrectNeeded => (int)Math.Ceiling(Total * UserProgress.TheoryPassThreshold);
 
     public string ProgressText => $"{Answered}/{Total}";
 
     public string ReadingCount => Module.Reading.Count == 1
-        ? "1 ponto para ler"
-        : $"{Module.Reading.Count} pontos para ler";
+        ? LocalizationService.T("FwReadingPointsOne")
+        : LocalizationService.Format("FwReadingPointsMany", Module.Reading.Count);
+
+    public string QuestionsReadLabel =>
+        LocalizationService.Format("FwModuleQuestionsRead", Module.Questions.Count);
+
+    public string PractiseCountLabel =>
+        LocalizationService.Format("FwModulePractiseCount", Module.Questions.Count);
 }
 
 /// <summary>One framework card on the picker screen.</summary>
@@ -44,9 +50,11 @@ public record FrameworkSection(
     int TotalModules,
     IReadOnlyList<FrameworkModuleItem> Modules)
 {
-    public string ProgressText => $"{Language} · {PassedModules}/{TotalModules} módulos passados";
+    public string ProgressText =>
+        LocalizationService.Format("FwTrackProgress", Language, PassedModules, TotalModules);
 
-    public string QuestionsText => $"{Modules.Sum(m => m.Total)} questões";
+    public string QuestionsText =>
+        LocalizationService.Format("FwQuestionsCount", Modules.Sum(m => m.Total));
 }
 
 /// <summary>

@@ -9,6 +9,7 @@ namespace CodeQuest.Tests;
 /// Combo do quiz: a cada 5 respostas certas seguidas o jogador ganha XP extra,
 /// pago uma única vez por par (pergunta, marco); um erro reinicia a sequência.
 /// </summary>
+[Collection("Localization")]
 public class ComboRulesTests : IDisposable
 {
     private readonly string _dataDir;

@@ -7,12 +7,46 @@ namespace CodeQuest.ViewModels;
 
 public record ExerciseItem(CodingLanguage Language, Problem Problem, bool Solved, bool Unlocked);
 
-public record ExerciseLevelGroup(
-    int Id,
-    string Title,
-    string StatusText,
-    string ProgressText,
-    IReadOnlyList<ExerciseItem> Problems);
+/// <summary>
+/// One level of a language: a clickable header and its problem rows. A level that has
+/// nothing left to open starts collapsed, so a finished level folds away once the player
+/// moves on to the next one. The header toggles it back at any time.
+/// </summary>
+public partial class ExerciseLevelGroup : ObservableObject
+{
+    public ExerciseLevelGroup(
+        int id,
+        string title,
+        string statusText,
+        string progressText,
+        int theorySolvedCount,
+        int theoryQuestionCount,
+        IReadOnlyList<ExerciseItem> problems)
+    {
+        Id = id;
+        Title = title;
+        StatusText = statusText;
+        ProgressText = progressText;
+        TheorySolvedCount = theorySolvedCount;
+        TheoryQuestionCount = theoryQuestionCount;
+        Problems = problems;
+        _isExpanded = problems.Any(p => !p.Solved);
+    }
+
+    public int Id { get; }
+    public string Title { get; }
+    public string StatusText { get; }
+    public string ProgressText { get; }
+    public int TheorySolvedCount { get; }
+    public int TheoryQuestionCount { get; }
+    public IReadOnlyList<ExerciseItem> Problems { get; }
+
+    [ObservableProperty]
+    private bool _isExpanded;
+
+    [RelayCommand]
+    private void Toggle() => IsExpanded = !IsExpanded;
+}
 
 public record ExerciseSection(
     CodingLanguage Language,
@@ -50,6 +84,8 @@ public partial class ExercisesViewModel : ObservableObject
                     $"Nível {l.Id} · {l.Title}",
                     l.StatusText,
                     $"{items.Count(x => x.Solved)}/{items.Count} resolvidos",
+                    l.TheorySolvedCount,
+                    l.TheoryQuestions.Count,
                     items);
             }).ToList();
 

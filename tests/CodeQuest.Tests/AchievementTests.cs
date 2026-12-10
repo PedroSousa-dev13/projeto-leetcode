@@ -94,8 +94,8 @@ public class AchievementTests
         var stats = AchievementCatalog.Summarize(UserProgress.Empty, Catalogs);
 
         Assert.Equal(346, stats.ProblemsTotal);
-        Assert.Equal(3360, stats.TheoryTotal);
-        Assert.Equal(112, stats.ModulesTotal);
+        Assert.Equal(3510, stats.TheoryTotal);
+        Assert.Equal(117, stats.ModulesTotal);
         Assert.Equal(0, stats.ProblemsSolved);
         Assert.Equal(1, stats.PlayerLevel);
         Assert.Equal("0 / 346", stats.ProblemsText);

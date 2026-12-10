@@ -13,7 +13,7 @@ public static class TechnologyIconCatalog
     private static readonly HashSet<string> FrameworkIds = new(StringComparer.OrdinalIgnoreCase)
     {
         "django", "fastapi", "flask", "aspnet", "blazor", "spring",
-        "quarkus", "axum", "actix", "qt", "postgresql"
+        "quarkus", "axum", "actix", "qt", "postgresql", "laravel", "symfony"
     };
 
     public static string ForLanguage(CodingLanguage language) =>

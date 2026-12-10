@@ -16,7 +16,7 @@ public class TechnologyIconTests
             .Select(TechnologyIconCatalog.ForLanguage)
             .ToArray();
 
-        Assert.Equal(5, paths.Length);
+        Assert.Equal(6, paths.Length);
         Assert.Equal(paths.Length, paths.Distinct(StringComparer.OrdinalIgnoreCase).Count());
         Assert.All(paths, path => Assert.True(File.Exists(path), $"Missing technology thumbnail: {path}"));
     }
@@ -27,7 +27,7 @@ public class TechnologyIconTests
         var frameworks = new FrameworkCatalog().GetAll();
         var paths = frameworks.Select(f => TechnologyIconCatalog.ForFramework(f.Id)).ToArray();
 
-        Assert.Equal(11, frameworks.Count);
+        Assert.Equal(13, frameworks.Count);
         Assert.All(paths, path => Assert.False(string.IsNullOrWhiteSpace(path), "Framework has no thumbnail mapping."));
         Assert.All(paths, path => Assert.True(File.Exists(path), $"Missing technology thumbnail: {path}"));
     }

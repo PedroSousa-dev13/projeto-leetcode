@@ -12353,6 +12353,405 @@
           "xpReward": 15
         }
       ]
+    },
+    {
+      "id": 25,
+      "title": "Concurrency",
+      "description": "Threads, async, and the problems that only appear when two things run at once: races, deadlocks, and lost updates. A theory level by design - the judge runs one program at a time, so the ideas come first here and the practice waits for a runtime that can keep up.",
+      "xpReward": 140,
+      "problems": [],
+      "theory": [
+        {
+          "id": "csharp-25-t1",
+          "prompt": "What is a thread?",
+          "choices": [
+            "A path of execution that shares the memory of its process",
+            "A separate program running on the machine",
+            "A copy of the whole process in memory",
+            "A file the operating system opens"
+          ],
+          "correctIndex": 0,
+          "explanation": "Threads share the heap and the globals, which is what makes them cheap and dangerous at once.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-25-t2",
+          "prompt": "What is a race condition?",
+          "choices": [
+            "A loop that never terminates",
+            "The result depends on the unpredictable order of concurrent operations",
+            "A program that uses too much memory",
+            "A crash caused by a null pointer"
+          ],
+          "correctIndex": 1,
+          "explanation": "The same inputs can give different outputs because the interleaving is not fixed.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-25-t3",
+          "prompt": "What is a critical section?",
+          "choices": [
+            "The slowest function in the program",
+            "The region where a thread waits for input",
+            "The region of code that touches shared state and must not run concurrently",
+            "The first function the program calls"
+          ],
+          "correctIndex": 2,
+          "explanation": "Marking the region is the first step: everything inside it needs protection.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-25-t4",
+          "prompt": "What does a mutex guarantee?",
+          "choices": [
+            "Every thread gets the same share of the processor",
+            "Threads run in the order they were created",
+            "Shared state is copied for each thread",
+            "Only one thread at a time executes the protected section"
+          ],
+          "correctIndex": 3,
+          "explanation": "Mutual exclusion turns a crowd into a queue, with one holder at a time.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-25-t5",
+          "prompt": "What is a deadlock?",
+          "choices": [
+            "Two or more threads wait forever, each holding what the next one needs",
+            "A thread that runs too long and is killed",
+            "A lock that is released twice",
+            "A queue that processes items out of order"
+          ],
+          "correctIndex": 0,
+          "explanation": "With nobody willing to let go, the circular wait never resolves.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-25-t6",
+          "prompt": "What is starvation?",
+          "choices": [
+            "A thread crashes with an unhandled error",
+            "A thread never gets its turn because other threads keep going first",
+            "A lock is held forever by its owner",
+            "A thread runs twice as slow as the others"
+          ],
+          "correctIndex": 1,
+          "explanation": "The scheduler is not blocked; it simply never picks the unlucky thread.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-25-t7",
+          "prompt": "What does atomic mean for an operation?",
+          "choices": [
+            "It is the fastest possible operation",
+            "It runs on its own thread",
+            "It happens completely or not at all, with no observable middle state",
+            "It cannot be interrupted by the user"
+          ],
+          "correctIndex": 2,
+          "explanation": "Without atomicity, a reader can catch a half-finished write.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-25-t8",
+          "prompt": "What does thread-safe mean?",
+          "choices": [
+            "The code runs faster with several threads",
+            "The code creates its own threads internally",
+            "The code refuses to run on more than one thread",
+            "The code behaves correctly when called from several threads at once"
+          ],
+          "correctIndex": 3,
+          "explanation": "Safety is about correctness under interleaving, not about speed.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-25-t9",
+          "prompt": "What does an await point in an async function mark?",
+          "choices": [
+            "The place where execution may suspend until something else finishes",
+            "A point where the function starts a new thread",
+            "A point where errors are caught",
+            "A point where the result is cached"
+          ],
+          "correctIndex": 0,
+          "explanation": "Suspending frees the thread to do other work while the operation completes.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-25-t10",
+          "prompt": "What is a coroutine?",
+          "choices": [
+            "A function that runs to completion without stopping",
+            "A function that can pause and resume, keeping its state between pauses",
+            "A function that always runs on a background thread",
+            "A function that cannot take arguments"
+          ],
+          "correctIndex": 1,
+          "explanation": "Pausing is the point: the function yields control and picks up exactly where it stopped.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-25-t11",
+          "prompt": "What is the difference between preemptive and cooperative multitasking?",
+          "choices": [
+            "Preemptive tasks are faster and cooperative tasks are safer",
+            "Cooperative tasks cannot share memory",
+            "The system decides when to switch, versus the tasks yielding on their own",
+            "Preemptive tasks run one at a time"
+          ],
+          "correctIndex": 2,
+          "explanation": "Preemption protects the system from a greedy task; cooperation needs the tasks to behave.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-25-t12",
+          "prompt": "What is a thread pool?",
+          "choices": [
+            "A collection of threads spawned per request",
+            "A lock that protects several sections at once",
+            "A buffer that stores tasks forever",
+            "A fixed set of worker threads reused for many short tasks"
+          ],
+          "correctIndex": 3,
+          "explanation": "Reusing threads avoids paying the creation cost for every small job.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-25-t13",
+          "prompt": "What is a future, a promise, or a task?",
+          "choices": [
+            "A placeholder for a result that does not exist yet",
+            "A thread that runs forever in the background",
+            "A lock held until the result is ready",
+            "A queue of completed results"
+          ],
+          "correctIndex": 0,
+          "explanation": "The caller keeps the handle and asks for the value when it needs it.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-25-t14",
+          "prompt": "Why can a language runtime keep threads from using several cores at once?",
+          "choices": [
+            "The operating system forbids the use of several cores",
+            "A single global lock serialises the parts of the runtime that are not thread-safe",
+            "Threads always share one processor by design",
+            "The compiler refuses to emit parallel code"
+          ],
+          "correctIndex": 1,
+          "explanation": "Simpler runtimes buy safety with parallelism; that trade is a language decision.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-25-t15",
+          "prompt": "What does a semaphore limit?",
+          "choices": [
+            "How long a thread may hold a lock",
+            "How many threads the process may create",
+            "How many threads may hold a resource at the same time",
+            "How many values a queue may store"
+          ],
+          "correctIndex": 2,
+          "explanation": "A counting semaphore with N permits lets N threads pass and parks the rest.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-25-t16",
+          "prompt": "What is a condition variable for?",
+          "choices": [
+            "Making a section of code atomic",
+            "Copying shared state for each thread",
+            "Scheduling threads by priority",
+            "Letting a thread sleep until some shared state becomes true"
+          ],
+          "correctIndex": 3,
+          "explanation": "Waiting on a condition beats polling, because the sleeper costs nothing until it is woken.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-25-t17",
+          "prompt": "What is a context switch?",
+          "choices": [
+            "Saving one thread's state and restoring another's",
+            "Copying data between two threads",
+            "Moving a thread from one core to the same core",
+            "Releasing a lock early"
+          ],
+          "correctIndex": 0,
+          "explanation": "The switch itself is pure overhead, which is why too many threads slow a program down.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-25-t18",
+          "prompt": "What is the difference between a race condition and a data race?",
+          "choices": [
+            "A race condition is always a crash and a data race never is",
+            "A data race is unsynchronised access to the same memory; a race condition is the wrong outcome that can follow",
+            "They are two names for the same thing",
+            "A data race only happens between processes"
+          ],
+          "correctIndex": 1,
+          "explanation": "The data race is the mechanism; the race condition is the bug it can produce.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-25-t19",
+          "prompt": "Why does immutability help concurrent code?",
+          "choices": [
+            "It makes threads run in a fixed order",
+            "It removes the need for any synchronisation at all",
+            "Values that never change cannot be observed half-written",
+            "It lets threads share the same stack"
+          ],
+          "correctIndex": 2,
+          "explanation": "Sharing read-only data is safe, which removes whole categories of locks.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-25-t20",
+          "prompt": "What is message passing between threads?",
+          "choices": [
+            "Writing to a global variable under a lock",
+            "Copying the whole heap to each thread",
+            "Signalling with shared flags",
+            "Sending values through a channel instead of sharing memory"
+          ],
+          "correctIndex": 3,
+          "explanation": "The channel owns the handoff, so sender and receiver never touch the same memory.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-25-t21",
+          "prompt": "What problem does the producer-consumer pattern describe?",
+          "choices": [
+            "One side creates work items and the other processes them, at different speeds",
+            "Two threads writing to the same variable at once",
+            "A thread waiting forever for a lock",
+            "A worker pool with too few threads"
+          ],
+          "correctIndex": 0,
+          "explanation": "A bounded queue decouples the two rates and blocks whoever gets too far ahead.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-25-t22",
+          "prompt": "What is a barrier in concurrent code?",
+          "choices": [
+            "A lock that only one thread may hold",
+            "A point where every thread must arrive before any of them continues",
+            "A queue that holds at most one item",
+            "A signal that wakes every waiting thread"
+          ],
+          "correctIndex": 1,
+          "explanation": "Phased algorithms need all participants to finish a phase before the next one starts.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-25-t23",
+          "prompt": "What does a read-write lock allow?",
+          "choices": [
+            "Only one reader at a time",
+            "Readers and writers together",
+            "Many readers at once, but a writer only when alone",
+            "Writers always before readers"
+          ],
+          "correctIndex": 2,
+          "explanation": "Reads dominate most workloads, so sharing them pays off while writes stay exclusive.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-25-t24",
+          "prompt": "Why is shared mutable state the root of most concurrency bugs?",
+          "choices": [
+            "Shared memory is slower than message passing",
+            "Mutable state cannot be copied safely",
+            "Locks cannot protect shared memory",
+            "Every reader must know about every writer, and that knowledge spreads"
+          ],
+          "correctIndex": 3,
+          "explanation": "Remove the sharing or remove the mutation, and most locks disappear with them.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-25-t25",
+          "prompt": "What does an async operation free the calling thread to do?",
+          "choices": [
+            "Serve other work while the operation completes elsewhere",
+            "Run the same function twice in parallel",
+            "Skip the result when it arrives",
+            "Block until the operation finishes"
+          ],
+          "correctIndex": 0,
+          "explanation": "Async is about not idling a thread, not about raw speed.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-25-t26",
+          "prompt": "What is an event loop?",
+          "choices": [
+            "A loop that spins until a flag changes",
+            "A single thread that dispatches events and callbacks as they arrive",
+            "A thread pool with a single worker",
+            "A timer that fires at fixed intervals"
+          ],
+          "correctIndex": 1,
+          "explanation": "One loop, one thread: handlers run one at a time, which keeps their own state simple.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-25-t27",
+          "prompt": "Why can deeply nested callbacks become hard to maintain?",
+          "choices": [
+            "Each callback needs its own thread",
+            "Callbacks cannot return values",
+            "The control flow is scattered across functions that cannot be read top to bottom",
+            "The compiler refuses to optimise them"
+          ],
+          "correctIndex": 2,
+          "explanation": "Async functions keep the steps in one place, in the order they read.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-25-t28",
+          "prompt": "What is cancellation in concurrent code?",
+          "choices": [
+            "A thread killed instantly by the system",
+            "A lock released without notice",
+            "A queue emptied by force",
+            "A cooperative signal telling an operation to stop and unwind"
+          ],
+          "correctIndex": 3,
+          "explanation": "Cooperative cancellation lets the operation clean up, instead of dying mid-write.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-25-t29",
+          "prompt": "What makes a collection thread-safe?",
+          "choices": [
+            "Its operations keep their invariants when called from several threads at once",
+            "It stores its elements on the heap",
+            "It sorts its elements under a lock",
+            "It refuses to grow while in use"
+          ],
+          "correctIndex": 0,
+          "explanation": "Safety is per operation: a safe list keeps two list operations from interleaving badly.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-25-t30",
+          "prompt": "What is the first rule of concurrent design?",
+          "choices": [
+            "Always prefer many threads over few",
+            "Share as little mutable state as possible, and document what remains",
+            "Lock every shared object twice",
+            "Never let two threads read the same value"
+          ],
+          "correctIndex": 1,
+          "explanation": "Every lock is a promise someone must keep; the best design keeps few promises.",
+          "xpReward": 15
+        }
+      ]
     }
   ]
 }

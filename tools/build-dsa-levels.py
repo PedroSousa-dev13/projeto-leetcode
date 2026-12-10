@@ -73,15 +73,15 @@ def run_python(code: str, stdin: str) -> str | None:
     return proc.stdout if proc.returncode == 0 else None
 
 
-def check_module(module: dict) -> list[str]:
+def check_module(module: dict, expected_problems: int = PROBLEMS_PER_MODULE) -> list[str]:
     """Aplica as regras do --selftest e do TheoryContentValidator antes de escrever."""
     problems: list[str] = []
     theory = module["theory"]
 
     if len(theory) != QUESTIONS_PER_MODULE:
         problems.append(f"{module['key']}: {len(theory)} questoes (esperado {QUESTIONS_PER_MODULE})")
-    if len(module["problems"]) != PROBLEMS_PER_MODULE:
-        problems.append(f"{module['key']}: {len(module['problems'])} problemas (esperado {PROBLEMS_PER_MODULE})")
+    if len(module["problems"]) != expected_problems:
+        problems.append(f"{module['key']}: {len(module['problems'])} problemas (esperado {expected_problems})")
 
     seen: set[str] = set()
     for index, (prompt, correct, distractors, explanation) in enumerate(theory):

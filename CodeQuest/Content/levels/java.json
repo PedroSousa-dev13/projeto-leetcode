@@ -13795,6 +13795,405 @@
           "xpReward": 15
         }
       ]
+    },
+    {
+      "id": 28,
+      "title": "Memory & Lifetimes",
+      "description": "How values live in memory: references, copies, ownership and lifetime. The questions are written for each language, because the same idea has different rules in Python, C#, Java, C++ and Rust. A theory level by design: the judge runs one program at a time, so the ideas come first here.",
+      "xpReward": 140,
+      "problems": [],
+      "theory": [
+        {
+          "id": "java-28-t1",
+          "prompt": "What does == compare between two object variables in Java?",
+          "choices": [
+            "Their references",
+            "Their content",
+            "Their hash codes",
+            "Their sizes"
+          ],
+          "correctIndex": 0,
+          "explanation": "For objects, == asks whether both variables point to one object; content needs equals.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-28-t2",
+          "prompt": "What does equals compare for a well-written class?",
+          "choices": [
+            "Their addresses",
+            "The content of the objects",
+            "Their class loaders",
+            "Their lengths"
+          ],
+          "correctIndex": 1,
+          "explanation": "equals is the method a class defines to say when two objects mean the same value.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-28-t3",
+          "prompt": "Why can new String(\"a\") == \"a\" be false?",
+          "choices": [
+            "Strings cannot be compared",
+            "The literal is null",
+            "The literal is pooled and new builds another object",
+            "new always fails"
+          ],
+          "correctIndex": 2,
+          "explanation": "The literal comes from the string pool while new creates a separate object with the same text.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-28-t4",
+          "prompt": "What does String.intern() return?",
+          "choices": [
+            "A copy on the heap",
+            "The hash code",
+            "A new empty string",
+            "The pooled instance with the same text"
+          ],
+          "correctIndex": 3,
+          "explanation": "intern looks the text up in the pool and returns the shared instance, so identity comparisons work.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-28-t5",
+          "prompt": "What makes Java strings safe to share between threads?",
+          "choices": [
+            "They are immutable",
+            "They are synchronized",
+            "They live on the stack",
+            "They are copied on read"
+          ],
+          "correctIndex": 0,
+          "explanation": "No method can change a string, so every thread that reads one sees the same characters.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-28-t6",
+          "prompt": "Why does StringBuilder exist?",
+          "choices": [
+            "To make strings immutable",
+            "To build text with a mutable buffer",
+            "To compare strings faster",
+            "To pool string literals"
+          ],
+          "correctIndex": 1,
+          "explanation": "Concatenating in a loop creates a new string per step; StringBuilder appends into one buffer.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-28-t7",
+          "prompt": "Why does Integer a = 100; Integer b = 100; a == b give true?",
+          "choices": [
+            "Integer overrides ==",
+            "The compiler merges the variables",
+            "Small wrapper values are cached",
+            "The values are primitives"
+          ],
+          "correctIndex": 2,
+          "explanation": "The wrapper cache covers -128 to 127, so both names point at the same cached object.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-28-t8",
+          "prompt": "Why can Integer a = 1000; Integer b = 1000; a == b be false?",
+          "choices": [
+            "Integer cannot hold 1000",
+            "The compiler rejects it",
+            "The cache is empty at run time",
+            "1000 is outside the wrapper cache, so two objects exist"
+          ],
+          "correctIndex": 3,
+          "explanation": "Outside the cached range each boxing creates a separate object, and == compares references.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-28-t9",
+          "prompt": "How does Java pass an object to a method?",
+          "choices": [
+            "The reference is passed by value",
+            "The object is copied",
+            "The object is passed by reference",
+            "The object is moved"
+          ],
+          "correctIndex": 0,
+          "explanation": "The method receives a copy of the reference, so it can change the object but not the caller's variable.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-28-t10",
+          "prompt": "A method reassigns its parameter to a new object. What does the caller see?",
+          "choices": [
+            "The new object",
+            "The original object, unchanged",
+            "A null reference",
+            "A compile error"
+          ],
+          "correctIndex": 1,
+          "explanation": "Rebinding the parameter only changes the local copy of the reference.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-28-t11",
+          "prompt": "A method calls a setter on the object it received. What does the caller see?",
+          "choices": [
+            "Nothing, the object was copied",
+            "A compile error",
+            "The change, because both references reach one object",
+            "A new object"
+          ],
+          "correctIndex": 2,
+          "explanation": "The caller's reference and the parameter point at the same object, so mutations are shared.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-28-t12",
+          "prompt": "Are arrays in Java objects?",
+          "choices": [
+            "No, they are primitives",
+            "Only object arrays are",
+            "Only after cloning",
+            "Yes, they live on the heap and have fields such as length"
+          ],
+          "correctIndex": 3,
+          "explanation": "An array is a reference type with its own identity and a length field.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-28-t13",
+          "prompt": "Does final stop an object from changing?",
+          "choices": [
+            "No, it stops the reference from being reassigned",
+            "Yes, all fields become read-only",
+            "Only for arrays",
+            "Only inside methods"
+          ],
+          "correctIndex": 0,
+          "explanation": "final fixes which object a variable points at; the object itself may still be mutable.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-28-t14",
+          "prompt": "What does the garbage collector free?",
+          "choices": [
+            "Every object at program exit",
+            "Objects that can no longer be reached",
+            "Objects still in use",
+            "Only arrays"
+          ],
+          "correctIndex": 1,
+          "explanation": "Reachability decides: if no live reference leads to an object, its memory can be reclaimed.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-28-t15",
+          "prompt": "What does System.gc() do?",
+          "choices": [
+            "Forces a collection before returning",
+            "Frees the stack",
+            "Suggests that the JVM run a collection",
+            "Clears the string pool"
+          ],
+          "correctIndex": 2,
+          "explanation": "The call is a hint; the JVM may ignore it because it chooses its own collection times.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-28-t16",
+          "prompt": "How can a static collection cause a memory leak?",
+          "choices": [
+            "It frees objects too early",
+            "It blocks the collector",
+            "It duplicates the heap",
+            "It keeps objects reachable for the life of the program"
+          ],
+          "correctIndex": 3,
+          "explanation": "A static field is a root, so anything it references stays reachable even when unused.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-28-t17",
+          "prompt": "What must equals and hashCode agree on?",
+          "choices": [
+            "Equal objects must have the same hash code",
+            "Every object needs a unique hash",
+            "hashCode must change over time",
+            "equals must use hash codes"
+          ],
+          "correctIndex": 0,
+          "explanation": "Hash-based collections rely on that contract; breaking it makes lookups miss the stored entry.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-28-t18",
+          "prompt": "What happens if you change a key after storing it in a HashMap?",
+          "choices": [
+            "The map rehashes itself",
+            "The entry may become unreachable through lookups",
+            "The key is copied",
+            "The map throws immediately"
+          ],
+          "correctIndex": 1,
+          "explanation": "The entry sits in the bucket for the old hash, so a lookup with the new hash looks elsewhere.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-28-t19",
+          "prompt": "Why is string concatenation in a loop expensive?",
+          "choices": [
+            "It locks the heap",
+            "It uses the stack",
+            "Each step builds a new string",
+            "It clears the pool"
+          ],
+          "correctIndex": 2,
+          "explanation": "Strings are immutable, so every concatenation allocates a fresh string and copies both parts.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-28-t20",
+          "prompt": "How deep does Arrays.copyOf go?",
+          "choices": [
+            "All levels",
+            "Only primitives are copied",
+            "It returns the same array",
+            "One level: the elements are shared"
+          ],
+          "correctIndex": 3,
+          "explanation": "The new array has the same element references, so nested objects are still shared.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-28-t21",
+          "prompt": "What does Object.clone() do by default?",
+          "choices": [
+            "A shallow copy of the fields",
+            "A deep copy",
+            "Nothing at all",
+            "A copy on the stack"
+          ],
+          "correctIndex": 0,
+          "explanation": "The default clone copies field values, which for references means the same objects are shared.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-28-t22",
+          "prompt": "How does a primitive array such as int[] store its values?",
+          "choices": [
+            "As wrapper objects",
+            "Inline, without boxing",
+            "On the stack only",
+            "In the string pool"
+          ],
+          "correctIndex": 1,
+          "explanation": "An int[] holds raw ints contiguously, so it avoids one object per element.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-28-t23",
+          "prompt": "What does a List<Integer> do with each element?",
+          "choices": [
+            "Stores it as an int",
+            "Stores it as a string",
+            "Boxes it as an Integer object",
+            "Leaves it unboxed"
+          ],
+          "correctIndex": 2,
+          "explanation": "Generics cannot hold primitives, so each element becomes an Integer on the heap.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-28-t24",
+          "prompt": "What does try-with-resources guarantee?",
+          "choices": [
+            "The object is freed at once",
+            "The block runs twice",
+            "The exception is ignored",
+            "The resource is closed when the block ends"
+          ],
+          "correctIndex": 3,
+          "explanation": "The declared resource is closed even when the block throws, which is why it replaced the finally pattern.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-28-t25",
+          "prompt": "What can a weak reference do that a strong one cannot?",
+          "choices": [
+            "Let the object be collected while the reference exists",
+            "Prevent collection",
+            "Copy the object",
+            "Synchronize access"
+          ],
+          "correctIndex": 0,
+          "explanation": "The collector may clear a weak reference once no strong reference remains.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-28-t26",
+          "prompt": "What is the status of Object.finalize() today?",
+          "choices": [
+            "The recommended cleanup hook",
+            "Deprecated and unreliable for cleanup",
+            "Run exactly when unused",
+            "Called by close()"
+          ],
+          "correctIndex": 1,
+          "explanation": "The JVM does not promise when or whether finalizers run, so try-with-resources is the tool to use.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-28-t27",
+          "prompt": "What does the var keyword do?",
+          "choices": [
+            "Makes the variable dynamic",
+            "Removes the type check",
+            "Infers the local variable's type at compile time",
+            "Creates a global"
+          ],
+          "correctIndex": 2,
+          "explanation": "The compiler fixes the type from the initializer; the variable is still statically typed.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-28-t28",
+          "prompt": "What does Objects.equals(a, b) add over a.equals(b)?",
+          "choices": [
+            "It compares references",
+            "It is faster for arrays",
+            "It ignores hashCode",
+            "It also handles null safely"
+          ],
+          "correctIndex": 3,
+          "explanation": "The helper returns true when both are null and false when only one is, without a NullPointerException.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-28-t29",
+          "prompt": "Where do Java objects live?",
+          "choices": [
+            "On the heap",
+            "On the stack",
+            "In the constant pool",
+            "In registers"
+          ],
+          "correctIndex": 0,
+          "explanation": "Objects are allocated on the heap; a local variable only holds a reference to one.",
+          "xpReward": 15
+        },
+        {
+          "id": "java-28-t30",
+          "prompt": "What happens to an object that an exception skips over?",
+          "choices": [
+            "It is freed before the catch",
+            "It becomes collectable once nothing references it",
+            "It stays forever",
+            "It is moved to the pool"
+          ],
+          "correctIndex": 1,
+          "explanation": "The stack unwind drops the references on the way out, and the collector frees the object later.",
+          "xpReward": 15
+        }
+      ]
     }
   ]
 }

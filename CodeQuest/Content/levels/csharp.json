@@ -13795,6 +13795,405 @@
           "xpReward": 15
         }
       ]
+    },
+    {
+      "id": 28,
+      "title": "Memory & Lifetimes",
+      "description": "How values live in memory: references, copies, ownership and lifetime. The questions are written for each language, because the same idea has different rules in Python, C#, Java, C++ and Rust. A theory level by design: the judge runs one program at a time, so the ideas come first here.",
+      "xpReward": 140,
+      "problems": [],
+      "theory": [
+        {
+          "id": "csharp-28-t1",
+          "prompt": "What happens when you assign one struct variable to another?",
+          "choices": [
+            "The values are copied",
+            "Both names point to one object",
+            "The struct becomes read-only",
+            "The assignment is refused"
+          ],
+          "correctIndex": 0,
+          "explanation": "A struct is a value type, so assignment copies the whole value into the new variable.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-28-t2",
+          "prompt": "What happens when you assign one class variable to another?",
+          "choices": [
+            "The object is cloned",
+            "Both names point to the same object",
+            "The object is copied field by field",
+            "The assignment is refused"
+          ],
+          "correctIndex": 1,
+          "explanation": "A class is a reference type; assignment copies the reference, not the object.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-28-t3",
+          "prompt": "What does it mean that string is immutable in C#?",
+          "choices": [
+            "It can only be read once",
+            "It is stored on the stack",
+            "Its value cannot change after it is created",
+            "It cannot be null"
+          ],
+          "correctIndex": 2,
+          "explanation": "Every operation that looks like a change returns a new string and leaves the original untouched.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-28-t4",
+          "prompt": "What does == compare for two string variables?",
+          "choices": [
+            "Their addresses",
+            "Their lengths",
+            "Their hash codes",
+            "Their text"
+          ],
+          "correctIndex": 3,
+          "explanation": "string overloads == to compare content, so two separate strings with the same text are equal.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-28-t5",
+          "prompt": "What does ReferenceEquals compare?",
+          "choices": [
+            "Whether both variables point to the same object",
+            "Whether the values are equal",
+            "Whether the types match",
+            "Whether the objects are null"
+          ],
+          "correctIndex": 0,
+          "explanation": "ReferenceEquals ignores overloads and asks the runtime for identity.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-28-t6",
+          "prompt": "What is boxing?",
+          "choices": [
+            "Copying a reference type",
+            "Wrapping a value type in an object",
+            "Freeing heap memory",
+            "Casting to a string"
+          ],
+          "correctIndex": 1,
+          "explanation": "Boxing moves the value into an object on the heap; unboxing copies it back out.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-28-t7",
+          "prompt": "What does unboxing require?",
+          "choices": [
+            "Any numeric type",
+            "A cast to object",
+            "The exact value type that was boxed",
+            "A checked block"
+          ],
+          "correctIndex": 2,
+          "explanation": "Unboxing an int as a long fails at run time, because the box holds an int.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-28-t8",
+          "prompt": "What does the ref modifier let a method do?",
+          "choices": [
+            "Copy the argument",
+            "Make the argument read-only",
+            "Delay the call",
+            "Change the caller's variable"
+          ],
+          "correctIndex": 3,
+          "explanation": "ref passes the variable itself, so assignments inside the method are visible outside.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-28-t9",
+          "prompt": "What must an out parameter be before the method returns?",
+          "choices": [
+            "Assigned",
+            "Null",
+            "Read-only",
+            "Boxed"
+          ],
+          "correctIndex": 0,
+          "explanation": "The compiler requires the method to write the out parameter on every path.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-28-t10",
+          "prompt": "What does the in modifier mean for a parameter?",
+          "choices": [
+            "Copied into the method",
+            "Passed by reference and read-only",
+            "Returned to the caller",
+            "Stored on the heap"
+          ],
+          "correctIndex": 1,
+          "explanation": "in avoids the copy of a large struct while forbidding the method from changing it.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-28-t11",
+          "prompt": "Are arrays in C# value types or reference types?",
+          "choices": [
+            "Value types",
+            "Both, depending on size",
+            "Reference types",
+            "Neither"
+          ],
+          "correctIndex": 2,
+          "explanation": "An array variable holds a reference to an object on the heap, so passing it shares the same elements.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-28-t12",
+          "prompt": "Which generations does the .NET garbage collector use?",
+          "choices": [
+            "1 and 2 only",
+            "0 to 5",
+            "It has no generations",
+            "0, 1 and 2"
+          ],
+          "correctIndex": 3,
+          "explanation": "New objects start in generation 0; survivors are promoted, and long-lived objects end in generation 2.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-28-t13",
+          "prompt": "What does the using statement guarantee?",
+          "choices": [
+            "Dispose is called when the block ends",
+            "The object is freed at once",
+            "The object is copied",
+            "The object is locked"
+          ],
+          "correctIndex": 0,
+          "explanation": "using calls Dispose even when an exception leaves the block, which releases files and connections.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-28-t14",
+          "prompt": "When does a finalizer run?",
+          "choices": [
+            "As soon as the object is unused",
+            "At a time the garbage collector chooses",
+            "When the program starts",
+            "On every assignment"
+          ],
+          "correctIndex": 1,
+          "explanation": "Finalizers are non-deterministic, so they cannot protect scarce resources; IDisposable is for that.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-28-t15",
+          "prompt": "What does a WeakReference allow?",
+          "choices": [
+            "Copying an object",
+            "Locking an object",
+            "Reading an object without keeping it alive",
+            "Extending its lifetime"
+          ],
+          "correctIndex": 2,
+          "explanation": "The target can be collected; the reference reports success only while the object still exists.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-28-t16",
+          "prompt": "What is Span<T> in C#?",
+          "choices": [
+            "A growable list",
+            "A thread-safe collection",
+            "A serialized buffer",
+            "A view over contiguous memory that does not allocate"
+          ],
+          "correctIndex": 3,
+          "explanation": "Span points at existing memory, such as an array slice, and stays on the stack.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-28-t17",
+          "prompt": "Where does stackalloc put its memory?",
+          "choices": [
+            "On the stack",
+            "On the heap",
+            "In a memory-mapped file",
+            "In the large object heap"
+          ],
+          "correctIndex": 0,
+          "explanation": "stackalloc reserves stack memory that disappears when the method returns.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-28-t18",
+          "prompt": "When can a readonly field be assigned?",
+          "choices": [
+            "At any time",
+            "In the constructor of its class",
+            "Only in a static method",
+            "Never"
+          ],
+          "correctIndex": 1,
+          "explanation": "The field is fixed after construction, although the object it refers to may still change.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-28-t19",
+          "prompt": "How is const different from readonly?",
+          "choices": [
+            "const can change at run time",
+            "readonly only works on strings",
+            "const is fixed at compile time and copied into callers",
+            "They are identical"
+          ],
+          "correctIndex": 2,
+          "explanation": "A const is substituted into every use; readonly keeps one value per object, set in the constructor.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-28-t20",
+          "prompt": "How does a record compare with ==?",
+          "choices": [
+            "By reference",
+            "By hash code only",
+            "It has no ==",
+            "By value, using its fields"
+          ],
+          "correctIndex": 3,
+          "explanation": "Records generate value equality, so two records with the same fields are equal.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-28-t21",
+          "prompt": "What happens when you copy a record struct?",
+          "choices": [
+            "The value is copied, as with any struct",
+            "Both variables share one object",
+            "The copy is refused",
+            "Only the first field is copied"
+          ],
+          "correctIndex": 0,
+          "explanation": "A record struct is still a value type; the generated equality does not change how assignment works.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-28-t22",
+          "prompt": "Why does StringBuilder reduce allocations?",
+          "choices": [
+            "It compresses the text",
+            "It appends into one buffer instead of building a string per step",
+            "It writes to disk",
+            "It uses the stack"
+          ],
+          "correctIndex": 1,
+          "explanation": "Repeated string concatenation creates a new string each time, while StringBuilder grows a single buffer.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-28-t23",
+          "prompt": "What is the difference between List<T>.Count and Capacity?",
+          "choices": [
+            "They are always equal",
+            "Capacity is the maximum ever allowed",
+            "Count is the elements in use, Capacity is the space reserved",
+            "Count is the bytes used"
+          ],
+          "correctIndex": 2,
+          "explanation": "The list grows its capacity in blocks, so Capacity can be larger than the number of elements.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-28-t24",
+          "prompt": "How deep does Array.Clone copy?",
+          "choices": [
+            "All levels",
+            "Zero levels",
+            "Only value types",
+            "One level, so reference elements stay shared"
+          ],
+          "correctIndex": 3,
+          "explanation": "A cloned array is new, but each element still refers to the same object as before.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-28-t25",
+          "prompt": "Why is calling GC.Collect by hand usually a bad idea?",
+          "choices": [
+            "It forces a full collection and disturbs the tuned generations",
+            "It frees objects still in use",
+            "It deletes the stack",
+            "It disables finalizers"
+          ],
+          "correctIndex": 0,
+          "explanation": "The collector already balances cost and memory; forcing it usually makes the program slower.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-28-t26",
+          "prompt": "How does a lambda capture a local variable?",
+          "choices": [
+            "By copying the value",
+            "By reference, through a generated closure class",
+            "It cannot capture locals",
+            "By moving it to the heap as a copy"
+          ],
+          "correctIndex": 1,
+          "explanation": "The closure holds the variable, so a later change is visible when the lambda runs.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-28-t27",
+          "prompt": "In a foreach loop, how many variables does the closure capture?",
+          "choices": [
+            "One for the whole loop",
+            "One per thread",
+            "One per iteration since C# 5",
+            "None"
+          ],
+          "correctIndex": 2,
+          "explanation": "Since C# 5 the iteration variable is fresh each time, so lambdas keep the value of their own iteration.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-28-t28",
+          "prompt": "What does the lock statement protect?",
+          "choices": [
+            "The object's fields automatically",
+            "The whole process",
+            "The heap",
+            "A block of code, using an object as the gate"
+          ],
+          "correctIndex": 3,
+          "explanation": "lock takes a monitor on the chosen object, so only one thread runs the block at a time.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-28-t29",
+          "prompt": "What does Lazy<T> guarantee?",
+          "choices": [
+            "The value is created once, on first use",
+            "The value is created on every access",
+            "The value is shared across processes",
+            "The value never changes"
+          ],
+          "correctIndex": 0,
+          "explanation": "Lazy<T> defers construction and, by default, keeps the single instance it builds.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-28-t30",
+          "prompt": "Why is IDisposable preferred over a finalizer for files?",
+          "choices": [
+            "It runs faster on the stack",
+            "It releases the handle at a known time",
+            "It avoids the heap",
+            "It compresses the file"
+          ],
+          "correctIndex": 1,
+          "explanation": "Deterministic cleanup matters for scarce handles; the finalizer only runs when the collector decides.",
+          "xpReward": 15
+        }
+      ]
     }
   ]
 }

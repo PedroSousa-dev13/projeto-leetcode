@@ -13799,6 +13799,405 @@
           "xpReward": 15
         }
       ]
+    },
+    {
+      "id": 28,
+      "title": "Memory & Lifetimes",
+      "description": "How values live in memory: references, copies, ownership and lifetime. The questions are written for each language, because the same idea has different rules in Python, C#, Java, C++ and Rust. A theory level by design: the judge runs one program at a time, so the ideas come first here.",
+      "xpReward": 140,
+      "problems": [],
+      "theory": [
+        {
+          "id": "rust-28-t1",
+          "prompt": "What happens when you assign a String to another variable?",
+          "choices": [
+            "The value is moved and the old name stops working",
+            "The string is copied",
+            "Both names share the buffer safely",
+            "The program panics"
+          ],
+          "correctIndex": 0,
+          "explanation": "String owns its buffer, and Rust transfers that ownership on assignment instead of copying it.",
+          "xpReward": 15
+        },
+        {
+          "id": "rust-28-t2",
+          "prompt": "Which values are copied instead of moved on assignment?",
+          "choices": [
+            "Every type with a destructor",
+            "Types that implement Copy, such as integers",
+            "Strings and vectors",
+            "Only references to functions"
+          ],
+          "correctIndex": 1,
+          "explanation": "Copy types are simple bit patterns, so the compiler duplicates them and keeps both names usable.",
+          "xpReward": 15
+        },
+        {
+          "id": "rust-28-t3",
+          "prompt": "What does using a String after moving it cause?",
+          "choices": [
+            "A panic at run time",
+            "A null reference",
+            "A compile error",
+            "A silent copy"
+          ],
+          "correctIndex": 2,
+          "explanation": "The borrow checker sees the move and refuses to use the old binding afterwards.",
+          "xpReward": 15
+        },
+        {
+          "id": "rust-28-t4",
+          "prompt": "What is &str?",
+          "choices": [
+            "An owned string",
+            "A mutable buffer",
+            "A single byte",
+            "A borrowed view over UTF-8 text"
+          ],
+          "correctIndex": 3,
+          "explanation": "It does not own the characters; it points at text that lives somewhere else.",
+          "xpReward": 15
+        },
+        {
+          "id": "rust-28-t5",
+          "prompt": "How many immutable borrows can exist at once?",
+          "choices": [
+            "As many as needed",
+            "Only one",
+            "Two at most",
+            "None"
+          ],
+          "correctIndex": 0,
+          "explanation": "Read-only borrows do not conflict, so many can point at the same value.",
+          "xpReward": 15
+        },
+        {
+          "id": "rust-28-t6",
+          "prompt": "What happens when you take a mutable borrow while another borrow exists?",
+          "choices": [
+            "Both get access",
+            "The compiler rejects the second borrow",
+            "The first borrow ends at run time",
+            "The program panics"
+          ],
+          "correctIndex": 1,
+          "explanation": "Exclusive access is the rule: a &mut cannot coexist with any other borrow of the same value.",
+          "xpReward": 15
+        },
+        {
+          "id": "rust-28-t7",
+          "prompt": "What does a lifetime annotation such as 'a describe?",
+          "choices": [
+            "How long the value lives at run time",
+            "The size of the type",
+            "How long a borrow is valid, for the compiler to check",
+            "The thread it belongs to"
+          ],
+          "correctIndex": 2,
+          "explanation": "Annotations connect inputs and outputs; they do not change when anything is dropped.",
+          "xpReward": 15
+        },
+        {
+          "id": "rust-28-t8",
+          "prompt": "What does Rust do with a function that returns a reference to a local value?",
+          "choices": [
+            "Returns a dangling reference",
+            "Copies the value",
+            "Leaks the memory",
+            "Rejects it at compile time"
+          ],
+          "correctIndex": 3,
+          "explanation": "The local is destroyed at the end of the call, so the compiler refuses the reference.",
+          "xpReward": 15
+        },
+        {
+          "id": "rust-28-t9",
+          "prompt": "What does Rc<T> provide?",
+          "choices": [
+            "Shared ownership on one thread",
+            "Thread-safe sharing",
+            "A mutable reference",
+            "Stack allocation"
+          ],
+          "correctIndex": 0,
+          "explanation": "Rc counts owners on a single thread; the count is not atomic, so it cannot cross threads.",
+          "xpReward": 15
+        },
+        {
+          "id": "rust-28-t10",
+          "prompt": "When is Arc<T> needed instead of Rc<T>?",
+          "choices": [
+            "When the value is large",
+            "When sharing across threads",
+            "When the value is mutable",
+            "When there are many owners"
+          ],
+          "correctIndex": 1,
+          "explanation": "Arc uses an atomic count, which costs a little more but is safe between threads.",
+          "xpReward": 15
+        },
+        {
+          "id": "rust-28-t11",
+          "prompt": "What does RefCell<T> move to run time?",
+          "choices": [
+            "The garbage collection",
+            "The ownership transfer",
+            "The borrow rules",
+            "The lifetime check"
+          ],
+          "correctIndex": 2,
+          "explanation": "It checks borrows when the program runs and panics on a violation instead of refusing to compile.",
+          "xpReward": 15
+        },
+        {
+          "id": "rust-28-t12",
+          "prompt": "What does Mutex<T> protect?",
+          "choices": [
+            "The whole process",
+            "The stack",
+            "The reference count",
+            "The data inside it, through a guard"
+          ],
+          "correctIndex": 3,
+          "explanation": "Locking gives one thread at a time access to the value, and the guard unlocks when dropped.",
+          "xpReward": 15
+        },
+        {
+          "id": "rust-28-t13",
+          "prompt": "Where does Box<T> put its value?",
+          "choices": [
+            "On the heap",
+            "On the stack",
+            "In a register",
+            "In the static area"
+          ],
+          "correctIndex": 0,
+          "explanation": "Box owns a heap allocation and frees it when the box goes out of scope.",
+          "xpReward": 15
+        },
+        {
+          "id": "rust-28-t14",
+          "prompt": "When are the values of a scope dropped?",
+          "choices": [
+            "At program exit",
+            "When the scope ends, usually in reverse order",
+            "When cloned",
+            "Never, until collected"
+          ],
+          "correctIndex": 1,
+          "explanation": "Rust calls drop as the scope unwinds, which frees every owned resource deterministically.",
+          "xpReward": 15
+        },
+        {
+          "id": "rust-28-t15",
+          "prompt": "What does a move closure do?",
+          "choices": [
+            "Copies every captured value",
+            "Borrows everything mutably",
+            "Takes ownership of the values it captures",
+            "Runs on another thread"
+          ],
+          "correctIndex": 2,
+          "explanation": "The move keyword transfers the captured variables into the closure.",
+          "xpReward": 15
+        },
+        {
+          "id": "rust-28-t16",
+          "prompt": "What does clone() do that a move does not?",
+          "choices": [
+            "Transfers ownership",
+            "Borrows the value",
+            "Frees the original",
+            "Builds a new copy and keeps the original usable"
+          ],
+          "correctIndex": 3,
+          "explanation": "Clone is explicit; after it, both values own their own data.",
+          "xpReward": 15
+        },
+        {
+          "id": "rust-28-t17",
+          "prompt": "What does &mut guarantee?",
+          "choices": [
+            "Exclusive access for the length of the borrow",
+            "Shared read access",
+            "Ownership transfer",
+            "That the value is Copy"
+          ],
+          "correctIndex": 0,
+          "explanation": "Only one mutable borrow can exist, so no other code reads the value while it changes.",
+          "xpReward": 15
+        },
+        {
+          "id": "rust-28-t18",
+          "prompt": "What does 'static mean for a reference?",
+          "choices": [
+            "It is stored on the stack",
+            "It can live for the whole program",
+            "It is read-only",
+            "It is owned by the function"
+          ],
+          "correctIndex": 1,
+          "explanation": "'static is the longest lifetime; string literals have it because they live in the binary.",
+          "xpReward": 15
+        },
+        {
+          "id": "rust-28-t19",
+          "prompt": "A struct holds a reference. What does the struct need?",
+          "choices": [
+            "A Box",
+            "A clone",
+            "A lifetime parameter",
+            "A mutex"
+          ],
+          "correctIndex": 2,
+          "explanation": "The compiler needs to know how long the reference must stay valid, which the lifetime parameter states.",
+          "xpReward": 15
+        },
+        {
+          "id": "rust-28-t20",
+          "prompt": "What happens when a Vec grows past its capacity?",
+          "choices": [
+            "It fails to compile",
+            "It drops the first element",
+            "It uses the stack",
+            "It allocates a bigger buffer and moves the elements"
+          ],
+          "correctIndex": 3,
+          "explanation": "Growth copies the elements to a new allocation, which is why pointers into a vector do not survive it.",
+          "xpReward": 15
+        },
+        {
+          "id": "rust-28-t21",
+          "prompt": "What does String::from(\"hi\") do?",
+          "choices": [
+            "Allocates an owned string on the heap",
+            "Creates a borrow of the literal",
+            "Creates a slice",
+            "Returns an error"
+          ],
+          "correctIndex": 0,
+          "explanation": "The function copies the text into a new, growable buffer that the String owns.",
+          "xpReward": 15
+        },
+        {
+          "id": "rust-28-t22",
+          "prompt": "What does to_owned() do on a &str?",
+          "choices": [
+            "Borrows the text for longer",
+            "Builds an owned String with the same text",
+            "Frees the text",
+            "Returns a slice"
+          ],
+          "correctIndex": 1,
+          "explanation": "It copies the characters into a new owned value, which is what allows returning it from a function.",
+          "xpReward": 15
+        },
+        {
+          "id": "rust-28-t23",
+          "prompt": "What is a slice such as &v[1..3]?",
+          "choices": [
+            "A new vector with two elements",
+            "A copy of the elements",
+            "A borrowed view of part of the collection",
+            "A mutable pointer"
+          ],
+          "correctIndex": 2,
+          "explanation": "The slice refers to existing elements and does not copy them.",
+          "xpReward": 15
+        },
+        {
+          "id": "rust-28-t24",
+          "prompt": "Why does Rust not need a garbage collector?",
+          "choices": [
+            "It collects memory in the background",
+            "It never frees memory",
+            "It uses reference counting only",
+            "Ownership frees values at the end of their scope"
+          ],
+          "correctIndex": 3,
+          "explanation": "The compiler knows when each owner dies, so drop runs at a fixed point with no tracing.",
+          "xpReward": 15
+        },
+        {
+          "id": "rust-28-t25",
+          "prompt": "What does Option<T> replace from other languages?",
+          "choices": [
+            "Null references",
+            "Exceptions",
+            "Threads",
+            "Generics"
+          ],
+          "correctIndex": 0,
+          "explanation": "Option makes absence part of the type, so the compiler forces the code to handle None.",
+          "xpReward": 15
+        },
+        {
+          "id": "rust-28-t26",
+          "prompt": "What does unwrap() do on a None?",
+          "choices": [
+            "Returns a default",
+            "Panics and ends the thread",
+            "Returns null",
+            "Compiles to a warning"
+          ],
+          "correctIndex": 1,
+          "explanation": "unwrap is for cases where the value must exist; match or ? are the safe alternatives.",
+          "xpReward": 15
+        },
+        {
+          "id": "rust-28-t27",
+          "prompt": "What is Rc<RefCell<T>> used for?",
+          "choices": [
+            "Shared data across threads",
+            "Immutable global data",
+            "Shared mutable data on one thread",
+            "Stack-only values"
+          ],
+          "correctIndex": 2,
+          "explanation": "Rc shares ownership and RefCell allows mutation, both checked at run time.",
+          "xpReward": 15
+        },
+        {
+          "id": "rust-28-t28",
+          "prompt": "What does the borrow checker allow with two & references and no mutation?",
+          "choices": [
+            "Only the first borrow",
+            "Neither borrow",
+            "A compile error",
+            "Both borrows at the same time"
+          ],
+          "correctIndex": 3,
+          "explanation": "Shared borrows are compatible; the rule only forbids mixing them with a mutable borrow.",
+          "xpReward": 15
+        },
+        {
+          "id": "rust-28-t29",
+          "prompt": "How are the elements of a Vec stored?",
+          "choices": [
+            "Contiguously on the heap",
+            "As separate boxes",
+            "On the stack",
+            "In a linked list"
+          ],
+          "correctIndex": 0,
+          "explanation": "A Vec owns one heap buffer, so its elements can be indexed and passed as a slice.",
+          "xpReward": 15
+        },
+        {
+          "id": "rust-28-t30",
+          "prompt": "What does the Drop trait add to a type?",
+          "choices": [
+            "A copy method",
+            "A destructor that runs when the value goes out of scope",
+            "A lifetime bound",
+            "A thread guard"
+          ],
+          "correctIndex": 1,
+          "explanation": "Drop::drop releases whatever the value owns, and the compiler calls it automatically.",
+          "xpReward": 15
+        }
+      ]
     }
   ]
 }

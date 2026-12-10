@@ -13747,6 +13747,405 @@
           "xpReward": 15
         }
       ]
+    },
+    {
+      "id": 28,
+      "title": "Memory & Lifetimes",
+      "description": "How values live in memory: references, copies, ownership and lifetime. The questions are written for each language, because the same idea has different rules in Python, C#, Java, C++ and Rust. A theory level by design: the judge runs one program at a time, so the ideas come first here.",
+      "xpReward": 140,
+      "problems": [],
+      "theory": [
+        {
+          "id": "cpp-28-t1",
+          "prompt": "What does assigning one object to another do in C++ by default?",
+          "choices": [
+            "Copies the value, member by member",
+            "Shares the same object",
+            "Moves the object",
+            "Raises an error"
+          ],
+          "correctIndex": 0,
+          "explanation": "C++ gives value semantics: the target receives its own copy built by the copy assignment.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-28-t2",
+          "prompt": "When is the copy constructor called?",
+          "choices": [
+            "On every assignment",
+            "When a new object is built from another of the same type",
+            "Only with new",
+            "Only for arrays"
+          ],
+          "correctIndex": 1,
+          "explanation": "Passing by value or initialising from another object uses the copy constructor, not assignment.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-28-t3",
+          "prompt": "What is the Rule of Three?",
+          "choices": [
+            "Three objects per class",
+            "Every class needs three methods",
+            "If you write one of destructor, copy constructor or copy assignment, write all three",
+            "Three copies per call"
+          ],
+          "correctIndex": 2,
+          "explanation": "Managing one resource in any of them usually means the other two also need custom behaviour.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-28-t4",
+          "prompt": "What is the Rule of Five?",
+          "choices": [
+            "Five members per class",
+            "Five copies per program",
+            "Five levels of inheritance",
+            "The Rule of Three plus the move constructor and move assignment"
+          ],
+          "correctIndex": 3,
+          "explanation": "Move operations join the set once a class manages a resource that can be transferred.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-28-t5",
+          "prompt": "What does a move constructor do?",
+          "choices": [
+            "Takes the resource from the source instead of copying it",
+            "Copies every member twice",
+            "Frees the source at once",
+            "Creates a shared pointer"
+          ],
+          "correctIndex": 0,
+          "explanation": "The new object steals the buffer or handle, and the source is left valid but empty.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-28-t6",
+          "prompt": "What does std::move actually do?",
+          "choices": [
+            "Moves the bytes",
+            "Casts the expression to an rvalue reference",
+            "Frees the object",
+            "Copies the object"
+          ],
+          "correctIndex": 1,
+          "explanation": "std::move is a cast; the move itself happens when a move constructor or assignment uses the result.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-28-t7",
+          "prompt": "What is RAII?",
+          "choices": [
+            "Running code at random times",
+            "Allocating memory by hand",
+            "Tying a resource to the lifetime of an object",
+            "Reference counting at run time"
+          ],
+          "correctIndex": 2,
+          "explanation": "The constructor acquires and the destructor releases, so every path out of the scope cleans up.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-28-t8",
+          "prompt": "How many owners can a unique_ptr have?",
+          "choices": [
+            "Two",
+            "As many as needed",
+            "None",
+            "One"
+          ],
+          "correctIndex": 3,
+          "explanation": "unique_ptr cannot be copied, only moved, which keeps a single owner responsible for the delete.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-28-t9",
+          "prompt": "What does shared_ptr count?",
+          "choices": [
+            "How many shared_ptr instances own the object",
+            "How many raw pointers exist",
+            "The object's bytes",
+            "Number of threads"
+          ],
+          "correctIndex": 0,
+          "explanation": "The object is destroyed when the last shared_ptr that owns it goes away.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-28-t10",
+          "prompt": "Why use weak_ptr with shared_ptr?",
+          "choices": [
+            "To copy the object",
+            "To break reference cycles and observe without owning",
+            "To lock the object",
+            "To free it early"
+          ],
+          "correctIndex": 1,
+          "explanation": "A weak_ptr does not raise the count, so a cycle of strong pointers can still be destroyed.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-28-t11",
+          "prompt": "What ownership does a raw pointer express?",
+          "choices": [
+            "Exclusive ownership",
+            "Shared ownership",
+            "None",
+            "Temporary ownership"
+          ],
+          "correctIndex": 2,
+          "explanation": "A raw pointer says nothing about who must delete; the smart pointers carry that information.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-28-t12",
+          "prompt": "What must a C++ reference bind to?",
+          "choices": [
+            "Null",
+            "A type name",
+            "A temporary array only",
+            "An existing object"
+          ],
+          "correctIndex": 3,
+          "explanation": "A reference is an alias and cannot be rebound, which is why it must start from something real.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-28-t13",
+          "prompt": "What is a dangling pointer?",
+          "choices": [
+            "One that points at memory already freed",
+            "One that is null",
+            "One to the stack",
+            "One with a const type"
+          ],
+          "correctIndex": 0,
+          "explanation": "The address remains, but the object is gone, so reading through it is undefined behaviour.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-28-t14",
+          "prompt": "When does a local object on the stack die?",
+          "choices": [
+            "When the program ends",
+            "When the enclosing block ends",
+            "When it is copied",
+            "When delete is called"
+          ],
+          "correctIndex": 1,
+          "explanation": "Scope controls lifetime for automatic objects, and the destructor runs at the closing brace.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-28-t15",
+          "prompt": "What does new do that malloc does not?",
+          "choices": [
+            "Reserves memory faster",
+            "Zeroes the memory",
+            "Runs the constructor",
+            "Frees itself"
+          ],
+          "correctIndex": 2,
+          "explanation": "new allocates and then constructs; malloc only returns raw bytes.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-28-t16",
+          "prompt": "Which delete matches an array created with new[]?",
+          "choices": [
+            "delete",
+            "free",
+            "clear",
+            "delete[]"
+          ],
+          "correctIndex": 3,
+          "explanation": "The array form runs the destructor of every element, so the two forms cannot be mixed.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-28-t17",
+          "prompt": "What does std::string do when it is copied?",
+          "choices": [
+            "Owns and copies its characters",
+            "Shares its buffer with the source",
+            "Points at a literal",
+            "Moves the bytes"
+          ],
+          "correctIndex": 0,
+          "explanation": "std::string manages its own buffer, so a copy is an independent sequence of characters.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-28-t18",
+          "prompt": "Why take a parameter as const&?",
+          "choices": [
+            "To allow changes",
+            "To avoid a copy without allowing changes",
+            "To move the argument",
+            "To store it on the stack"
+          ],
+          "correctIndex": 1,
+          "explanation": "A const reference reads the caller's object directly and refuses modification through that name.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-28-t19",
+          "prompt": "What does string_view own?",
+          "choices": [
+            "Its own buffer",
+            "A shared pointer",
+            "Nothing: it is a view over someone else's characters",
+            "A copy of the string"
+          ],
+          "correctIndex": 2,
+          "explanation": "It is cheap to copy, but it must not outlive the text it points at.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-28-t20",
+          "prompt": "What happens to pointers into a vector when it reallocates?",
+          "choices": [
+            "They are updated automatically",
+            "They stay valid",
+            "They become null",
+            "They become invalid"
+          ],
+          "correctIndex": 3,
+          "explanation": "Growth moves the elements to new memory, so old addresses no longer point at them.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-28-t21",
+          "prompt": "Why call vector::reserve before many push_backs?",
+          "choices": [
+            "To avoid repeated reallocation",
+            "To sort the elements",
+            "To free memory",
+            "To make it read-only"
+          ],
+          "correctIndex": 0,
+          "explanation": "Reserving the final size keeps the elements in one buffer and avoids copies during growth.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-28-t22",
+          "prompt": "How is emplace_back different from push_back?",
+          "choices": [
+            "It copies faster",
+            "It constructs the element in place from the arguments",
+            "It stores a pointer",
+            "It sorts the vector"
+          ],
+          "correctIndex": 1,
+          "explanation": "emplace_back builds the object directly in the vector's storage, skipping a temporary.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-28-t23",
+          "prompt": "What does copy elision remove?",
+          "choices": [
+            "A destructor call",
+            "A heap allocation",
+            "A copy or move that the compiler can skip",
+            "A type check"
+          ],
+          "correctIndex": 2,
+          "explanation": "Returning a local value can build it directly in the caller's storage, so no copy happens.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-28-t24",
+          "prompt": "What does memcpy copy?",
+          "choices": [
+            "Every constructor call",
+            "The ownership flags",
+            "The virtual table by rule",
+            "Raw bytes, without knowing the object's structure"
+          ],
+          "correctIndex": 3,
+          "explanation": "memcpy is a shallow byte copy; copying objects with pointers this way duplicates addresses, not resources.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-28-t25",
+          "prompt": "In what order are local objects destroyed?",
+          "choices": [
+            "Reverse order of construction",
+            "Declaration order",
+            "Random order",
+            "Only the last one"
+          ],
+          "correctIndex": 0,
+          "explanation": "The scope unwinds backwards, so the most recently built object is destroyed first.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-28-t26",
+          "prompt": "Why does a base class with virtual methods need a virtual destructor?",
+          "choices": [
+            "So it can be copied",
+            "So delete through a base pointer destroys the full object",
+            "So it can be moved",
+            "So it uses less memory"
+          ],
+          "correctIndex": 1,
+          "explanation": "Without it, deleting through the base pointer runs only the base destructor, leaking the derived part.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-28-t27",
+          "prompt": "What does a unique_ptr refuse to do?",
+          "choices": [
+            "Be moved",
+            "Be reset",
+            "Be copied",
+            "Be null"
+          ],
+          "correctIndex": 2,
+          "explanation": "Copying would create two owners, so only move is allowed.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-28-t28",
+          "prompt": "What does shared_ptr guarantee between threads?",
+          "choices": [
+            "The object is immutable",
+            "The object is locked",
+            "The pointer is constant",
+            "Its reference count is updated safely"
+          ],
+          "correctIndex": 3,
+          "explanation": "The count is atomic, but the object it points at still needs its own synchronisation.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-28-t29",
+          "prompt": "How are the elements of a std::vector stored?",
+          "choices": [
+            "Contiguously in memory",
+            "As a linked list",
+            "On the stack",
+            "In separate blocks"
+          ],
+          "correctIndex": 0,
+          "explanation": "A vector keeps one block of memory, which is why it can be indexed and passed to code that expects an array.",
+          "xpReward": 15
+        },
+        {
+          "id": "cpp-28-t30",
+          "prompt": "What happens when a destructor is not virtual and you delete through a base pointer?",
+          "choices": [
+            "Both destructors run",
+            "Undefined behaviour: the derived destructor may not run",
+            "The object is not freed",
+            "A compile error is raised"
+          ],
+          "correctIndex": 1,
+          "explanation": "The compiler calls the destructor it sees in the static type, so the derived part can be skipped.",
+          "xpReward": 15
+        }
+      ]
     }
   ]
 }

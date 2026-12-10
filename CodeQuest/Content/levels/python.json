@@ -13795,6 +13795,405 @@
           "xpReward": 15
         }
       ]
+    },
+    {
+      "id": 28,
+      "title": "Memory & Lifetimes",
+      "description": "How values live in memory: references, copies, ownership and lifetime. The questions are written for each language, because the same idea has different rules in Python, C#, Java, C++ and Rust. A theory level by design: the judge runs one program at a time, so the ideas come first here.",
+      "xpReward": 140,
+      "problems": [],
+      "theory": [
+        {
+          "id": "python-28-t1",
+          "prompt": "What happens when you write b = a and a is a list?",
+          "choices": [
+            "b points to the same list as a",
+            "b gets a copy of the list",
+            "Python makes b an empty list",
+            "The list is marked as shared"
+          ],
+          "correctIndex": 0,
+          "explanation": "Assignment only copies the reference, so both names still reach one list.",
+          "xpReward": 15
+        },
+        {
+          "id": "python-28-t2",
+          "prompt": "After a = [1, 2] and b = a, what does b.append(3) change in a?",
+          "choices": [
+            "Nothing, a stays with two elements",
+            "a gains a third element",
+            "a becomes [3, 2, 1]",
+            "Python raises an error"
+          ],
+          "correctIndex": 1,
+          "explanation": "Because b and a hold the same reference, the append is visible through both names.",
+          "xpReward": 15
+        },
+        {
+          "id": "python-28-t3",
+          "prompt": "What does b = a[:] create for a list a?",
+          "choices": [
+            "The same list",
+            "A deep copy of every nested list",
+            "A shallow copy",
+            "A read-only view"
+          ],
+          "correctIndex": 2,
+          "explanation": "Slicing builds a new list, but the objects inside it are still shared.",
+          "xpReward": 15
+        },
+        {
+          "id": "python-28-t4",
+          "prompt": "A shallow copy of a list of lists shares what with the original?",
+          "choices": [
+            "Nothing at all",
+            "Only the integers",
+            "The length only",
+            "The inner lists"
+          ],
+          "correctIndex": 3,
+          "explanation": "The outer list is new, but each inner list is the same object in both lists.",
+          "xpReward": 15
+        },
+        {
+          "id": "python-28-t5",
+          "prompt": "Which function copies nested lists all the way down?",
+          "choices": [
+            "copy.deepcopy",
+            "copy.copy",
+            "list.copy",
+            "list.copy_all"
+          ],
+          "correctIndex": 0,
+          "explanation": "deepcopy follows every nested object and copies it; copy.copy only copies the outer level.",
+          "xpReward": 15
+        },
+        {
+          "id": "python-28-t6",
+          "prompt": "What is the difference between is and == in Python?",
+          "choices": [
+            "is compares equality, == compares identity",
+            "is compares identity, == compares equality",
+            "They are the same for lists",
+            "is only works on numbers"
+          ],
+          "correctIndex": 1,
+          "explanation": "is asks whether the two names reach one object; == asks whether the values match.",
+          "xpReward": 15
+        },
+        {
+          "id": "python-28-t7",
+          "prompt": "What does [1, 2] == [1, 2] evaluate to?",
+          "choices": [
+            "False",
+            "A TypeError",
+            "True",
+            "None"
+          ],
+          "correctIndex": 2,
+          "explanation": "The two lists hold equal values, and == compares values element by element.",
+          "xpReward": 15
+        },
+        {
+          "id": "python-28-t8",
+          "prompt": "What does [1, 2] is [1, 2] evaluate to?",
+          "choices": [
+            "True",
+            "A TypeError",
+            "None",
+            "False"
+          ],
+          "correctIndex": 3,
+          "explanation": "Each literal builds a separate list, so the two identities differ.",
+          "xpReward": 15
+        },
+        {
+          "id": "python-28-t9",
+          "prompt": "Why is a mutable default argument like def add(x, items=[]) a problem?",
+          "choices": [
+            "The same list is reused on every call",
+            "Python copies it on every call",
+            "It raises a SyntaxError",
+            "It becomes a tuple"
+          ],
+          "correctIndex": 0,
+          "explanation": "The default is evaluated once, so appends from one call survive into the next.",
+          "xpReward": 15
+        },
+        {
+          "id": "python-28-t10",
+          "prompt": "What happens when you assign to an element of a tuple, as in t[0] = 1?",
+          "choices": [
+            "The tuple is rebuilt",
+            "A TypeError, because tuples are immutable",
+            "The element is replaced in place",
+            "Nothing happens"
+          ],
+          "correctIndex": 1,
+          "explanation": "Tuples do not support item assignment; a new tuple has to be built instead.",
+          "xpReward": 15
+        },
+        {
+          "id": "python-28-t11",
+          "prompt": "A tuple holds one list. Can that list still change?",
+          "choices": [
+            "No, everything inside a tuple is frozen",
+            "Only with the tuple() function",
+            "Yes, the tuple is immutable but the list inside is not",
+            "Only if the tuple has length one"
+          ],
+          "correctIndex": 2,
+          "explanation": "Immutability covers the tuple's own references, not the objects they point to.",
+          "xpReward": 15
+        },
+        {
+          "id": "python-28-t12",
+          "prompt": "What happens when you write s = \"abc\" and then s[0] = \"A\"?",
+          "choices": [
+            "The string becomes \"Abc\"",
+            "The change is ignored",
+            "A new string is returned",
+            "A TypeError, because strings are immutable"
+          ],
+          "correctIndex": 3,
+          "explanation": "Strings cannot be changed in place, so the assignment fails; build a new string instead.",
+          "xpReward": 15
+        },
+        {
+          "id": "python-28-t13",
+          "prompt": "A function appends to a list received as an argument. What does the caller see?",
+          "choices": [
+            "The list has the new element",
+            "The list is unchanged",
+            "A copy of the list",
+            "An error"
+          ],
+          "correctIndex": 0,
+          "explanation": "The argument is a reference to the caller's list, so in-place changes are visible outside.",
+          "xpReward": 15
+        },
+        {
+          "id": "python-28-t14",
+          "prompt": "A function reassigns its parameter, as in items = []. What happens to the caller's list?",
+          "choices": [
+            "It becomes empty",
+            "It stays unchanged",
+            "It is deleted",
+            "It is copied back"
+          ],
+          "correctIndex": 1,
+          "explanation": "Rebinding the name only affects the local parameter; the caller still holds the original list.",
+          "xpReward": 15
+        },
+        {
+          "id": "python-28-t15",
+          "prompt": "What does a += [3] do to a list a?",
+          "choices": [
+            "Creates a new list",
+            "Raises a TypeError",
+            "Changes the list in place",
+            "Appends three lists"
+          ],
+          "correctIndex": 2,
+          "explanation": "The += operator on a list calls the in-place extend, so the same object grows.",
+          "xpReward": 15
+        },
+        {
+          "id": "python-28-t16",
+          "prompt": "What does a = a + [3] do?",
+          "choices": [
+            "Changes the list in place",
+            "Raises a TypeError",
+            "Removes the last element",
+            "Creates a new list and rebinds a"
+          ],
+          "correctIndex": 3,
+          "explanation": "The + operator builds a new list; a now points at the new object and the old one may still be shared.",
+          "xpReward": 15
+        },
+        {
+          "id": "python-28-t17",
+          "prompt": "Why can a list not be used as a dictionary key?",
+          "choices": [
+            "Lists are unhashable",
+            "Lists are too long",
+            "Dictionaries reject sequences",
+            "Keys must be strings"
+          ],
+          "correctIndex": 0,
+          "explanation": "A key has to be hashable, and a list can change after it is stored, which would break the hash.",
+          "xpReward": 15
+        },
+        {
+          "id": "python-28-t18",
+          "prompt": "What does the del statement do to a name?",
+          "choices": [
+            "Frees the object immediately",
+            "Removes one reference, and the object goes when the last one is gone",
+            "Marks the object as read-only",
+            "Clears the whole heap"
+          ],
+          "correctIndex": 1,
+          "explanation": "Python counts references; the memory returns only when no name or container still points at the object.",
+          "xpReward": 15
+        },
+        {
+          "id": "python-28-t19",
+          "prompt": "Why does Python need a cycle collector on top of reference counting?",
+          "choices": [
+            "Reference counting is too fast",
+            "It compiles the code",
+            "Objects that point to each other keep a count above zero",
+            "It replaces the stack"
+          ],
+          "correctIndex": 2,
+          "explanation": "A cycle of references keeps every member alive forever under plain counting, so the collector finds and frees it.",
+          "xpReward": 15
+        },
+        {
+          "id": "python-28-t20",
+          "prompt": "What does id(a) return?",
+          "choices": [
+            "The size of the object",
+            "The number of references",
+            "The address of the name",
+            "An integer that identifies the object while it lives"
+          ],
+          "correctIndex": 3,
+          "explanation": "The id is stable for the object's lifetime; a new object may reuse the number after the old one is freed.",
+          "xpReward": 15
+        },
+        {
+          "id": "python-28-t21",
+          "prompt": "How deep does copy.copy go?",
+          "choices": [
+            "One level: it copies the container, not the objects inside",
+            "All levels",
+            "Zero levels: it returns the same object",
+            "Only for numbers"
+          ],
+          "correctIndex": 0,
+          "explanation": "copy.copy builds a new outer container whose elements are the same objects as before.",
+          "xpReward": 15
+        },
+        {
+          "id": "python-28-t22",
+          "prompt": "What is wrong with [[0] * 3] * 3 for a grid?",
+          "choices": [
+            "It has the wrong length",
+            "All three rows are the same list",
+            "It cannot hold integers",
+            "It raises an error"
+          ],
+          "correctIndex": 1,
+          "explanation": "The multiplication repeats the reference, so changing one row changes all of them.",
+          "xpReward": 15
+        },
+        {
+          "id": "python-28-t23",
+          "prompt": "A closure reads a loop variable. Which value does it see?",
+          "choices": [
+            "The value it had when the closure was created",
+            "Always zero",
+            "The value the variable has when the closure runs",
+            "A copy of the first value"
+          ],
+          "correctIndex": 2,
+          "explanation": "Closures capture the variable itself, so late calls see the latest assignment.",
+          "xpReward": 15
+        },
+        {
+          "id": "python-28-t24",
+          "prompt": "What does the nonlocal keyword allow inside a nested function?",
+          "choices": [
+            "Creating a global",
+            "Copying a list",
+            "Freeing memory",
+            "Rebinding a variable of the enclosing function"
+          ],
+          "correctIndex": 3,
+          "explanation": "Without nonlocal, an assignment creates a new local name instead of changing the outer one.",
+          "xpReward": 15
+        },
+        {
+          "id": "python-28-t25",
+          "prompt": "Which test is recommended to check for None?",
+          "choices": [
+            "a is None",
+            "a == None",
+            "a is not 0",
+            "bool(a) is None"
+          ],
+          "correctIndex": 0,
+          "explanation": "None is a single object, so the identity test is direct and cannot be fooled by a custom __eq__.",
+          "xpReward": 15
+        },
+        {
+          "id": "python-28-t26",
+          "prompt": "What does sys.getsizeof report for a list?",
+          "choices": [
+            "The total size of every element",
+            "The size of the list object, not of the objects it points to",
+            "The number of elements",
+            "The size of the interpreter"
+          ],
+          "correctIndex": 1,
+          "explanation": "getsizeof is shallow: it counts the container's own memory, so nested objects are not included.",
+          "xpReward": 15
+        },
+        {
+          "id": "python-28-t27",
+          "prompt": "What does a weak reference do?",
+          "choices": [
+            "It copies the object",
+            "It locks the object",
+            "It points at an object without keeping it alive",
+            "It doubles the reference count"
+          ],
+          "correctIndex": 2,
+          "explanation": "When the last strong reference is gone, the object is freed and the weak reference stops resolving.",
+          "xpReward": 15
+        },
+        {
+          "id": "python-28-t28",
+          "prompt": "What does a Python list store for each element?",
+          "choices": [
+            "The raw bytes of the value",
+            "A copy of the value",
+            "A hash of the value",
+            "A reference to an object"
+          ],
+          "correctIndex": 3,
+          "explanation": "The list is an array of references, which is why one list can mix integers, strings and other lists.",
+          "xpReward": 15
+        },
+        {
+          "id": "python-28-t29",
+          "prompt": "After a = b = [], how many lists exist?",
+          "choices": [
+            "One",
+            "Two",
+            "Three",
+            "None until the first append"
+          ],
+          "correctIndex": 0,
+          "explanation": "The right-hand side is evaluated once, and both names receive that same list.",
+          "xpReward": 15
+        },
+        {
+          "id": "python-28-t30",
+          "prompt": "What happens to an object when its reference count reaches zero?",
+          "choices": [
+            "It waits for the next garbage collection",
+            "CPython frees it right away",
+            "It is moved to disk",
+            "It stays until the program ends"
+          ],
+          "correctIndex": 1,
+          "explanation": "Reference counting frees the object immediately, unless a reference cycle keeps the count above zero.",
+          "xpReward": 15
+        }
+      ]
     }
   ]
 }

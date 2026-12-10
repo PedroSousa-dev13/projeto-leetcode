@@ -26,6 +26,33 @@ Regras práticas:
 - **Uma tag publicada não se move.** Se sair algo errado, publica-se `1.0.1`; não se
   reescreve `v1.0.0` (quem já descarregou ficaria com outra coisa).
 
+## [Unreleased]
+
+### Conteúdo
+
+- **Nível 28 — Memory & Lifetimes**, com **30 questões próprias em cada uma das cinco**
+  linguagens (150 no total). A decisão P2.2 foi a opção B: posse em Rust e referências
+  em Java não cabem nas mesmas frases. Em Rust as questões cobrem `String`/`&str`,
+  empréstimo, `Rc`/`Arc` e `RefCell`; em C++ a Regra dos Três/Cinco, RAII e `unique_ptr`;
+  em C# e Java `struct` vs `class`, `==` vs `Equals`, boxing e o coletor; em Python
+  referências, cópias rasas e `is` vs `==`.
+- **Paridade do Rust nos níveis 1–4**: um problema novo em cada nível (repetir a palavra,
+  dobrar o número, positivo/negativo/zero, tabuada do 5). O Rust passa a **81
+  problemas**, como Python, C# e Java; o C++ tem 80.
+
+### Interface
+
+- **Dificuldade graduada nos problemas**: campo `difficulty` (1 fácil, 2 médio, 3 difícil)
+  no JSON, com valor por omissão 2 e ids intactos. A lista de Exercícios ordena do fácil
+  para o difícil e mostra o número de pontos na linha. Os valores nascem de
+  `tools/build-difficulty.py` por heurística (enunciado, código de partida, casos e
+  tarefas de depuração) e podem ser corrigidos à mão no JSON.
+
+### Decisões
+
+- **P2.1 — instalador sem assinatura**: o aviso do SmartScreen é assumido e passa a
+  estar escrito na página de release e no `installer/README.md`.
+
 ## [1.3.0] — 2026-12-10
 
 As frameworks passam a ser um percurso completo: uma entrada por linguagem, uma home

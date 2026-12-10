@@ -87,6 +87,7 @@ public static class ThemeService
         SetBrush(app, "ThGoldHover", ColorFromHex(settings.HoverHex));
         SetBrush(app, "AccentSoftBrush", ColorFromHex(settings.SoftHex));
         SetBrush(app, "SecondarySoftBrush", ColorFromHex(settings.SectionSoftHex));
+        SetBrush(app, "SecondaryInkBrush", ColorFromHex(settings.SecondaryInkHex));
         SetBrush(app, "OnAccentBrush", ColorFromHex(settings.OnAccentHex));
     }
 

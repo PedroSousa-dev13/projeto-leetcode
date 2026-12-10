@@ -525,8 +525,8 @@
                         Command="{Binding StartQuizCommand}"
                         AutomationProperties.Name="{loc:Tr FrameworksPractiseName}" Content="{loc:Tr FrameworksPractise}" />
                 <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
-                    <Button Content="{loc:Tr FwTop}" Style="{StaticResource FlatButton}" Click="Top_OnClick" />
-                    <Button Content="{loc:Tr FwBackModules}" Style="{StaticResource FlatButton}" Margin="8,0,0,0"
+                    <Button Content="{loc:Tr FwTop}" Style="{StaticResource SecondaryButton}" Click="Top_OnClick" />
+                    <Button Content="{loc:Tr FwBackModules}" Style="{StaticResource SecondaryButton}" Margin="8,0,0,0"
                             Command="{Binding BackCommand}" />
                 </StackPanel>
             </Grid>

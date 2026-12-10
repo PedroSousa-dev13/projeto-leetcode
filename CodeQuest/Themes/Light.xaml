@@ -32,6 +32,7 @@
     <SolidColorBrush x:Key="AccentHoverBrush" Color="#9C6721" />
     <!-- cor secundária (estado de leitura); o ThemeService substitui pelo valor escolhido -->
     <SolidColorBrush x:Key="SecondarySoftBrush" Color="#D6DCDC" />
+    <SolidColorBrush x:Key="SecondaryInkBrush" Color="#5E7180" />
     <SolidColorBrush x:Key="PassBrush" Color="#4F7A3E" />
     <SolidColorBrush x:Key="FailBrush" Color="#A13B28" />
     <!-- fundos suaves dos estados semantico (acerto/erro) -->

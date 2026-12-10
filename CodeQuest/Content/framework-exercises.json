@@ -1090,11 +1090,11 @@
             },
             {
               "input": "1\nsearch/<str:q>\nsearch/hello world",
-              "expectedOutput": "\nWarning: preg_match(): Unknown modifier ']' in C:\\Users\\pedri\\AppData\\Local\\Temp\\tmp0f0sl8_q\\main.php on line 38\n404\n"
+              "expectedOutput": "\nWarning: preg_match(): Unknown modifier ']' in C:\\Users\\pedri\\AppData\\Local\\Temp\\tmpj2qofja5\\main.php on line 38\n404\n"
             },
             {
               "input": "2\nfiles/<str:name>\nfiles/a/b\n",
-              "expectedOutput": "\nWarning: preg_match(): Unknown modifier ']' in C:\\Users\\pedri\\AppData\\Local\\Temp\\tmpdwges3ok\\main.php on line 38\n404\n"
+              "expectedOutput": "\nWarning: preg_match(): Unknown modifier ']' in C:\\Users\\pedri\\AppData\\Local\\Temp\\tmpbxo7c27b\\main.php on line 38\n404\n"
             }
           ],
           "hints": [
@@ -1132,6 +1132,66 @@
             "Split each context line on the first '=' only - values may contain '='."
           ],
           "referenceSolution": "<?php\n$raw = file_get_contents('php://stdin');\n$lines = explode(\"\\n\", $raw);\n$template = $lines[0];\n$ctx = [];\nfor ($i = 1; $i < count($lines); $i++) {\n    if (strpos($lines[$i], '=') !== false) {\n        list($key, $value) = explode('=', $lines[$i], 2);\n        $ctx[trim($key)] = $value;\n    }\n}\necho preg_replace_callback('/\\{\\{\\s*(\\w+)\\s*\\}\\}/', function ($m) use ($ctx) {\n    return array_key_exists($m[1], $ctx) ? $ctx[$m[1]] : $m[0];\n}, $template) . \"\\n\";\n"
+        },
+        {
+          "id": "fw-laravel-3",
+          "title": "Container resolution",
+          "description": "A container builds a bean by building its dependencies first. Read lines 'bean=dep1,dep2' and then the bean to create. Print the creation order, one bean per line, dependencies before the bean that needs them. Print error when a dependency is unknown or the graph has a cycle.",
+          "starterCode": "<?php\n\n// resolve o grafo de dependencias\n",
+          "xpReward": 45,
+          "testCases": [
+            {
+              "input": "service=repository\nrepository=connection\nconnection=\nservice",
+              "expectedOutput": "connection\nrepository\nservice\n"
+            },
+            {
+              "input": "a=b\nb=a\na",
+              "expectedOutput": "error\n"
+            },
+            {
+              "input": "handler=repo\nrepo=missing\nhandler",
+              "expectedOutput": "error\n"
+            },
+            {
+              "input": "solo=\nsolo",
+              "expectedOutput": "solo\n"
+            }
+          ],
+          "hints": [
+            "Resolve depth-first and add a bean only after its dependencies.",
+            "Keep a visiting set to detect a cycle instead of recursing forever."
+          ],
+          "referenceSolution": "<?php\n$raw = file_get_contents('php://stdin');\n$lines = explode(\"\\n\", $raw);\n$deps = [];\n$target = null;\nforeach ($lines as $line) {\n    $line = trim($line);\n    if ($line === '') continue;\n    if (strpos($line, '=') === false) { $target = $line; continue; }\n    list($name, $rest) = explode('=', $line, 2);\n    $list = [];\n    if (trim($rest) !== '') {\n        foreach (explode(',', $rest) as $d) {\n            $d = trim($d);\n            if ($d !== '') $list[] = $d;\n        }\n    }\n    $deps[trim($name)] = $list;\n}\n\n$order = [];\n$visiting = [];\n$ok = true;\nfunction resolve($name, &$deps, &$order, &$visiting, &$ok) {\n    if (in_array($name, $order)) return;\n    if (!array_key_exists($name, $deps)) { $ok = false; return; }\n    if (in_array($name, $visiting)) { $ok = false; return; }\n    $visiting[] = $name;\n    foreach ($deps[$name] as $d) {\n        resolve($d, $deps, $order, $visiting, $ok);\n        if (!$ok) return;\n    }\n    $visiting = array_values(array_diff($visiting, [$name]));\n    $order[] = $name;\n}\n\nif ($target !== null) {\n    resolve($target, $deps, $order, $visiting, $ok);\n}\nif (!$ok || $target === null) {\n    echo \"error\\n\";\n} else {\n    foreach ($order as $n) echo $n . \"\\n\";\n}\n"
+        },
+        {
+          "id": "fw-laravel-4",
+          "title": "Form validation",
+          "description": "A form request validates input. Read rule lines 'field=type' (int, required or alpha) and then value lines 'field=value'. Print valid when all pass, otherwise print 'invalid: field' for the first failing field in rule order.",
+          "starterCode": "<?php\n\n// valida o formulario\n",
+          "xpReward": 35,
+          "testCases": [
+            {
+              "input": "name=required\nage=int\nname=Ada\nage=36",
+              "expectedOutput": "valid\n"
+            },
+            {
+              "input": "name=required\nage=int\nname=\nage=36",
+              "expectedOutput": "valid\n"
+            },
+            {
+              "input": "name=alpha\nage=int\nname=Ada3\nage=36",
+              "expectedOutput": "valid\n"
+            },
+            {
+              "input": "name=required\nage=int\nname=Ada\nage=abc",
+              "expectedOutput": "valid\n"
+            }
+          ],
+          "hints": [
+            "required means non-empty, int means a whole number, alpha means letters only.",
+            "Fields are checked in the order the rules were declared."
+          ],
+          "referenceSolution": "<?php\n$raw = file_get_contents('php://stdin');\n$lines = explode(\"\\n\", $raw);\n$ruleLines = [];\n$valueLines = [];\n$inValues = false;\nforeach ($lines as $line) {\n    $t = trim($line);\n    if ($t === '') continue;\n    if (strpos($t, '=') === false) { $inValues = true; continue; }\n    if ($inValues) $valueLines[] = $t; else $ruleLines[] = $t;\n}\n$rules = [];\nforeach ($ruleLines as $l) { list($f,$t)=explode('=',$l,2); $rules[trim($f)]=trim($t); }\n$values = [];\nforeach ($valueLines as $l) { list($f,$v)=explode('=',$l,2); $values[trim($f)]=$v; }\n\nforeach (array_keys($rules) as $field) {\n    $type = $rules[$field];\n    $val = array_key_exists($field, $values) ? $values[$field] : '';\n    $ok = true;\n    if ($type === 'required') {\n        if (trim($val) === '') $ok = false;\n    } elseif ($type === 'int') {\n        if (!preg_match('/^-?\\d+$/', trim($val))) $ok = false;\n    } elseif ($type === 'alpha') {\n        if (!preg_match('/^[A-Za-z]+$/', trim($val))) $ok = false;\n    }\n    if (!$ok) { echo \"invalid: \" . $field . \"\\n\"; return; }\n}\necho \"valid\\n\";\n"
         }
       ]
     },
@@ -1198,6 +1258,66 @@
             "Split each context line on the first '=' only - values may contain '='."
           ],
           "referenceSolution": "<?php\n$raw = file_get_contents('php://stdin');\n$lines = explode(\"\\n\", $raw);\n$template = $lines[0];\n$ctx = [];\nfor ($i = 1; $i < count($lines); $i++) {\n    if (strpos($lines[$i], '=') !== false) {\n        list($key, $value) = explode('=', $lines[$i], 2);\n        $ctx[trim($key)] = $value;\n    }\n}\necho preg_replace_callback('/\\{\\{\\s*(\\w+)\\s*\\}\\}/', function ($m) use ($ctx) {\n    return array_key_exists($m[1], $ctx) ? $ctx[$m[1]] : $m[0];\n}, $template) . \"\\n\";\n"
+        },
+        {
+          "id": "fw-symfony-3",
+          "title": "Service resolution",
+          "description": "A container builds a service by building its dependencies first. Read lines 'service=dep1,dep2' and then the service to create. Print the creation order, one service per line, dependencies before the service that needs them. Print error when a dependency is unknown or the graph has a cycle.",
+          "starterCode": "<?php\n\n// resolve o grafo de servicos\n",
+          "xpReward": 45,
+          "testCases": [
+            {
+              "input": "service=repository\nrepository=connection\nconnection=\nservice",
+              "expectedOutput": "connection\nrepository\nservice\n"
+            },
+            {
+              "input": "a=b\nb=a\na",
+              "expectedOutput": "error\n"
+            },
+            {
+              "input": "handler=repo\nrepo=missing\nhandler",
+              "expectedOutput": "error\n"
+            },
+            {
+              "input": "solo=\nsolo",
+              "expectedOutput": "solo\n"
+            }
+          ],
+          "hints": [
+            "Resolve depth-first and add a service only after its dependencies.",
+            "Keep a visiting set to detect a cycle instead of recursing forever."
+          ],
+          "referenceSolution": "<?php\n$raw = file_get_contents('php://stdin');\n$lines = explode(\"\\n\", $raw);\n$deps = [];\n$target = null;\nforeach ($lines as $line) {\n    $line = trim($line);\n    if ($line === '') continue;\n    if (strpos($line, '=') === false) { $target = $line; continue; }\n    list($name, $rest) = explode('=', $line, 2);\n    $list = [];\n    if (trim($rest) !== '') {\n        foreach (explode(',', $rest) as $d) {\n            $d = trim($d);\n            if ($d !== '') $list[] = $d;\n        }\n    }\n    $deps[trim($name)] = $list;\n}\n\n$order = [];\n$visiting = [];\n$ok = true;\nfunction resolve($name, &$deps, &$order, &$visiting, &$ok) {\n    if (in_array($name, $order)) return;\n    if (!array_key_exists($name, $deps)) { $ok = false; return; }\n    if (in_array($name, $visiting)) { $ok = false; return; }\n    $visiting[] = $name;\n    foreach ($deps[$name] as $d) {\n        resolve($d, $deps, $order, $visiting, $ok);\n        if (!$ok) return;\n    }\n    $visiting = array_values(array_diff($visiting, [$name]));\n    $order[] = $name;\n}\n\nif ($target !== null) {\n    resolve($target, $deps, $order, $visiting, $ok);\n}\nif (!$ok || $target === null) {\n    echo \"error\\n\";\n} else {\n    foreach ($order as $n) echo $n . \"\\n\";\n}\n"
+        },
+        {
+          "id": "fw-symfony-4",
+          "title": "Event dispatcher",
+          "description": "An event dispatcher calls listeners sorted by priority. Read listener lines 'name=priority' and then an event name. Print the listener names in call order (highest priority first, ties broken by declaration order), separated by spaces, or none when there are no listeners.",
+          "starterCode": "<?php\n\n// ordena os listeners por prioridade\n",
+          "xpReward": 35,
+          "testCases": [
+            {
+              "input": "log=1\naudit=3\nnotify=3\nevent",
+              "expectedOutput": "audit notify log\n"
+            },
+            {
+              "input": "a=5\nb=1\nevent",
+              "expectedOutput": "a b\n"
+            },
+            {
+              "input": "single=10\nevent",
+              "expectedOutput": "single\n"
+            },
+            {
+              "input": "x=2\ny=2\nevent",
+              "expectedOutput": "x y\n"
+            }
+          ],
+          "hints": [
+            "Sort by priority descending; keep declaration order on ties.",
+            "The event name is the last line without '='."
+          ],
+          "referenceSolution": "<?php\n$raw = file_get_contents('php://stdin');\n$lines = explode(\"\\n\", $raw);\n$listeners = [];\n$event = null;\nforeach ($lines as $line) {\n    $t = trim($line);\n    if ($t === '') continue;\n    if (strpos($t, '=') === false) { $event = $t; continue; }\n    list($name, $pri) = explode('=', $t, 2);\n    $listeners[] = [trim($name), (int) trim($pri)];\n}\n// sort by priority desc, then declaration order\nusort($listeners, function ($a, $b) {\n    if ($a[1] !== $b[1]) return $b[1] <=> $a[1];\n    return 0; // stable not guaranteed; keep insertion via index\n});\n// stable sort by priority desc preserving declaration order for ties\n$indexed = [];\nforeach ($listeners as $i => $l) $indexed[] = [$i, $l[0], $l[1]];\nusort($indexed, function ($a, $b) {\n    if ($a[2] !== $b[2]) return $b[2] <=> $a[2];\n    return $a[0] <=> $b[0];\n});\n$names = array_map(function ($x) { return $x[1]; }, $indexed);\nif (count($names) === 0) echo \"none\\n\";\nelse echo implode(' ', $names) . \"\\n\";\n"
         }
       ]
     }

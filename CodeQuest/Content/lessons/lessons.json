@@ -44,6 +44,10 @@
             "rust": {
               "code": "fn main() {\n    println!(\"Hello, world!\");\n}",
               "output": "Hello, world!"
+            },
+            "php": {
+              "code": "echo \"Hello, world!\\n\";",
+              "output": "Hello, world!"
             }
           }
         },
@@ -69,6 +73,10 @@
             },
             "rust": {
               "code": "use std::io;\n\nfn main() {\n    let mut name = String::new();\n    io::stdin().read_line(&mut name).unwrap();\n    println!(\"Hello, {}!\", name.trim());\n}",
+              "output": "input: Ada\nHello, Ada!"
+            },
+            "php": {
+              "code": "$name = trim(fgets(STDIN));\necho \"Hello, $name!\\n\";",
               "output": "input: Ada\nHello, Ada!"
             }
           }
@@ -147,6 +155,10 @@
             "rust": {
               "code": "fn main() {\n    let (a, b) = (7, 2);\n    println!(\"{}\", a as f64 / b as f64); // real division\n    println!(\"{}\", a / b);              // integer division\n    println!(\"{}\", a % b);              // remainder\n}",
               "output": "3.5\n3\n1"
+            },
+            "php": {
+              "code": "$a = 7; $b = 2;\necho ($a / $b) . \"\\n\";\necho intdiv($a, $b) . \"\\n\";\necho ($a % $b) . \"\\n\";",
+              "output": "3.5\n3\n1"
             }
           }
         },
@@ -172,6 +184,10 @@
             },
             "rust": {
               "code": "use std::io;\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().read_line(&mut line).unwrap();\n    let n: i32 = line.trim().parse().unwrap();\n    println!(\"{}\", n * 2);\n}",
+              "output": "input: 21\n42"
+            },
+            "php": {
+              "code": "$n = (int)trim(fgets(STDIN));\necho ($n * 2) . \"\\n\";",
               "output": "input: 21\n42"
             }
           }
@@ -250,6 +266,10 @@
             "rust": {
               "code": "use std::io;\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().read_line(&mut line).unwrap();\n    let n: i32 = line.trim().parse().unwrap();\n\n    if n % 2 == 0 {\n        println!(\"Even\");\n    } else {\n        println!(\"Odd\");\n    }\n}",
               "output": "input: 7\nÍmpar"
+            },
+            "php": {
+              "code": "$n = (int)trim(fgets(STDIN));\nif ($n % 2 === 0) {\n    echo \"Par\\n\";\n} else {\n    echo \"Ímpar\\n\";\n}",
+              "output": "input: 7\nÍmpar"
             }
           }
         },
@@ -276,6 +296,10 @@
             "rust": {
               "code": "let score = 80;\n\nif score >= 90 {\n    println!(\"A\");\n} else if score >= 75 {\n    println!(\"B\");\n} else {\n    println!(\"C\");\n}",
               "output": "B"
+            },
+            "php": {
+              "code": "$score = (int)trim(fgets(STDIN));\nif ($score >= 90) echo \"A\\n\";\nelseif ($score >= 75) echo \"B\\n\";\nelse echo \"C\\n\";",
+              "output": "input: 80\nB"
             }
           }
         },
@@ -353,6 +377,10 @@
             "rust": {
               "code": "let n = 3;\n\nfor i in 1..=n {\n    println!(\"{}\", i);\n}",
               "output": "1\n2\n3"
+            },
+            "php": {
+              "code": "$n = (int)trim(fgets(STDIN));\nfor ($i = 1; $i <= $n; $i++) {\n    echo $i . \"\\n\";\n}",
+              "output": "input: 3\n1\n2\n3"
             }
           }
         },
@@ -379,6 +407,10 @@
             "rust": {
               "code": "let n = 5;\nlet mut total = 0;\n\nfor i in 1..=n {\n    total += i;\n}\n\nprintln!(\"{}\", total);",
               "output": "15"
+            },
+            "php": {
+              "code": "$n = (int)trim(fgets(STDIN));\n$total = 0;\nfor ($i = 1; $i <= $n; $i++) $total += $i;\necho $total . \"\\n\";",
+              "output": "input: 5\n15"
             }
           }
         },
@@ -456,6 +488,10 @@
             "rust": {
               "code": "let word = String::from(\"CodeQuest\");\n\nprintln!(\"{}\", word.chars().count()); // 9 characters\nprintln!(\"{}\", &word[0..1]);              // first letter",
               "output": "9\nC"
+            },
+            "php": {
+              "code": "$word = trim(fgets(STDIN));\necho strlen($word) . \"\\n\";\necho $word[0] . \"\\n\";",
+              "output": "input: CodeQuest\n9\nC"
             }
           }
         },
@@ -482,6 +518,10 @@
             "rust": {
               "code": "let line = String::from(\"hello world\");\n\nprintln!(\"{}\", line.split_whitespace().count());\nprintln!(\"{}\", line.to_uppercase());",
               "output": "2\nHELLO WORLD"
+            },
+            "php": {
+              "code": "$line = trim(fgets(STDIN));\necho count(preg_split('/\\s+/', $line)) . \"\\n\";\necho strtoupper($line) . \"\\n\";",
+              "output": "input: hello world\n2\nHELLO WORLD"
             }
           }
         },
@@ -559,6 +599,10 @@
             "rust": {
               "code": "use std::io;\n\nfn main() {\n    let mut nums: Vec<i32> = Vec::new();\n\n    for _ in 0..3 {\n        let mut line = String::new();\n        io::stdin().read_line(&mut line).unwrap();\n        nums.push(line.trim().parse().unwrap());\n    }\n\n    let text: Vec<String> = nums.iter().map(|n| n.to_string()).collect();\n    println!(\"{}\", text.join(\" \"));\n}",
               "output": "input: 4, 8, 2 (one per line)\n4 8 2"
+            },
+            "php": {
+              "code": "$nums = [];\nfor ($i = 0; $i < 3; $i++) {\n    $nums[] = (int)trim(fgets(STDIN));\n}\necho implode(' ', $nums) . \"\\n\";",
+              "output": "input: 4, 8, 2 (one per line)\n4 8 2"
             }
           }
         },
@@ -584,6 +628,10 @@
             },
             "rust": {
               "code": "let nums = vec![4, 8, 2];\n\nprintln!(\"{}\", nums.iter().sum::<i32>());\nprintln!(\"{}\", nums.iter().max().unwrap());",
+              "output": "14\n8"
+            },
+            "php": {
+              "code": "echo array_sum($nums) . \"\\n\";\necho max($nums) . \"\\n\";",
               "output": "14\n8"
             }
           }
@@ -662,6 +710,10 @@
             "rust": {
               "code": "fn area(w: i32, h: i32) -> i32 {\n    w * h\n}\n\nfn main() {\n    println!(\"{}\", area(3, 4));\n}",
               "output": "12"
+            },
+            "php": {
+              "code": "function area($w, $h) {\n    return $w * $h;\n}\necho area(3, 4) . \"\\n\";",
+              "output": "12"
             }
           }
         },
@@ -687,6 +739,10 @@
             },
             "rust": {
               "code": "fn add_one(n: i32) -> i32 {\n    n + 1 // only changes the received copy\n}\n\nfn main() {\n    let x = 5;\n    println!(\"{}\", add_one(x));\n    println!(\"{}\", x);\n}",
+              "output": "6\n5"
+            },
+            "php": {
+              "code": "function add_one($n) {\n    $n = $n + 1;\n    return $n;\n}\n$x = 5;\necho add_one($x) . \"\\n\";\necho $x . \"\\n\";",
               "output": "6\n5"
             }
           }
@@ -765,6 +821,10 @@
             "rust": {
               "code": "use std::collections::HashMap;\n\nfn main() {\n    let mut counts: HashMap<&str, i32> = HashMap::new();\n\n    for word in \"a b a\".split_whitespace() {\n        *counts.entry(word).or_insert(0) += 1;\n    }\n\n    let mut pairs: Vec<_> = counts.into_iter().collect();\n    pairs.sort();\n    println!(\"{:?}\", pairs);\n}",
               "output": "[(\"a\", 2), (\"b\", 1)]"
+            },
+            "php": {
+              "code": "$counts = [];\nforeach (preg_split('/\\s+/', trim(fgets(STDIN))) as $word) {\n    $counts[$word] = ($counts[$word] ?? 0) + 1;\n}\nforeach ($counts as $k => $v) {\n    echo \"$k: $v\\n\";\n}",
+              "output": "input: a b a\na: 2\nb: 1"
             }
           }
         },
@@ -791,6 +851,10 @@
             "rust": {
               "code": "use std::collections::HashSet;\n\nfn main() {\n    let mut seen = HashSet::new();\n\n    for n in [4, 8, 4] {\n        if !seen.insert(n) {\n            println!(\"repeated: {}\", n);\n            break;\n        }\n    }\n}",
               "output": "repeated: 4"
+            },
+            "php": {
+              "code": "$seen = [];\nforeach (preg_split('/\\s+/', trim(fgets(STDIN))) as $part) {\n    $n = (int)$part;\n    if (isset($seen[$n])) {\n        echo \"repeated: $n\\n\";\n        break;\n    }\n    $seen[$n] = true;\n}",
+              "output": "input: 4 8 4\nrepeated: 4"
             }
           }
         },
@@ -868,6 +932,10 @@
             "rust": {
               "code": "fn fact(n: u64) -> u64 {\n    if n <= 1 {\n        return 1;\n    }\n    n * fact(n - 1)\n}\n\nfn main() {\n    println!(\"{}\", fact(5));\n}",
               "output": "120"
+            },
+            "php": {
+              "code": "function fact($n) {\n    if ($n <= 1) return 1;\n    return $n * fact($n - 1);\n}\necho fact(5) . \"\\n\";",
+              "output": "120"
             }
           }
         },
@@ -894,6 +962,10 @@
             "rust": {
               "code": "use std::collections::HashMap;\n\nfn fib(n: u64, memo: &mut HashMap<u64, u64>) -> u64 {\n    if n < 2 {\n        return n;\n    }\n    if let Some(&v) = memo.get(&n) {\n        return v;\n    }\n    let v = fib(n - 1, memo) + fib(n - 2, memo);\n    memo.insert(n, v);\n    v\n}\n\nfn main() {\n    let mut memo = HashMap::new();\n    println!(\"{}\", fib(10, &mut memo));\n    println!(\"{}\", fib(40, &mut memo));\n}",
               "output": "55\n102334155"
+            },
+            "php": {
+              "code": "function fib($n) {\n    $a = 0; $b = 1;\n    for ($i = 0; $i < $n; $i++) { $t = $a + $b; $a = $b; $b = $t; }\n    return $a;\n}\necho fib(10) . \"\\n\";",
+              "output": "55"
             }
           }
         },
@@ -971,6 +1043,10 @@
             "rust": {
               "code": "let mut nums = vec![9, 2, 5];\nnums.sort();\n\nprintln!(\"{:?}\", nums);",
               "output": "[2, 5, 9]"
+            },
+            "php": {
+              "code": "$nums = array_map('intval', preg_split('/\\s+/', trim(fgets(STDIN))));\nsort($nums);\necho implode(' ', $nums) . \"\\n\";",
+              "output": "input: 9 2 5\n2 5 9"
             }
           }
         },
@@ -997,6 +1073,10 @@
             "rust": {
               "code": "let nums = [2, 5, 9];\nlet target = 5;\n\nmatch nums.binary_search(&target) {\n    Ok(i) => println!(\"{}\", i),\n    Err(_) => println!(\"-1\"),\n}",
               "output": "1"
+            },
+            "php": {
+              "code": "$line = trim(fgets(STDIN));\n$nums = array_map('intval', preg_split('/\\s+/', $line));\nsort($nums);\n$target = (int)trim(fgets(STDIN));\n$lo = 0; $hi = count($nums) - 1; $answer = -1;\nwhile ($lo <= $hi) {\n    $mid = intdiv($lo + $hi, 2);\n    if ($nums[$mid] === $target) { $answer = $mid; break; }\n    if ($nums[$mid] < $target) $lo = $mid + 1;\n    else $hi = $mid - 1;\n}\necho $answer . \"\\n\";",
+              "output": "input: 2 5 9 then 5\n1"
             }
           }
         },
@@ -1074,6 +1154,10 @@
             "rust": {
               "code": "struct Rectangle {\n    w: i32,\n    h: i32,\n}\n\nimpl Rectangle {\n    fn new(w: i32, h: i32) -> Self {\n        Self { w, h }\n    }\n\n    fn area(&self) -> i32 {\n        self.w * self.h\n    }\n}\n\nfn main() {\n    let r = Rectangle::new(3, 4);\n    println!(\"{}\", r.area());\n}",
               "output": "12"
+            },
+            "php": {
+              "code": "class Rectangle {\n    private $w;\n    private $h;\n    public function __construct($w, $h) { $this->w = $w; $this->h = $h; }\n    public function area() { return $this->w * $this->h; }\n}\n$r = new Rectangle(3, 4);\necho $r->area() . \"\\n\";",
+              "output": "12"
             }
           }
         },
@@ -1099,6 +1183,10 @@
             },
             "rust": {
               "code": "struct Counter {\n    value: i32,\n}\n\nimpl Counter {\n    fn new() -> Self {\n        Self { value: 0 }\n    }\n\n    fn increment(&mut self) {\n        self.value += 1;\n    }\n}\n\nfn main() {\n    let mut c = Counter::new();\n    c.increment();\n    c.increment();\n    println!(\"{}\", c.value);\n}",
+              "output": "2"
+            },
+            "php": {
+              "code": "class Counter {\n    private $value = 0;\n    public function increment() { $this->value++; }\n    public function getValue() { return $this->value; }\n}\n$c = new Counter();\n$c->increment();\n$c->increment();\necho $c->getValue() . \"\\n\";",
               "output": "2"
             }
           }
@@ -1177,6 +1265,10 @@
             "rust": {
               "code": "use std::io;\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().read_line(&mut line).unwrap();\n    let parts: Vec<&str> = line.split_whitespace().collect();\n\n    match (parts[0].parse::<i32>(), parts[1].parse::<i32>()) {\n        (Ok(a), Ok(b)) if b != 0 => println!(\"{}\", a / b),\n        (Ok(_), Ok(_)) => println!(\"division by zero\"),\n        _ => println!(\"invalid numbers\"),\n    }\n}",
               "output": "input: 8 0\ndivision by zero"
+            },
+            "php": {
+              "code": "try {\n    $parts = preg_split('/\\s+/', trim(fgets(STDIN)));\n    $a = (int)$parts[0]; $b = (int)$parts[1];\n    if ($b === 0) throw new Exception(\"division by zero\");\n    echo intdiv($a, $b) . \"\\n\";\n} catch (Exception $e) {\n    echo $e->getMessage() . \"\\n\";\n}",
+              "output": "input: 8 0\ndivision by zero"
             }
           }
         },
@@ -1202,6 +1294,10 @@
             },
             "rust": {
               "code": "let text = String::from(\"abc\");\n\nmatch text.trim().parse::<i32>() {\n    Ok(n) => println!(\"{}\", n * 2),\n    Err(_) => println!(\"not a number\"),\n}",
+              "output": "input: abc\nnot a number"
+            },
+            "php": {
+              "code": "$text = trim(fgets(STDIN));\nif (filter_var($text, FILTER_VALIDATE_INT) !== false) {\n    echo ((int)$text * 2) . \"\\n\";\n} else {\n    echo \"not a number\\n\";\n}",
               "output": "input: abc\nnot a number"
             }
           }

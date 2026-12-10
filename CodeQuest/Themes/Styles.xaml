@@ -25,6 +25,7 @@
     <SolidColorBrush x:Key="AccentHoverBrush" Color="#F0BC74" />
     <!-- cor secundária (estado de leitura); o ThemeService substitui pelo valor escolhido -->
     <SolidColorBrush x:Key="SecondarySoftBrush" Color="#404B54" />
+    <SolidColorBrush x:Key="SecondaryInkBrush" Color="#8AA5B8" />
     <SolidColorBrush x:Key="PassBrush" Color="#7FB069" />
     <SolidColorBrush x:Key="FailBrush" Color="#C8553D" />
     <!-- fundos suaves dos estados semantico (acerto/erro) -->
@@ -233,6 +234,40 @@
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="border" Property="Background" Value="{StaticResource SurfaceHoverBrush}" />
                             <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Botões de navegação secundária (↑ Topo, ← Módulos): texto e traço da cor
+         secundária, fundo transparente, e fundo suave no hover. -->
+    <Style x:Key="SecondaryButton" TargetType="Button">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource SecondaryInkBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource SecondaryInkBrush}" />
+        <Setter Property="FontFamily" Value="{StaticResource BodyFont}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Padding" Value="10,5" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="border" Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1"
+                            CornerRadius="4" Padding="{TemplateBinding Padding}"
+                            SnapsToDevicePixels="True">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{DynamicResource SecondarySoftBrush}" />
+                            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="border" Property="Opacity" Value="0.4" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

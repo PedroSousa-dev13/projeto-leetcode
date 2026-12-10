@@ -74,6 +74,8 @@ public class AppearanceTests : IDisposable
             Assert.True(AppearanceSettings.IsValidHex(dark.HoverHex), $"{swatch.Name} dark hover");
             Assert.True(AppearanceSettings.IsValidHex(dark.SoftHex), $"{swatch.Name} dark soft");
             Assert.True(AppearanceSettings.IsValidHex(dark.SectionSoftHex), $"{swatch.Name} dark section soft");
+            Assert.True(AppearanceSettings.IsValidHex(dark.SecondaryInkHex), $"{swatch.Name} dark section ink");
+            Assert.True(AppearanceSettings.IsValidHex(light.SecondaryInkHex), $"{swatch.Name} light section ink");
             Assert.True(AppearanceSettings.IsValidHex(light.HoverHex), $"{swatch.Name} light hover");
             Assert.True(AppearanceSettings.IsValidHex(light.SoftHex), $"{swatch.Name} light soft");
             Assert.True(AppearanceSettings.IsValidHex(light.SectionSoftHex), $"{swatch.Name} light section soft");

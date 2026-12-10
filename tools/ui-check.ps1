@@ -302,11 +302,18 @@ try {
         if ($row) {
             $opened = $false
             for ($attempt = 0; $attempt -lt 2 -and -not $opened; $attempt++) {
+                # centro da linha: releitura a cada tentativa e clique no meio (o +12/+4
+                # apontava ao canto e falhava quando a lista tinha rolado)
+                $row = FindEl $shell { param($e) $e.Current.ControlType -eq $Text -and $e.Current.Name -like "*Hello, Coder!*" }
                 $rect = $row.Current.BoundingRectangle
-                ClickAt $shell ($rect.X + 12) ($rect.Y + 4)
-                # o WebView2 cria o perfil na primeira utilização: 3s não chegavam
-                Start-Sleep -Seconds 7
-                $opened = [bool](FindEl $shell { param($e) $e.Current.Name -like "*PROBLEM.md*" })
+                ClickAt $shell ($rect.X + 20) ($rect.Y + $rect.Height / 2)
+                # o WebView2 cria o perfil na primeira utilização e pode levar mais de
+                # 7 s numa máquina carregada: espera-se por "PROBLEM.md" até 15 s
+                $deadline = (Get-Date).AddSeconds(15)
+                while ((Get-Date) -lt $deadline -and -not $opened) {
+                    Start-Sleep -Milliseconds 700
+                    $opened = [bool](FindEl $shell { param($e) $e.Current.Name -like "*PROBLEM.md*" })
+                }
             }
             if ($opened) { Shot $shell "08-problem" }
             else { $warnings.Add("problema: a vista não abriu") }
@@ -340,8 +347,13 @@ try {
     if ($fwOpened) {
         $fwCard = FindEl $shell { param($e) $e.Current.ControlType -eq $Btn -and $e.Current.Name -ceq "Django" }
     } else { $fwCard = $null; $warnings.Add("frameworks: cartão da linguagem não abriu") }
-    if ($fwCard -and (ClickCard $shell $fwCard { param($e) $e.Current.Name -like "*Request to response*" })) {
-        $fwModule = FindEl $shell { param($e) $e.Current.ControlType -eq $Btn -and $e.Current.Name -like "*Request to response*" }
+    # O titulo do modulo acompanha o idioma do conteudo (ex.: "Modulo 1 - Do pedido
+    # a resposta" em pt, "Module 1 - Request to response" em en), por isso procura-se
+    # pela primeira linha de modulo e nao por um titulo concreto. O "M.dulo" evita
+    # depender do acento: este ficheiro e lido como ANSI pelo PowerShell 5.1.
+    $firstModule = { param($e) $e.Current.ControlType -eq $Btn -and $e.Current.Name -match '^(M.dulo|Module) 1\b' }
+    if ($fwCard -and (ClickCard $shell $fwCard $firstModule)) {
+        $fwModule = FindEl $shell $firstModule
         if ($fwModule) {
             InvokeEl $fwModule
             Start-Sleep -Seconds 2

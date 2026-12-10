@@ -79,6 +79,12 @@ public sealed partial record AppearanceSettings(bool Light, string AccentHex)
     /// </summary>
     public string SectionSoftHex => Blend(SectionHex, Light ? "#F4F1EA" : "#0E0F11", Light ? 0.72 : 0.60);
 
+    /// <summary>
+    /// Cor secundária para texto e bordão (botões de navegação da barra de ação). No
+    /// tema claro a cor pura não tem contraste sobre o papel, por isso escurece-se.
+    /// </summary>
+    public string SecondaryInkHex => Light ? Blend(SectionHex, "#0E0F11", 0.35) : SectionHex;
+
     /// <summary>Texto sobre o acento: escuro sobre cores claras, branco sobre escuras.</summary>
     public string OnAccentHex => Luminance(AccentHex) > 0.45 ? "#14110B" : "#FFFFFF";
 

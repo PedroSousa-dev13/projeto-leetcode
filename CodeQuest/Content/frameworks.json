@@ -17769,6 +17769,3236 @@
           ]
         }
       ]
+    },
+    {
+      "id": "laravel",
+      "name": "Laravel",
+      "icon": "laravel",
+      "accentColor": "#FF2D20",
+      "language": "PHP",
+      "tagline": "The PHP framework for web artisans: routing, Eloquent and Blade with expressive syntax.",
+      "modules": [
+        {
+          "id": "laravel-m1",
+          "title": "Routing and controllers",
+          "description": "Map a URL to a controller action and read the request data that arrives.",
+          "reading": [
+            "A route is a mapping between an HTTP verb plus a URI and a controller method. Route::get, Route::post and friends register the rule; the framework matches the incoming request against the map and dispatches to the handler.",
+            "Controllers group related actions and receive the request through injected parameters or the Request facade. Route model binding turns a path segment into an Eloquent model automatically, so the action receives a ready object."
+          ],
+          "whyItMatters": "Routing is the front door of the application: a clear, predictable map of URLs to actions keeps the rest of the code organised and makes the API easy to reason about.",
+          "useCases": [
+            {
+              "title": "Resource routes",
+              "text": "Route::resource registers the seven standard CRUD actions for a controller in one line."
+            },
+            {
+              "title": "Named routes",
+              "text": "Giving a route a name lets you generate its URL with route() instead of hard-coding paths."
+            }
+          ],
+          "sections": [
+            {
+              "title": "A controller action with model binding",
+              "text": "The {post} segment is resolved to an Eloquent model before the method runs.",
+              "code": "Route::get('/posts/{post}', [PostController::class, 'show']);\n\nclass PostController extends Controller\n{\n    public function show(Post $post)\n    {\n        return view('posts.show', compact('post'));\n    }\n}",
+              "output": "GET /posts/7 -> renders posts.show with $post loaded from the database"
+            },
+            {
+              "title": "Reading request input",
+              "text": "The Request object exposes query, body and files through a single API.",
+              "code": "$title = $request->input('title');\n$tags = $request->input('tags', []);\n$file = $request->file('avatar');\n\nif ($request->isMethod('post')) {\n    // ...\n}",
+              "output": "input returns the value or the default; file returns an UploadedFile"
+            }
+          ],
+          "commonMistakes": [
+            {
+              "mistake": "Putting business logic in the route closure",
+              "why": "The closure grows until it is untestable and duplicated across routes.",
+              "fix": "Move the logic into a controller or a service class and keep the route as a one-liner."
+            },
+            {
+              "mistake": "Forgetting to name routes that are referenced in views",
+              "why": "Blade templates and redirects hard-code paths that break when the URI changes.",
+              "fix": "Name every route and generate URLs with route('posts.show', $post)."
+            }
+          ],
+          "challenge": {
+            "title": "404 or 405?",
+            "statement": "A route exists for /posts only as Route::post. What does GET /posts return, and why?",
+            "hint": "The URI matches; the verb does not.",
+            "expected": "405 Method Not Allowed, because the router matched the path and rejected the verb, sending an Allow header."
+          },
+          "keyPoints": [
+            "Routes map an HTTP verb plus a URI to a controller action.",
+            "Route model binding injects an Eloquent model from a path segment.",
+            "Named routes keep URLs out of templates and controllers.",
+            "Route::resource generates the seven standard CRUD actions.",
+            "The Request object is the single entry point for input."
+          ],
+          "questions": [
+            {
+              "id": "laravel-m1-q1",
+              "prompt": "What does Route::resource generate?",
+              "choices": [
+                "The seven standard CRUD actions for a controller",
+                "A single view",
+                "Only the index action",
+                "A migration and a seeder"
+              ],
+              "correctIndex": 0,
+              "explanation": "Route::resource registers index, create, store, show, edit, update and destroy in one call.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m1-q2",
+              "prompt": "How do you read a query parameter with a default of 1?",
+              "choices": [
+                "$request->query('page')",
+                "$request->input('page', 1)",
+                "$request->get('page', 1, 'int')",
+                "$request->param('page')"
+              ],
+              "correctIndex": 1,
+              "explanation": "input accepts a key and a default, and works for query, body and JSON payloads.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m1-q3",
+              "prompt": "What does {post} in a route URI trigger?",
+              "choices": [
+                "A string parameter",
+                "A redirect to /posts",
+                "Route model binding that injects an Eloquent model",
+                "A 404 when missing"
+              ],
+              "correctIndex": 2,
+              "explanation": "Laravel resolves the segment to a model instance before calling the controller method.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m1-q4",
+              "prompt": "Why name a route instead of hard-coding its path?",
+              "choices": [
+                "It is shorter to type",
+                "It adds caching",
+                "It enables HTTPS",
+                "The URL follows the rule if it changes"
+              ],
+              "correctIndex": 3,
+              "explanation": "route() resolves the name through the route map, so a renamed URI does not break links.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m1-q5",
+              "prompt": "What does Route::get restrict?",
+              "choices": [
+                "The route returns JSON only",
+                "The rule answers GET requests only",
+                "The route is read-only in the database",
+                "The route skips authentication"
+              ],
+              "correctIndex": 1,
+              "explanation": "Method-specific helpers register the rule with that verb, so other verbs get a 405.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m1-q6",
+              "prompt": "Which object gives access to the incoming request inside a controller?",
+              "choices": [
+                "A global array shared by all requests",
+                "The config object",
+                "The Request instance injected or the request() helper",
+                "The response object"
+              ],
+              "correctIndex": 2,
+              "explanation": "The request is bound to the current request lifecycle, not a shared global.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m1-q7",
+              "prompt": "What does abort(404) do inside a controller?",
+              "choices": [
+                "Returns null to the client",
+                "Redirects to the home page",
+                "Logs and continues",
+                "Stops execution and returns a 404 response"
+              ],
+              "correctIndex": 3,
+              "explanation": "abort throws an HttpException that Laravel renders as the matching error response.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m1-q8",
+              "prompt": "Why does a POST-only route return 405 to GET?",
+              "choices": [
+                "The path exists but not for that verb",
+                "The route has a typo",
+                "The client sent no body",
+                "Flask caches the error"
+              ],
+              "correctIndex": 0,
+              "explanation": "The router distinguishes an unknown path (404) from a known path with a wrong verb (405).",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m1-q9",
+              "prompt": "Which of these sentences belongs to this module's introduction?",
+              "choices": [
+                "A route is a mapping between an HTTP verb plus a URI and a controller method. Route::get, Route::post and friends register the rule; the framework matches the incoming request against the map and dispatches to the handler.",
+                "Eloquent is an active record ORM: each model wraps a table and instances represent rows. Relationships such as hasMany and belongsTo are declared as methods and loaded lazily or eagerly.",
+                "Queries are built with a fluent API: Model::where(...)->orderBy(...)->get(). Scopes, accessors and mutators keep transformation logic next to the data it affects.",
+                "Blade is Laravel's templating engine. It compiles to plain PHP and caches the result, so there is no runtime overhead. Templates use {{ }} for escaped output and {!! !!} for raw output."
+              ],
+              "correctIndex": 0,
+              "explanation": "The module's introduction states it: A route is a mapping between an HTTP verb plus a URI and a controller method. Route::get, Route::post and friends register the rule; the framework matches the incoming request against the map and dispatches to the handler.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m1-q10",
+              "prompt": "Which statement is part of the module's background reading?",
+              "choices": [
+                "Eloquent is an active record ORM: each model wraps a table and instances represent rows. Relationships such as hasMany and belongsTo are declared as methods and loaded lazily or eagerly.",
+                "Controllers group related actions and receive the request through injected parameters or the Request facade. Route model binding turns a path segment into an Eloquent model automatically, so the action receives a ready object.",
+                "Queries are built with a fluent API: Model::where(...)->orderBy(...)->get(). Scopes, accessors and mutators keep transformation logic next to the data it affects.",
+                "Blade is Laravel's templating engine. It compiles to plain PHP and caches the result, so there is no runtime overhead. Templates use {{ }} for escaped output and {!! !!} for raw output."
+              ],
+              "correctIndex": 1,
+              "explanation": "The module's introduction states it: Controllers group related actions and receive the request through injected parameters or the Request facade. Route model binding turns a path segment into an Eloquent model automatically, so the action receives a ready object.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m1-q11",
+              "prompt": "Why does this module matter, according to the lesson?",
+              "choices": [
+                "A",
+                "g",
+                "Routing is the front door of the application: a clear, predictable map of URLs to actions keeps the rest of the code organised and makes the API easy to reason about.",
+                "o"
+              ],
+              "correctIndex": 2,
+              "explanation": "This module's stated purpose: Routing is the front door of the application: a clear, predictable map of URLs to actions keeps the rest of the code organised and makes the API easy to reason about.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m1-q12",
+              "prompt": "What does the module's \"A controller action with model binding\" example show?",
+              "choices": [
+                "Loads posts and their comments in two queries",
+                "SELECT ... FROM users WHERE active = 1 AND created_at > ? ORDER BY name",
+                "Renders the layout with the post title inside content",
+                "GET /posts/7 -> renders posts.show with $post loaded from the database"
+              ],
+              "correctIndex": 3,
+              "explanation": "The \"A controller action with model binding\" example produces: GET /posts/7 -> renders posts.show with $post loaded from the database",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m1-q13",
+              "prompt": "What does the module's \"Reading request input\" example show?",
+              "choices": [
+                "input returns the value or the default; file returns an UploadedFile",
+                "Loads posts and their comments in two queries",
+                "SELECT ... FROM users WHERE active = 1 AND created_at > ? ORDER BY name",
+                "Renders the layout with the post title inside content"
+              ],
+              "correctIndex": 0,
+              "explanation": "The \"Reading request input\" example produces: input returns the value or the default; file returns an UploadedFile",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m1-q14",
+              "prompt": "The module warns against this mistake: \"Putting business logic in the route closure\". What goes wrong?",
+              "choices": [
+                "Accessing a relation inside a foreach triggers one query per row.",
+                "The closure grows until it is untestable and duplicated across routes.",
+                "A crafted request can set columns you did not intend to expose.",
+                "Any user-controlled value becomes script, which is stored XSS."
+              ],
+              "correctIndex": 1,
+              "explanation": "The closure grows until it is untestable and duplicated across routes. The fix the module gives: Move the logic into a controller or a service class and keep the route as a one-liner.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m1-q15",
+              "prompt": "The module warns against this mistake: \"Forgetting to name routes that are referenced in views\". What goes wrong?",
+              "choices": [
+                "Accessing a relation inside a foreach triggers one query per row.",
+                "A crafted request can set columns you did not intend to expose.",
+                "Blade templates and redirects hard-code paths that break when the URI changes.",
+                "Any user-controlled value becomes script, which is stored XSS."
+              ],
+              "correctIndex": 2,
+              "explanation": "Blade templates and redirects hard-code paths that break when the URI changes. The fix the module gives: Name every route and generate URLs with route('posts.show', $post).",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m1-q16",
+              "prompt": "Which description matches the module's use case \"Resource routes\"?",
+              "choices": [
+                "A controller builds a query from request parameters and paginates the result.",
+                "Eager loading related models avoids the N+1 problem on a listing page.",
+                "A layout holds the navigation and each page fills the content section.",
+                "Route::resource registers the seven standard CRUD actions for a controller in one line."
+              ],
+              "correctIndex": 3,
+              "explanation": "The module describes this use case as: Route::resource registers the seven standard CRUD actions for a controller in one line.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m1-q17",
+              "prompt": "Which description matches the module's use case \"Named routes\"?",
+              "choices": [
+                "Giving a route a name lets you generate its URL with route() instead of hard-coding paths.",
+                "A controller builds a query from request parameters and paginates the result.",
+                "Eager loading related models avoids the N+1 problem on a listing page.",
+                "A layout holds the navigation and each page fills the content section."
+              ],
+              "correctIndex": 0,
+              "explanation": "The module describes this use case as: Giving a route a name lets you generate its URL with route() instead of hard-coding paths.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m1-q18",
+              "prompt": "What answer does this module's challenge expect?",
+              "choices": [
+                "Without with(): 1 + 50 queries. With with(): 2 queries (posts, then comments for those posts).",
+                "405 Method Not Allowed, because the router matched the path and rejected the verb, sending an Allow header.",
+                "&lt;b&gt;hi&lt;/b&gt; - the tags show as text, not interpreted.",
+                "On the way in: logging, then auth. On the way out: auth, then logging."
+              ],
+              "correctIndex": 1,
+              "explanation": "The challenge expects this answer: 405 Method Not Allowed, because the router matched the path and rejected the verb, sending an Allow header.. It follows from the statement: A route exists for /posts only as Route::post. What does GET /posts return, and why?",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m1-q19",
+              "prompt": "Which of these is one of this module's key takeaways?",
+              "choices": [
+                "Models wrap tables and instances wrap rows.",
+                "Relationships are methods returning relation objects.",
+                "Routes map an HTTP verb plus a URI to a controller action.",
+                "Eager loading avoids N+1 queries."
+              ],
+              "correctIndex": 2,
+              "explanation": "The module lists this as a key takeaway: Routes map an HTTP verb plus a URI to a controller action.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m1-q20",
+              "prompt": "Which statement is listed among this module's key points?",
+              "choices": [
+                "Models wrap tables and instances wrap rows.",
+                "Relationships are methods returning relation objects.",
+                "Eager loading avoids N+1 queries.",
+                "Route model binding injects an Eloquent model from a path segment."
+              ],
+              "correctIndex": 3,
+              "explanation": "The module lists this as a key takeaway: Route model binding injects an Eloquent model from a path segment.",
+              "xpReward": 15
+            }
+          ]
+        },
+        {
+          "id": "laravel-m2",
+          "title": "Eloquent ORM",
+          "description": "Map database rows to objects and express queries through a fluent builder.",
+          "reading": [
+            "Eloquent is an active record ORM: each model wraps a table and instances represent rows. Relationships such as hasMany and belongsTo are declared as methods and loaded lazily or eagerly.",
+            "Queries are built with a fluent API: Model::where(...)->orderBy(...)->get(). Scopes, accessors and mutators keep transformation logic next to the data it affects."
+          ],
+          "whyItMatters": "A good ORM removes boilerplate SQL while keeping queries readable and testable, and Eloquent's conventions make the common cases almost free.",
+          "useCases": [
+            {
+              "title": "Listing with filters",
+              "text": "A controller builds a query from request parameters and paginates the result."
+            },
+            {
+              "title": "Nested data",
+              "text": "Eager loading related models avoids the N+1 problem on a listing page."
+            }
+          ],
+          "sections": [
+            {
+              "title": "A model and a relationship",
+              "text": "hasMany returns a relation that can be queried or loaded.",
+              "code": "class Post extends Model\n{\n    protected $fillable = ['title', 'body'];\n\n    public function comments()\n    {\n        return $this->hasMany(Comment::class);\n    }\n}\n\n$posts = Post::with('comments')->get();",
+              "output": "Loads posts and their comments in two queries"
+            },
+            {
+              "title": "Fluent querying",
+              "text": "Constraints chain into a single SQL statement.",
+              "code": "$users = User::where('active', true)\n    ->where('created_at', '>', now()->subMonth())\n    ->orderBy('name')\n    ->paginate(15);",
+              "output": "SELECT ... FROM users WHERE active = 1 AND created_at > ? ORDER BY name"
+            }
+          ],
+          "commonMistakes": [
+            {
+              "mistake": "N+1 queries in a loop",
+              "why": "Accessing a relation inside a foreach triggers one query per row.",
+              "fix": "Use with() to eager-load the relation in the original query."
+            },
+            {
+              "mistake": "Mass-assigning without $fillable or $guarded",
+              "why": "A crafted request can set columns you did not intend to expose.",
+              "fix": "Declare $fillable explicitly and validate input before filling."
+            }
+          ],
+          "challenge": {
+            "title": "Why does with('comments') help?",
+            "statement": "A listing shows 50 posts and their comment count. Compare the query count with and without with().",
+            "hint": "Count the queries, not the rows.",
+            "expected": "Without with(): 1 + 50 queries. With with(): 2 queries (posts, then comments for those posts)."
+          },
+          "keyPoints": [
+            "Models wrap tables and instances wrap rows.",
+            "Relationships are methods returning relation objects.",
+            "Eager loading avoids N+1 queries.",
+            "$fillable guards mass assignment.",
+            "Scopes encapsulate reusable query constraints."
+          ],
+          "questions": [
+            {
+              "id": "laravel-m2-q1",
+              "prompt": "What does Post::with('comments') do?",
+              "choices": [
+                "Eager-loads the comments relation",
+                "Deletes the comments",
+                "Creates a comment",
+                "Renames the table"
+              ],
+              "correctIndex": 0,
+              "explanation": "with() loads the related models in the same query plan, avoiding extra queries later.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m2-q2",
+              "prompt": "How do you avoid mass-assignment vulnerabilities?",
+              "choices": [
+                "Disable CSRF",
+                "Declare the $fillable columns explicitly",
+                "Use raw SQL",
+                "Store input in the session"
+              ],
+              "correctIndex": 1,
+              "explanation": "Mass assignment only fills columns listed in $fillable (or all except $guarded).",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m2-q3",
+              "prompt": "What is the N+1 problem?",
+              "choices": [
+                "A missing index",
+                "A slow join",
+                "One query for the list plus one per row for a relation",
+                "A transaction deadlock"
+              ],
+              "correctIndex": 2,
+              "explanation": "Accessing a lazy relation inside a loop issues one query per iteration.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m2-q4",
+              "prompt": "Which method paginates a query result?",
+              "choices": [
+                "limit(15)->get()",
+                "chunk(15)",
+                "slice(15)",
+                "paginate(15)"
+              ],
+              "correctIndex": 3,
+              "explanation": "paginate returns a paginator with metadata and renders page links automatically.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m2-q5",
+              "prompt": "Where do reusable query constraints live?",
+              "choices": [
+                "In the controller",
+                "In local or global scopes on the model",
+                "In a view composer",
+                "In a middleware"
+              ],
+              "correctIndex": 1,
+              "explanation": "Scopes keep query logic with the model and chain like any other method.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m2-q6",
+              "prompt": "What does $table override?",
+              "choices": [
+                "The primary key",
+                "The connection",
+                "The database table name inferred from the model",
+                "The fillable list"
+              ],
+              "correctIndex": 2,
+              "explanation": "By default Laravel pluralises the class name; $table sets it explicitly.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m2-q7",
+              "prompt": "How do you create a row from validated input?",
+              "choices": [
+                "new Model; $m->save()",
+                "DB::insert(...)",
+                "Model::fill($validated)",
+                "Model::create($validated)"
+              ],
+              "correctIndex": 3,
+              "explanation": "create instantiates and saves in one call when mass assignment is allowed.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m2-q8",
+              "prompt": "What is an accessor used for?",
+              "choices": [
+                "Transforming an attribute when it is read",
+                "Renaming a column",
+                "Adding an index",
+                "Caching a query"
+              ],
+              "correctIndex": 0,
+              "explanation": "getFooAttribute runs when $model->foo is read, keeping formatting in the model.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m2-q9",
+              "prompt": "Which of these sentences belongs to this module's introduction?",
+              "choices": [
+                "Eloquent is an active record ORM: each model wraps a table and instances represent rows. Relationships such as hasMany and belongsTo are declared as methods and loaded lazily or eagerly.",
+                "A route is a mapping between an HTTP verb plus a URI and a controller method. Route::get, Route::post and friends register the rule; the framework matches the incoming request against the map and dispatches to the handler.",
+                "Controllers group related actions and receive the request through injected parameters or the Request facade. Route model binding turns a path segment into an Eloquent model automatically, so the action receives a ready object.",
+                "Blade is Laravel's templating engine. It compiles to plain PHP and caches the result, so there is no runtime overhead. Templates use {{ }} for escaped output and {!! !!} for raw output."
+              ],
+              "correctIndex": 0,
+              "explanation": "The module's introduction states it: Eloquent is an active record ORM: each model wraps a table and instances represent rows. Relationships such as hasMany and belongsTo are declared as methods and loaded lazily or eagerly.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m2-q10",
+              "prompt": "Which statement is part of the module's background reading?",
+              "choices": [
+                "A route is a mapping between an HTTP verb plus a URI and a controller method. Route::get, Route::post and friends register the rule; the framework matches the incoming request against the map and dispatches to the handler.",
+                "Queries are built with a fluent API: Model::where(...)->orderBy(...)->get(). Scopes, accessors and mutators keep transformation logic next to the data it affects.",
+                "Controllers group related actions and receive the request through injected parameters or the Request facade. Route model binding turns a path segment into an Eloquent model automatically, so the action receives a ready object.",
+                "Blade is Laravel's templating engine. It compiles to plain PHP and caches the result, so there is no runtime overhead. Templates use {{ }} for escaped output and {!! !!} for raw output."
+              ],
+              "correctIndex": 1,
+              "explanation": "The module's introduction states it: Queries are built with a fluent API: Model::where(...)->orderBy(...)->get(). Scopes, accessors and mutators keep transformation logic next to the data it affects.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m2-q11",
+              "prompt": "Why does this module matter, according to the lesson?",
+              "choices": [
+                "R",
+                "o",
+                "A good ORM removes boilerplate SQL while keeping queries readable and testable, and Eloquent's conventions make the common cases almost free.",
+                "u"
+              ],
+              "correctIndex": 2,
+              "explanation": "This module's stated purpose: A good ORM removes boilerplate SQL while keeping queries readable and testable, and Eloquent's conventions make the common cases almost free.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m2-q12",
+              "prompt": "What does the module's \"A model and a relationship\" example show?",
+              "choices": [
+                "GET /posts/7 -> renders posts.show with $post loaded from the database",
+                "input returns the value or the default; file returns an UploadedFile",
+                "Renders the layout with the post title inside content",
+                "Loads posts and their comments in two queries"
+              ],
+              "correctIndex": 3,
+              "explanation": "The \"A model and a relationship\" example produces: Loads posts and their comments in two queries",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m2-q13",
+              "prompt": "What does the module's \"Fluent querying\" example show?",
+              "choices": [
+                "SELECT ... FROM users WHERE active = 1 AND created_at > ? ORDER BY name",
+                "GET /posts/7 -> renders posts.show with $post loaded from the database",
+                "input returns the value or the default; file returns an UploadedFile",
+                "Renders the layout with the post title inside content"
+              ],
+              "correctIndex": 0,
+              "explanation": "The \"Fluent querying\" example produces: SELECT ... FROM users WHERE active = 1 AND created_at > ? ORDER BY name",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m2-q14",
+              "prompt": "The module warns against this mistake: \"N+1 queries in a loop\". What goes wrong?",
+              "choices": [
+                "The closure grows until it is untestable and duplicated across routes.",
+                "Accessing a relation inside a foreach triggers one query per row.",
+                "Blade templates and redirects hard-code paths that break when the URI changes.",
+                "Any user-controlled value becomes script, which is stored XSS."
+              ],
+              "correctIndex": 1,
+              "explanation": "Accessing a relation inside a foreach triggers one query per row. The fix the module gives: Use with() to eager-load the relation in the original query.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m2-q15",
+              "prompt": "The module warns against this mistake: \"Mass-assigning without $fillable or $guarded\". What goes wrong?",
+              "choices": [
+                "The closure grows until it is untestable and duplicated across routes.",
+                "Blade templates and redirects hard-code paths that break when the URI changes.",
+                "A crafted request can set columns you did not intend to expose.",
+                "Any user-controlled value becomes script, which is stored XSS."
+              ],
+              "correctIndex": 2,
+              "explanation": "A crafted request can set columns you did not intend to expose. The fix the module gives: Declare $fillable explicitly and validate input before filling.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m2-q16",
+              "prompt": "Which description matches the module's use case \"Listing with filters\"?",
+              "choices": [
+                "Route::resource registers the seven standard CRUD actions for a controller in one line.",
+                "Giving a route a name lets you generate its URL with route() instead of hard-coding paths.",
+                "A layout holds the navigation and each page fills the content section.",
+                "A controller builds a query from request parameters and paginates the result."
+              ],
+              "correctIndex": 3,
+              "explanation": "The module describes this use case as: A controller builds a query from request parameters and paginates the result.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m2-q17",
+              "prompt": "Which description matches the module's use case \"Nested data\"?",
+              "choices": [
+                "Eager loading related models avoids the N+1 problem on a listing page.",
+                "Route::resource registers the seven standard CRUD actions for a controller in one line.",
+                "Giving a route a name lets you generate its URL with route() instead of hard-coding paths.",
+                "A layout holds the navigation and each page fills the content section."
+              ],
+              "correctIndex": 0,
+              "explanation": "The module describes this use case as: Eager loading related models avoids the N+1 problem on a listing page.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m2-q18",
+              "prompt": "What answer does this module's challenge expect?",
+              "choices": [
+                "405 Method Not Allowed, because the router matched the path and rejected the verb, sending an Allow header.",
+                "Without with(): 1 + 50 queries. With with(): 2 queries (posts, then comments for those posts).",
+                "&lt;b&gt;hi&lt;/b&gt; - the tags show as text, not interpreted.",
+                "On the way in: logging, then auth. On the way out: auth, then logging."
+              ],
+              "correctIndex": 1,
+              "explanation": "The challenge expects this answer: Without with(): 1 + 50 queries. With with(): 2 queries (posts, then comments for those posts).. It follows from the statement: A listing shows 50 posts and their comment count. Compare the query count with and without with().",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m2-q19",
+              "prompt": "Which of these is one of this module's key takeaways?",
+              "choices": [
+                "Routes map an HTTP verb plus a URI to a controller action.",
+                "Route model binding injects an Eloquent model from a path segment.",
+                "Models wrap tables and instances wrap rows.",
+                "Named routes keep URLs out of templates and controllers."
+              ],
+              "correctIndex": 2,
+              "explanation": "The module lists this as a key takeaway: Models wrap tables and instances wrap rows.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m2-q20",
+              "prompt": "Which statement is listed among this module's key points?",
+              "choices": [
+                "Routes map an HTTP verb plus a URI to a controller action.",
+                "Route model binding injects an Eloquent model from a path segment.",
+                "Named routes keep URLs out of templates and controllers.",
+                "Relationships are methods returning relation objects."
+              ],
+              "correctIndex": 3,
+              "explanation": "The module lists this as a key takeaway: Relationships are methods returning relation objects.",
+              "xpReward": 15
+            }
+          ]
+        },
+        {
+          "id": "laravel-m3",
+          "title": "Blade templates",
+          "description": "Render HTML with inheritance, components and safe output.",
+          "reading": [
+            "Blade is Laravel's templating engine. It compiles to plain PHP and caches the result, so there is no runtime overhead. Templates use {{ }} for escaped output and {!! !!} for raw output.",
+            "Layouts are shared through @extends and @section, while components and slots keep reusable pieces small. Directives such as @if, @foreach and @auth keep control flow readable."
+          ],
+          "whyItMatters": "Templates are where data meets markup. Blade's inheritance and components keep layouts in one place and prevent the duplication that makes a UI hard to change.",
+          "useCases": [
+            {
+              "title": "Shared layout",
+              "text": "A layout holds the navigation and each page fills the content section."
+            },
+            {
+              "title": "Reusable components",
+              "text": "A card component renders the same markup for posts, products and users."
+            }
+          ],
+          "sections": [
+            {
+              "title": "Inheritance in two files",
+              "text": "The child declares which sections it fills; the rest comes from the parent.",
+              "code": "{{-- layouts/app.blade.php --}}\n<html><body>\n    @yield('content')\n</body></html>\n\n{{-- posts/show.blade.php --}}\n@extends('layouts.app')\n@section('content')\n    <h1>{{ $post->title }}</h1>\n@endsection",
+              "output": "Renders the layout with the post title inside content"
+            },
+            {
+              "title": "Escaping and raw output",
+              "text": "Double braces escape; the {!! !!} form outputs raw HTML and needs trusted input.",
+              "code": "{{ $user->name }}          {{-- escaped --}}\n{!! $trustedHtml !!}       {{-- raw, dangerous on user input --}}\n<x-alert type=\"error\" :message=\"$msg\" />",
+              "output": "&lt;script&gt; vs <script>"
+            }
+          ],
+          "commonMistakes": [
+            {
+              "mistake": "Disabling escaping for convenience",
+              "why": "Any user-controlled value becomes script, which is stored XSS.",
+              "fix": "Keep {{ }} for user data and reserve {!! !!} for HTML you generated yourself."
+            },
+            {
+              "mistake": "Querying the database inside a template",
+              "why": "Templates get hard to test and hide slow queries in the view layer.",
+              "fix": "Prepare the data in the controller and pass a plain structure to the view."
+            }
+          ],
+          "challenge": {
+            "title": "Which value is escaped?",
+            "statement": "A controller passes comment='<b>hi</b>' and the template uses {{ $comment }}. What reaches the browser?",
+            "hint": "Autoescaping is on by default for {{ }}.",
+            "expected": "&lt;b&gt;hi&lt;/b&gt; - the tags show as text, not interpreted."
+          },
+          "keyPoints": [
+            "Blade compiles to PHP and caches the result.",
+            "@extends and @section share a layout between pages.",
+            "{{ }} escapes output; {!! !!} does not.",
+            "Components and slots keep reusable pieces small.",
+            "Directives keep control flow readable."
+          ],
+          "questions": [
+            {
+              "id": "laravel-m3-q1",
+              "prompt": "Where does Blade search for templates by default?",
+              "choices": [
+                "The resources/views folder",
+                "The public folder",
+                "The storage folder",
+                "The routes folder"
+              ],
+              "correctIndex": 0,
+              "explanation": "Views live under resources/views, and dot notation maps to subfolders.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m3-q2",
+              "prompt": "What does @extends('layouts.app') do?",
+              "choices": [
+                "Copies the parent into the page",
+                "Makes the current template fill the sections of the parent",
+                "Imports a macro",
+                "Includes a partial at that point"
+              ],
+              "correctIndex": 1,
+              "explanation": "extends sets up inheritance: the parent renders and the child supplies the sections it overrides.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m3-q3",
+              "prompt": "What happens to a variable containing <b>hi</b> in {{ }}?",
+              "choices": [
+                "It becomes bold",
+                "It is removed",
+                "It is printed as escaped text",
+                "It raises a template error"
+              ],
+              "correctIndex": 2,
+              "explanation": "Blade escapes the value, so the tags render as visible text.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m3-q4",
+              "prompt": "When is {!! !!} acceptable?",
+              "choices": [
+                "On any user comment",
+                "On every variable to speed up rendering",
+                "Never, because it does not exist",
+                "Only on HTML you generated or sanitised yourself"
+              ],
+              "correctIndex": 3,
+              "explanation": "Raw output marks a value as trusted markup; using it on user input creates XSS.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m3-q5",
+              "prompt": "How does a Blade template iterate a list?",
+              "choices": [
+                "{{ foreach $items }}",
+                "@foreach ($items as $item) ... @endforeach",
+                "{% for item in items %}",
+                "@loop $items"
+              ],
+              "correctIndex": 1,
+              "explanation": "Control flow uses directives with @, while {{ }} only outputs values.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m3-q6",
+              "prompt": "Why keep queries out of templates?",
+              "choices": [
+                "Blade cannot call PHP functions",
+                "Queries are slower in HTML",
+                "Templates should only format data the controller prepared",
+                "Laravel forbids it at startup"
+              ],
+              "correctIndex": 2,
+              "explanation": "A template that fetches data is untestable and hides latency.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m3-q7",
+              "prompt": "What does the public folder usually hold?",
+              "choices": [
+                "Templates",
+                "Migrations",
+                "PHP modules",
+                "CSS, JavaScript and images served to the browser"
+              ],
+              "correctIndex": 3,
+              "explanation": "Assets under public are served directly by the web server.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m3-q8",
+              "prompt": "Which directive renders a component?",
+              "choices": [
+                "<x-alert /> or @component",
+                "@include('alert')",
+                "@yield('alert')",
+                "{{ alert }}"
+              ],
+              "correctIndex": 0,
+              "explanation": "Components are invoked as tags or with @component and receive data through props.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m3-q9",
+              "prompt": "Which of these sentences belongs to this module's introduction?",
+              "choices": [
+                "Blade is Laravel's templating engine. It compiles to plain PHP and caches the result, so there is no runtime overhead. Templates use {{ }} for escaped output and {!! !!} for raw output.",
+                "A route is a mapping between an HTTP verb plus a URI and a controller method. Route::get, Route::post and friends register the rule; the framework matches the incoming request against the map and dispatches to the handler.",
+                "Controllers group related actions and receive the request through injected parameters or the Request facade. Route model binding turns a path segment into an Eloquent model automatically, so the action receives a ready object.",
+                "Eloquent is an active record ORM: each model wraps a table and instances represent rows. Relationships such as hasMany and belongsTo are declared as methods and loaded lazily or eagerly."
+              ],
+              "correctIndex": 0,
+              "explanation": "The module's introduction states it: Blade is Laravel's templating engine. It compiles to plain PHP and caches the result, so there is no runtime overhead. Templates use {{ }} for escaped output and {!! !!} for raw output.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m3-q10",
+              "prompt": "Which statement is part of the module's background reading?",
+              "choices": [
+                "A route is a mapping between an HTTP verb plus a URI and a controller method. Route::get, Route::post and friends register the rule; the framework matches the incoming request against the map and dispatches to the handler.",
+                "Layouts are shared through @extends and @section, while components and slots keep reusable pieces small. Directives such as @if, @foreach and @auth keep control flow readable.",
+                "Controllers group related actions and receive the request through injected parameters or the Request facade. Route model binding turns a path segment into an Eloquent model automatically, so the action receives a ready object.",
+                "Eloquent is an active record ORM: each model wraps a table and instances represent rows. Relationships such as hasMany and belongsTo are declared as methods and loaded lazily or eagerly."
+              ],
+              "correctIndex": 1,
+              "explanation": "The module's introduction states it: Layouts are shared through @extends and @section, while components and slots keep reusable pieces small. Directives such as @if, @foreach and @auth keep control flow readable.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m3-q11",
+              "prompt": "Why does this module matter, according to the lesson?",
+              "choices": [
+                "R",
+                "o",
+                "Templates are where data meets markup. Blade's inheritance and components keep layouts in one place and prevent the duplication that makes a UI hard to change.",
+                "u"
+              ],
+              "correctIndex": 2,
+              "explanation": "This module's stated purpose: Templates are where data meets markup. Blade's inheritance and components keep layouts in one place and prevent the duplication that makes a UI hard to change.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m3-q12",
+              "prompt": "What does the module's \"Inheritance in two files\" example show?",
+              "choices": [
+                "GET /posts/7 -> renders posts.show with $post loaded from the database",
+                "input returns the value or the default; file returns an UploadedFile",
+                "Loads posts and their comments in two queries",
+                "Renders the layout with the post title inside content"
+              ],
+              "correctIndex": 3,
+              "explanation": "The \"Inheritance in two files\" example produces: Renders the layout with the post title inside content",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m3-q13",
+              "prompt": "What does the module's \"Escaping and raw output\" example show?",
+              "choices": [
+                "&lt;script&gt; vs <script>",
+                "GET /posts/7 -> renders posts.show with $post loaded from the database",
+                "input returns the value or the default; file returns an UploadedFile",
+                "Loads posts and their comments in two queries"
+              ],
+              "correctIndex": 0,
+              "explanation": "The \"Escaping and raw output\" example produces: &lt;script&gt; vs <script>",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m3-q14",
+              "prompt": "The module warns against this mistake: \"Disabling escaping for convenience\". What goes wrong?",
+              "choices": [
+                "The closure grows until it is untestable and duplicated across routes.",
+                "Any user-controlled value becomes script, which is stored XSS.",
+                "Blade templates and redirects hard-code paths that break when the URI changes.",
+                "Accessing a relation inside a foreach triggers one query per row."
+              ],
+              "correctIndex": 1,
+              "explanation": "Any user-controlled value becomes script, which is stored XSS. The fix the module gives: Keep {{ }} for user data and reserve {!! !!} for HTML you generated yourself.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m3-q15",
+              "prompt": "The module warns against this mistake: \"Querying the database inside a template\". What goes wrong?",
+              "choices": [
+                "The closure grows until it is untestable and duplicated across routes.",
+                "Blade templates and redirects hard-code paths that break when the URI changes.",
+                "Templates get hard to test and hide slow queries in the view layer.",
+                "Accessing a relation inside a foreach triggers one query per row."
+              ],
+              "correctIndex": 2,
+              "explanation": "Templates get hard to test and hide slow queries in the view layer. The fix the module gives: Prepare the data in the controller and pass a plain structure to the view.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m3-q16",
+              "prompt": "Which description matches the module's use case \"Shared layout\"?",
+              "choices": [
+                "Route::resource registers the seven standard CRUD actions for a controller in one line.",
+                "Giving a route a name lets you generate its URL with route() instead of hard-coding paths.",
+                "A controller builds a query from request parameters and paginates the result.",
+                "A layout holds the navigation and each page fills the content section."
+              ],
+              "correctIndex": 3,
+              "explanation": "The module describes this use case as: A layout holds the navigation and each page fills the content section.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m3-q17",
+              "prompt": "Which description matches the module's use case \"Reusable components\"?",
+              "choices": [
+                "A card component renders the same markup for posts, products and users.",
+                "Route::resource registers the seven standard CRUD actions for a controller in one line.",
+                "Giving a route a name lets you generate its URL with route() instead of hard-coding paths.",
+                "A controller builds a query from request parameters and paginates the result."
+              ],
+              "correctIndex": 0,
+              "explanation": "The module describes this use case as: A card component renders the same markup for posts, products and users.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m3-q18",
+              "prompt": "What answer does this module's challenge expect?",
+              "choices": [
+                "405 Method Not Allowed, because the router matched the path and rejected the verb, sending an Allow header.",
+                "&lt;b&gt;hi&lt;/b&gt; - the tags show as text, not interpreted.",
+                "Without with(): 1 + 50 queries. With with(): 2 queries (posts, then comments for those posts).",
+                "On the way in: logging, then auth. On the way out: auth, then logging."
+              ],
+              "correctIndex": 1,
+              "explanation": "The challenge expects this answer: &lt;b&gt;hi&lt;/b&gt; - the tags show as text, not interpreted.. It follows from the statement: A controller passes comment='<b>hi</b>' and the template uses {{ $comment }}. What reaches the browser?",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m3-q19",
+              "prompt": "Which of these is one of this module's key takeaways?",
+              "choices": [
+                "Routes map an HTTP verb plus a URI to a controller action.",
+                "Route model binding injects an Eloquent model from a path segment.",
+                "Blade compiles to PHP and caches the result.",
+                "Named routes keep URLs out of templates and controllers."
+              ],
+              "correctIndex": 2,
+              "explanation": "The module lists this as a key takeaway: Blade compiles to PHP and caches the result.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m3-q20",
+              "prompt": "Which statement is listed among this module's key points?",
+              "choices": [
+                "Routes map an HTTP verb plus a URI to a controller action.",
+                "Route model binding injects an Eloquent model from a path segment.",
+                "Named routes keep URLs out of templates and controllers.",
+                "@extends and @section share a layout between pages."
+              ],
+              "correctIndex": 3,
+              "explanation": "The module lists this as a key takeaway: @extends and @section share a layout between pages.",
+              "xpReward": 15
+            }
+          ]
+        },
+        {
+          "id": "laravel-m4",
+          "title": "Middleware and requests",
+          "description": "Run code before and after a request and protect routes with guards.",
+          "reading": [
+            "Middleware is a layer around the request: it runs before the controller and can alter the response on the way out. Authentication, CORS, rate limiting and logging are all middleware.",
+            "Laravel ships a stack in the kernel, and you register your own with a closure or a class. Middleware can be global, assigned to routes or grouped, and it receives the request plus a closure that calls the next layer."
+          ],
+          "whyItMatters": "Cross-cutting concerns belong in middleware, not in controllers. Centralising them keeps actions small and makes the request pipeline explicit and testable.",
+          "useCases": [
+            {
+              "title": "Authentication guard",
+              "text": "A middleware redirects guests to the login page before the controller runs."
+            },
+            {
+              "title": "Request logging",
+              "text": "A middleware records the method, path and duration of every request."
+            }
+          ],
+          "sections": [
+            {
+              "title": "A class-based middleware",
+              "text": "handle receives the request and a closure to continue the pipeline.",
+              "code": "class EnsureTokenIsValid\n{\n    public function handle(Request $request, Closure $next)\n    {\n        if (! $request->bearerToken()) {\n            return response('Unauthorized', 401);\n        }\n        return $next($request);\n    }\n}",
+              "output": "Returns 401 when no bearer token is present, otherwise continues"
+            },
+            {
+              "title": "Assigning middleware to routes",
+              "text": "Middleware can be attached by name, class or group.",
+              "code": "Route::get('/admin', [AdminController::class, 'index'])\n    ->middleware('auth', 'verified');\n\nRoute::middleware(['web'])->group(function () {\n    Route::get('/dashboard', ...);\n});",
+              "output": "The route runs only after auth and verified pass"
+            }
+          ],
+          "commonMistakes": [
+            {
+              "mistake": "Doing heavy work in global middleware",
+              "why": "Every request pays the cost, even for assets and health checks.",
+              "fix": "Scope middleware to the routes that need it and skip static paths."
+            },
+            {
+              "mistake": "Forgetting to call $next($request)",
+              "why": "The pipeline stops and the controller never runs, returning an empty response.",
+              "fix": "Always return the result of $next($request) when the request should continue."
+            }
+          ],
+          "challenge": {
+            "title": "Why does the order matter?",
+            "statement": "A logging middleware wraps an auth middleware. In what order do they run on the way in and on the way out?",
+            "hint": "Middleware is nested like onion layers.",
+            "expected": "On the way in: logging, then auth. On the way out: auth, then logging."
+          },
+          "keyPoints": [
+            "Middleware wraps the request before and after the controller.",
+            "Global, route and group middleware cover different scopes.",
+            "handle receives the request and a $next closure.",
+            "Returning early short-circuits the pipeline.",
+            "Ordering determines nested execution."
+          ],
+          "questions": [
+            {
+              "id": "laravel-m4-q1",
+              "prompt": "What does middleware run around?",
+              "choices": [
+                "The controller action and the response",
+                "Only the database query",
+                "Only the view rendering",
+                "Only the routing"
+              ],
+              "correctIndex": 0,
+              "explanation": "Middleware wraps the whole request lifecycle, including the controller.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m4-q2",
+              "prompt": "How do you attach middleware to a single route?",
+              "choices": [
+                "->guard('auth')",
+                "->middleware('auth')",
+                "->use('auth')",
+                "->protect('auth')"
+              ],
+              "correctIndex": 1,
+              "explanation": "The middleware method accepts names, classes or groups.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m4-q3",
+              "prompt": "What happens if handle does not call $next?",
+              "choices": [
+                "Laravel throws an exception",
+                "The request is retried",
+                "The controller never runs and the middleware's return becomes the response",
+                "The session is cleared"
+              ],
+              "correctIndex": 2,
+              "explanation": "Returning without continuing short-circuits the pipeline.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m4-q4",
+              "prompt": "Where do global middleware live?",
+              "choices": [
+                "In routes/web.php",
+                "In a controller constructor",
+                "In .env",
+                "In the $middleware array of the HTTP kernel"
+              ],
+              "correctIndex": 3,
+              "explanation": "The kernel lists the middleware that runs on every request.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m4-q5",
+              "prompt": "Why keep middleware small?",
+              "choices": [
+                "Because PHP is single-threaded",
+                "It runs on every matched request",
+                "Because Blade cannot call it",
+                "Because it replaces controllers"
+              ],
+              "correctIndex": 1,
+              "explanation": "Heavy work in global middleware slows every endpoint.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m4-q6",
+              "prompt": "What is a middleware group?",
+              "choices": [
+                "A database transaction",
+                "A queue of jobs",
+                "A named set of middleware applied together",
+                "A cache tag"
+              ],
+              "correctIndex": 2,
+              "explanation": "Groups such as 'web' and 'api' bundle common middleware for a route type.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m4-q7",
+              "prompt": "How does middleware read the request body?",
+              "choices": [
+                "Through $_POST only",
+                "Through a global variable",
+                "Through the session",
+                "Through the Request parameter like a controller"
+              ],
+              "correctIndex": 3,
+              "explanation": "The same Request object is injected into handle.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m4-q8",
+              "prompt": "What is the typical use of a terminating middleware?",
+              "choices": [
+                "Run code after the response is sent",
+                "Block the request",
+                "Render a view",
+                "Open a transaction"
+              ],
+              "correctIndex": 0,
+              "explanation": "terminate runs after the response, useful for profiling or cleanup.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m4-q9",
+              "prompt": "Which of these sentences belongs to this module's introduction?",
+              "choices": [
+                "Middleware is a layer around the request: it runs before the controller and can alter the response on the way out. Authentication, CORS, rate limiting and logging are all middleware.",
+                "A route is a mapping between an HTTP verb plus a URI and a controller method. Route::get, Route::post and friends register the rule; the framework matches the incoming request against the map and dispatches to the handler.",
+                "Controllers group related actions and receive the request through injected parameters or the Request facade. Route model binding turns a path segment into an Eloquent model automatically, so the action receives a ready object.",
+                "Eloquent is an active record ORM: each model wraps a table and instances represent rows. Relationships such as hasMany and belongsTo are declared as methods and loaded lazily or eagerly."
+              ],
+              "correctIndex": 0,
+              "explanation": "The module's introduction states it: Middleware is a layer around the request: it runs before the controller and can alter the response on the way out. Authentication, CORS, rate limiting and logging are all middleware.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m4-q10",
+              "prompt": "Which statement is part of the module's background reading?",
+              "choices": [
+                "A route is a mapping between an HTTP verb plus a URI and a controller method. Route::get, Route::post and friends register the rule; the framework matches the incoming request against the map and dispatches to the handler.",
+                "Laravel ships a stack in the kernel, and you register your own with a closure or a class. Middleware can be global, assigned to routes or grouped, and it receives the request plus a closure that calls the next layer.",
+                "Controllers group related actions and receive the request through injected parameters or the Request facade. Route model binding turns a path segment into an Eloquent model automatically, so the action receives a ready object.",
+                "Eloquent is an active record ORM: each model wraps a table and instances represent rows. Relationships such as hasMany and belongsTo are declared as methods and loaded lazily or eagerly."
+              ],
+              "correctIndex": 1,
+              "explanation": "The module's introduction states it: Laravel ships a stack in the kernel, and you register your own with a closure or a class. Middleware can be global, assigned to routes or grouped, and it receives the request plus a closure that calls the next layer.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m4-q11",
+              "prompt": "Why does this module matter, according to the lesson?",
+              "choices": [
+                "R",
+                "o",
+                "Cross-cutting concerns belong in middleware, not in controllers. Centralising them keeps actions small and makes the request pipeline explicit and testable.",
+                "u"
+              ],
+              "correctIndex": 2,
+              "explanation": "This module's stated purpose: Cross-cutting concerns belong in middleware, not in controllers. Centralising them keeps actions small and makes the request pipeline explicit and testable.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m4-q12",
+              "prompt": "What does the module's \"A class-based middleware\" example show?",
+              "choices": [
+                "GET /posts/7 -> renders posts.show with $post loaded from the database",
+                "input returns the value or the default; file returns an UploadedFile",
+                "Loads posts and their comments in two queries",
+                "Returns 401 when no bearer token is present, otherwise continues"
+              ],
+              "correctIndex": 3,
+              "explanation": "The \"A class-based middleware\" example produces: Returns 401 when no bearer token is present, otherwise continues",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m4-q13",
+              "prompt": "What does the module's \"Assigning middleware to routes\" example show?",
+              "choices": [
+                "The route runs only after auth and verified pass",
+                "GET /posts/7 -> renders posts.show with $post loaded from the database",
+                "input returns the value or the default; file returns an UploadedFile",
+                "Loads posts and their comments in two queries"
+              ],
+              "correctIndex": 0,
+              "explanation": "The \"Assigning middleware to routes\" example produces: The route runs only after auth and verified pass",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m4-q14",
+              "prompt": "The module warns against this mistake: \"Doing heavy work in global middleware\". What goes wrong?",
+              "choices": [
+                "The closure grows until it is untestable and duplicated across routes.",
+                "Every request pays the cost, even for assets and health checks.",
+                "Blade templates and redirects hard-code paths that break when the URI changes.",
+                "Accessing a relation inside a foreach triggers one query per row."
+              ],
+              "correctIndex": 1,
+              "explanation": "Every request pays the cost, even for assets and health checks. The fix the module gives: Scope middleware to the routes that need it and skip static paths.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m4-q15",
+              "prompt": "The module warns against this mistake: \"Forgetting to call $next($request)\". What goes wrong?",
+              "choices": [
+                "The closure grows until it is untestable and duplicated across routes.",
+                "Blade templates and redirects hard-code paths that break when the URI changes.",
+                "The pipeline stops and the controller never runs, returning an empty response.",
+                "Accessing a relation inside a foreach triggers one query per row."
+              ],
+              "correctIndex": 2,
+              "explanation": "The pipeline stops and the controller never runs, returning an empty response. The fix the module gives: Always return the result of $next($request) when the request should continue.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m4-q16",
+              "prompt": "Which description matches the module's use case \"Authentication guard\"?",
+              "choices": [
+                "Route::resource registers the seven standard CRUD actions for a controller in one line.",
+                "Giving a route a name lets you generate its URL with route() instead of hard-coding paths.",
+                "A controller builds a query from request parameters and paginates the result.",
+                "A middleware redirects guests to the login page before the controller runs."
+              ],
+              "correctIndex": 3,
+              "explanation": "The module describes this use case as: A middleware redirects guests to the login page before the controller runs.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m4-q17",
+              "prompt": "Which description matches the module's use case \"Request logging\"?",
+              "choices": [
+                "A middleware records the method, path and duration of every request.",
+                "Route::resource registers the seven standard CRUD actions for a controller in one line.",
+                "Giving a route a name lets you generate its URL with route() instead of hard-coding paths.",
+                "A controller builds a query from request parameters and paginates the result."
+              ],
+              "correctIndex": 0,
+              "explanation": "The module describes this use case as: A middleware records the method, path and duration of every request.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m4-q18",
+              "prompt": "What answer does this module's challenge expect?",
+              "choices": [
+                "405 Method Not Allowed, because the router matched the path and rejected the verb, sending an Allow header.",
+                "On the way in: logging, then auth. On the way out: auth, then logging.",
+                "Without with(): 1 + 50 queries. With with(): 2 queries (posts, then comments for those posts).",
+                "&lt;b&gt;hi&lt;/b&gt; - the tags show as text, not interpreted."
+              ],
+              "correctIndex": 1,
+              "explanation": "The challenge expects this answer: On the way in: logging, then auth. On the way out: auth, then logging.. It follows from the statement: A logging middleware wraps an auth middleware. In what order do they run on the way in and on the way out?",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m4-q19",
+              "prompt": "Which of these is one of this module's key takeaways?",
+              "choices": [
+                "Routes map an HTTP verb plus a URI to a controller action.",
+                "Route model binding injects an Eloquent model from a path segment.",
+                "Middleware wraps the request before and after the controller.",
+                "Named routes keep URLs out of templates and controllers."
+              ],
+              "correctIndex": 2,
+              "explanation": "The module lists this as a key takeaway: Middleware wraps the request before and after the controller.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m4-q20",
+              "prompt": "Which statement is listed among this module's key points?",
+              "choices": [
+                "Routes map an HTTP verb plus a URI to a controller action.",
+                "Route model binding injects an Eloquent model from a path segment.",
+                "Named routes keep URLs out of templates and controllers.",
+                "Global, route and group middleware cover different scopes."
+              ],
+              "correctIndex": 3,
+              "explanation": "The module lists this as a key takeaway: Global, route and group middleware cover different scopes.",
+              "xpReward": 15
+            }
+          ]
+        },
+        {
+          "id": "laravel-m5",
+          "title": "Migrations and seeders",
+          "description": "Version the database schema and fill it with test data.",
+          "reading": [
+            "A migration is a PHP class with up() and down() methods that describe a schema change. Running php artisan migrate applies pending migrations in order and records them in the migrations table.",
+            "Seeders populate tables with initial or test data, and factories generate realistic rows for tests. Together they make the database reproducible across machines and environments."
+          ],
+          "whyItMatters": "A versioned schema is the only way a team changes the database safely. Migrations and seeders turn 'it works on my machine' into a repeatable setup.",
+          "useCases": [
+            {
+              "title": "Adding a column",
+              "text": "A migration adds nullable columns without downtime on a small table."
+            },
+            {
+              "title": "Test data",
+              "text": "A seeder plus a factory gives every test a known starting state."
+            }
+          ],
+          "sections": [
+            {
+              "title": "A migration",
+              "text": "up applies the change, down reverts it.",
+              "code": "Schema::create('posts', function (Blueprint $table) {\n    $table->id();\n    $table->string('title');\n    $table->text('body');\n    $table->foreignId('user_id')->constrained();\n    $table->timestamps();\n});",
+              "output": "Creates the posts table with an auto-increment id and timestamps"
+            },
+            {
+              "title": "A factory and a seeder",
+              "text": "Factories define how to build a model; seeders call them.",
+              "code": "class PostFactory extends Factory\n{\n    public function definition()\n    {\n        return ['title' => $this->faker->sentence(), 'body' => $this->faker->paragraph()];\n    }\n}\n\nPost::factory()->count(50)->create();",
+              "output": "Inserts 50 posts with fake content"
+            }
+          ],
+          "commonMistakes": [
+            {
+              "mistake": "Editing an already-run migration",
+              "why": "Other developers and production already applied the old version, so the change silently diverges.",
+              "fix": "Create a new migration that alters the table instead of editing the old one."
+            },
+            {
+              "mistake": "Forgetting down() or making it lossy",
+              "why": "Rollbacks fail or destroy data that cannot be recovered.",
+              "fix": "Implement down() to reverse the change, and avoid destructive drops in production rollbacks."
+            }
+          ],
+          "challenge": {
+            "title": "Why not just edit the database by hand?",
+            "statement": "A developer adds a column directly on their local database. What breaks when the code is deployed?",
+            "hint": "The schema lives in code, not in the database.",
+            "expected": "The migration is missing, so other environments and the production deploy never get the column and the app crashes."
+          },
+          "keyPoints": [
+            "Migrations version the schema in code.",
+            "up applies and down reverts.",
+            "Seeders populate initial or test data.",
+            "Factories generate realistic rows.",
+            "Never edit a migration that has already run."
+          ],
+          "questions": [
+            {
+              "id": "laravel-m5-q1",
+              "prompt": "What do up() and down() do?",
+              "choices": [
+                "up applies the change, down reverts it",
+                "up reads, down writes",
+                "up creates, down renames",
+                "up validates, down commits"
+              ],
+              "correctIndex": 0,
+              "explanation": "A migration is reversible: up moves forward, down moves back.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m5-q2",
+              "prompt": "Where are applied migrations recorded?",
+              "choices": [
+                "In a JSON file",
+                "In the migrations table",
+                "In .env",
+                "In the cache"
+              ],
+              "correctIndex": 1,
+              "explanation": "Laravel tracks which migrations ran so it only applies new ones.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m5-q3",
+              "prompt": "What is a factory used for?",
+              "choices": [
+                "Compiling assets",
+                "Running tests",
+                "Generating model instances with fake data",
+                "Caching queries"
+              ],
+              "correctIndex": 2,
+              "explanation": "Factories define realistic attributes and create rows for tests and seeders.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m5-q4",
+              "prompt": "Why avoid editing a ran migration?",
+              "choices": [
+                "It is slower",
+                "It breaks Blade",
+                "It clears the cache",
+                "Other environments already applied the old version"
+              ],
+              "correctIndex": 3,
+              "explanation": "Editing causes silent divergence between local and production schemas.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m5-q5",
+              "prompt": "What does php artisan migrate:fresh do?",
+              "choices": [
+                "Rolls back one step",
+                "Drops all tables and re-runs all migrations",
+                "Seeds the database",
+                "Caches config"
+              ],
+              "correctIndex": 1,
+              "explanation": "fresh rebuilds the schema from scratch, useful in development.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m5-q6",
+              "prompt": "How do you add a column to an existing table?",
+              "choices": [
+                "Edit the create migration",
+                "Run a raw ALTER via tinker",
+                "A new migration calling Schema::table",
+                "Change the model only"
+              ],
+              "correctIndex": 2,
+              "explanation": "A new migration keeps the change versioned and reversible.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m5-q7",
+              "prompt": "What does a seeder typically do?",
+              "choices": [
+                "Compile views",
+                "Clear caches",
+                "Run migrations",
+                "Insert initial or test rows"
+              ],
+              "correctIndex": 3,
+              "explanation": "Seeders populate tables with data needed to run or test the app.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m5-q8",
+              "prompt": "Why use factories in tests?",
+              "choices": [
+                "Each test gets a known, isolated starting state",
+                "To speed up queries",
+                "To avoid migrations",
+                "To cache models"
+              ],
+              "correctIndex": 0,
+              "explanation": "Factories plus a fresh database remove leftover-state flakiness.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m5-q9",
+              "prompt": "Which of these sentences belongs to this module's introduction?",
+              "choices": [
+                "A migration is a PHP class with up() and down() methods that describe a schema change. Running php artisan migrate applies pending migrations in order and records them in the migrations table.",
+                "A route is a mapping between an HTTP verb plus a URI and a controller method. Route::get, Route::post and friends register the rule; the framework matches the incoming request against the map and dispatches to the handler.",
+                "Controllers group related actions and receive the request through injected parameters or the Request facade. Route model binding turns a path segment into an Eloquent model automatically, so the action receives a ready object.",
+                "Eloquent is an active record ORM: each model wraps a table and instances represent rows. Relationships such as hasMany and belongsTo are declared as methods and loaded lazily or eagerly."
+              ],
+              "correctIndex": 0,
+              "explanation": "The module's introduction states it: A migration is a PHP class with up() and down() methods that describe a schema change. Running php artisan migrate applies pending migrations in order and records them in the migrations table.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m5-q10",
+              "prompt": "Which statement is part of the module's background reading?",
+              "choices": [
+                "A route is a mapping between an HTTP verb plus a URI and a controller method. Route::get, Route::post and friends register the rule; the framework matches the incoming request against the map and dispatches to the handler.",
+                "Seeders populate tables with initial or test data, and factories generate realistic rows for tests. Together they make the database reproducible across machines and environments.",
+                "Controllers group related actions and receive the request through injected parameters or the Request facade. Route model binding turns a path segment into an Eloquent model automatically, so the action receives a ready object.",
+                "Eloquent is an active record ORM: each model wraps a table and instances represent rows. Relationships such as hasMany and belongsTo are declared as methods and loaded lazily or eagerly."
+              ],
+              "correctIndex": 1,
+              "explanation": "The module's introduction states it: Seeders populate tables with initial or test data, and factories generate realistic rows for tests. Together they make the database reproducible across machines and environments.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m5-q11",
+              "prompt": "Why does this module matter, according to the lesson?",
+              "choices": [
+                "R",
+                "o",
+                "A versioned schema is the only way a team changes the database safely. Migrations and seeders turn 'it works on my machine' into a repeatable setup.",
+                "u"
+              ],
+              "correctIndex": 2,
+              "explanation": "This module's stated purpose: A versioned schema is the only way a team changes the database safely. Migrations and seeders turn 'it works on my machine' into a repeatable setup.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m5-q12",
+              "prompt": "What does the module's \"A migration\" example show?",
+              "choices": [
+                "GET /posts/7 -> renders posts.show with $post loaded from the database",
+                "input returns the value or the default; file returns an UploadedFile",
+                "Loads posts and their comments in two queries",
+                "Creates the posts table with an auto-increment id and timestamps"
+              ],
+              "correctIndex": 3,
+              "explanation": "The \"A migration\" example produces: Creates the posts table with an auto-increment id and timestamps",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m5-q13",
+              "prompt": "What does the module's \"A factory and a seeder\" example show?",
+              "choices": [
+                "Inserts 50 posts with fake content",
+                "GET /posts/7 -> renders posts.show with $post loaded from the database",
+                "input returns the value or the default; file returns an UploadedFile",
+                "Loads posts and their comments in two queries"
+              ],
+              "correctIndex": 0,
+              "explanation": "The \"A factory and a seeder\" example produces: Inserts 50 posts with fake content",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m5-q14",
+              "prompt": "The module warns against this mistake: \"Editing an already-run migration\". What goes wrong?",
+              "choices": [
+                "The closure grows until it is untestable and duplicated across routes.",
+                "Other developers and production already applied the old version, so the change silently diverges.",
+                "Blade templates and redirects hard-code paths that break when the URI changes.",
+                "Accessing a relation inside a foreach triggers one query per row."
+              ],
+              "correctIndex": 1,
+              "explanation": "Other developers and production already applied the old version, so the change silently diverges. The fix the module gives: Create a new migration that alters the table instead of editing the old one.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m5-q15",
+              "prompt": "The module warns against this mistake: \"Forgetting down() or making it lossy\". What goes wrong?",
+              "choices": [
+                "The closure grows until it is untestable and duplicated across routes.",
+                "Blade templates and redirects hard-code paths that break when the URI changes.",
+                "Rollbacks fail or destroy data that cannot be recovered.",
+                "Accessing a relation inside a foreach triggers one query per row."
+              ],
+              "correctIndex": 2,
+              "explanation": "Rollbacks fail or destroy data that cannot be recovered. The fix the module gives: Implement down() to reverse the change, and avoid destructive drops in production rollbacks.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m5-q16",
+              "prompt": "Which description matches the module's use case \"Adding a column\"?",
+              "choices": [
+                "Route::resource registers the seven standard CRUD actions for a controller in one line.",
+                "Giving a route a name lets you generate its URL with route() instead of hard-coding paths.",
+                "A controller builds a query from request parameters and paginates the result.",
+                "A migration adds nullable columns without downtime on a small table."
+              ],
+              "correctIndex": 3,
+              "explanation": "The module describes this use case as: A migration adds nullable columns without downtime on a small table.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m5-q17",
+              "prompt": "Which description matches the module's use case \"Test data\"?",
+              "choices": [
+                "A seeder plus a factory gives every test a known starting state.",
+                "Route::resource registers the seven standard CRUD actions for a controller in one line.",
+                "Giving a route a name lets you generate its URL with route() instead of hard-coding paths.",
+                "A controller builds a query from request parameters and paginates the result."
+              ],
+              "correctIndex": 0,
+              "explanation": "The module describes this use case as: A seeder plus a factory gives every test a known starting state.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m5-q18",
+              "prompt": "What answer does this module's challenge expect?",
+              "choices": [
+                "405 Method Not Allowed, because the router matched the path and rejected the verb, sending an Allow header.",
+                "The migration is missing, so other environments and the production deploy never get the column and the app crashes.",
+                "Without with(): 1 + 50 queries. With with(): 2 queries (posts, then comments for those posts).",
+                "&lt;b&gt;hi&lt;/b&gt; - the tags show as text, not interpreted."
+              ],
+              "correctIndex": 1,
+              "explanation": "The challenge expects this answer: The migration is missing, so other environments and the production deploy never get the column and the app crashes.. It follows from the statement: A developer adds a column directly on their local database. What breaks when the code is deployed?",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m5-q19",
+              "prompt": "Which of these is one of this module's key takeaways?",
+              "choices": [
+                "Routes map an HTTP verb plus a URI to a controller action.",
+                "Route model binding injects an Eloquent model from a path segment.",
+                "Migrations version the schema in code.",
+                "Named routes keep URLs out of templates and controllers."
+              ],
+              "correctIndex": 2,
+              "explanation": "The module lists this as a key takeaway: Migrations version the schema in code.",
+              "xpReward": 15
+            },
+            {
+              "id": "laravel-m5-q20",
+              "prompt": "Which statement is listed among this module's key points?",
+              "choices": [
+                "Routes map an HTTP verb plus a URI to a controller action.",
+                "Route model binding injects an Eloquent model from a path segment.",
+                "Named routes keep URLs out of templates and controllers.",
+                "up applies and down reverts."
+              ],
+              "correctIndex": 3,
+              "explanation": "The module lists this as a key takeaway: up applies and down reverts.",
+              "xpReward": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "symfony",
+      "name": "Symfony",
+      "icon": "symfony",
+      "accentColor": "#000000",
+      "language": "PHP",
+      "tagline": "Reusable PHP components and a full-stack framework built for long-lived enterprise apps.",
+      "modules": [
+        {
+          "id": "symfony-m1",
+          "title": "Routing and controllers",
+          "description": "Map a URL to a controller action and read the request data that arrives.",
+          "reading": [
+            "Symfony routing connects an HTTP request to a controller. Routes can be declared with attributes on controller methods, in YAML or XML, and the router matches the path, method and host before dispatching.",
+            "Controllers are services: they are instantiated by the container and can receive dependencies through the constructor. The Request object carries parameters, files and headers, and route parameters become method arguments automatically."
+          ],
+          "whyItMatters": "A predictable routing layer keeps URLs stable and controllers focused on handling a request instead of parsing it.",
+          "useCases": [
+            {
+              "title": "Attribute routes",
+              "text": "A controller method carries its route directly above it, keeping the mapping visible."
+            },
+            {
+              "title": "Param converters",
+              "text": "A path segment becomes a Doctrine entity before the action runs."
+            }
+          ],
+          "sections": [
+            {
+              "title": "A controller with an attribute route",
+              "text": "The attribute declares the path and method; the parameter is converted automatically.",
+              "code": "#[Route('/posts/{id}', name: 'post_show', methods: ['GET'])]\npublic function show(Post $post): Response\n{\n    return $this->render('posts/show.html.twig', ['post' => $post]);\n}",
+              "output": "GET /posts/7 -> renders posts/show.html.twig with $post loaded"
+            },
+            {
+              "title": "Reading request input",
+              "text": "The Request object exposes query, request and files.",
+              "code": "public function search(Request $request): Response\n{\n    $q = $request->query->get('q', '');\n    $page = $request->query->getInt('page', 1);\n    return $this->render('search.html.twig', ['q' => $q, 'page' => $page]);\n}",
+              "output": "query->get returns the value or the default; getInt casts to int"
+            }
+          ],
+          "commonMistakes": [
+            {
+              "mistake": "Putting business logic in the controller",
+              "why": "The controller grows until it is untestable and shared logic is duplicated.",
+              "fix": "Move logic into a service and keep the controller as a thin adapter."
+            },
+            {
+              "mistake": "Hard-coding paths instead of using route names",
+              "why": "Templates and redirects break when a URI changes.",
+              "fix": "Name every route and generate URLs with path('post_show', ['id' => $post->getId()])."
+            }
+          ],
+          "challenge": {
+            "title": "404 or 405?",
+            "statement": "A route exists for /posts only as POST. What does GET /posts return, and why?",
+            "hint": "The path matches; the method does not.",
+            "expected": "405 Method Not Allowed, because the router matched the path and rejected the method."
+          },
+          "keyPoints": [
+            "Routes connect a request to a controller action.",
+            "Attributes keep the mapping next to the code.",
+            "Param converters turn path segments into objects.",
+            "Named routes keep URLs out of templates.",
+            "The Request object is the single entry point for input."
+          ],
+          "questions": [
+            {
+              "id": "symfony-m1-q1",
+              "prompt": "What does a Route attribute declare?",
+              "choices": [
+                "The path, method and name of a route",
+                "A database query",
+                "A template",
+                "A service"
+              ],
+              "correctIndex": 0,
+              "explanation": "The attribute registers the mapping directly on the controller method.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m1-q2",
+              "prompt": "How do you read a query parameter with a default of 1?",
+              "choices": [
+                "$request->get('page')",
+                "$request->query->get('page', 1)",
+                "$request->input('page', 1)",
+                "$_GET['page'] ?? 1"
+              ],
+              "correctIndex": 1,
+              "explanation": "The query bag exposes get with a default and typed helpers such as getInt.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m1-q3",
+              "prompt": "What does a param converter do?",
+              "choices": [
+                "Validates the CSRF token",
+                "Renders a template",
+                "Turns a path segment into an object before the action runs",
+                "Opens a transaction"
+              ],
+              "correctIndex": 2,
+              "explanation": "Converters such as DoctrineParamConverter load the entity from the database.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m1-q4",
+              "prompt": "Why name a route instead of hard-coding its path?",
+              "choices": [
+                "It is shorter to type",
+                "It adds caching",
+                "It enables HTTPS",
+                "The URL follows the rule if it changes"
+              ],
+              "correctIndex": 3,
+              "explanation": "path() resolves the name through the route map.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m1-q5",
+              "prompt": "What does methods: ['GET'] restrict?",
+              "choices": [
+                "The route returns JSON only",
+                "The rule answers GET requests only",
+                "The route is read-only in the database",
+                "The route skips authentication"
+              ],
+              "correctIndex": 1,
+              "explanation": "Other verbs receive a 405 response from the router.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m1-q6",
+              "prompt": "Which object gives access to the incoming request?",
+              "choices": [
+                "A global array shared by all requests",
+                "The container",
+                "The Request injected into the action",
+                "The response object"
+              ],
+              "correctIndex": 2,
+              "explanation": "The request is bound to the current request lifecycle.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m1-q7",
+              "prompt": "What does throwing NotFoundHttpException do?",
+              "choices": [
+                "Returns null",
+                "Redirects home",
+                "Logs and continues",
+                "Stops execution and returns a 404 response"
+              ],
+              "correctIndex": 3,
+              "explanation": "The exception is converted to the matching HTTP error by the kernel.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m1-q8",
+              "prompt": "Why does a POST-only route return 405 to GET?",
+              "choices": [
+                "The path exists but not for that method",
+                "The route has a typo",
+                "The client sent no body",
+                "The router caches the error"
+              ],
+              "correctIndex": 0,
+              "explanation": "The router distinguishes an unknown path from a known path with a wrong method.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m1-q9",
+              "prompt": "Which of these sentences belongs to this module's introduction?",
+              "choices": [
+                "Symfony routing connects an HTTP request to a controller. Routes can be declared with attributes on controller methods, in YAML or XML, and the router matches the path, method and host before dispatching.",
+                "Doctrine is a data mapper: entities are plain PHP objects and persistence is handled by the EntityManager. Unlike active record, entities do not know how they are stored.",
+                "Queries go through the QueryBuilder or DQL. Repositories encapsulate common queries, and associations are loaded lazily or with fetch joins to avoid extra queries.",
+                "Twig is Symfony's templating engine. It compiles to PHP and caches the result. Templates use {{ }} for output, which is auto-escaped, and {% %} for control flow."
+              ],
+              "correctIndex": 0,
+              "explanation": "The module's introduction states it: Symfony routing connects an HTTP request to a controller. Routes can be declared with attributes on controller methods, in YAML or XML, and the router matches the path, method and host before dispatching.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m1-q10",
+              "prompt": "Which statement is part of the module's background reading?",
+              "choices": [
+                "Doctrine is a data mapper: entities are plain PHP objects and persistence is handled by the EntityManager. Unlike active record, entities do not know how they are stored.",
+                "Controllers are services: they are instantiated by the container and can receive dependencies through the constructor. The Request object carries parameters, files and headers, and route parameters become method arguments automatically.",
+                "Queries go through the QueryBuilder or DQL. Repositories encapsulate common queries, and associations are loaded lazily or with fetch joins to avoid extra queries.",
+                "Twig is Symfony's templating engine. It compiles to PHP and caches the result. Templates use {{ }} for output, which is auto-escaped, and {% %} for control flow."
+              ],
+              "correctIndex": 1,
+              "explanation": "The module's introduction states it: Controllers are services: they are instantiated by the container and can receive dependencies through the constructor. The Request object carries parameters, files and headers, and route parameters become method arguments automatically.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m1-q11",
+              "prompt": "Why does this module matter, according to the lesson?",
+              "choices": [
+                "S",
+                "e",
+                "A predictable routing layer keeps URLs stable and controllers focused on handling a request instead of parsing it.",
+                "p"
+              ],
+              "correctIndex": 2,
+              "explanation": "This module's stated purpose: A predictable routing layer keeps URLs stable and controllers focused on handling a request instead of parsing it.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m1-q12",
+              "prompt": "What does the module's \"A controller with an attribute route\" example show?",
+              "choices": [
+                "Maps the Post class to the posts table",
+                "SELECT p FROM Post p WHERE p.published = :pub ORDER BY p.createdAt DESC",
+                "Renders the base layout with the post title inside content",
+                "GET /posts/7 -> renders posts/show.html.twig with $post loaded"
+              ],
+              "correctIndex": 3,
+              "explanation": "The \"A controller with an attribute route\" example produces: GET /posts/7 -> renders posts/show.html.twig with $post loaded",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m1-q13",
+              "prompt": "What does the module's \"Reading request input\" example show?",
+              "choices": [
+                "query->get returns the value or the default; getInt casts to int",
+                "Maps the Post class to the posts table",
+                "SELECT p FROM Post p WHERE p.published = :pub ORDER BY p.createdAt DESC",
+                "Renders the base layout with the post title inside content"
+              ],
+              "correctIndex": 0,
+              "explanation": "The \"Reading request input\" example produces: query->get returns the value or the default; getInt casts to int",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m1-q14",
+              "prompt": "The module warns against this mistake: \"Putting business logic in the controller\". What goes wrong?",
+              "choices": [
+                "Accessing a lazy association inside a foreach triggers one query per row.",
+                "The controller grows until it is untestable and shared logic is duplicated.",
+                "Queries get duplicated and are hard to test in isolation.",
+                "Any user-controlled value becomes script, which is stored XSS."
+              ],
+              "correctIndex": 1,
+              "explanation": "The controller grows until it is untestable and shared logic is duplicated. The fix the module gives: Move logic into a service and keep the controller as a thin adapter.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m1-q15",
+              "prompt": "The module warns against this mistake: \"Hard-coding paths instead of using route names\". What goes wrong?",
+              "choices": [
+                "Accessing a lazy association inside a foreach triggers one query per row.",
+                "Queries get duplicated and are hard to test in isolation.",
+                "Templates and redirects break when a URI changes.",
+                "Any user-controlled value becomes script, which is stored XSS."
+              ],
+              "correctIndex": 2,
+              "explanation": "Templates and redirects break when a URI changes. The fix the module gives: Name every route and generate URLs with path('post_show', ['id' => $post->getId()]).",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m1-q16",
+              "prompt": "Which description matches the module's use case \"Attribute routes\"?",
+              "choices": [
+                "A repository builds a QueryBuilder from request parameters and paginates the result.",
+                "A fetch join loads an association in the same query.",
+                "A base template holds the navigation and each page fills the content block.",
+                "A controller method carries its route directly above it, keeping the mapping visible."
+              ],
+              "correctIndex": 3,
+              "explanation": "The module describes this use case as: A controller method carries its route directly above it, keeping the mapping visible.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m1-q17",
+              "prompt": "Which description matches the module's use case \"Param converters\"?",
+              "choices": [
+                "A path segment becomes a Doctrine entity before the action runs.",
+                "A repository builds a QueryBuilder from request parameters and paginates the result.",
+                "A fetch join loads an association in the same query.",
+                "A base template holds the navigation and each page fills the content block."
+              ],
+              "correctIndex": 0,
+              "explanation": "The module describes this use case as: A path segment becomes a Doctrine entity before the action runs.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m1-q18",
+              "prompt": "What answer does this module's challenge expect?",
+              "choices": [
+                "Without the join: 1 + 50 queries. With a fetch join: 1 query.",
+                "405 Method Not Allowed, because the router matched the path and rejected the method.",
+                "&lt;b&gt;hi&lt;/b&gt; - the tags show as text, not interpreted.",
+                "Constructor injection makes the dependency visible and replaceable in tests; a global lookup hides it and couples the code to the container."
+              ],
+              "correctIndex": 1,
+              "explanation": "The challenge expects this answer: 405 Method Not Allowed, because the router matched the path and rejected the method.. It follows from the statement: A route exists for /posts only as POST. What does GET /posts return, and why?",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m1-q19",
+              "prompt": "Which of these is one of this module's key takeaways?",
+              "choices": [
+                "Entities are plain PHP objects.",
+                "The EntityManager persists and loads them.",
+                "Routes connect a request to a controller action.",
+                "Repositories encapsulate queries."
+              ],
+              "correctIndex": 2,
+              "explanation": "The module lists this as a key takeaway: Routes connect a request to a controller action.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m1-q20",
+              "prompt": "Which statement is listed among this module's key points?",
+              "choices": [
+                "Entities are plain PHP objects.",
+                "The EntityManager persists and loads them.",
+                "Repositories encapsulate queries.",
+                "Attributes keep the mapping next to the code."
+              ],
+              "correctIndex": 3,
+              "explanation": "The module lists this as a key takeaway: Attributes keep the mapping next to the code.",
+              "xpReward": 15
+            }
+          ]
+        },
+        {
+          "id": "symfony-m2",
+          "title": "Doctrine ORM",
+          "description": "Map database rows to objects and query them with the entity manager.",
+          "reading": [
+            "Doctrine is a data mapper: entities are plain PHP objects and persistence is handled by the EntityManager. Unlike active record, entities do not know how they are stored.",
+            "Queries go through the QueryBuilder or DQL. Repositories encapsulate common queries, and associations are loaded lazily or with fetch joins to avoid extra queries."
+          ],
+          "whyItMatters": "Separating the domain model from persistence keeps entities testable and makes the database an implementation detail rather than the centre of the code.",
+          "useCases": [
+            {
+              "title": "Listing with filters",
+              "text": "A repository builds a QueryBuilder from request parameters and paginates the result."
+            },
+            {
+              "title": "Nested data",
+              "text": "A fetch join loads an association in the same query."
+            }
+          ],
+          "sections": [
+            {
+              "title": "An entity and a repository",
+              "text": "The entity is a plain object; the repository queries it.",
+              "code": "#[ORM\\Entity]\n#[ORM\\Table(name: 'posts')]\nclass Post\n{\n    #[ORM\\Id, ORM\\GeneratedValue]\n    private ?int $id = null;\n\n    #[ORM\\Column]\n    private string $title;\n\n    #[ORM\\OneToMany(targetEntity: Comment::class, mappedBy: 'post')]\n    private Collection $comments;\n}",
+              "output": "Maps the Post class to the posts table"
+            },
+            {
+              "title": "Querying with the QueryBuilder",
+              "text": "Constraints chain into DQL that becomes SQL.",
+              "code": "$qb = $this->createQueryBuilder('p')\n    ->where('p.published = :pub')\n    ->setParameter('pub', true)\n    ->orderBy('p.createdAt', 'DESC')\n    ->setMaxResults(15);\n\n$posts = $qb->getQuery()->getResult();",
+              "output": "SELECT p FROM Post p WHERE p.published = :pub ORDER BY p.createdAt DESC"
+            }
+          ],
+          "commonMistakes": [
+            {
+              "mistake": "N+1 queries in a loop",
+              "why": "Accessing a lazy association inside a foreach triggers one query per row.",
+              "fix": "Use a fetch join or fetch=\"EAGER\" on the association."
+            },
+            {
+              "mistake": "Putting query logic in controllers",
+              "why": "Queries get duplicated and are hard to test in isolation.",
+              "fix": "Move them into repository methods named after the use case."
+            }
+          ],
+          "challenge": {
+            "title": "Why does a fetch join help?",
+            "statement": "A listing shows 50 posts and their author. Compare the query count with and without the join.",
+            "hint": "Count the queries, not the rows.",
+            "expected": "Without the join: 1 + 50 queries. With a fetch join: 1 query."
+          },
+          "keyPoints": [
+            "Entities are plain PHP objects.",
+            "The EntityManager persists and loads them.",
+            "Repositories encapsulate queries.",
+            "Fetch joins avoid N+1 queries.",
+            "DQL is object-oriented SQL."
+          ],
+          "questions": [
+            {
+              "id": "symfony-m2-q1",
+              "prompt": "What is Doctrine's mapping style?",
+              "choices": [
+                "Data mapper: entities are plain objects",
+                "Active record",
+                "Raw SQL only",
+                "Key-value store"
+              ],
+              "correctIndex": 0,
+              "explanation": "Entities do not know how they are persisted; the EntityManager handles that.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m2-q2",
+              "prompt": "How do you avoid N+1 queries?",
+              "choices": [
+                "Disable lazy loading",
+                "Use a fetch join or eager fetching",
+                "Add an index",
+                "Cache the entity"
+              ],
+              "correctIndex": 1,
+              "explanation": "A fetch join loads the association in the same query.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m2-q3",
+              "prompt": "What does the QueryBuilder produce?",
+              "choices": [
+                "Raw PHP",
+                "A migration",
+                "DQL that is converted to SQL",
+                "A template"
+              ],
+              "correctIndex": 2,
+              "explanation": "The builder composes DQL, which the ORM translates to SQL for the driver.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m2-q4",
+              "prompt": "Where do reusable queries belong?",
+              "choices": [
+                "In controllers",
+                "In templates",
+                "In middleware",
+                "In repository methods"
+              ],
+              "correctIndex": 3,
+              "explanation": "Repositories keep query logic named and testable.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m2-q5",
+              "prompt": "What is the EntityManager's role?",
+              "choices": [
+                "Rendering views",
+                "Persisting and loading entities",
+                "Routing requests",
+                "Caching config"
+              ],
+              "correctIndex": 1,
+              "explanation": "It is the central service for database interaction.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m2-q6",
+              "prompt": "How do you persist a new entity?",
+              "choices": [
+                "$entity->save()",
+                "DB::insert(...)",
+                "$entityManager->persist($entity); $entityManager->flush();",
+                "$entityManager->create($entity)"
+              ],
+              "correctIndex": 2,
+              "explanation": "persist schedules the insert; flush executes it.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m2-q7",
+              "prompt": "What does a migration tool such as Doctrine Migrations do?",
+              "choices": [
+                "Compiles templates",
+                "Runs tests",
+                "Caches queries",
+                "Versions schema changes in code"
+              ],
+              "correctIndex": 3,
+              "explanation": "Migrations make schema changes repeatable across environments.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m2-q8",
+              "prompt": "Why keep entities free of persistence code?",
+              "choices": [
+                "So they stay testable and reusable",
+                "Because PHP is slow",
+                "Because Doctrine forbids it",
+                "Because templates need it"
+              ],
+              "correctIndex": 0,
+              "explanation": "A plain object can be tested without a database.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m2-q9",
+              "prompt": "Which of these sentences belongs to this module's introduction?",
+              "choices": [
+                "Doctrine is a data mapper: entities are plain PHP objects and persistence is handled by the EntityManager. Unlike active record, entities do not know how they are stored.",
+                "Symfony routing connects an HTTP request to a controller. Routes can be declared with attributes on controller methods, in YAML or XML, and the router matches the path, method and host before dispatching.",
+                "Controllers are services: they are instantiated by the container and can receive dependencies through the constructor. The Request object carries parameters, files and headers, and route parameters become method arguments automatically.",
+                "Twig is Symfony's templating engine. It compiles to PHP and caches the result. Templates use {{ }} for output, which is auto-escaped, and {% %} for control flow."
+              ],
+              "correctIndex": 0,
+              "explanation": "The module's introduction states it: Doctrine is a data mapper: entities are plain PHP objects and persistence is handled by the EntityManager. Unlike active record, entities do not know how they are stored.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m2-q10",
+              "prompt": "Which statement is part of the module's background reading?",
+              "choices": [
+                "Symfony routing connects an HTTP request to a controller. Routes can be declared with attributes on controller methods, in YAML or XML, and the router matches the path, method and host before dispatching.",
+                "Queries go through the QueryBuilder or DQL. Repositories encapsulate common queries, and associations are loaded lazily or with fetch joins to avoid extra queries.",
+                "Controllers are services: they are instantiated by the container and can receive dependencies through the constructor. The Request object carries parameters, files and headers, and route parameters become method arguments automatically.",
+                "Twig is Symfony's templating engine. It compiles to PHP and caches the result. Templates use {{ }} for output, which is auto-escaped, and {% %} for control flow."
+              ],
+              "correctIndex": 1,
+              "explanation": "The module's introduction states it: Queries go through the QueryBuilder or DQL. Repositories encapsulate common queries, and associations are loaded lazily or with fetch joins to avoid extra queries.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m2-q11",
+              "prompt": "Why does this module matter, according to the lesson?",
+              "choices": [
+                "A",
+                "p",
+                "Separating the domain model from persistence keeps entities testable and makes the database an implementation detail rather than the centre of the code.",
+                "r"
+              ],
+              "correctIndex": 2,
+              "explanation": "This module's stated purpose: Separating the domain model from persistence keeps entities testable and makes the database an implementation detail rather than the centre of the code.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m2-q12",
+              "prompt": "What does the module's \"An entity and a repository\" example show?",
+              "choices": [
+                "GET /posts/7 -> renders posts/show.html.twig with $post loaded",
+                "query->get returns the value or the default; getInt casts to int",
+                "Renders the base layout with the post title inside content",
+                "Maps the Post class to the posts table"
+              ],
+              "correctIndex": 3,
+              "explanation": "The \"An entity and a repository\" example produces: Maps the Post class to the posts table",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m2-q13",
+              "prompt": "What does the module's \"Querying with the QueryBuilder\" example show?",
+              "choices": [
+                "SELECT p FROM Post p WHERE p.published = :pub ORDER BY p.createdAt DESC",
+                "GET /posts/7 -> renders posts/show.html.twig with $post loaded",
+                "query->get returns the value or the default; getInt casts to int",
+                "Renders the base layout with the post title inside content"
+              ],
+              "correctIndex": 0,
+              "explanation": "The \"Querying with the QueryBuilder\" example produces: SELECT p FROM Post p WHERE p.published = :pub ORDER BY p.createdAt DESC",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m2-q14",
+              "prompt": "The module warns against this mistake: \"N+1 queries in a loop\". What goes wrong?",
+              "choices": [
+                "The controller grows until it is untestable and shared logic is duplicated.",
+                "Accessing a lazy association inside a foreach triggers one query per row.",
+                "Templates and redirects break when a URI changes.",
+                "Any user-controlled value becomes script, which is stored XSS."
+              ],
+              "correctIndex": 1,
+              "explanation": "Accessing a lazy association inside a foreach triggers one query per row. The fix the module gives: Use a fetch join or fetch=\"EAGER\" on the association.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m2-q15",
+              "prompt": "The module warns against this mistake: \"Putting query logic in controllers\". What goes wrong?",
+              "choices": [
+                "The controller grows until it is untestable and shared logic is duplicated.",
+                "Templates and redirects break when a URI changes.",
+                "Queries get duplicated and are hard to test in isolation.",
+                "Any user-controlled value becomes script, which is stored XSS."
+              ],
+              "correctIndex": 2,
+              "explanation": "Queries get duplicated and are hard to test in isolation. The fix the module gives: Move them into repository methods named after the use case.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m2-q16",
+              "prompt": "Which description matches the module's use case \"Listing with filters\"?",
+              "choices": [
+                "A controller method carries its route directly above it, keeping the mapping visible.",
+                "A path segment becomes a Doctrine entity before the action runs.",
+                "A base template holds the navigation and each page fills the content block.",
+                "A repository builds a QueryBuilder from request parameters and paginates the result."
+              ],
+              "correctIndex": 3,
+              "explanation": "The module describes this use case as: A repository builds a QueryBuilder from request parameters and paginates the result.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m2-q17",
+              "prompt": "Which description matches the module's use case \"Nested data\"?",
+              "choices": [
+                "A fetch join loads an association in the same query.",
+                "A controller method carries its route directly above it, keeping the mapping visible.",
+                "A path segment becomes a Doctrine entity before the action runs.",
+                "A base template holds the navigation and each page fills the content block."
+              ],
+              "correctIndex": 0,
+              "explanation": "The module describes this use case as: A fetch join loads an association in the same query.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m2-q18",
+              "prompt": "What answer does this module's challenge expect?",
+              "choices": [
+                "405 Method Not Allowed, because the router matched the path and rejected the method.",
+                "Without the join: 1 + 50 queries. With a fetch join: 1 query.",
+                "&lt;b&gt;hi&lt;/b&gt; - the tags show as text, not interpreted.",
+                "Constructor injection makes the dependency visible and replaceable in tests; a global lookup hides it and couples the code to the container."
+              ],
+              "correctIndex": 1,
+              "explanation": "The challenge expects this answer: Without the join: 1 + 50 queries. With a fetch join: 1 query.. It follows from the statement: A listing shows 50 posts and their author. Compare the query count with and without the join.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m2-q19",
+              "prompt": "Which of these is one of this module's key takeaways?",
+              "choices": [
+                "Routes connect a request to a controller action.",
+                "Attributes keep the mapping next to the code.",
+                "Entities are plain PHP objects.",
+                "Param converters turn path segments into objects."
+              ],
+              "correctIndex": 2,
+              "explanation": "The module lists this as a key takeaway: Entities are plain PHP objects.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m2-q20",
+              "prompt": "Which statement is listed among this module's key points?",
+              "choices": [
+                "Routes connect a request to a controller action.",
+                "Attributes keep the mapping next to the code.",
+                "Param converters turn path segments into objects.",
+                "The EntityManager persists and loads them."
+              ],
+              "correctIndex": 3,
+              "explanation": "The module lists this as a key takeaway: The EntityManager persists and loads them.",
+              "xpReward": 15
+            }
+          ]
+        },
+        {
+          "id": "symfony-m3",
+          "title": "Twig templates",
+          "description": "Render HTML with inheritance, filters and safe output.",
+          "reading": [
+            "Twig is Symfony's templating engine. It compiles to PHP and caches the result. Templates use {{ }} for output, which is auto-escaped, and {% %} for control flow.",
+            "Layouts are shared through extends and block, while includes and macros keep reusable pieces small. Filters and functions format values without extra PHP code."
+          ],
+          "whyItMatters": "Templates are where data meets markup. Twig's autoescaping and inheritance keep layouts in one place and prevent the duplication and XSS that plague hand-written PHP.",
+          "useCases": [
+            {
+              "title": "Shared layout",
+              "text": "A base template holds the navigation and each page fills the content block."
+            },
+            {
+              "title": "Formatting values",
+              "text": "Filters turn dates, money and lists into readable text."
+            }
+          ],
+          "sections": [
+            {
+              "title": "Inheritance in two files",
+              "text": "The child declares which blocks it fills; the rest comes from the parent.",
+              "code": "{# templates/base.html.twig #}\n<html><body>\n    {% block content %}{% endblock %}\n</body></html>\n\n{# templates/posts/show.html.twig #}\n{% extends 'base.html.twig' %}\n{% block content %}\n    <h1>{{ post.title }}</h1>\n{% endblock %}",
+              "output": "Renders the base layout with the post title inside content"
+            },
+            {
+              "title": "Escaping and filters",
+              "text": "A variable is escaped; the raw filter opts out and needs trusted input.",
+              "code": "{{ user_comment }}          {# escaped #}\n{{ user_comment|raw }}     {# raw HTML, dangerous #}\n{{ total|number_format(2) }}  {# 12.35 #}",
+              "output": "&lt;b&gt;hi&lt;/b&gt; vs <b>hi</b>"
+            }
+          ],
+          "commonMistakes": [
+            {
+              "mistake": "Disabling autoescaping for convenience",
+              "why": "Any user-controlled value becomes script, which is stored XSS.",
+              "fix": "Keep autoescaping on and reserve |raw for HTML you generated yourself."
+            },
+            {
+              "mistake": "Querying the database inside a template",
+              "why": "Templates get hard to test and hide slow queries in the view layer.",
+              "fix": "Prepare the data in the controller and pass a plain structure to the template."
+            }
+          ],
+          "challenge": {
+            "title": "Which value is escaped?",
+            "statement": "A controller passes comment='<b>hi</b>' and the template uses {{ comment }}. What HTML reaches the browser?",
+            "hint": "Autoescaping is on by default for {{ }}.",
+            "expected": "&lt;b&gt;hi&lt;/b&gt; - the tags show as text, not interpreted."
+          },
+          "keyPoints": [
+            "Twig compiles to PHP and caches the result.",
+            "extends and block share a layout between pages.",
+            "{{ }} escapes output; |raw does not.",
+            "Filters format values without extra PHP code.",
+            "Macros and includes keep reusable pieces small."
+          ],
+          "questions": [
+            {
+              "id": "symfony-m3-q1",
+              "prompt": "Where does Twig search for templates by default?",
+              "choices": [
+                "The templates folder",
+                "The public folder",
+                "The var folder",
+                "The src folder"
+              ],
+              "correctIndex": 0,
+              "explanation": "Templates live under templates/, and names use the folder path.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m3-q2",
+              "prompt": "What does {% extends 'base.html.twig' %} do?",
+              "choices": [
+                "Copies the parent into the page",
+                "Makes the current template fill the blocks of the parent",
+                "Imports a macro",
+                "Includes a partial at that point"
+              ],
+              "correctIndex": 1,
+              "explanation": "extends sets up inheritance: the parent renders and the child supplies the blocks it overrides.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m3-q3",
+              "prompt": "What happens to a variable containing <b>hi</b> in {{ }}?",
+              "choices": [
+                "It becomes bold",
+                "It is removed",
+                "It is printed as escaped text",
+                "It raises a template error"
+              ],
+              "correctIndex": 2,
+              "explanation": "Twig escapes the value, so the tags render as visible text.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m3-q4",
+              "prompt": "When is the raw filter acceptable?",
+              "choices": [
+                "On any user comment",
+                "On every variable to speed up rendering",
+                "Never, because it does not exist",
+                "Only on HTML you generated or sanitised yourself"
+              ],
+              "correctIndex": 3,
+              "explanation": "raw marks a value as trusted markup; using it on user input creates XSS.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m3-q5",
+              "prompt": "How does a Twig template iterate a list?",
+              "choices": [
+                "{{ for item in items }}",
+                "{% for item in items %} ... {% endfor %}",
+                "{% loop items %}",
+                "{% each items as item %}"
+              ],
+              "correctIndex": 1,
+              "explanation": "Control flow uses statement blocks with percent signs, while double braces only output values.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m3-q6",
+              "prompt": "Why keep queries out of templates?",
+              "choices": [
+                "Twig cannot call PHP functions",
+                "Queries are slower in HTML",
+                "Templates should only format data the controller prepared",
+                "Symfony forbids it at startup"
+              ],
+              "correctIndex": 2,
+              "explanation": "A template that fetches data is untestable and hides latency.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m3-q7",
+              "prompt": "What does the public folder usually hold?",
+              "choices": [
+                "Templates",
+                "Migrations",
+                "PHP modules",
+                "CSS, JavaScript and images served to the browser"
+              ],
+              "correctIndex": 3,
+              "explanation": "Assets under public/ are served directly by the web server.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m3-q8",
+              "prompt": "Which tag includes another template?",
+              "choices": [
+                "{% include 'partial.html.twig' %}",
+                "{% extends ... %}",
+                "{% import ... %}",
+                "{{ include(...) }}"
+              ],
+              "correctIndex": 0,
+              "explanation": "include renders a partial in place, sharing the current context.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m3-q9",
+              "prompt": "Which of these sentences belongs to this module's introduction?",
+              "choices": [
+                "Twig is Symfony's templating engine. It compiles to PHP and caches the result. Templates use {{ }} for output, which is auto-escaped, and {% %} for control flow.",
+                "Symfony routing connects an HTTP request to a controller. Routes can be declared with attributes on controller methods, in YAML or XML, and the router matches the path, method and host before dispatching.",
+                "Controllers are services: they are instantiated by the container and can receive dependencies through the constructor. The Request object carries parameters, files and headers, and route parameters become method arguments automatically.",
+                "Doctrine is a data mapper: entities are plain PHP objects and persistence is handled by the EntityManager. Unlike active record, entities do not know how they are stored."
+              ],
+              "correctIndex": 0,
+              "explanation": "The module's introduction states it: Twig is Symfony's templating engine. It compiles to PHP and caches the result. Templates use {{ }} for output, which is auto-escaped, and {% %} for control flow.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m3-q10",
+              "prompt": "Which statement is part of the module's background reading?",
+              "choices": [
+                "Symfony routing connects an HTTP request to a controller. Routes can be declared with attributes on controller methods, in YAML or XML, and the router matches the path, method and host before dispatching.",
+                "Layouts are shared through extends and block, while includes and macros keep reusable pieces small. Filters and functions format values without extra PHP code.",
+                "Controllers are services: they are instantiated by the container and can receive dependencies through the constructor. The Request object carries parameters, files and headers, and route parameters become method arguments automatically.",
+                "Doctrine is a data mapper: entities are plain PHP objects and persistence is handled by the EntityManager. Unlike active record, entities do not know how they are stored."
+              ],
+              "correctIndex": 1,
+              "explanation": "The module's introduction states it: Layouts are shared through extends and block, while includes and macros keep reusable pieces small. Filters and functions format values without extra PHP code.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m3-q11",
+              "prompt": "Why does this module matter, according to the lesson?",
+              "choices": [
+                "A",
+                "p",
+                "Templates are where data meets markup. Twig's autoescaping and inheritance keep layouts in one place and prevent the duplication and XSS that plague hand-written PHP.",
+                "r"
+              ],
+              "correctIndex": 2,
+              "explanation": "This module's stated purpose: Templates are where data meets markup. Twig's autoescaping and inheritance keep layouts in one place and prevent the duplication and XSS that plague hand-written PHP.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m3-q12",
+              "prompt": "What does the module's \"Inheritance in two files\" example show?",
+              "choices": [
+                "GET /posts/7 -> renders posts/show.html.twig with $post loaded",
+                "query->get returns the value or the default; getInt casts to int",
+                "Maps the Post class to the posts table",
+                "Renders the base layout with the post title inside content"
+              ],
+              "correctIndex": 3,
+              "explanation": "The \"Inheritance in two files\" example produces: Renders the base layout with the post title inside content",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m3-q13",
+              "prompt": "What does the module's \"Escaping and filters\" example show?",
+              "choices": [
+                "&lt;b&gt;hi&lt;/b&gt; vs <b>hi</b>",
+                "GET /posts/7 -> renders posts/show.html.twig with $post loaded",
+                "query->get returns the value or the default; getInt casts to int",
+                "Maps the Post class to the posts table"
+              ],
+              "correctIndex": 0,
+              "explanation": "The \"Escaping and filters\" example produces: &lt;b&gt;hi&lt;/b&gt; vs <b>hi</b>",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m3-q14",
+              "prompt": "The module warns against this mistake: \"Disabling autoescaping for convenience\". What goes wrong?",
+              "choices": [
+                "The controller grows until it is untestable and shared logic is duplicated.",
+                "Any user-controlled value becomes script, which is stored XSS.",
+                "Templates and redirects break when a URI changes.",
+                "Accessing a lazy association inside a foreach triggers one query per row."
+              ],
+              "correctIndex": 1,
+              "explanation": "Any user-controlled value becomes script, which is stored XSS. The fix the module gives: Keep autoescaping on and reserve |raw for HTML you generated yourself.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m3-q15",
+              "prompt": "The module warns against this mistake: \"Querying the database inside a template\". What goes wrong?",
+              "choices": [
+                "The controller grows until it is untestable and shared logic is duplicated.",
+                "Templates and redirects break when a URI changes.",
+                "Templates get hard to test and hide slow queries in the view layer.",
+                "Accessing a lazy association inside a foreach triggers one query per row."
+              ],
+              "correctIndex": 2,
+              "explanation": "Templates get hard to test and hide slow queries in the view layer. The fix the module gives: Prepare the data in the controller and pass a plain structure to the template.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m3-q16",
+              "prompt": "Which description matches the module's use case \"Shared layout\"?",
+              "choices": [
+                "A controller method carries its route directly above it, keeping the mapping visible.",
+                "A path segment becomes a Doctrine entity before the action runs.",
+                "A repository builds a QueryBuilder from request parameters and paginates the result.",
+                "A base template holds the navigation and each page fills the content block."
+              ],
+              "correctIndex": 3,
+              "explanation": "The module describes this use case as: A base template holds the navigation and each page fills the content block.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m3-q17",
+              "prompt": "Which description matches the module's use case \"Formatting values\"?",
+              "choices": [
+                "Filters turn dates, money and lists into readable text.",
+                "A controller method carries its route directly above it, keeping the mapping visible.",
+                "A path segment becomes a Doctrine entity before the action runs.",
+                "A repository builds a QueryBuilder from request parameters and paginates the result."
+              ],
+              "correctIndex": 0,
+              "explanation": "The module describes this use case as: Filters turn dates, money and lists into readable text.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m3-q18",
+              "prompt": "What answer does this module's challenge expect?",
+              "choices": [
+                "405 Method Not Allowed, because the router matched the path and rejected the method.",
+                "&lt;b&gt;hi&lt;/b&gt; - the tags show as text, not interpreted.",
+                "Without the join: 1 + 50 queries. With a fetch join: 1 query.",
+                "Constructor injection makes the dependency visible and replaceable in tests; a global lookup hides it and couples the code to the container."
+              ],
+              "correctIndex": 1,
+              "explanation": "The challenge expects this answer: &lt;b&gt;hi&lt;/b&gt; - the tags show as text, not interpreted.. It follows from the statement: A controller passes comment='<b>hi</b>' and the template uses {{ comment }}. What HTML reaches the browser?",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m3-q19",
+              "prompt": "Which of these is one of this module's key takeaways?",
+              "choices": [
+                "Routes connect a request to a controller action.",
+                "Attributes keep the mapping next to the code.",
+                "Twig compiles to PHP and caches the result.",
+                "Param converters turn path segments into objects."
+              ],
+              "correctIndex": 2,
+              "explanation": "The module lists this as a key takeaway: Twig compiles to PHP and caches the result.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m3-q20",
+              "prompt": "Which statement is listed among this module's key points?",
+              "choices": [
+                "Routes connect a request to a controller action.",
+                "Attributes keep the mapping next to the code.",
+                "Param converters turn path segments into objects.",
+                "extends and block share a layout between pages."
+              ],
+              "correctIndex": 3,
+              "explanation": "The module lists this as a key takeaway: extends and block share a layout between pages.",
+              "xpReward": 15
+            }
+          ]
+        },
+        {
+          "id": "symfony-m4",
+          "title": "Services and dependency injection",
+          "description": "Wire classes together through the container instead of new.",
+          "reading": [
+            "Symfony's service container builds and injects objects. Services are declared in configuration or discovered by autowiring, and a controller receives them through constructor arguments.",
+            "Autowiring resolves dependencies by type-hint, while autoconfiguration applies tags and interfaces automatically. This keeps wiring declarative and makes swapping implementations easy."
+          ],
+          "whyItMatters": "Dependency injection makes code testable and decoupled: a class declares what it needs, and the container supplies it, so tests can pass fakes without touching production wiring.",
+          "useCases": [
+            {
+              "title": "Service classes",
+              "text": "A mailer service is injected into controllers and commands alike."
+            },
+            {
+              "title": "Interface binding",
+              "text": "Bind an interface to an implementation in one place and swap it per environment."
+            }
+          ],
+          "sections": [
+            {
+              "title": "A service and its injection",
+              "text": "The controller declares the dependency; the container supplies it.",
+              "code": "class Mailer\n{\n    public function send(string $to, string $subject): void { ... }\n}\n\nclass UserController extends AbstractController\n{\n    public function __construct(private Mailer $mailer) {}\n\n    #[Route('/users', methods: ['POST'])]\n    public function create(): Response\n    {\n        $this->mailer->send('a@b.com', 'Welcome');\n        return new Response('ok');\n    }\n}",
+              "output": "The Mailer is built once and injected into the controller"
+            },
+            {
+              "title": "Autowiring and tags",
+              "text": "Interfaces are bound to implementations in configuration.",
+              "code": "# config/services.yaml\nservices:\n    _defaults:\n        autowire: true\n        autoconfigure: true\n    App\\Service\\MailerInterface:\n        class: App\\Service\\SmtpMailer",
+              "output": "Any constructor asking for MailerInterface receives SmtpMailer"
+            }
+          ],
+          "commonMistakes": [
+            {
+              "mistake": "Using new inside a service",
+              "why": "The dependency is hard-coded, so tests cannot replace it and configuration is ignored.",
+              "fix": "Declare the dependency as a constructor argument and let the container inject it."
+            },
+            {
+              "mistake": "Making services stateful",
+              "why": "Shared state leaks between requests and breaks concurrency.",
+              "fix": "Keep services stateless; pass request-specific data as method arguments."
+            }
+          ],
+          "challenge": {
+            "title": "Why prefer constructor injection?",
+            "statement": "A service needs a logger. Compare constructor injection with fetching it from a global container.",
+            "hint": "Think about testability and lifecycle.",
+            "expected": "Constructor injection makes the dependency visible and replaceable in tests; a global lookup hides it and couples the code to the container."
+          },
+          "keyPoints": [
+            "The container builds and injects objects.",
+            "Autowiring resolves dependencies by type-hint.",
+            "Autoconfiguration applies tags and interfaces.",
+            "Constructor injection keeps dependencies visible.",
+            "Services should be stateless."
+          ],
+          "questions": [
+            {
+              "id": "symfony-m4-q1",
+              "prompt": "What does autowiring do?",
+              "choices": [
+                "Resolves constructor dependencies by type-hint",
+                "Compiles templates",
+                "Runs migrations",
+                "Caches config"
+              ],
+              "correctIndex": 0,
+              "explanation": "The container reads the type-hints and supplies the matching services.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m4-q2",
+              "prompt": "Why avoid new inside a service?",
+              "choices": [
+                "Because PHP is slow",
+                "It hard-codes the dependency and blocks testing",
+                "Because Symfony forbids it",
+                "Because of caching"
+              ],
+              "correctIndex": 1,
+              "explanation": "Hard-coded dependencies cannot be replaced with fakes in tests.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m4-q3",
+              "prompt": "How does a controller receive a service?",
+              "choices": [
+                "Through a global variable",
+                "Through $_SESSION",
+                "Through its constructor",
+                "Through a template"
+              ],
+              "correctIndex": 2,
+              "explanation": "Constructor injection makes the dependency explicit and injectable.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m4-q4",
+              "prompt": "What does autoconfiguration do?",
+              "choices": [
+                "Renames services",
+                "Compiles assets",
+                "Runs seeders",
+                "Applies tags and interfaces automatically"
+              ],
+              "correctIndex": 3,
+              "explanation": "It reduces boilerplate by detecting interfaces and tagging services.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m4-q5",
+              "prompt": "Where are service bindings declared?",
+              "choices": [
+                "In the controller",
+                "In services.yaml or PHP config",
+                "In a template",
+                "In .env"
+              ],
+              "correctIndex": 1,
+              "explanation": "Configuration wires interfaces to implementations.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m4-q6",
+              "prompt": "Why keep services stateless?",
+              "choices": [
+                "Because of memory limits",
+                "Because of caching",
+                "To avoid leaking state between requests",
+                "Because of templates"
+              ],
+              "correctIndex": 2,
+              "explanation": "Shared mutable state breaks concurrency and tests.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m4-q7",
+              "prompt": "What is a service tag used for?",
+              "choices": [
+                "Renaming it",
+                "Caching it",
+                "Deleting it",
+                "Marking a service for a specific purpose"
+              ],
+              "correctIndex": 3,
+              "explanation": "Tags let the container find all services of a kind, such as event subscribers.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m4-q8",
+              "prompt": "How do you swap an implementation per environment?",
+              "choices": [
+                "Bind the interface differently in each config",
+                "Edit the source",
+                "Use a global variable",
+                "Rename the class"
+              ],
+              "correctIndex": 0,
+              "explanation": "Configuration-driven binding keeps code unchanged across environments.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m4-q9",
+              "prompt": "Which of these sentences belongs to this module's introduction?",
+              "choices": [
+                "Symfony's service container builds and injects objects. Services are declared in configuration or discovered by autowiring, and a controller receives them through constructor arguments.",
+                "Symfony routing connects an HTTP request to a controller. Routes can be declared with attributes on controller methods, in YAML or XML, and the router matches the path, method and host before dispatching.",
+                "Controllers are services: they are instantiated by the container and can receive dependencies through the constructor. The Request object carries parameters, files and headers, and route parameters become method arguments automatically.",
+                "Doctrine is a data mapper: entities are plain PHP objects and persistence is handled by the EntityManager. Unlike active record, entities do not know how they are stored."
+              ],
+              "correctIndex": 0,
+              "explanation": "The module's introduction states it: Symfony's service container builds and injects objects. Services are declared in configuration or discovered by autowiring, and a controller receives them through constructor arguments.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m4-q10",
+              "prompt": "Which statement is part of the module's background reading?",
+              "choices": [
+                "Symfony routing connects an HTTP request to a controller. Routes can be declared with attributes on controller methods, in YAML or XML, and the router matches the path, method and host before dispatching.",
+                "Autowiring resolves dependencies by type-hint, while autoconfiguration applies tags and interfaces automatically. This keeps wiring declarative and makes swapping implementations easy.",
+                "Controllers are services: they are instantiated by the container and can receive dependencies through the constructor. The Request object carries parameters, files and headers, and route parameters become method arguments automatically.",
+                "Doctrine is a data mapper: entities are plain PHP objects and persistence is handled by the EntityManager. Unlike active record, entities do not know how they are stored."
+              ],
+              "correctIndex": 1,
+              "explanation": "The module's introduction states it: Autowiring resolves dependencies by type-hint, while autoconfiguration applies tags and interfaces automatically. This keeps wiring declarative and makes swapping implementations easy.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m4-q11",
+              "prompt": "Why does this module matter, according to the lesson?",
+              "choices": [
+                "A",
+                "p",
+                "Dependency injection makes code testable and decoupled: a class declares what it needs, and the container supplies it, so tests can pass fakes without touching production wiring.",
+                "r"
+              ],
+              "correctIndex": 2,
+              "explanation": "This module's stated purpose: Dependency injection makes code testable and decoupled: a class declares what it needs, and the container supplies it, so tests can pass fakes without touching production wiring.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m4-q12",
+              "prompt": "What does the module's \"A service and its injection\" example show?",
+              "choices": [
+                "GET /posts/7 -> renders posts/show.html.twig with $post loaded",
+                "query->get returns the value or the default; getInt casts to int",
+                "Maps the Post class to the posts table",
+                "The Mailer is built once and injected into the controller"
+              ],
+              "correctIndex": 3,
+              "explanation": "The \"A service and its injection\" example produces: The Mailer is built once and injected into the controller",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m4-q13",
+              "prompt": "What does the module's \"Autowiring and tags\" example show?",
+              "choices": [
+                "Any constructor asking for MailerInterface receives SmtpMailer",
+                "GET /posts/7 -> renders posts/show.html.twig with $post loaded",
+                "query->get returns the value or the default; getInt casts to int",
+                "Maps the Post class to the posts table"
+              ],
+              "correctIndex": 0,
+              "explanation": "The \"Autowiring and tags\" example produces: Any constructor asking for MailerInterface receives SmtpMailer",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m4-q14",
+              "prompt": "The module warns against this mistake: \"Using new inside a service\". What goes wrong?",
+              "choices": [
+                "The controller grows until it is untestable and shared logic is duplicated.",
+                "The dependency is hard-coded, so tests cannot replace it and configuration is ignored.",
+                "Templates and redirects break when a URI changes.",
+                "Accessing a lazy association inside a foreach triggers one query per row."
+              ],
+              "correctIndex": 1,
+              "explanation": "The dependency is hard-coded, so tests cannot replace it and configuration is ignored. The fix the module gives: Declare the dependency as a constructor argument and let the container inject it.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m4-q15",
+              "prompt": "The module warns against this mistake: \"Making services stateful\". What goes wrong?",
+              "choices": [
+                "The controller grows until it is untestable and shared logic is duplicated.",
+                "Templates and redirects break when a URI changes.",
+                "Shared state leaks between requests and breaks concurrency.",
+                "Accessing a lazy association inside a foreach triggers one query per row."
+              ],
+              "correctIndex": 2,
+              "explanation": "Shared state leaks between requests and breaks concurrency. The fix the module gives: Keep services stateless; pass request-specific data as method arguments.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m4-q16",
+              "prompt": "Which description matches the module's use case \"Service classes\"?",
+              "choices": [
+                "A controller method carries its route directly above it, keeping the mapping visible.",
+                "A path segment becomes a Doctrine entity before the action runs.",
+                "A repository builds a QueryBuilder from request parameters and paginates the result.",
+                "A mailer service is injected into controllers and commands alike."
+              ],
+              "correctIndex": 3,
+              "explanation": "The module describes this use case as: A mailer service is injected into controllers and commands alike.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m4-q17",
+              "prompt": "Which description matches the module's use case \"Interface binding\"?",
+              "choices": [
+                "Bind an interface to an implementation in one place and swap it per environment.",
+                "A controller method carries its route directly above it, keeping the mapping visible.",
+                "A path segment becomes a Doctrine entity before the action runs.",
+                "A repository builds a QueryBuilder from request parameters and paginates the result."
+              ],
+              "correctIndex": 0,
+              "explanation": "The module describes this use case as: Bind an interface to an implementation in one place and swap it per environment.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m4-q18",
+              "prompt": "What answer does this module's challenge expect?",
+              "choices": [
+                "405 Method Not Allowed, because the router matched the path and rejected the method.",
+                "Constructor injection makes the dependency visible and replaceable in tests; a global lookup hides it and couples the code to the container.",
+                "Without the join: 1 + 50 queries. With a fetch join: 1 query.",
+                "&lt;b&gt;hi&lt;/b&gt; - the tags show as text, not interpreted."
+              ],
+              "correctIndex": 1,
+              "explanation": "The challenge expects this answer: Constructor injection makes the dependency visible and replaceable in tests; a global lookup hides it and couples the code to the container.. It follows from the statement: A service needs a logger. Compare constructor injection with fetching it from a global container.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m4-q19",
+              "prompt": "Which of these is one of this module's key takeaways?",
+              "choices": [
+                "Routes connect a request to a controller action.",
+                "Attributes keep the mapping next to the code.",
+                "The container builds and injects objects.",
+                "Param converters turn path segments into objects."
+              ],
+              "correctIndex": 2,
+              "explanation": "The module lists this as a key takeaway: The container builds and injects objects.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m4-q20",
+              "prompt": "Which statement is listed among this module's key points?",
+              "choices": [
+                "Routes connect a request to a controller action.",
+                "Attributes keep the mapping next to the code.",
+                "Param converters turn path segments into objects.",
+                "Autowiring resolves dependencies by type-hint."
+              ],
+              "correctIndex": 3,
+              "explanation": "The module lists this as a key takeaway: Autowiring resolves dependencies by type-hint.",
+              "xpReward": 15
+            }
+          ]
+        },
+        {
+          "id": "symfony-m5",
+          "title": "Console and commands",
+          "description": "Run tasks from the terminal with Symfony Console.",
+          "reading": [
+            "Symfony Console builds command-line tools. A command extends Command, declares its arguments and options in configure(), and runs its logic in execute().",
+            "Commands are registered in the container and invoked through bin/console. They can read input, write formatted output and return an exit code, which makes them scriptable."
+          ],
+          "whyItMatters": "Background tasks, imports and maintenance jobs need a CLI entry point. Console commands give them structure, help and exit codes for free.",
+          "useCases": [
+            {
+              "title": "Data import",
+              "text": "A command reads a CSV and creates entities in batches."
+            },
+            {
+              "title": "Maintenance",
+              "text": "A command clears caches or rebuilds search indexes."
+            }
+          ],
+          "sections": [
+            {
+              "title": "A command with arguments",
+              "text": "configure declares input; execute runs the logic.",
+              "code": "class ImportUsersCommand extends Command\n{\n    protected function configure(): void\n    {\n        $this->setName('app:import-users')\n            ->addArgument('file', InputArgument::REQUIRED);\n    }\n\n    protected function execute(InputInterface $input, OutputInterface $output): int\n    {\n        $file = $input->getArgument('file');\n        // import ...\n        $output->writeln('Done');\n        return Command::SUCCESS;\n    }\n}",
+              "output": "bin/console app:import-users users.csv -> Done"
+            },
+            {
+              "title": "Formatted output",
+              "text": "The SymfonyStyle helper prints tables and progress bars.",
+              "code": "$io = new SymfonyStyle($input, $output);\n$io->title('Importing');\n$io->progressStart(100);\n// ...\n$io->progressFinish();\n$io->success('Imported 100 users');",
+              "output": "Prints a title, a progress bar and a success message"
+            }
+          ],
+          "commonMistakes": [
+            {
+              "mistake": "Returning 0 on failure",
+              "why": "Scripts and CI cannot tell that the command failed.",
+              "fix": "Return Command::FAILURE (or a non-zero code) on error."
+            },
+            {
+              "mistake": "Doing heavy work in the constructor",
+              "why": "The command runs logic even when only help is requested.",
+              "fix": "Keep configure() declarative and put work in execute()."
+            }
+          ],
+          "challenge": {
+            "title": "Why return an exit code?",
+            "statement": "A cron job runs bin/console app:reindex nightly. Why must the command return a non-zero code on failure?",
+            "hint": "Cron and CI rely on exit codes.",
+            "expected": "A non-zero exit code tells cron and CI that the job failed, so alerts and retries can fire."
+          },
+          "keyPoints": [
+            "Commands extend Command and implement configure and execute.",
+            "Arguments and options are declared, not parsed by hand.",
+            "execute returns an exit code.",
+            "SymfonyStyle formats output.",
+            "Commands are registered through the container."
+          ],
+          "questions": [
+            {
+              "id": "symfony-m5-q1",
+              "prompt": "Where is a command's logic placed?",
+              "choices": [
+                "In the execute() method",
+                "In the constructor",
+                "In configure()",
+                "In a template"
+              ],
+              "correctIndex": 0,
+              "explanation": "configure() only declares input; execute() runs the work.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m5-q2",
+              "prompt": "What should execute() return on success?",
+              "choices": [
+                "Command::FAILURE",
+                "Command::SUCCESS (0)",
+                "null",
+                "true"
+              ],
+              "correctIndex": 1,
+              "explanation": "The return code signals success or failure to the shell.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m5-q3",
+              "prompt": "How do you declare a required argument?",
+              "choices": [
+                "addOption('file')",
+                "$argv[1]",
+                "addArgument('file', InputArgument::REQUIRED)",
+                "new Argument('file')"
+              ],
+              "correctIndex": 2,
+              "explanation": "Arguments are positional; options use flags.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m5-q4",
+              "prompt": "Why avoid work in the constructor?",
+              "choices": [
+                "Because PHP is slow",
+                "Because of caching",
+                "Because of templates",
+                "It runs even when only help is requested"
+              ],
+              "correctIndex": 3,
+              "explanation": "Constructors should stay cheap and side-effect free.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m5-q5",
+              "prompt": "What does SymfonyStyle provide?",
+              "choices": [
+                "Database access",
+                "Formatted output such as tables and progress bars",
+                "Routing",
+                "Templating"
+              ],
+              "correctIndex": 1,
+              "explanation": "It wraps the input/output streams with helpers.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m5-q6",
+              "prompt": "How is a command invoked?",
+              "choices": [
+                "php command.php",
+                "composer run",
+                "bin/console app:command-name",
+                "symfony serve"
+              ],
+              "correctIndex": 2,
+              "explanation": "The console entry point discovers registered commands.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m5-q7",
+              "prompt": "What exit code indicates failure?",
+              "choices": [
+                "0",
+                "1 only for syntax errors",
+                "null",
+                "A non-zero code such as Command::FAILURE"
+              ],
+              "correctIndex": 3,
+              "explanation": "Non-zero signals failure to cron and CI.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m5-q8",
+              "prompt": "Why use commands for imports?",
+              "choices": [
+                "They are scriptable and return exit codes",
+                "Because controllers cannot read files",
+                "Because of caching",
+                "Because of routing"
+              ],
+              "correctIndex": 0,
+              "explanation": "CLI tasks need structure and reliable exit codes.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m5-q9",
+              "prompt": "Which of these sentences belongs to this module's introduction?",
+              "choices": [
+                "Symfony Console builds command-line tools. A command extends Command, declares its arguments and options in configure(), and runs its logic in execute().",
+                "Symfony routing connects an HTTP request to a controller. Routes can be declared with attributes on controller methods, in YAML or XML, and the router matches the path, method and host before dispatching.",
+                "Controllers are services: they are instantiated by the container and can receive dependencies through the constructor. The Request object carries parameters, files and headers, and route parameters become method arguments automatically.",
+                "Doctrine is a data mapper: entities are plain PHP objects and persistence is handled by the EntityManager. Unlike active record, entities do not know how they are stored."
+              ],
+              "correctIndex": 0,
+              "explanation": "The module's introduction states it: Symfony Console builds command-line tools. A command extends Command, declares its arguments and options in configure(), and runs its logic in execute().",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m5-q10",
+              "prompt": "Which statement is part of the module's background reading?",
+              "choices": [
+                "Symfony routing connects an HTTP request to a controller. Routes can be declared with attributes on controller methods, in YAML or XML, and the router matches the path, method and host before dispatching.",
+                "Commands are registered in the container and invoked through bin/console. They can read input, write formatted output and return an exit code, which makes them scriptable.",
+                "Controllers are services: they are instantiated by the container and can receive dependencies through the constructor. The Request object carries parameters, files and headers, and route parameters become method arguments automatically.",
+                "Doctrine is a data mapper: entities are plain PHP objects and persistence is handled by the EntityManager. Unlike active record, entities do not know how they are stored."
+              ],
+              "correctIndex": 1,
+              "explanation": "The module's introduction states it: Commands are registered in the container and invoked through bin/console. They can read input, write formatted output and return an exit code, which makes them scriptable.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m5-q11",
+              "prompt": "Why does this module matter, according to the lesson?",
+              "choices": [
+                "A",
+                "p",
+                "Background tasks, imports and maintenance jobs need a CLI entry point. Console commands give them structure, help and exit codes for free.",
+                "r"
+              ],
+              "correctIndex": 2,
+              "explanation": "This module's stated purpose: Background tasks, imports and maintenance jobs need a CLI entry point. Console commands give them structure, help and exit codes for free.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m5-q12",
+              "prompt": "What does the module's \"A command with arguments\" example show?",
+              "choices": [
+                "GET /posts/7 -> renders posts/show.html.twig with $post loaded",
+                "query->get returns the value or the default; getInt casts to int",
+                "Maps the Post class to the posts table",
+                "bin/console app:import-users users.csv -> Done"
+              ],
+              "correctIndex": 3,
+              "explanation": "The \"A command with arguments\" example produces: bin/console app:import-users users.csv -> Done",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m5-q13",
+              "prompt": "What does the module's \"Formatted output\" example show?",
+              "choices": [
+                "Prints a title, a progress bar and a success message",
+                "GET /posts/7 -> renders posts/show.html.twig with $post loaded",
+                "query->get returns the value or the default; getInt casts to int",
+                "Maps the Post class to the posts table"
+              ],
+              "correctIndex": 0,
+              "explanation": "The \"Formatted output\" example produces: Prints a title, a progress bar and a success message",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m5-q14",
+              "prompt": "The module warns against this mistake: \"Returning 0 on failure\". What goes wrong?",
+              "choices": [
+                "The controller grows until it is untestable and shared logic is duplicated.",
+                "Scripts and CI cannot tell that the command failed.",
+                "Templates and redirects break when a URI changes.",
+                "Accessing a lazy association inside a foreach triggers one query per row."
+              ],
+              "correctIndex": 1,
+              "explanation": "Scripts and CI cannot tell that the command failed. The fix the module gives: Return Command::FAILURE (or a non-zero code) on error.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m5-q15",
+              "prompt": "The module warns against this mistake: \"Doing heavy work in the constructor\". What goes wrong?",
+              "choices": [
+                "The controller grows until it is untestable and shared logic is duplicated.",
+                "Templates and redirects break when a URI changes.",
+                "The command runs logic even when only help is requested.",
+                "Accessing a lazy association inside a foreach triggers one query per row."
+              ],
+              "correctIndex": 2,
+              "explanation": "The command runs logic even when only help is requested. The fix the module gives: Keep configure() declarative and put work in execute().",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m5-q16",
+              "prompt": "Which description matches the module's use case \"Data import\"?",
+              "choices": [
+                "A controller method carries its route directly above it, keeping the mapping visible.",
+                "A path segment becomes a Doctrine entity before the action runs.",
+                "A repository builds a QueryBuilder from request parameters and paginates the result.",
+                "A command reads a CSV and creates entities in batches."
+              ],
+              "correctIndex": 3,
+              "explanation": "The module describes this use case as: A command reads a CSV and creates entities in batches.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m5-q17",
+              "prompt": "Which description matches the module's use case \"Maintenance\"?",
+              "choices": [
+                "A command clears caches or rebuilds search indexes.",
+                "A controller method carries its route directly above it, keeping the mapping visible.",
+                "A path segment becomes a Doctrine entity before the action runs.",
+                "A repository builds a QueryBuilder from request parameters and paginates the result."
+              ],
+              "correctIndex": 0,
+              "explanation": "The module describes this use case as: A command clears caches or rebuilds search indexes.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m5-q18",
+              "prompt": "What answer does this module's challenge expect?",
+              "choices": [
+                "405 Method Not Allowed, because the router matched the path and rejected the method.",
+                "A non-zero exit code tells cron and CI that the job failed, so alerts and retries can fire.",
+                "Without the join: 1 + 50 queries. With a fetch join: 1 query.",
+                "&lt;b&gt;hi&lt;/b&gt; - the tags show as text, not interpreted."
+              ],
+              "correctIndex": 1,
+              "explanation": "The challenge expects this answer: A non-zero exit code tells cron and CI that the job failed, so alerts and retries can fire.. It follows from the statement: A cron job runs bin/console app:reindex nightly. Why must the command return a non-zero code on failure?",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m5-q19",
+              "prompt": "Which of these is one of this module's key takeaways?",
+              "choices": [
+                "Routes connect a request to a controller action.",
+                "Attributes keep the mapping next to the code.",
+                "Commands extend Command and implement configure and execute.",
+                "Param converters turn path segments into objects."
+              ],
+              "correctIndex": 2,
+              "explanation": "The module lists this as a key takeaway: Commands extend Command and implement configure and execute.",
+              "xpReward": 15
+            },
+            {
+              "id": "symfony-m5-q20",
+              "prompt": "Which statement is listed among this module's key points?",
+              "choices": [
+                "Routes connect a request to a controller action.",
+                "Attributes keep the mapping next to the code.",
+                "Param converters turn path segments into objects.",
+                "Arguments and options are declared, not parsed by hand."
+              ],
+              "correctIndex": 3,
+              "explanation": "The module lists this as a key takeaway: Arguments and options are declared, not parsed by hand.",
+              "xpReward": 15
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -237,7 +237,7 @@
                                         Background="{StaticResource ElevatedBrush}"
                                         BorderBrush="{Binding AccentColor}" BorderThickness="1.5"
                                         VerticalAlignment="Center" Margin="0,0,12,0">
-                                    <Image Style="{StaticResource TechnologyIcon}" Source="{Binding Icon}"
+                                    <Image Style="{DynamicResource TechnologyIcon}" Source="{Binding Icon}"
                                            Width="22" Height="22" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                 </Border>
                                 <StackPanel Grid.Column="1" Margin="0,0,12,0" VerticalAlignment="Center">
@@ -294,7 +294,7 @@
                                         Background="{StaticResource ElevatedBrush}"
                                         BorderBrush="{Binding AccentColor}" BorderThickness="1.5"
                                         VerticalAlignment="Center" Margin="0,0,12,0">
-                                    <Image Style="{StaticResource TechnologyIcon}" Source="{Binding Icon}"
+                                    <Image Style="{DynamicResource TechnologyIcon}" Source="{Binding Icon}"
                                            Width="22" Height="22" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                 </Border>
                                 <StackPanel Grid.Column="1" Margin="0,0,12,0">

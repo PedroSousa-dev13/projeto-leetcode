@@ -108,7 +108,7 @@
                         <Grid>
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                 <!-- miniatura da linguagem (PostgreSQL nos exercicios SQL) -->
-                                <Image Style="{StaticResource TechnologyIcon}" Source="{Binding EditorIconPath}"
+                                <Image Style="{DynamicResource TechnologyIcon}" Source="{Binding EditorIconPath}"
                                        Width="18" Height="18" VerticalAlignment="Center" Margin="0,0,8,0" />
                                 <TextBlock Text="{Binding EditorTabTitle}" Style="{StaticResource CdChipText}"
                                            Foreground="{StaticResource CdText}" VerticalAlignment="Center" />

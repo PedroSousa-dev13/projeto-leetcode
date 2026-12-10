@@ -46,7 +46,8 @@ public record Problem(
     IReadOnlyList<TestCase> TestCases,
     IReadOnlyList<string> Hints,
     string? ReferenceSolution = null,
-    ProblemKind Kind = ProblemKind.Write)
+    ProblemKind Kind = ProblemKind.Write,
+    int Difficulty = 2)
 {
     /// <summary>Visible cases only — what the UI may list with input and expected output.</summary>
     public IReadOnlyList<TestCase> VisibleTestCases => TestCases.Where(t => t.IsVisible).ToList();

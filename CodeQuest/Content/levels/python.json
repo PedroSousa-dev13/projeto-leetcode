@@ -23,7 +23,8 @@
             "Use your language's print/output statement.",
             "Text goes inside quotes."
           ],
-          "referenceSolution": "print(\"Hello, Coder!\")"
+          "referenceSolution": "print(\"Hello, Coder!\")",
+          "difficulty": 2
         },
         {
           "id": "py-1-2",
@@ -65,7 +66,8 @@
             "Read a whole line, then build the greeting string.",
             "Concatenate or interpolate your strings."
           ],
-          "referenceSolution": "name = input()\nprint(\"Hello, \" + name + \"!\")"
+          "referenceSolution": "name = input()\nprint(\"Hello, \" + name + \"!\")",
+          "difficulty": 3
         },
         {
           "id": "py-1-3",
@@ -82,7 +84,8 @@
           "hints": [
             "One print statement per line."
           ],
-          "referenceSolution": "print(\"Hello!\")\nprint(\"How are you?\")"
+          "referenceSolution": "print(\"Hello!\")\nprint(\"How are you?\")",
+          "difficulty": 1
         },
         {
           "id": "py-1-4",
@@ -123,7 +126,8 @@
           "hints": [
             "Read the word once, then use it twice."
           ],
-          "referenceSolution": "word = input()\nprint(word)\nprint(word)"
+          "referenceSolution": "word = input()\nprint(word)\nprint(word)",
+          "difficulty": 2
         }
       ],
       "theory": [
@@ -565,7 +569,8 @@
             "split() turns one line into pieces.",
             "int(...) converts text into a whole number."
           ],
-          "referenceSolution": "a, b = map(int, input().split())\nprint(a + b)"
+          "referenceSolution": "a, b = map(int, input().split())\nprint(a + b)",
+          "difficulty": 3
         },
         {
           "id": "py-2-2",
@@ -606,7 +611,8 @@
           "hints": [
             "Multiplication uses the * operator."
           ],
-          "referenceSolution": "n = int(input())\nprint(n * 2)"
+          "referenceSolution": "n = int(input())\nprint(n * 2)",
+          "difficulty": 1
         },
         {
           "id": "py-2-3",
@@ -648,7 +654,8 @@
             "n * n is the square of n.",
             "A negative times a negative is positive."
           ],
-          "referenceSolution": "n = int(input())\nprint(n * n)"
+          "referenceSolution": "n = int(input())\nprint(n * n)",
+          "difficulty": 2
         },
         {
           "id": "py-2-4",
@@ -689,7 +696,8 @@
           "hints": [
             "Subtraction uses the - operator, and the order matters."
           ],
-          "referenceSolution": "a, b = map(int, input().split())\nprint(a - b)"
+          "referenceSolution": "a, b = map(int, input().split())\nprint(a - b)",
+          "difficulty": 2
         }
       ],
       "theory": [
@@ -1131,7 +1139,8 @@
             "The % operator gives the remainder of a division.",
             "An even number has a remainder of 0 when divided by 2."
           ],
-          "referenceSolution": "n = int(input())\nprint(\"Even\" if n % 2 == 0 else \"Odd\")"
+          "referenceSolution": "n = int(input())\nprint(\"Even\" if n % 2 == 0 else \"Odd\")",
+          "difficulty": 1
         },
         {
           "id": "py-3-2",
@@ -1172,7 +1181,8 @@
           "hints": [
             "A built-in or if/else comparisons both work."
           ],
-          "referenceSolution": "x, y, z = map(int, input().split())\nprint(max(x, y, z))"
+          "referenceSolution": "x, y, z = map(int, input().split())\nprint(max(x, y, z))",
+          "difficulty": 2
         },
         {
           "id": "py-3-3",
@@ -1213,7 +1223,8 @@
           "hints": [
             "You need three branches, not two."
           ],
-          "referenceSolution": "n = int(input())\nprint(\"Positive\" if n > 0 else \"Negative\" if n < 0 else \"Zero\")"
+          "referenceSolution": "n = int(input())\nprint(\"Positive\" if n > 0 else \"Negative\" if n < 0 else \"Zero\")",
+          "difficulty": 2
         },
         {
           "id": "py-3-4",
@@ -1254,7 +1265,8 @@
           "hints": [
             "60 passes, 59 does not: check >= 60, not > 60."
           ],
-          "referenceSolution": "score = int(input())\nprint(\"Pass\" if score >= 60 else \"Fail\")"
+          "referenceSolution": "score = int(input())\nprint(\"Pass\" if score >= 60 else \"Fail\")",
+          "difficulty": 2
         },
         {
           "id": "py-3-1-fix",
@@ -1297,7 +1309,8 @@
             "What does n % 2 == 0 mean?",
             "Check the remainder that an even number leaves."
           ],
-          "referenceSolution": "n = int(input())\nprint(\"Even\" if n % 2 == 0 else \"Odd\")"
+          "referenceSolution": "n = int(input())\nprint(\"Even\" if n % 2 == 0 else \"Odd\")",
+          "difficulty": 3
         }
       ],
       "theory": [
@@ -1739,7 +1752,8 @@
             "A loop repeats an action; a for loop counts.",
             "Start at 1 and stop after n."
           ],
-          "referenceSolution": "n = int(input())\nfor i in range(1, n + 1):\n    print(i)"
+          "referenceSolution": "n = int(input())\nfor i in range(1, n + 1):\n    print(i)",
+          "difficulty": 2
         },
         {
           "id": "py-4-2",
@@ -1780,7 +1794,8 @@
           "hints": [
             "Keep a running total while the loop runs."
           ],
-          "referenceSolution": "n = int(input())\nprint(sum(range(1, n + 1)))"
+          "referenceSolution": "n = int(input())\nprint(sum(range(1, n + 1)))",
+          "difficulty": 1
         },
         {
           "id": "py-4-3",
@@ -1822,7 +1837,8 @@
             "The loop runs five times, for k = 1 to 5.",
             "Build each line by joining the pieces."
           ],
-          "referenceSolution": "n = int(input())\nfor i in range(1, 6):\n    print(f\"{n} x {i} = {n * i}\")"
+          "referenceSolution": "n = int(input())\nfor i in range(1, 6):\n    print(f\"{n} x {i} = {n * i}\")",
+          "difficulty": 2
         },
         {
           "id": "py-4-1-fix",
@@ -1865,7 +1881,8 @@
             "Look closely at where the range ends.",
             "The upper bound of a range is exclusive."
           ],
-          "referenceSolution": "n = int(input())\nfor i in range(1, n + 1):\n    print(i)"
+          "referenceSolution": "n = int(input())\nfor i in range(1, n + 1):\n    print(i)",
+          "difficulty": 3
         }
       ],
       "theory": [
@@ -2306,7 +2323,8 @@
           "hints": [
             "Every language has a way to ask a string for its length."
           ],
-          "referenceSolution": "s = input()\nprint(len(s))"
+          "referenceSolution": "s = input()\nprint(len(s))",
+          "difficulty": 3
         },
         {
           "id": "py-5-2",
@@ -2347,7 +2365,8 @@
           "hints": [
             "There is a built-in way to change case in every language."
           ],
-          "referenceSolution": "print(input().upper())"
+          "referenceSolution": "print(input().upper())",
+          "difficulty": 1
         },
         {
           "id": "py-5-3",
@@ -2389,7 +2408,8 @@
             "Positions in a string start at zero.",
             "Index 0 is the first character."
           ],
-          "referenceSolution": "print(input()[0])"
+          "referenceSolution": "print(input()[0])",
+          "difficulty": 2
         }
       ],
       "theory": [
@@ -2830,7 +2850,8 @@
           "hints": [
             "Read until the input ends, keeping a running total."
           ],
-          "referenceSolution": "print(sum(map(int, input().split())))"
+          "referenceSolution": "print(sum(map(int, input().split())))",
+          "difficulty": 2
         },
         {
           "id": "py-6-2",
@@ -2867,7 +2888,8 @@
           "hints": [
             "Keep the biggest number seen so far as you go."
           ],
-          "referenceSolution": "print(max(map(int, input().split())))"
+          "referenceSolution": "print(max(map(int, input().split())))",
+          "difficulty": 1
         },
         {
           "id": "py-6-3",
@@ -2909,7 +2931,8 @@
             "Count only the numbers that pass the test.",
             "Greater than 10, not 10 itself."
           ],
-          "referenceSolution": "nums = list(map(int, input().split()))\nprint(sum(1 for x in nums if x > 10))"
+          "referenceSolution": "nums = list(map(int, input().split()))\nprint(sum(1 for x in nums if x > 10))",
+          "difficulty": 2
         },
         {
           "id": "py-6-1-fix",
@@ -2952,7 +2975,8 @@
             "Count how many values the slice keeps.",
             "A slice starting at 1 drops one element."
           ],
-          "referenceSolution": "print(sum(map(int, input().split())))"
+          "referenceSolution": "print(sum(map(int, input().split())))",
+          "difficulty": 3
         }
       ],
       "theory": [
@@ -3394,7 +3418,8 @@
             "A function can return an expression directly.",
             "Call the function with the two values you read."
           ],
-          "referenceSolution": "def area(w, h):\n    return w * h\n\nw, h = map(int, input().split())\nprint(area(w, h))"
+          "referenceSolution": "def area(w, h):\n    return w * h\n\nw, h = map(int, input().split())\nprint(area(w, h))",
+          "difficulty": 3
         },
         {
           "id": "python-7-2",
@@ -3436,7 +3461,8 @@
             "Return the text, do not print inside the function.",
             "The caller prints the returned value."
           ],
-          "referenceSolution": "def greet(name):\n    return \"Hello, \" + name + \"!\"\n\nprint(greet(input()))"
+          "referenceSolution": "def greet(name):\n    return \"Hello, \" + name + \"!\"\n\nprint(greet(input()))",
+          "difficulty": 1
         },
         {
           "id": "python-7-3",
@@ -3478,7 +3504,8 @@
             "Compare the two parameters inside the function.",
             "When they are equal, either value is fine."
           ],
-          "referenceSolution": "def max_of(a, b):\n    return a if a > b else b\n\nx, y = map(int, input().split())\nprint(max_of(x, y))"
+          "referenceSolution": "def max_of(a, b):\n    return a if a > b else b\n\nx, y = map(int, input().split())\nprint(max_of(x, y))",
+          "difficulty": 2
         }
       ],
       "theory": [
@@ -3920,7 +3947,8 @@
             "A set drops duplicates automatically.",
             "Split the line into words first."
           ],
-          "referenceSolution": "words = input().split()\nprint(len(set(words)))"
+          "referenceSolution": "words = input().split()\nprint(len(set(words)))",
+          "difficulty": 1
         },
         {
           "id": "python-8-2",
@@ -3962,7 +3990,8 @@
             "Walk the values once, remembering what you have seen.",
             "A set answers 'have I seen this?' instantly."
           ],
-          "referenceSolution": "nums = list(map(int, input().split()))\nseen = set()\nfor n in nums:\n    if n in seen:\n        print(n)\n        break\n    seen.add(n)\nelse:\n    print(\"none\")"
+          "referenceSolution": "nums = list(map(int, input().split()))\nseen = set()\nfor n in nums:\n    if n in seen:\n        print(n)\n        break\n    seen.add(n)\nelse:\n    print(\"none\")",
+          "difficulty": 3
         },
         {
           "id": "python-8-3",
@@ -4004,7 +4033,8 @@
             "Count each value once while you read the line.",
             "A missing key should count as zero."
           ],
-          "referenceSolution": "nums = list(map(int, input().split()))\nquery = int(input())\ncounts = {}\nfor n in nums:\n    counts[n] = counts.get(n, 0) + 1\nprint(counts.get(query, 0))"
+          "referenceSolution": "nums = list(map(int, input().split()))\nquery = int(input())\ncounts = {}\nfor n in nums:\n    counts[n] = counts.get(n, 0) + 1\nprint(counts.get(query, 0))",
+          "difficulty": 2
         }
       ],
       "theory": [
@@ -4430,7 +4460,8 @@
             "factorial(0) is 1 - that is your base case.",
             "Otherwise n! = n * (n-1)!."
           ],
-          "referenceSolution": "def fact(n):\n    if n <= 1:\n        return 1\n    return n * fact(n - 1)\n\nprint(fact(int(input())))"
+          "referenceSolution": "def fact(n):\n    if n <= 1:\n        return 1\n    return n * fact(n - 1)\n\nprint(fact(int(input())))",
+          "difficulty": 2
         },
         {
           "id": "python-9-2",
@@ -4456,7 +4487,8 @@
             "The sum of nothing is 0.",
             "sum(n) = n + sum(n - 1)."
           ],
-          "referenceSolution": "def total(n):\n    if n <= 0:\n        return 0\n    return n + total(n - 1)\n\nprint(total(int(input())))"
+          "referenceSolution": "def total(n):\n    if n <= 0:\n        return 0\n    return n + total(n - 1)\n\nprint(total(int(input())))",
+          "difficulty": 1
         },
         {
           "id": "python-9-3",
@@ -4486,7 +4518,8 @@
             "Two base cases: 0 and 1.",
             "fib(n) = fib(n-1) + fib(n-2)."
           ],
-          "referenceSolution": "def fib(n):\n    if n <= 1:\n        return n\n    return fib(n - 1) + fib(n - 2)\n\nprint(fib(int(input())))"
+          "referenceSolution": "def fib(n):\n    if n <= 1:\n        return n\n    return fib(n - 1) + fib(n - 2)\n\nprint(fib(int(input())))",
+          "difficulty": 3
         }
       ],
       "theory": [
@@ -4928,7 +4961,8 @@
             "Every language has a built-in sort - use it.",
             "Join the sorted values with a single space."
           ],
-          "referenceSolution": "nums = list(map(int, input().split()))\nnums.sort()\nprint(*nums)"
+          "referenceSolution": "nums = list(map(int, input().split()))\nnums.sort()\nprint(*nums)",
+          "difficulty": 1
         },
         {
           "id": "python-10-2",
@@ -4970,7 +5004,8 @@
             "Keep a low and a high index and look at the middle.",
             "Halve the range each step: that is why it is fast."
           ],
-          "referenceSolution": "nums = list(map(int, input().split()))\ntarget = int(input())\nlo, hi = 0, len(nums) - 1\nanswer = -1\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    if nums[mid] == target:\n        answer = mid\n        break\n    elif nums[mid] < target:\n        lo = mid + 1\n    else:\n        hi = mid - 1\nprint(answer)"
+          "referenceSolution": "nums = list(map(int, input().split()))\ntarget = int(input())\nlo, hi = 0, len(nums) - 1\nanswer = -1\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    if nums[mid] == target:\n        answer = mid\n        break\n    elif nums[mid] < target:\n        lo = mid + 1\n    else:\n        hi = mid - 1\nprint(answer)",
+          "difficulty": 3
         },
         {
           "id": "python-10-3",
@@ -5012,7 +5047,8 @@
             "Duplicates do not count as a second value.",
             "Sorting and removing duplicates makes it easy."
           ],
-          "referenceSolution": "nums = sorted(set(map(int, input().split())))\nprint(nums[-2] if len(nums) >= 2 else \"none\")"
+          "referenceSolution": "nums = sorted(set(map(int, input().split())))\nprint(nums[-2] if len(nums) >= 2 else \"none\")",
+          "difficulty": 2
         }
       ],
       "theory": [
@@ -5454,7 +5490,8 @@
             "The constructor stores the two values in fields.",
             "The method multiplies the fields."
           ],
-          "referenceSolution": "class Rectangle:\n    def __init__(self, w, h):\n        self.w = w\n        self.h = h\n\n    def area(self):\n        return self.w * self.h\n\nw, h = map(int, input().split())\nr = Rectangle(w, h)\nprint(r.area())"
+          "referenceSolution": "class Rectangle:\n    def __init__(self, w, h):\n        self.w = w\n        self.h = h\n\n    def area(self):\n        return self.w * self.h\n\nw, h = map(int, input().split())\nr = Rectangle(w, h)\nprint(r.area())",
+          "difficulty": 2
         },
         {
           "id": "python-11-2",
@@ -5496,7 +5533,8 @@
             "The counter starts at zero.",
             "increment() adds one to a field."
           ],
-          "referenceSolution": "class Counter:\n    def __init__(self):\n        self.value = 0\n\n    def increment(self):\n        self.value += 1\n\nn = int(input())\nc = Counter()\nfor _ in range(n):\n    c.increment()\nprint(c.value)"
+          "referenceSolution": "class Counter:\n    def __init__(self):\n        self.value = 0\n\n    def increment(self):\n        self.value += 1\n\nn = int(input())\nc = Counter()\nfor _ in range(n):\n    c.increment()\nprint(c.value)",
+          "difficulty": 1
         },
         {
           "id": "python-11-3",
@@ -5534,7 +5572,8 @@
             "Create one object per line and keep the best so far.",
             "Compare scores as you read."
           ],
-          "referenceSolution": "class Student:\n    def __init__(self, name, score):\n        self.name = name\n        self.score = score\n\nn = int(input())\nbest = None\nfor _ in range(n):\n    name, score = input().split()\n    s = Student(name, int(score))\n    if best is None or s.score > best.score:\n        best = s\nprint(best.name if best else \"none\")"
+          "referenceSolution": "class Student:\n    def __init__(self, name, score):\n        self.name = name\n        self.score = score\n\nn = int(input())\nbest = None\nfor _ in range(n):\n    name, score = input().split()\n    s = Student(name, int(score))\n    if best is None or s.score > best.score:\n        best = s\nprint(best.name if best else \"none\")",
+          "difficulty": 3
         }
       ],
       "theory": [
@@ -5976,7 +6015,8 @@
             "Check the divisor or catch the exception.",
             "C++ needs an explicit check: integer division by zero is undefined behaviour."
           ],
-          "referenceSolution": "a, b = map(int, input().split())\ntry:\n    print(a // b)\nexcept ZeroDivisionError:\n    print(\"error\")"
+          "referenceSolution": "a, b = map(int, input().split())\ntry:\n    print(a // b)\nexcept ZeroDivisionError:\n    print(\"error\")",
+          "difficulty": 2
         },
         {
           "id": "python-12-2",
@@ -6018,7 +6058,8 @@
             "Parsing throws on bad text.",
             "There is often a Try variant that returns a flag instead."
           ],
-          "referenceSolution": "text = input()\ntry:\n    print(int(text))\nexcept ValueError:\n    print(\"invalid\")"
+          "referenceSolution": "text = input()\ntry:\n    print(int(text))\nexcept ValueError:\n    print(\"invalid\")",
+          "difficulty": 1
         },
         {
           "id": "python-12-3",
@@ -6060,7 +6101,8 @@
             "A negative or too-large index is invalid.",
             "Prefer checking the bounds to catching the exception."
           ],
-          "referenceSolution": "nums = list(map(int, input().split()))\ni = int(input())\nif 0 <= i < len(nums):\n    print(nums[i])\nelse:\n    print(\"out of range\")"
+          "referenceSolution": "nums = list(map(int, input().split()))\ni = int(input())\nif 0 <= i < len(nums):\n    print(nums[i])\nelse:\n    print(\"out of range\")",
+          "difficulty": 3
         }
       ],
       "theory": [
@@ -6494,7 +6536,8 @@
             "Count before or after halving, but be consistent.",
             "n = 1 needs one step; n = 0 needs none."
           ],
-          "referenceSolution": "n = int(input())\nsteps = 0\nwhile n > 0:\n    n //= 2\n    steps += 1\nprint(steps)\n"
+          "referenceSolution": "n = int(input())\nsteps = 0\nwhile n > 0:\n    n //= 2\n    steps += 1\nprint(steps)\n",
+          "difficulty": 3
         },
         {
           "id": "python-13-2",
@@ -6524,7 +6567,8 @@
             "Each pair is chosen once, so divide the ordered count by two.",
             "With n = 3 there are three pairs."
           ],
-          "referenceSolution": "n = int(input())\nprint(n * (n - 1) // 2)\n"
+          "referenceSolution": "n = int(input())\nprint(n * (n - 1) // 2)\n",
+          "difficulty": 1
         },
         {
           "id": "python-13-3",
@@ -6558,7 +6602,8 @@
             "The closed form is n(n + 1)(2n + 1) / 6.",
             "Use a 64-bit integer: n = 1000 gives a result above a billion."
           ],
-          "referenceSolution": "n = int(input())\nprint(n * (n + 1) * (2 * n + 1) // 6)\n"
+          "referenceSolution": "n = int(input())\nprint(n * (n + 1) * (2 * n + 1) // 6)\n",
+          "difficulty": 2
         }
       ],
       "theory": [
@@ -6992,7 +7037,8 @@
             "Push every opening bracket; a closing bracket must match the element on top.",
             "The string is balanced only if the stack is empty at the end as well."
           ],
-          "referenceSolution": "import sys\n\ntokens = sys.stdin.read().split()\ns = tokens[0] if tokens else \"\"\nstack = []\npairs = {')': '(', ']': '[', '}': '{'}\nok = True\nfor ch in s:\n    if ch in '([{':\n        stack.append(ch)\n    elif ch in pairs:\n        if not stack or stack.pop() != pairs[ch]:\n            ok = False\n            break\n    else:\n        ok = False\n        break\nif stack:\n    ok = False\nprint(\"yes\" if ok else \"no\")\n"
+          "referenceSolution": "import sys\n\ntokens = sys.stdin.read().split()\ns = tokens[0] if tokens else \"\"\nstack = []\npairs = {')': '(', ']': '[', '}': '{'}\nok = True\nfor ch in s:\n    if ch in '([{':\n        stack.append(ch)\n    elif ch in pairs:\n        if not stack or stack.pop() != pairs[ch]:\n            ok = False\n            break\n    else:\n        ok = False\n        break\nif stack:\n    ok = False\nprint(\"yes\" if ok else \"no\")\n",
+          "difficulty": 2
         },
         {
           "id": "python-14-2",
@@ -7026,7 +7072,8 @@
             "Keep the positions that are still waiting for a greater value, in decreasing value order.",
             "When the current value is greater than the top, it answers that position; pop and repeat."
           ],
-          "referenceSolution": "import sys\n\ndata = sys.stdin.read().split()\nn = int(data[0])\nvalues = [int(x) for x in data[1:1 + n]]\nresult = [-1] * n\nstack = []\nfor i in range(n):\n    while stack and values[stack[-1]] < values[i]:\n        result[stack.pop()] = values[i]\n    stack.append(i)\nprint(\" \".join(str(v) for v in result))\n"
+          "referenceSolution": "import sys\n\ndata = sys.stdin.read().split()\nn = int(data[0])\nvalues = [int(x) for x in data[1:1 + n]]\nresult = [-1] * n\nstack = []\nfor i in range(n):\n    while stack and values[stack[-1]] < values[i]:\n        result[stack.pop()] = values[i]\n    stack.append(i)\nprint(\" \".join(str(v) for v in result))\n",
+          "difficulty": 3
         },
         {
           "id": "python-14-3",
@@ -7060,7 +7107,8 @@
             "Numbers are pushed; an operator pops two values, computes, and pushes the result back.",
             "The second value popped is the left operand: order matters for subtraction."
           ],
-          "referenceSolution": "import sys\n\ndata = sys.stdin.read().split()\nn = int(data[0])\ntokens = data[1:1 + n]\nstack = []\nfor token in tokens:\n    if token in ('+', '-', '*'):\n        b = stack.pop()\n        a = stack.pop()\n        if token == '+':\n            stack.append(a + b)\n        elif token == '-':\n            stack.append(a - b)\n        else:\n            stack.append(a * b)\n    else:\n        stack.append(int(token))\nprint(stack[-1])\n"
+          "referenceSolution": "import sys\n\ndata = sys.stdin.read().split()\nn = int(data[0])\ntokens = data[1:1 + n]\nstack = []\nfor token in tokens:\n    if token in ('+', '-', '*'):\n        b = stack.pop()\n        a = stack.pop()\n        if token == '+':\n            stack.append(a + b)\n        elif token == '-':\n            stack.append(a - b)\n        else:\n            stack.append(a * b)\n    else:\n        stack.append(int(token))\nprint(stack[-1])\n",
+          "difficulty": 1
         }
       ],
       "theory": [
@@ -7494,7 +7542,8 @@
             "A pop with no elements must print empty instead of failing.",
             "push is followed by its value, so the reader must consume two tokens."
           ],
-          "referenceSolution": "import sys\nfrom collections import deque\n\ndata = sys.stdin.read().split()\nn = int(data[0])\nqueue = deque()\nout = []\ni = 1\nfor _ in range(n):\n    op = data[i]\n    i += 1\n    if op == 'push':\n        queue.append(int(data[i]))\n        i += 1\n    else:\n        out.append(str(queue.popleft()) if queue else 'empty')\nprint(\"\\n\".join(out))\n"
+          "referenceSolution": "import sys\nfrom collections import deque\n\ndata = sys.stdin.read().split()\nn = int(data[0])\nqueue = deque()\nout = []\ni = 1\nfor _ in range(n):\n    op = data[i]\n    i += 1\n    if op == 'push':\n        queue.append(int(data[i]))\n        i += 1\n    else:\n        out.append(str(queue.popleft()) if queue else 'empty')\nprint(\"\\n\".join(out))\n",
+          "difficulty": 2
         },
         {
           "id": "python-15-2",
@@ -7528,7 +7577,8 @@
             "Rotating k-1 times and then removing the front gives the same elimination order as counting.",
             "Stop when a single name is left; that name is the answer."
           ],
-          "referenceSolution": "import sys\nfrom collections import deque\n\ndata = sys.stdin.read().split()\nn = int(data[0])\nk = int(data[1])\nnames = data[2:2 + n]\nqueue = deque(names)\nwhile len(queue) > 1:\n    for _ in range(k - 1):\n        queue.append(queue.popleft())\n    queue.popleft()\nprint(queue[0])\n"
+          "referenceSolution": "import sys\nfrom collections import deque\n\ndata = sys.stdin.read().split()\nn = int(data[0])\nk = int(data[1])\nnames = data[2:2 + n]\nqueue = deque(names)\nwhile len(queue) > 1:\n    for _ in range(k - 1):\n        queue.append(queue.popleft())\n    queue.popleft()\nprint(queue[0])\n",
+          "difficulty": 3
         },
         {
           "id": "python-15-3",
@@ -7562,7 +7612,8 @@
             "Two passes are enough: count, then look for the first character with a count of one.",
             "When nothing is unique, the answer is a single dash."
           ],
-          "referenceSolution": "import sys\nfrom collections import Counter\n\ntokens = sys.stdin.read().split()\nword = tokens[0] if tokens else \"\"\ncounts = Counter(word)\nanswer = '-'\nfor ch in word:\n    if counts[ch] == 1:\n        answer = ch\n        break\nprint(answer)\n"
+          "referenceSolution": "import sys\nfrom collections import Counter\n\ntokens = sys.stdin.read().split()\nword = tokens[0] if tokens else \"\"\ncounts = Counter(word)\nanswer = '-'\nfor ch in word:\n    if counts[ch] == 1:\n        answer = ch\n        break\nprint(answer)\n",
+          "difficulty": 1
         }
       ],
       "theory": [
@@ -7996,7 +8047,8 @@
             "Attach children in pairs as you walk the level-order values with a queue.",
             "The height of a missing child is 0, so a leaf is 1 plus two zeros."
           ],
-          "referenceSolution": "import sys\nfrom collections import deque\n\ndata = sys.stdin.read().split()\nn = int(data[0])\nvalues = [int(x) for x in data[1:1 + n]]\nleft = [-1] * n\nright = [-1] * n\ncount = 1\nqueue = deque([0])\ni = 1\nwhile queue and i < n:\n    node = queue.popleft()\n    if i < n:\n        if values[i] != -1:\n            left[node] = count\n            queue.append(count)\n            count += 1\n        i += 1\n    if i < n:\n        if values[i] != -1:\n            right[node] = count\n            queue.append(count)\n            count += 1\n        i += 1\n\ndef height(node):\n    if node == -1:\n        return 0\n    return 1 + max(height(left[node]), height(right[node]))\n\nprint(height(0))\n"
+          "referenceSolution": "import sys\nfrom collections import deque\n\ndata = sys.stdin.read().split()\nn = int(data[0])\nvalues = [int(x) for x in data[1:1 + n]]\nleft = [-1] * n\nright = [-1] * n\ncount = 1\nqueue = deque([0])\ni = 1\nwhile queue and i < n:\n    node = queue.popleft()\n    if i < n:\n        if values[i] != -1:\n            left[node] = count\n            queue.append(count)\n            count += 1\n        i += 1\n    if i < n:\n        if values[i] != -1:\n            right[node] = count\n            queue.append(count)\n            count += 1\n        i += 1\n\ndef height(node):\n    if node == -1:\n        return 0\n    return 1 + max(height(left[node]), height(right[node]))\n\nprint(height(0))\n",
+          "difficulty": 2
         },
         {
           "id": "python-16-2",
@@ -8030,7 +8082,8 @@
             "Build the tree exactly as in Tree Height: a queue hands out the next free child slot.",
             "A node counts as a leaf only when both child slots are empty."
           ],
-          "referenceSolution": "import sys\nfrom collections import deque\n\ndata = sys.stdin.read().split()\nn = int(data[0])\nvalues = [int(x) for x in data[1:1 + n]]\nleft = [-1] * n\nright = [-1] * n\ncount = 1\nqueue = deque([0])\ni = 1\nwhile queue and i < n:\n    node = queue.popleft()\n    if i < n:\n        if values[i] != -1:\n            left[node] = count\n            queue.append(count)\n            count += 1\n        i += 1\n    if i < n:\n        if values[i] != -1:\n            right[node] = count\n            queue.append(count)\n            count += 1\n        i += 1\n\nleaves = 0\nfor node in range(count):\n    if left[node] == -1 and right[node] == -1:\n        leaves += 1\nprint(leaves)\n"
+          "referenceSolution": "import sys\nfrom collections import deque\n\ndata = sys.stdin.read().split()\nn = int(data[0])\nvalues = [int(x) for x in data[1:1 + n]]\nleft = [-1] * n\nright = [-1] * n\ncount = 1\nqueue = deque([0])\ni = 1\nwhile queue and i < n:\n    node = queue.popleft()\n    if i < n:\n        if values[i] != -1:\n            left[node] = count\n            queue.append(count)\n            count += 1\n        i += 1\n    if i < n:\n        if values[i] != -1:\n            right[node] = count\n            queue.append(count)\n            count += 1\n        i += 1\n\nleaves = 0\nfor node in range(count):\n    if left[node] == -1 and right[node] == -1:\n        leaves += 1\nprint(leaves)\n",
+          "difficulty": 1
         },
         {
           "id": "python-16-3",
@@ -8064,7 +8117,8 @@
             "Push every node while descending left; when there is nothing left, pop and print.",
             "After printing a node, continue from its right child."
           ],
-          "referenceSolution": "import sys\nfrom collections import deque\n\ndata = sys.stdin.read().split()\nn = int(data[0])\nvalues = [int(x) for x in data[1:1 + n]]\nleft = [-1] * n\nright = [-1] * n\ncount = 1\nqueue = deque([0])\ni = 1\nwhile queue and i < n:\n    node = queue.popleft()\n    if i < n:\n        if values[i] != -1:\n            left[node] = count\n            queue.append(count)\n            count += 1\n        i += 1\n    if i < n:\n        if values[i] != -1:\n            right[node] = count\n            queue.append(count)\n            count += 1\n        i += 1\n\nout = []\nstack = []\ncurrent = 0\nwhile stack or current != -1:\n    while current != -1:\n        stack.append(current)\n        current = left[current]\n    current = stack.pop()\n    out.append(str(values[current]))\n    current = right[current]\nprint(\" \".join(out))\n"
+          "referenceSolution": "import sys\nfrom collections import deque\n\ndata = sys.stdin.read().split()\nn = int(data[0])\nvalues = [int(x) for x in data[1:1 + n]]\nleft = [-1] * n\nright = [-1] * n\ncount = 1\nqueue = deque([0])\ni = 1\nwhile queue and i < n:\n    node = queue.popleft()\n    if i < n:\n        if values[i] != -1:\n            left[node] = count\n            queue.append(count)\n            count += 1\n        i += 1\n    if i < n:\n        if values[i] != -1:\n            right[node] = count\n            queue.append(count)\n            count += 1\n        i += 1\n\nout = []\nstack = []\ncurrent = 0\nwhile stack or current != -1:\n    while current != -1:\n        stack.append(current)\n        current = left[current]\n    current = stack.pop()\n    out.append(str(values[current]))\n    current = right[current]\nprint(\" \".join(out))\n",
+          "difficulty": 3
         }
       ],
       "theory": [
@@ -8498,7 +8552,8 @@
             "An undirected edge touches two vertices, so increment both counters.",
             "A graph with no edges still has n vertices, all with degree zero."
           ],
-          "referenceSolution": "import sys\n\ndata = sys.stdin.read().split()\nn = int(data[0])\nm = int(data[1])\ndegrees = [0] * (n + 1)\ni = 2\nfor _ in range(m):\n    a = int(data[i]); b = int(data[i + 1]); i += 2\n    degrees[a] += 1\n    degrees[b] += 1\nprint(\" \".join(str(d) for d in degrees[1:]))\n"
+          "referenceSolution": "import sys\n\ndata = sys.stdin.read().split()\nn = int(data[0])\nm = int(data[1])\ndegrees = [0] * (n + 1)\ni = 2\nfor _ in range(m):\n    a = int(data[i]); b = int(data[i + 1]); i += 2\n    degrees[a] += 1\n    degrees[b] += 1\nprint(\" \".join(str(d) for d in degrees[1:]))\n",
+          "difficulty": 2
         },
         {
           "id": "python-17-2",
@@ -8532,7 +8587,8 @@
             "Begin with the answer equal to n, one component per vertex.",
             "An edge only reduces the count when its endpoints were in different sets."
           ],
-          "referenceSolution": "import sys\n\ndata = sys.stdin.read().split()\nn = int(data[0])\nm = int(data[1])\nparent = list(range(n + 1))\n\ndef find(x):\n    while parent[x] != x:\n        parent[x] = parent[parent[x]]\n        x = parent[x]\n    return x\n\ncomponents = n\ni = 2\nfor _ in range(m):\n    a = find(int(data[i]))\n    b = find(int(data[i + 1]))\n    i += 2\n    if a != b:\n        parent[a] = b\n        components -= 1\nprint(components)\n"
+          "referenceSolution": "import sys\n\ndata = sys.stdin.read().split()\nn = int(data[0])\nm = int(data[1])\nparent = list(range(n + 1))\n\ndef find(x):\n    while parent[x] != x:\n        parent[x] = parent[parent[x]]\n        x = parent[x]\n    return x\n\ncomponents = n\ni = 2\nfor _ in range(m):\n    a = find(int(data[i]))\n    b = find(int(data[i + 1]))\n    i += 2\n    if a != b:\n        parent[a] = b\n        components -= 1\nprint(components)\n",
+          "difficulty": 3
         },
         {
           "id": "python-17-3",
@@ -8566,7 +8622,8 @@
             "Only edges that join two different sets keep the graph acyclic.",
             "A graph with no edges is a forest, so the answer is no."
           ],
-          "referenceSolution": "import sys\n\ndata = sys.stdin.read().split()\nn = int(data[0])\nm = int(data[1])\nparent = list(range(n + 1))\n\ndef find(x):\n    while parent[x] != x:\n        parent[x] = parent[parent[x]]\n        x = parent[x]\n    return x\n\ncycle = False\ni = 2\nfor _ in range(m):\n    a = find(int(data[i]))\n    b = find(int(data[i + 1]))\n    i += 2\n    if a == b:\n        cycle = True\n    else:\n        parent[a] = b\nprint(\"yes\" if cycle else \"no\")\n"
+          "referenceSolution": "import sys\n\ndata = sys.stdin.read().split()\nn = int(data[0])\nm = int(data[1])\nparent = list(range(n + 1))\n\ndef find(x):\n    while parent[x] != x:\n        parent[x] = parent[parent[x]]\n        x = parent[x]\n    return x\n\ncycle = False\ni = 2\nfor _ in range(m):\n    a = find(int(data[i]))\n    b = find(int(data[i + 1]))\n    i += 2\n    if a == b:\n        cycle = True\n    else:\n        parent[a] = b\nprint(\"yes\" if cycle else \"no\")\n",
+          "difficulty": 1
         }
       ],
       "theory": [
@@ -9000,7 +9057,8 @@
             "After the scan the heap holds the k largest values, and its root is the smallest of them.",
             "A min-heap is the right choice here even though the question asks for the largest."
           ],
-          "referenceSolution": "import sys\nimport heapq\n\ndata = sys.stdin.read().split()\nn = int(data[0])\nk = int(data[1])\nvalues = [int(x) for x in data[2:2 + n]]\nheap = []\nfor value in values:\n    heapq.heappush(heap, value)\n    if len(heap) > k:\n        heapq.heappop(heap)\nprint(heap[0])\n"
+          "referenceSolution": "import sys\nimport heapq\n\ndata = sys.stdin.read().split()\nn = int(data[0])\nk = int(data[1])\nvalues = [int(x) for x in data[2:2 + n]]\nheap = []\nfor value in values:\n    heapq.heappush(heap, value)\n    if len(heap) > k:\n        heapq.heappop(heap)\nprint(heap[0])\n",
+          "difficulty": 2
         },
         {
           "id": "python-18-2",
@@ -9034,7 +9092,8 @@
             "For each index i, the children are 2i+1 and 2i+2, and they only exist while below n.",
             "One violation is enough to answer no."
           ],
-          "referenceSolution": "import sys\n\ndata = sys.stdin.read().split()\nn = int(data[0])\nvalues = [int(x) for x in data[1:1 + n]]\nok = True\nfor i in range(n):\n    left = 2 * i + 1\n    right = 2 * i + 2\n    if left < n and values[left] < values[i]:\n        ok = False\n        break\n    if right < n and values[right] < values[i]:\n        ok = False\n        break\nprint(\"yes\" if ok else \"no\")\n"
+          "referenceSolution": "import sys\n\ndata = sys.stdin.read().split()\nn = int(data[0])\nvalues = [int(x) for x in data[1:1 + n]]\nok = True\nfor i in range(n):\n    left = 2 * i + 1\n    right = 2 * i + 2\n    if left < n and values[left] < values[i]:\n        ok = False\n        break\n    if right < n and values[right] < values[i]:\n        ok = False\n        break\nprint(\"yes\" if ok else \"no\")\n",
+          "difficulty": 1
         },
         {
           "id": "python-18-3",
@@ -9068,7 +9127,8 @@
             "Sift down starting at index (n-2)/2 and walking back to zero.",
             "After each swap the sorted part grows at the end, and the heap part shrinks."
           ],
-          "referenceSolution": "import sys\n\ndata = sys.stdin.read().split()\nn = int(data[0])\nvalues = [int(x) for x in data[1:1 + n]]\n\ndef sift(start, end):\n    root = start\n    while 2 * root + 1 <= end:\n        child = 2 * root + 1\n        if child + 1 <= end and values[child] < values[child + 1]:\n            child += 1\n        if values[root] < values[child]:\n            values[root], values[child] = values[child], values[root]\n            root = child\n        else:\n            return\n\nfor start in range((n - 2) // 2, -1, -1):\n    sift(start, n - 1)\nfor end in range(n - 1, 0, -1):\n    values[0], values[end] = values[end], values[0]\n    sift(0, end - 1)\nprint(\" \".join(str(v) for v in values))\n"
+          "referenceSolution": "import sys\n\ndata = sys.stdin.read().split()\nn = int(data[0])\nvalues = [int(x) for x in data[1:1 + n]]\n\ndef sift(start, end):\n    root = start\n    while 2 * root + 1 <= end:\n        child = 2 * root + 1\n        if child + 1 <= end and values[child] < values[child + 1]:\n            child += 1\n        if values[root] < values[child]:\n            values[root], values[child] = values[child], values[root]\n            root = child\n        else:\n            return\n\nfor start in range((n - 2) // 2, -1, -1):\n    sift(start, n - 1)\nfor end in range(n - 1, 0, -1):\n    values[0], values[end] = values[end], values[0]\n    sift(0, end - 1)\nprint(\" \".join(str(v) for v in values))\n",
+          "difficulty": 3
         }
       ],
       "theory": [
@@ -9502,7 +9562,8 @@
             "Seed the queue with the start and store the distance of each cell as you discover it.",
             "A cell is discovered once; revisiting it can never improve the distance."
           ],
-          "referenceSolution": "import sys\nfrom collections import deque\n\ndata = sys.stdin.read().split()\nrows = int(data[0])\ncols = int(data[1])\ngrid = [int(x) for x in data[2:2 + rows * cols]]\nat = 2 + rows * cols\nsr, sc = int(data[at]), int(data[at + 1])\ntr, tc = int(data[at + 2]), int(data[at + 3])\n\ndistance = [[-1] * cols for _ in range(rows)]\nif grid[sr * cols + sc] == 0:\n    distance[sr][sc] = 0\n    queue = deque([(sr, sc)])\n    while queue:\n        r, c = queue.popleft()\n        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n            nr, nc = r + dr, c + dc\n            if 0 <= nr < rows and 0 <= nc < cols and grid[nr * cols + nc] == 0 and distance[nr][nc] == -1:\n                distance[nr][nc] = distance[r][c] + 1\n                queue.append((nr, nc))\nprint(distance[tr][tc])\n"
+          "referenceSolution": "import sys\nfrom collections import deque\n\ndata = sys.stdin.read().split()\nrows = int(data[0])\ncols = int(data[1])\ngrid = [int(x) for x in data[2:2 + rows * cols]]\nat = 2 + rows * cols\nsr, sc = int(data[at]), int(data[at + 1])\ntr, tc = int(data[at + 2]), int(data[at + 3])\n\ndistance = [[-1] * cols for _ in range(rows)]\nif grid[sr * cols + sc] == 0:\n    distance[sr][sc] = 0\n    queue = deque([(sr, sc)])\n    while queue:\n        r, c = queue.popleft()\n        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n            nr, nc = r + dr, c + dc\n            if 0 <= nr < rows and 0 <= nc < cols and grid[nr * cols + nc] == 0 and distance[nr][nc] == -1:\n                distance[nr][nc] = distance[r][c] + 1\n                queue.append((nr, nc))\nprint(distance[tr][tc])\n",
+          "difficulty": 3
         },
         {
           "id": "python-19-2",
@@ -9536,7 +9597,8 @@
             "A flood fill is a traversal that only moves into cells holding a 1.",
             "Mark cells as soon as they are queued so they are not counted twice."
           ],
-          "referenceSolution": "import sys\nfrom collections import deque\n\ndata = sys.stdin.read().split()\nrows = int(data[0])\ncols = int(data[1])\ngrid = [int(x) for x in data[2:2 + rows * cols]]\nseen = [False] * (rows * cols)\nislands = 0\nfor start in range(rows * cols):\n    if grid[start] != 1 or seen[start]:\n        continue\n    islands += 1\n    seen[start] = True\n    queue = deque([start])\n    while queue:\n        cell = queue.popleft()\n        r, c = divmod(cell, cols)\n        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n            nr, nc = r + dr, c + dc\n            if 0 <= nr < rows and 0 <= nc < cols:\n                nxt = nr * cols + nc\n                if grid[nxt] == 1 and not seen[nxt]:\n                    seen[nxt] = True\n                    queue.append(nxt)\nprint(islands)\n"
+          "referenceSolution": "import sys\nfrom collections import deque\n\ndata = sys.stdin.read().split()\nrows = int(data[0])\ncols = int(data[1])\ngrid = [int(x) for x in data[2:2 + rows * cols]]\nseen = [False] * (rows * cols)\nislands = 0\nfor start in range(rows * cols):\n    if grid[start] != 1 or seen[start]:\n        continue\n    islands += 1\n    seen[start] = True\n    queue = deque([start])\n    while queue:\n        cell = queue.popleft()\n        r, c = divmod(cell, cols)\n        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n            nr, nc = r + dr, c + dc\n            if 0 <= nr < rows and 0 <= nc < cols:\n                nxt = nr * cols + nc\n                if grid[nxt] == 1 and not seen[nxt]:\n                    seen[nxt] = True\n                    queue.append(nxt)\nprint(islands)\n",
+          "difficulty": 1
         },
         {
           "id": "python-19-3",
@@ -9570,7 +9632,8 @@
             "Sort each adjacency list before pushing, then push in reverse so the smallest pops first.",
             "Mark a vertex as visited when it is popped, and skip it if it was already visited."
           ],
-          "referenceSolution": "import sys\n\ndata = sys.stdin.read().split()\nn = int(data[0])\nm = int(data[1])\nadj = [[] for _ in range(n + 1)]\ni = 2\nfor _ in range(m):\n    a = int(data[i]); b = int(data[i + 1]); i += 2\n    adj[a].append(b)\nstart = int(data[i])\nfor neighbours in adj:\n    neighbours.sort()\nseen = [False] * (n + 1)\norder = []\nstack = [start]\nwhile stack:\n    node = stack.pop()\n    if seen[node]:\n        continue\n    seen[node] = True\n    order.append(str(node))\n    for neighbour in reversed(adj[node]):\n        if not seen[neighbour]:\n            stack.append(neighbour)\nprint(\" \".join(order))\n"
+          "referenceSolution": "import sys\n\ndata = sys.stdin.read().split()\nn = int(data[0])\nm = int(data[1])\nadj = [[] for _ in range(n + 1)]\ni = 2\nfor _ in range(m):\n    a = int(data[i]); b = int(data[i + 1]); i += 2\n    adj[a].append(b)\nstart = int(data[i])\nfor neighbours in adj:\n    neighbours.sort()\nseen = [False] * (n + 1)\norder = []\nstack = [start]\nwhile stack:\n    node = stack.pop()\n    if seen[node]:\n        continue\n    seen[node] = True\n    order.append(str(node))\n    for neighbour in reversed(adj[node]):\n        if not seen[neighbour]:\n            stack.append(neighbour)\nprint(\" \".join(order))\n",
+          "difficulty": 2
         }
       ],
       "theory": [
@@ -10004,7 +10067,8 @@
             "One step has one way and two steps have two ways; those are the base cases.",
             "You only need the last two values, not the whole table."
           ],
-          "referenceSolution": "import sys\n\nn = int(sys.stdin.read().split()[0])\nif n <= 2:\n    print(n)\nelse:\n    previous, current = 1, 2\n    for _ in range(3, n + 1):\n        previous, current = current, previous + current\n    print(current)\n"
+          "referenceSolution": "import sys\n\nn = int(sys.stdin.read().split()[0])\nif n <= 2:\n    print(n)\nelse:\n    previous, current = 1, 2\n    for _ in range(3, n + 1):\n        previous, current = current, previous + current\n    print(current)\n",
+          "difficulty": 1
         },
         {
           "id": "python-20-2",
@@ -10038,7 +10102,8 @@
             "The answer for amount zero is zero coins; every other amount starts unreachable.",
             "For each amount, try every coin that fits and keep the smallest count plus one."
           ],
-          "referenceSolution": "import sys\n\ndata = sys.stdin.read().split()\namount = int(data[0])\nk = int(data[1])\ncoins = [int(x) for x in data[2:2 + k]]\ninfinity = amount + 1\nbest = [0] + [infinity] * amount\nfor value in range(1, amount + 1):\n    for coin in coins:\n        if coin <= value and best[value - coin] + 1 < best[value]:\n            best[value] = best[value - coin] + 1\nprint(-1 if best[amount] == infinity else best[amount])\n"
+          "referenceSolution": "import sys\n\ndata = sys.stdin.read().split()\namount = int(data[0])\nk = int(data[1])\ncoins = [int(x) for x in data[2:2 + k]]\ninfinity = amount + 1\nbest = [0] + [infinity] * amount\nfor value in range(1, amount + 1):\n    for coin in coins:\n        if coin <= value and best[value - coin] + 1 < best[value]:\n            best[value] = best[value - coin] + 1\nprint(-1 if best[amount] == infinity else best[amount])\n",
+          "difficulty": 2
         },
         {
           "id": "python-20-3",
@@ -10072,7 +10137,8 @@
             "For each position, look back at every earlier position holding a smaller value.",
             "The answer is the largest value in the table, not the value in the last cell."
           ],
-          "referenceSolution": "import sys\n\ndata = sys.stdin.read().split()\nn = int(data[0])\nvalues = [int(x) for x in data[1:1 + n]]\nbest = [1] * n\nfor i in range(n):\n    for j in range(i):\n        if values[j] < values[i] and best[j] + 1 > best[i]:\n            best[i] = best[j] + 1\nprint(max(best))\n"
+          "referenceSolution": "import sys\n\ndata = sys.stdin.read().split()\nn = int(data[0])\nvalues = [int(x) for x in data[1:1 + n]]\nbest = [1] * n\nfor i in range(n):\n    for j in range(i):\n        if values[j] < values[i] and best[j] + 1 > best[i]:\n            best[i] = best[j] + 1\nprint(max(best))\n",
+          "difficulty": 3
         }
       ],
       "theory": [
@@ -10898,7 +10964,8 @@
             "Keep a running total instead of storing the values",
             "Print the total once, after the loop"
           ],
-          "referenceSolution": "import sys\n\ndata = sys.stdin.read().split()\nn = int(data[0])\ntotal = sum(int(v) for v in data[1:1 + n])\nprint(total)\n"
+          "referenceSolution": "import sys\n\ndata = sys.stdin.read().split()\nn = int(data[0])\ntotal = sum(int(v) for v in data[1:1 + n])\nprint(total)\n",
+          "difficulty": 2
         },
         {
           "id": "python-22-2",
@@ -10925,7 +10992,8 @@
             "Add each value as it arrives, no count needed",
             "Print the total once the input is exhausted"
           ],
-          "referenceSolution": "import sys\n\ntotal = 0\nfor token in sys.stdin.read().split():\n    total += int(token)\nprint(total)\n"
+          "referenceSolution": "import sys\n\ntotal = 0\nfor token in sys.stdin.read().split():\n    total += int(token)\nprint(total)\n",
+          "difficulty": 1
         },
         {
           "id": "python-22-3",
@@ -10952,7 +11020,8 @@
             "Pad the name with spaces on the right up to 10 columns",
             "Pad the number with spaces on the left up to 5 columns"
           ],
-          "referenceSolution": "import sys\n\nlines = sys.stdin.read().split(\"\\n\")\nn = int(lines[0])\nfor i in range(1, n + 1):\n    name, value = lines[i].split()\n    print(f\"{name:<10}|{int(value):>5}\")\n"
+          "referenceSolution": "import sys\n\nlines = sys.stdin.read().split(\"\\n\")\nn = int(lines[0])\nfor i in range(1, n + 1):\n    name, value = lines[i].split()\n    print(f\"{name:<10}|{int(value):>5}\")\n",
+          "difficulty": 3
         }
       ],
       "theory": [
@@ -11395,7 +11464,8 @@
             "Look closely at where the range or the loop condition ends.",
             "An inclusive bound needs <= or ..=; the exclusive form stops one value early."
           ],
-          "referenceSolution": "n = int(input())\nfor i in range(1, n + 1):\n    print(i)"
+          "referenceSolution": "n = int(input())\nfor i in range(1, n + 1):\n    print(i)",
+          "difficulty": 3
         },
         {
           "id": "python-23-2",
@@ -11438,7 +11508,8 @@
             "What does the remainder of an even number equal?",
             "Check which comparison the Even branch uses."
           ],
-          "referenceSolution": "n = int(input())\nprint(\"Even\" if n % 2 == 0 else \"Odd\")"
+          "referenceSolution": "n = int(input())\nprint(\"Even\" if n % 2 == 0 else \"Odd\")",
+          "difficulty": 1
         },
         {
           "id": "python-23-3",
@@ -11477,7 +11548,8 @@
             "What value does the accumulator start at?",
             "A maximum needs a starting point below every input."
           ],
-          "referenceSolution": "print(max(map(int, input().split())))"
+          "referenceSolution": "print(max(map(int, input().split())))",
+          "difficulty": 2
         }
       ],
       "theory": [
@@ -11904,7 +11976,8 @@
             "A map applies one expression to every value",
             "Print one result per line"
           ],
-          "referenceSolution": "import sys\n\ndata = sys.stdin.read().split()\nn = int(data[0])\nvalues = [int(v) for v in data[1:1 + n]]\nfor doubled in map(lambda v: v * 2, values):\n    print(doubled)\n"
+          "referenceSolution": "import sys\n\ndata = sys.stdin.read().split()\nn = int(data[0])\nvalues = [int(v) for v in data[1:1 + n]]\nfor doubled in map(lambda v: v * 2, values):\n    print(doubled)\n",
+          "difficulty": 2
         },
         {
           "id": "python-24-2",
@@ -11931,7 +12004,8 @@
             "A filter keeps the values whose predicate is true",
             "Keep the original order and print one per line"
           ],
-          "referenceSolution": "import sys\n\ndata = sys.stdin.read().split()\nn = int(data[0])\nthreshold = int(data[1])\nvalues = [int(v) for v in data[2:2 + n]]\nfor kept in filter(lambda v: v >= threshold, values):\n    print(kept)\n"
+          "referenceSolution": "import sys\n\ndata = sys.stdin.read().split()\nn = int(data[0])\nthreshold = int(data[1])\nvalues = [int(v) for v in data[2:2 + n]]\nfor kept in filter(lambda v: v >= threshold, values):\n    print(kept)\n",
+          "difficulty": 3
         },
         {
           "id": "python-24-3",
@@ -11958,7 +12032,8 @@
             "A fold or a reduce accumulates a single number",
             "Pick a type wide enough: squares outgrow 32 bits quickly"
           ],
-          "referenceSolution": "import sys\n\ndata = sys.stdin.read().split()\nn = int(data[0])\nvalues = [int(v) for v in data[1:1 + n]]\nprint(sum(v * v for v in values))\n"
+          "referenceSolution": "import sys\n\ndata = sys.stdin.read().split()\nn = int(data[0])\nvalues = [int(v) for v in data[1:1 + n]]\nprint(sum(v * v for v in values))\n",
+          "difficulty": 1
         }
       ],
       "theory": [
@@ -12784,7 +12859,8 @@
             "Too small means move the left pointer; too big means move the right one",
             "Each element is visited once, so the scan is linear"
           ],
-          "referenceSolution": "import sys\n\ndata = sys.stdin.read().split()\nn = int(data[0])\nvalues = [int(v) for v in data[1:1 + n]]\ntarget = int(data[1 + n])\nleft, right = 0, n - 1\nwhile left < right:\n    total = values[left] + values[right]\n    if total == target:\n        print(f\"{values[left]} {values[right]}\")\n        break\n    if total < target:\n        left += 1\n    else:\n        right -= 1\nelse:\n    print(\"none\")\n"
+          "referenceSolution": "import sys\n\ndata = sys.stdin.read().split()\nn = int(data[0])\nvalues = [int(v) for v in data[1:1 + n]]\ntarget = int(data[1 + n])\nleft, right = 0, n - 1\nwhile left < right:\n    total = values[left] + values[right]\n    if total == target:\n        print(f\"{values[left]} {values[right]}\")\n        break\n    if total < target:\n        left += 1\n    else:\n        right -= 1\nelse:\n    print(\"none\")\n",
+          "difficulty": 3
         },
         {
           "id": "python-26-2",
@@ -12811,7 +12887,8 @@
             "Each step adds the entering number and drops the leaving one",
             "If k is larger than N there is no window at all"
           ],
-          "referenceSolution": "import sys\n\ndata = sys.stdin.read().split()\nn = int(data[0])\nk = int(data[1])\nvalues = [int(v) for v in data[2:2 + n]]\nif k > n:\n    print(\"none\")\nelse:\n    window = sum(values[:k])\n    best = window\n    for i in range(k, n):\n        window += values[i] - values[i - k]\n        if window > best:\n            best = window\n    print(best)\n"
+          "referenceSolution": "import sys\n\ndata = sys.stdin.read().split()\nn = int(data[0])\nk = int(data[1])\nvalues = [int(v) for v in data[2:2 + n]]\nif k > n:\n    print(\"none\")\nelse:\n    window = sum(values[:k])\n    best = window\n    for i in range(k, n):\n        window += values[i] - values[i - k]\n        if window > best:\n            best = window\n    print(best)\n",
+          "difficulty": 2
         },
         {
           "id": "python-26-3",
@@ -12838,7 +12915,8 @@
             "Mismatch means no; meeting in the middle means yes",
             "A single letter is a palindrome of itself"
           ],
-          "referenceSolution": "word = input().strip()\nleft, right = 0, len(word) - 1\nanswer = \"yes\"\nwhile left < right:\n    if word[left] != word[right]:\n        answer = \"no\"\n        break\n    left += 1\n    right -= 1\nprint(answer)\n"
+          "referenceSolution": "word = input().strip()\nleft, right = 0, len(word) - 1\nanswer = \"yes\"\nwhile left < right:\n    if word[left] != word[right]:\n        answer = \"no\"\n        break\n    left += 1\n    right -= 1\nprint(answer)\n",
+          "difficulty": 1
         }
       ],
       "theory": [
@@ -13265,7 +13343,8 @@
             "Keep the first interval that starts at or after the end of the last one taken",
             "The count of kept intervals is the answer"
           ],
-          "referenceSolution": "import sys\n\ndata = sys.stdin.read().split()\nn = int(data[0])\nintervals = []\nfor i in range(n):\n    start = int(data[1 + 2 * i])\n    end = int(data[2 + 2 * i])\n    intervals.append((start, end))\nintervals.sort(key=lambda iv: iv[1])\ncount = 0\nlast_end = None\nfor start, end in intervals:\n    if last_end is None or start >= last_end:\n        count += 1\n        last_end = end\nprint(count)\n"
+          "referenceSolution": "import sys\n\ndata = sys.stdin.read().split()\nn = int(data[0])\nintervals = []\nfor i in range(n):\n    start = int(data[1 + 2 * i])\n    end = int(data[2 + 2 * i])\n    intervals.append((start, end))\nintervals.sort(key=lambda iv: iv[1])\ncount = 0\nlast_end = None\nfor start, end in intervals:\n    if last_end is None or start >= last_end:\n        count += 1\n        last_end = end\nprint(count)\n",
+          "difficulty": 3
         },
         {
           "id": "python-27-2",
@@ -13292,7 +13371,8 @@
             "Walk both lists at once: an arrival before the next departure needs a new platform",
             "The peak of the running count is the answer"
           ],
-          "referenceSolution": "import sys\n\ndata = sys.stdin.read().split()\nn = int(data[0])\narrivals = [int(v) for v in data[1:1 + n]]\ndepartures = [int(v) for v in data[1 + n:1 + 2 * n]]\narrivals.sort()\ndepartures.sort()\nused = 0\npeak = 0\ni = j = 0\nwhile i < n:\n    if j < n and departures[j] < arrivals[i]:\n        used -= 1\n        j += 1\n    else:\n        used += 1\n        i += 1\n        peak = max(peak, used)\nprint(peak)\n"
+          "referenceSolution": "import sys\n\ndata = sys.stdin.read().split()\nn = int(data[0])\narrivals = [int(v) for v in data[1:1 + n]]\ndepartures = [int(v) for v in data[1 + n:1 + 2 * n]]\narrivals.sort()\ndepartures.sort()\nused = 0\npeak = 0\ni = j = 0\nwhile i < n:\n    if j < n and departures[j] < arrivals[i]:\n        used -= 1\n        j += 1\n    else:\n        used += 1\n        i += 1\n        peak = max(peak, used)\nprint(peak)\n",
+          "difficulty": 2
         },
         {
           "id": "python-27-3",
@@ -13319,7 +13399,8 @@
             "Square the result of the smaller power, then multiply by the base if the exponent was odd",
             "Apply the modulus at every step to keep the numbers small"
           ],
-          "referenceSolution": "import sys\n\ndata = sys.stdin.read().split()\na = int(data[0])\nb = int(data[1])\nm = int(data[2])\n\nresult = 1 % m\nbase = a % m\nexp = b\nwhile exp > 0:\n    if exp % 2 == 1:\n        result = (result * base) % m\n    base = (base * base) % m\n    exp //= 2\nprint(result)\n"
+          "referenceSolution": "import sys\n\ndata = sys.stdin.read().split()\na = int(data[0])\nb = int(data[1])\nm = int(data[2])\n\nresult = 1 % m\nbase = a % m\nexp = b\nwhile exp > 0:\n    if exp % 2 == 1:\n        result = (result * base) % m\n    base = (base * base) % m\n    exp //= 2\nprint(result)\n",
+          "difficulty": 1
         }
       ],
       "theory": [

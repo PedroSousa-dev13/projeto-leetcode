@@ -83,6 +83,7 @@ public class LessonCatalog : ILessonCatalog
         "java" => CodingLanguage.Java,
         "cpp" => CodingLanguage.Cpp,
         "rust" => CodingLanguage.Rust,
+        "php" => CodingLanguage.Php,
         _ => throw new InvalidOperationException($"Linguagem desconhecida nas lições: {slug}")
     };
 

@@ -15,9 +15,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FOLDER = ROOT / "CodeQuest" / "Content" / "lessons"
-SOURCE = FOLDER / "lessons.json"      # portugues (fonte escrita a mao)
-PT_OUT = FOLDER / "lessons.pt.json"
-EN_OUT = FOLDER / "lessons.json"
+PT_OUT = FOLDER / "lessons.pt.json"    # portugues (fonte escrita a mao)
+EN_OUT = FOLDER / "lessons.json"       # ingles (gerado por este script)
+# A fonte e o ficheiro portugues. Na primeira vez ainda nao existe: usa-se o
+# lessons.json antigo, que estava escrito em portugues.
+SOURCE = PT_OUT if PT_OUT.exists() else EN_OUT
 
 PROSE = {
     # ---- licao 1 ----
@@ -653,8 +655,13 @@ def translate(value: str, where: str, problems: list[str]) -> str:
 
 def main() -> int:
     data = json.loads(SOURCE.read_text(encoding="utf-8"))
-    PT_OUT.write_text(
-        json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    first = data["lessons"][0]["tagline"]
+    if not PT_MARK.search(first):
+        print(f"a fonte {SOURCE.name} nao esta em portugues: {first[:60]!r}")
+        return 1
+    if SOURCE != PT_OUT:
+        PT_OUT.write_text(
+            json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     problems: list[str] = []
     for lesson in data["lessons"]:

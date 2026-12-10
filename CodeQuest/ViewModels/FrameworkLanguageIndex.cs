@@ -18,6 +18,7 @@ public static class FrameworkLanguageIndex
         "Java" => TechnologyIconCatalog.ForLanguage(CodingLanguage.Java),
         "Rust" => TechnologyIconCatalog.ForLanguage(CodingLanguage.Rust),
         "C++" => TechnologyIconCatalog.ForLanguage(CodingLanguage.Cpp),
+        "PHP" => TechnologyIconCatalog.ForLanguage(CodingLanguage.Php),
         "SQL" => TechnologyIconCatalog.ForFramework("postgresql"),
         _ => ""
     };
@@ -29,6 +30,7 @@ public static class FrameworkLanguageIndex
         "Java" => CodingLanguage.Java.AccentColor(),
         "Rust" => CodingLanguage.Rust.AccentColor(),
         "C++" => CodingLanguage.Cpp.AccentColor(),
+        "PHP" => CodingLanguage.Php.AccentColor(),
         "SQL" => "#336791",
         _ => "#E3A857"
     };

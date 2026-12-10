@@ -51,6 +51,24 @@ public class ContentTranslationTests
     }
 
     [Fact]
+    public void A_question_that_opens_with_code_translates_its_closing_question()
+    {
+        LocalizationService.Set(AppLanguage.Pt);
+        try
+        {
+            var level = new LevelCatalog().Get(CodingLanguage.Cpp).Levels.First(l => l.Id == 7);
+            var question = level.TheoryQuestions.First(q => q.Prompt.Contains("void inc(int& n)"));
+
+            Assert.Contains("void inc(int& n)", question.Prompt);
+            Assert.EndsWith("Quanto vale x depois disto?", question.Prompt);
+        }
+        finally
+        {
+            LocalizationService.Set(AppLanguage.Pt);
+        }
+    }
+
+    [Fact]
     public void The_derived_question_header_is_translated_and_its_code_survives()
     {
         LocalizationService.Set(AppLanguage.Pt);

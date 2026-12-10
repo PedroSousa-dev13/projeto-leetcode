@@ -45,8 +45,12 @@ RUNNERS = {
 FWEX = HERE / "framework_exercises"
 LARAVEL_1 = (FWEX / "fw-laravel-1.php").read_text(encoding="utf-8")
 LARAVEL_2 = (FWEX / "fw-laravel-2.php").read_text(encoding="utf-8")
+LARAVEL_3 = (FWEX / "fw-laravel-3.php").read_text(encoding="utf-8")
+LARAVEL_4 = (FWEX / "fw-laravel-4.php").read_text(encoding="utf-8")
 SYMFONY_1 = (FWEX / "fw-symfony-1.php").read_text(encoding="utf-8")
 SYMFONY_2 = (FWEX / "fw-symfony-2.php").read_text(encoding="utf-8")
+SYMFONY_3 = (FWEX / "fw-symfony-3.php").read_text(encoding="utf-8")
+SYMFONY_4 = (FWEX / "fw-symfony-4.php").read_text(encoding="utf-8")
 
 
 def problem(pid, title, description, starter, xp, hints, reference, inputs):
@@ -515,6 +519,35 @@ NEW_TRACKS = [
                  "No placeholders here\nname=Ada",
                  "{{ a }}{{ b }}\na=1\nb=2"],
             ),
+            problem(
+                "fw-laravel-3", "Container resolution",
+                "A container builds a bean by building its dependencies first. Read lines "
+                "'bean=dep1,dep2' and then the bean to create. Print the creation order, one bean "
+                "per line, dependencies before the bean that needs them. Print error when a "
+                "dependency is unknown or the graph has a cycle.",
+                "<?php\n\n// resolve o grafo de dependencias\n", 45,
+                ["Resolve depth-first and add a bean only after its dependencies.",
+                 "Keep a visiting set to detect a cycle instead of recursing forever."],
+                LARAVEL_3,
+                ["service=repository\nrepository=connection\nconnection=\nservice",
+                 "a=b\nb=a\na",
+                 "handler=repo\nrepo=missing\nhandler",
+                 "solo=\nsolo"],
+            ),
+            problem(
+                "fw-laravel-4", "Form validation",
+                "A form request validates input. Read rule lines 'field=type' (int, required or "
+                "alpha) and then value lines 'field=value'. Print valid when all pass, otherwise "
+                "print 'invalid: field' for the first failing field in rule order.",
+                "<?php\n\n// valida o formulario\n", 35,
+                ["required means non-empty, int means a whole number, alpha means letters only.",
+                 "Fields are checked in the order the rules were declared."],
+                LARAVEL_4,
+                ["name=required\nage=int\nname=Ada\nage=36",
+                 "name=required\nage=int\nname=\nage=36",
+                 "name=alpha\nage=int\nname=Ada3\nage=36",
+                 "name=required\nage=int\nname=Ada\nage=abc"],
+            ),
         ],
     },
     {
@@ -547,6 +580,36 @@ NEW_TRACKS = [
                  "Total: {{ total }} {{ currency }}\ntotal=42",
                  "No placeholders here\nname=Ada",
                  "{{ a }}{{ b }}\na=1\nb=2"],
+            ),
+            problem(
+                "fw-symfony-3", "Service resolution",
+                "A container builds a service by building its dependencies first. Read lines "
+                "'service=dep1,dep2' and then the service to create. Print the creation order, "
+                "one service per line, dependencies before the service that needs them. Print "
+                "error when a dependency is unknown or the graph has a cycle.",
+                "<?php\n\n// resolve o grafo de servicos\n", 45,
+                ["Resolve depth-first and add a service only after its dependencies.",
+                 "Keep a visiting set to detect a cycle instead of recursing forever."],
+                SYMFONY_3,
+                ["service=repository\nrepository=connection\nconnection=\nservice",
+                 "a=b\nb=a\na",
+                 "handler=repo\nrepo=missing\nhandler",
+                 "solo=\nsolo"],
+            ),
+            problem(
+                "fw-symfony-4", "Event dispatcher",
+                "An event dispatcher calls listeners sorted by priority. Read listener lines "
+                "'name=priority' and then an event name. Print the listener names in call order "
+                "(highest priority first, ties broken by declaration order), separated by spaces, "
+                "or none when there are no listeners.",
+                "<?php\n\n// ordena os listeners por prioridade\n", 35,
+                ["Sort by priority descending; keep declaration order on ties.",
+                 "The event name is the last line without '='."],
+                SYMFONY_4,
+                ["log=1\naudit=3\nnotify=3\nevent",
+                 "a=5\nb=1\nevent",
+                 "single=10\nevent",
+                 "x=2\ny=2\nevent"],
             ),
         ],
     },

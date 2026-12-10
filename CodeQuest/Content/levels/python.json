@@ -2990,7 +2990,7 @@
             "9"
           ],
           "correctIndex": 1,
-          "explanation": "Arrays are zero-indexed, so index 0 holds the 1(ordinal-suffix) value: 10.",
+          "explanation": "Lists are zero-indexed, so index 0 holds the first value: 10.",
           "xpReward": 15
         },
         {
@@ -3003,7 +3003,7 @@
             "19"
           ],
           "correctIndex": 2,
-          "explanation": "Arrays are zero-indexed, so index 1 holds the 2(ordinal-suffix) value: 20.",
+          "explanation": "Lists are zero-indexed, so index 1 holds the second value: 20.",
           "xpReward": 15
         },
         {
@@ -3016,7 +3016,7 @@
             "30"
           ],
           "correctIndex": 3,
-          "explanation": "Arrays are zero-indexed, so index 2 holds the 3(ordinal-suffix) value: 30.",
+          "explanation": "Lists are zero-indexed, so index 2 holds the third value: 30.",
           "xpReward": 15
         },
         {
@@ -3341,7 +3341,7 @@
             "-1"
           ],
           "correctIndex": 0,
-          "explanation": "Adding only the even values () gives 0.",
+          "explanation": "There are no even numbers in the list, so the sum is 0.",
           "xpReward": 15
         },
         {

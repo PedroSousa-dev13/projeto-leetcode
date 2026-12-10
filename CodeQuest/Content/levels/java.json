@@ -2420,7 +2420,7 @@
             "n",
             "p",
             "a",
-            "No, they are immutable"
+            "java"
           ],
           "correctIndex": 1,
           "explanation": "charAt reads the character at the zero-based position given as its argument.",
@@ -2433,7 +2433,7 @@
             "C",
             "a",
             "p",
-            "No, they are immutable"
+            "pp"
           ],
           "correctIndex": 2,
           "explanation": "charAt reads the character at the zero-based position given as its argument.",
@@ -2445,7 +2445,7 @@
           "choices": [
             "v",
             "p",
-            "No, they are immutable",
+            "j",
             "a"
           ],
           "correctIndex": 3,
@@ -3037,7 +3037,7 @@
             "26"
           ],
           "correctIndex": 0,
-          "explanation": "Adding all 0 values gives 0.",
+          "explanation": "Adding all the values gives 4 + 8 + 12 = 24.",
           "xpReward": 15
         },
         {
@@ -3050,7 +3050,7 @@
             "11"
           ],
           "correctIndex": 1,
-          "explanation": "Comparing all the values, the maximum is 0.",
+          "explanation": "Comparing the values, the maximum is 12.",
           "xpReward": 15
         },
         {
@@ -3063,7 +3063,7 @@
             "19"
           ],
           "correctIndex": 2,
-          "explanation": "Adding all 0 values gives 0.",
+          "explanation": "Adding all the values gives 2 + 5 + 9 + 1 = 17.",
           "xpReward": 15
         },
         {
@@ -3076,7 +3076,7 @@
             "9"
           ],
           "correctIndex": 3,
-          "explanation": "Comparing all the values, the maximum is 0.",
+          "explanation": "Comparing the values, the maximum is 9.",
           "xpReward": 15
         },
         {
@@ -3180,7 +3180,7 @@
             "2"
           ],
           "correctIndex": 3,
-          "explanation": "Count the values below zero: there are 0.",
+          "explanation": "Two values are below zero (-5 and -2), so the answer is 2.",
           "xpReward": 15
         },
         {
@@ -3193,7 +3193,7 @@
             "4"
           ],
           "correctIndex": 0,
-          "explanation": "Count the values below zero: there are 0.",
+          "explanation": "Two values are below zero (-1 and -7), so the answer is 2.",
           "xpReward": 15
         },
         {
@@ -3206,7 +3206,7 @@
             "11"
           ],
           "correctIndex": 1,
-          "explanation": "Adding only the even values () gives 0.",
+          "explanation": "The even values are 2, 4 and 6; their sum is 12.",
           "xpReward": 15
         },
         {
@@ -3219,7 +3219,7 @@
             "-1"
           ],
           "correctIndex": 2,
-          "explanation": "Adding only the even values () gives 0.",
+          "explanation": "There are no even values, so the sum of the even elements is 0.",
           "xpReward": 15
         },
         {
@@ -3271,7 +3271,7 @@
             "2"
           ],
           "correctIndex": 2,
-          "explanation": "Arrays are zero-indexed, so index 0 holds the 1(ordinal-suffix) value: 0.",
+          "explanation": "Arrays are zero-indexed, so index 0 holds the first value: 3.",
           "xpReward": 15
         },
         {
@@ -3297,7 +3297,7 @@
             "6"
           ],
           "correctIndex": 0,
-          "explanation": "Length gives the number of elements (3), and the extra value is added to it: 4.",
+          "explanation": "Length is 3, and adding 1 gives 4.",
           "xpReward": 15
         },
         {

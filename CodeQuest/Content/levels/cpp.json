@@ -2491,9 +2491,9 @@
           "prompt": "Are std::string objects mutable?",
           "choices": [
             "No, they are immutable",
-            "a is \"catdog\"",
+            "Only inside a class",
             "Yes, they can be modified",
-            "An empty string"
+            "Only through a pointer"
           ],
           "correctIndex": 2,
           "explanation": "Yes - std::string gives you methods like += and replace to modify it in place.",
@@ -2691,7 +2691,7 @@
             "It depends on the values"
           ],
           "correctIndex": 1,
-          "explanation": "Two identical char values are equal, so == gives true.",
+          "explanation": "\"Hello\" and \"hello\" differ in case, so the comparison is false.",
           "xpReward": 15
         },
         {
@@ -3215,7 +3215,7 @@
             "11"
           ],
           "correctIndex": 2,
-          "explanation": "Adding only the even values () gives 0.",
+          "explanation": "The even values are 2, 4 and 6; their sum is 12.",
           "xpReward": 15
         },
         {
@@ -3228,7 +3228,7 @@
             "0"
           ],
           "correctIndex": 3,
-          "explanation": "Adding only the even values () gives 0.",
+          "explanation": "There are no even values, so the sum of the even elements is 0.",
           "xpReward": 15
         },
         {

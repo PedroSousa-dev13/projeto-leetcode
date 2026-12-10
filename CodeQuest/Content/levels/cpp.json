@@ -2997,7 +2997,7 @@
             "Undefined behaviour"
           ],
           "correctIndex": 3,
-          "explanation": "It wraps around",
+          "explanation": "Index 5 is past the end of the array: undefined behaviour, not a safe read.",
           "xpReward": 15
         },
         {

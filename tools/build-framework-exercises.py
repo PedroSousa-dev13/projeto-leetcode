@@ -628,11 +628,33 @@ def run_rust(code: str, stdin: str) -> str:
     return proc.stdout
 
 
+def run_php(code: str, stdin: str) -> str:
+    import shutil
+    php = shutil.which("php") or shutil.which("php.exe")
+    if not php:
+        root = Path(r"C:\Users\pedri\AppData\Local\Microsoft\WinGet\Packages")
+        if root.exists():
+            for p in root.glob("PHP.PHP.*/php.exe"):
+                php = str(p)
+                break
+    if not php:
+        raise SystemExit("php nao encontrado")
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "main.php"
+        path.write_text(code, encoding="utf-8")
+        proc = subprocess.run([php, str(path)], input=stdin,
+                              capture_output=True, text=True, timeout=20, encoding="utf-8")
+    if proc.returncode != 0:
+        raise SystemExit(f"php falhou:\n{proc.stderr}")
+    return proc.stdout
+
+
 RUNNERS = {
     "python": run_python,
     "java": run_java,
     "csharp": run_csharp,
     "rust": run_rust,
+    "php": run_php,
 }
 
 

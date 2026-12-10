@@ -13233,6 +13233,487 @@
           "xpReward": 15
         }
       ]
+    },
+    {
+      "id": 27,
+      "title": "Greedy & Divide and Conquer",
+      "description": "Greedy commits to the best local option and proves it safe; divide and conquer splits the problem into smaller copies of itself. The level covers the two properties that justify a greedy rule, the classic counterexamples where it fails, and the divide-conquer-combine pattern behind merge sort, binary search and fast exponentiation.",
+      "xpReward": 140,
+      "problems": [
+        {
+          "id": "csharp-27-1",
+          "title": "Activity Selection",
+          "description": "Read N, then N intervals given as 'start end' on separate lines. Two intervals overlap when one starts before the other ends; touching endpoints do not overlap. Choose the largest set of intervals that do not overlap and print how many were chosen. The classic sweep: order by finishing time and take each interval that starts after the last one taken.",
+          "starterCode": "var tokens = Console.In.ReadToEnd().Split(\" \\n\".ToCharArray(), StringSplitOptions.RemoveEmptyEntries);\nint n = int.Parse(tokens[0]);\nvar intervals = new List<(int start, int end)>();\nfor (int i = 0; i < n; i++)\n    intervals.Add((int.Parse(tokens[1 + 2 * i]), int.Parse(tokens[2 + 2 * i])));\n// TODO: sweep by finishing time and print the count\nConsole.WriteLine(0);\n",
+          "xpReward": 30,
+          "testCases": [
+            {
+              "input": "3\n1 3\n2 5\n4 6\n",
+              "expectedOutput": "2\n"
+            },
+            {
+              "input": "4\n1 2\n3 4\n0 6\n5 7\n",
+              "expectedOutput": "3\n"
+            },
+            {
+              "input": "2\n5 9\n1 2\n",
+              "hidden": true
+            }
+          ],
+          "hints": [
+            "Sort the intervals by their end",
+            "Keep the first interval that starts at or after the end of the last one taken",
+            "The count of kept intervals is the answer"
+          ],
+          "referenceSolution": "var tokens = Console.In.ReadToEnd().Split(\" \\n\".ToCharArray(), StringSplitOptions.RemoveEmptyEntries);\nint n = int.Parse(tokens[0]);\nvar intervals = new List<(long start, long end)>();\nfor (int i = 0; i < n; i++)\n    intervals.Add((long.Parse(tokens[1 + 2 * i]), long.Parse(tokens[2 + 2 * i])));\nintervals.Sort((a, b) => a.end.CompareTo(b.end));\nlong count = 0;\nlong lastEnd = long.MinValue;\nforeach (var iv in intervals)\n{\n    if (iv.start >= lastEnd)\n    {\n        count++;\n        lastEnd = iv.end;\n    }\n}\nConsole.WriteLine(count);\n"
+        },
+        {
+          "id": "csharp-27-2",
+          "title": "Fewest Platforms",
+          "description": "Read N, then a line with N arrival times, then a line with N departure times, given as four-digit clock values (arrival strictly before departure). A train occupies a platform from its arrival to its departure. Print the smallest number of platforms that serves every train without any train waiting for a free one.",
+          "starterCode": "var tokens = Console.In.ReadToEnd().Split(\" \\n\".ToCharArray(), StringSplitOptions.RemoveEmptyEntries);\nint n = int.Parse(tokens[0]);\nvar arrivals = tokens.Skip(1).Take(n).Select(int.Parse).ToList();\nvar departures = tokens.Skip(1 + n).Take(n).Select(int.Parse).ToList();\n// TODO: walk both sorted lists and print the peak\nConsole.WriteLine(0);\n",
+          "xpReward": 30,
+          "testCases": [
+            {
+              "input": "3\n0900 0940 0950\n0910 1200 1120\n",
+              "expectedOutput": "2\n"
+            },
+            {
+              "input": "2\n1000 1010\n1020 1030\n",
+              "expectedOutput": "2\n"
+            },
+            {
+              "input": "4\n0900 0940 0950 1100\n0910 1200 1120 1130\n",
+              "hidden": true
+            }
+          ],
+          "hints": [
+            "Sort the arrivals and the departures, each on its own",
+            "Walk both lists at once: an arrival before the next departure needs a new platform",
+            "The peak of the running count is the answer"
+          ],
+          "referenceSolution": "var tokens = Console.In.ReadToEnd().Split(\" \\n\".ToCharArray(), StringSplitOptions.RemoveEmptyEntries);\nint n = int.Parse(tokens[0]);\nvar arrivals = tokens.Skip(1).Take(n).Select(int.Parse).OrderBy(v => v).ToList();\nvar departures = tokens.Skip(1 + n).Take(n).Select(int.Parse).OrderBy(v => v).ToList();\nint used = 0;\nint peak = 0;\nint i = 0;\nint j = 0;\nwhile (i < n)\n{\n    if (j < n && departures[j] < arrivals[i])\n    {\n        used--;\n        j++;\n    }\n    else\n    {\n        used++;\n        i++;\n        peak = Math.Max(peak, used);\n    }\n}\nConsole.WriteLine(peak);\n"
+        },
+        {
+          "id": "csharp-27-3",
+          "title": "Power Modulo",
+          "description": "Read a, b and m with m at least 2. Print a to the power b, modulo m. The exponent can be large, so repeated multiplication one factor at a time is too slow: halve the exponent, square the half result, and multiply by the base only when the exponent is odd.",
+          "starterCode": "var tokens = Console.In.ReadToEnd().Split(\" \\n\".ToCharArray(), StringSplitOptions.RemoveEmptyEntries);\nlong a = long.Parse(tokens[0]);\nlong b = long.Parse(tokens[1]);\nlong m = long.Parse(tokens[2]);\n// TODO: print a**b % m by halving the exponent\nConsole.WriteLine(0);\n",
+          "xpReward": 30,
+          "testCases": [
+            {
+              "input": "2 10 1000\n",
+              "expectedOutput": "24\n"
+            },
+            {
+              "input": "3 5 7\n",
+              "expectedOutput": "5\n"
+            },
+            {
+              "input": "7 0 13\n",
+              "hidden": true
+            }
+          ],
+          "hints": [
+            "Any even exponent splits into two equal halves",
+            "Square the result of the smaller power, then multiply by the base if the exponent was odd",
+            "Apply the modulus at every step to keep the numbers small"
+          ],
+          "referenceSolution": "var tokens = Console.In.ReadToEnd().Split(\" \\n\".ToCharArray(), StringSplitOptions.RemoveEmptyEntries);\nlong a = long.Parse(tokens[0]);\nlong b = long.Parse(tokens[1]);\nlong m = long.Parse(tokens[2]);\nlong result = 1 % m;\nlong base = a % m;\nlong exp = b;\nwhile (exp > 0)\n{\n    if (exp % 2 == 1) result = (result * base) % m;\n    base = (base * base) % m;\n    exp /= 2;\n}\nConsole.WriteLine(result);\n"
+        }
+      ],
+      "theory": [
+        {
+          "id": "csharp-27-t1",
+          "prompt": "What is a greedy algorithm?",
+          "choices": [
+            "It builds the solution step by step, always taking the best option available at that moment",
+            "It tries every combination and keeps the best one",
+            "It splits the problem into smaller copies of itself",
+            "It starts from the answer and works backwards"
+          ],
+          "correctIndex": 0,
+          "explanation": "Each choice is final: nothing is revisited, which is why the local option has to be safe.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-27-t2",
+          "prompt": "Which two properties make a greedy rule correct?",
+          "choices": [
+            "Overlapping subproblems and memoisation",
+            "The greedy choice property and optimal substructure",
+            "A sorted input and a divide step",
+            "A base case and a recurrence"
+          ],
+          "correctIndex": 1,
+          "explanation": "Without the first, the first step can already be wrong; without the second, a good first step still cannot be finished.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-27-t3",
+          "prompt": "What does optimal substructure mean?",
+          "choices": [
+            "The input arrives already sorted",
+            "Each step must look ahead at every remaining option",
+            "An optimal solution is built from optimal solutions to its subproblems",
+            "The problem has exactly one optimal answer"
+          ],
+          "correctIndex": 2,
+          "explanation": "Substructure is the licence to decide one piece at a time without losing the best whole.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-27-t4",
+          "prompt": "What is the exchange argument?",
+          "choices": [
+            "A loop that swaps neighbours until the sequence is sorted",
+            "A way to trade elements between two arrays of equal size",
+            "A proof that averages two answers to get a third",
+            "A proof that swapping any other first choice for the greedy one cannot improve the result"
+          ],
+          "correctIndex": 3,
+          "explanation": "The exchange shows the greedy step is safe, not merely convenient.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-27-t5",
+          "prompt": "Which of these problems is solved greedily?",
+          "choices": [
+            "Choosing the activity that finishes earliest among those still compatible",
+            "0/1 knapsack with arbitrary weights",
+            "Longest common subsequence",
+            "Edit distance between two words"
+          ],
+          "correctIndex": 0,
+          "explanation": "The other three are dynamic programming: the subproblems overlap, so greedy cannot see the whole picture.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-27-t6",
+          "prompt": "Why does greedy fail on the 0/1 knapsack?",
+          "choices": [
+            "The weights cannot be put in order",
+            "A locally best item can block a better combination of lighter items",
+            "The values are too small to compare",
+            "It needs a priority queue to work at all"
+          ],
+          "correctIndex": 1,
+          "explanation": "Taking the best density first can fill the bag in a way that no later item can improve.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-27-t7",
+          "prompt": "What is the first step of activity selection?",
+          "choices": [
+            "Sort the activities by starting time",
+            "Sort the activities by duration",
+            "Sort the activities by finishing time",
+            "Sort the activities by value"
+          ],
+          "correctIndex": 2,
+          "explanation": "Finishing earliest leaves the most room for everything that comes after.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-27-t8",
+          "prompt": "When does greedy coin change return the fewest coins?",
+          "choices": [
+            "Always, whatever the denominations are",
+            "Only when every denomination divides the next",
+            "Never; coin change is always dynamic programming",
+            "When the smallest fitting coin is always at least as good as any combination below it"
+          ],
+          "correctIndex": 3,
+          "explanation": "Canonical systems make the shortcut safe; others need the full table.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-27-t9",
+          "prompt": "What is divide and conquer?",
+          "choices": [
+            "Split the problem into smaller copies of itself, solve them, and combine the answers",
+            "Take the best local option at every step",
+            "Try all possible orders and keep the best",
+            "Reduce the problem to a search on a graph"
+          ],
+          "correctIndex": 0,
+          "explanation": "The three phases - divide, conquer, combine - are the whole shape of the technique.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-27-t10",
+          "prompt": "What are the three phases of divide and conquer, in order?",
+          "choices": [
+            "Sort, scan, print",
+            "Divide, conquer, combine",
+            "Split, hash, reduce",
+            "Divide, explore, prune"
+          ],
+          "correctIndex": 1,
+          "explanation": "Exploring and pruning belong to search; divide and conquer solves both halves the same way.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-27-t11",
+          "prompt": "Which classic sort is divide and conquer?",
+          "choices": [
+            "Insertion sort",
+            "Selection sort",
+            "Merge sort",
+            "Bubble sort"
+          ],
+          "correctIndex": 2,
+          "explanation": "Merge sort splits in half, sorts each half, and merges; the others work in place on the whole sequence.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-27-t12",
+          "prompt": "What is the base case of a recursion for?",
+          "choices": [
+            "To choose the pivot element",
+            "To decide which half to keep",
+            "To count the total number of steps",
+            "To stop when the piece is small enough to answer directly"
+          ],
+          "correctIndex": 3,
+          "explanation": "Without a base case the division never ends; with it, the direct answer is the seed.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-27-t13",
+          "prompt": "What does the combine phase of merge sort do?",
+          "choices": [
+            "Merges two sorted halves into one sorted sequence",
+            "Picks a pivot and partitions around it",
+            "Swaps neighbouring pairs until sorted",
+            "Counts the elements in each half"
+          ],
+          "correctIndex": 0,
+          "explanation": "Both halves are already ordered, so one pass with two pointers produces the whole.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-27-t14",
+          "prompt": "Why is the merge of two sorted halves linear?",
+          "choices": [
+            "Both halves are already the final answer",
+            "Each step advances the pointer in one of the two halves",
+            "The two halves always have the same length",
+            "Merging runs on a background thread"
+          ],
+          "correctIndex": 1,
+          "explanation": "Every comparison consumes one element, so the number of steps equals the number of elements.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-27-t15",
+          "prompt": "What does the master theorem describe?",
+          "choices": [
+            "Which pivot produces the most balanced partition",
+            "The maximum depth of any recursion",
+            "How the running time of a divide-and-conquer recurrence behaves",
+            "How to sort without comparisons"
+          ],
+          "correctIndex": 2,
+          "explanation": "The recurrence says how the work splits; the theorem turns it into a cost.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-27-t16",
+          "prompt": "A recurrence of T(n) = 2T(n/2) + O(n) describes the cost of which algorithm?",
+          "choices": [
+            "Binary search",
+            "Insertion into a sorted array",
+            "Naive recursive Fibonacci",
+            "Merge sort"
+          ],
+          "correctIndex": 3,
+          "explanation": "Two halves plus a linear merge is exactly the merge sort shape.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-27-t17",
+          "prompt": "What does binary search divide?",
+          "choices": [
+            "The range of positions that could still hold the target",
+            "The array into two halves that are both searched",
+            "The comparisons into two separate passes",
+            "The problem into independent subproblems"
+          ],
+          "correctIndex": 0,
+          "explanation": "Only one half survives each step, which is where the logarithm comes from.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-27-t18",
+          "prompt": "Which computation is done by square-and-multiply?",
+          "choices": [
+            "A square root to many decimal places",
+            "A large power with a logarithmic number of multiplications",
+            "A test for whether a number is a perfect square",
+            "A count of the divisors of a number"
+          ],
+          "correctIndex": 1,
+          "explanation": "Halving the exponent each squaring is divide and conquer applied to arithmetic.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-27-t19",
+          "prompt": "What does modular exponentiation avoid?",
+          "choices": [
+            "Negative exponents",
+            "The need for the base to be prime",
+            "Numbers that grow beyond any useful size during the calculation",
+            "Division by zero"
+          ],
+          "correctIndex": 2,
+          "explanation": "The modulus is applied at every step, so the operands never leave a fixed range.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-27-t20",
+          "prompt": "What is the closest pair of points problem?",
+          "choices": [
+            "Grouping the points by their coordinates",
+            "Finding a pair whose distance equals a given value",
+            "Counting how many pairs share an x coordinate",
+            "Finding the two nearest points among a set in the plane"
+          ],
+          "correctIndex": 3,
+          "explanation": "The clever part is the combine: only a narrow strip beside the dividing line needs checking.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-27-t21",
+          "prompt": "What makes the combine step of closest pair work?",
+          "choices": [
+            "Only points within the current best distance of the dividing line need checking",
+            "Both halves are re-sorted by y on every merge",
+            "Every pair is compared one final time",
+            "The points are rounded to integers"
+          ],
+          "correctIndex": 0,
+          "explanation": "Better than the best half-pair is impossible outside the strip, so the strip is all the combine sees.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-27-t22",
+          "prompt": "What does inversion counting measure?",
+          "choices": [
+            "How many times each value appears",
+            "How far a sequence is from being sorted, counted in pairs that are out of order",
+            "The number of distinct values",
+            "The length of the longest run"
+          ],
+          "correctIndex": 1,
+          "explanation": "Each inversion is a pair that a sort would have to swap relative to each other.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-27-t23",
+          "prompt": "Which sort's combine step can count inversions as it runs?",
+          "choices": [
+            "Quick sort",
+            "Heap sort",
+            "Merge sort",
+            "Counting sort by key alone"
+          ],
+          "correctIndex": 2,
+          "explanation": "While merging, every element taken from the right half before the left one is an inversion.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-27-t24",
+          "prompt": "What is tail recursion?",
+          "choices": [
+            "A recursion that calls itself twice",
+            "A recursion with no base case",
+            "A recursion that only works on lists",
+            "A recursion whose last action is the recursive call, so no work waits for it to return"
+          ],
+          "correctIndex": 3,
+          "explanation": "Nothing is pending, so the current frame can be replaced instead of stacked.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-27-t25",
+          "prompt": "Why can a compiler turn tail recursion into a loop?",
+          "choices": [
+            "No pending work remains, so the stack frame can be reused",
+            "It detects the pattern and caches the answer",
+            "The recursion is bounded by a constant",
+            "Each call is independent of the previous one"
+          ],
+          "correctIndex": 0,
+          "explanation": "A loop that updates the parameters expresses exactly the same steps.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-27-t26",
+          "prompt": "What separates greedy from dynamic programming?",
+          "choices": [
+            "Greedy is recursive and dynamic programming is not",
+            "Greedy commits to each choice; dynamic programming keeps every viable choice alive",
+            "Dynamic programming always runs faster",
+            "Greedy needs the input sorted and dynamic programming does not"
+          ],
+          "correctIndex": 1,
+          "explanation": "One decision per step versus one table per subproblem: that is the whole difference.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-27-t27",
+          "prompt": "When is divide and conquer the wrong tool?",
+          "choices": [
+            "When the input is too large to sort",
+            "When the answer is a single number",
+            "When the subproblems share pieces, so the same work is done twice",
+            "When the combine step is cheap"
+          ],
+          "correctIndex": 2,
+          "explanation": "Shared pieces mean overlapping subproblems, which is the case for dynamic programming instead.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-27-t28",
+          "prompt": "What does the recursion tree show?",
+          "choices": [
+            "The exact number of comparisons at runtime",
+            "The order in which values are printed",
+            "The memory layout of the call stack",
+            "The size of each subproblem and how the work is distributed across the levels"
+          ],
+          "correctIndex": 3,
+          "explanation": "The tree turns the recurrence into a picture: cost per level times number of levels.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-27-t29",
+          "prompt": "Which problem is the greedy classic with deadlines?",
+          "choices": [
+            "Choosing jobs by profit, each before its deadline",
+            "Running the shortest job last",
+            "Giving every job the same time slice",
+            "Starting every job at the same time"
+          ],
+          "correctIndex": 0,
+          "explanation": "Pick the best job that still fits a free slot before its deadline; the slot, not the order, is the resource.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-27-t30",
+          "prompt": "What does a fractional knapsack allow that a 0/1 knapsack does not?",
+          "choices": [
+            "Taking the items in any order",
+            "Taking part of an item",
+            "Skipping the lightest item",
+            "Carrying more than the capacity"
+          ],
+          "correctIndex": 1,
+          "explanation": "Fractions make the density order safe: taking the best density first never blocks a better whole.",
+          "xpReward": 15
+        }
+      ]
     }
   ]
 }

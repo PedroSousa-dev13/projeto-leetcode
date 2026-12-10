@@ -25,20 +25,20 @@ public class LevelCatalogTests
             var content = catalog.Get(language);
             if (language == CodingLanguage.Rust)
             {
-                // 4 originais + 8 modulos base (5-12) + Big-O (13) + 7 de Estruturas de Dados + piloto do formato (21) + I/O (22) + depuracao (23) + idiomas modernos (24) + concorrencia (25) + entrevista (26)
-                Assert.Equal(26, content.Levels.Count);
-                Assert.Equal(74, content.Levels.Sum(l => l.Problems.Count));
-                Assert.Equal(780, content.Levels.Sum(l => l.TheoryQuestions.Count));
+                // 4 originais + 8 modulos base (5-12) + Big-O (13) + 7 de Estruturas de Dados + piloto do formato (21) + I/O (22) + depuracao (23) + idiomas modernos (24) + concorrencia (25) + entrevista (26) + greedy (27)
+                Assert.Equal(27, content.Levels.Count);
+                Assert.Equal(77, content.Levels.Sum(l => l.Problems.Count));
+                Assert.Equal(810, content.Levels.Sum(l => l.TheoryQuestions.Count));
             }
             else
             {
-                // 12 originais + Big-O (13) + 7 de Estruturas de Dados + piloto do formato (21) + I/O (22) + depuracao (23) + idiomas modernos (24) + concorrencia (25) + entrevista (26)
-                Assert.Equal(26, content.Levels.Count);
-                // 39 problemas de escrita + tarefas de depuracao + 3 de Big-O + 21 de Estruturas de Dados + 3 de I/O + 3 de depuracao + 3 de idiomas modernos + 3 de entrevista
+                // 12 originais + Big-O (13) + 7 de Estruturas de Dados + piloto do formato (21) + I/O (22) + depuracao (23) + idiomas modernos (24) + concorrencia (25) + entrevista (26) + greedy (27)
+                Assert.Equal(27, content.Levels.Count);
+                // 39 problemas de escrita + tarefas de depuracao + 3 de Big-O + 21 de Estruturas de Dados + 3 de I/O + 3 de depuracao + 3 de idiomas modernos + 3 de entrevista + 3 de greedy
                 // (a concorrencia e so teoria: nao conta aqui)
-                var expectedProblems = language == CodingLanguage.Cpp ? 77 : 78;
+                var expectedProblems = language == CodingLanguage.Cpp ? 80 : 81;
                 Assert.Equal(expectedProblems, content.Levels.Sum(l => l.Problems.Count));
-                Assert.Equal(780, content.Levels.Sum(l => l.TheoryQuestions.Count));
+                Assert.Equal(810, content.Levels.Sum(l => l.TheoryQuestions.Count));
             }
 
             // Toda a linguagem tem pratica de depuracao; sem ela o credito parcial nao existe.

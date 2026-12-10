@@ -3001,7 +3001,7 @@
             "ArrayIndexOutOfBoundsException"
           ],
           "correctIndex": 3,
-          "explanation": "It wraps around",
+          "explanation": "Reading index 5 of a 5-element array throws ArrayIndexOutOfBoundsException.",
           "xpReward": 15
         },
         {

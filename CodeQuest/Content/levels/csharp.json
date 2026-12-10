@@ -11872,6 +11872,487 @@
           "xpReward": 15
         }
       ]
+    },
+    {
+      "id": 24,
+      "title": "Modern Idioms",
+      "description": "Modern languages trade ceremony for intent: generics, type inference, lambdas and streams, optionals, and immutability. The problems put the functional trio to work - map, filter, fold - in the idiom of each language.",
+      "xpReward": 140,
+      "problems": [
+        {
+          "id": "csharp-24-1",
+          "title": "Double the Line",
+          "description": "Read N, then N whole numbers. Print each of them doubled, one per line. The doubling is one expression applied to every value, not a hand-written loop body.",
+          "starterCode": "var tokens = Console.In.ReadToEnd().Split((char[])null!, StringSplitOptions.RemoveEmptyEntries);\nint n = int.Parse(tokens[0]);\nvar values = tokens.Skip(1).Take(n).Select(long.Parse).ToList();\n// TODO: print each value doubled, one per line\n",
+          "xpReward": 30,
+          "testCases": [
+            {
+              "input": "3\n1 2 3\n",
+              "expectedOutput": "2\n4\n6\n"
+            },
+            {
+              "input": "4\n-1 0 5 10\n",
+              "expectedOutput": "-2\n0\n10\n20\n"
+            },
+            {
+              "input": "2\n100 -50\n",
+              "hidden": true
+            }
+          ],
+          "hints": [
+            "Read N and then that many numbers",
+            "A map applies one expression to every value",
+            "Print one result per line"
+          ],
+          "referenceSolution": "var tokens = Console.In.ReadToEnd().Split((char[])null!, StringSplitOptions.RemoveEmptyEntries);\nint n = int.Parse(tokens[0]);\nvar values = tokens.Skip(1).Take(n).Select(long.Parse).ToList();\nforeach (var doubled in values.Select(v => v * 2)) Console.WriteLine(doubled);\n"
+        },
+        {
+          "id": "csharp-24-2",
+          "title": "Keep the Big Ones",
+          "description": "Read N, then a threshold, then N whole numbers. Print only the numbers greater than or equal to the threshold, one per line, in the original order.",
+          "starterCode": "var tokens = Console.In.ReadToEnd().Split((char[])null!, StringSplitOptions.RemoveEmptyEntries);\nint n = int.Parse(tokens[0]);\nlong threshold = long.Parse(tokens[1]);\nvar values = tokens.Skip(2).Take(n).Select(long.Parse).ToList();\n// TODO: print the values that are >= threshold, one per line\n",
+          "xpReward": 30,
+          "testCases": [
+            {
+              "input": "3\n0\n-5 3 8\n",
+              "expectedOutput": "3\n8\n"
+            },
+            {
+              "input": "4\n5\n1 5 9 2\n",
+              "expectedOutput": "5\n9\n"
+            },
+            {
+              "input": "2\n-1\n-3 -1\n",
+              "hidden": true
+            }
+          ],
+          "hints": [
+            "The threshold comes before the numbers",
+            "A filter keeps the values whose predicate is true",
+            "Keep the original order and print one per line"
+          ],
+          "referenceSolution": "var tokens = Console.In.ReadToEnd().Split((char[])null!, StringSplitOptions.RemoveEmptyEntries);\nint n = int.Parse(tokens[0]);\nlong threshold = long.Parse(tokens[1]);\nvar values = tokens.Skip(2).Take(n).Select(long.Parse).ToList();\nforeach (var kept in values.Where(v => v >= threshold)) Console.WriteLine(kept);\n"
+        },
+        {
+          "id": "csharp-24-3",
+          "title": "Sum of Squares",
+          "description": "Read N, then N whole numbers. Print the sum of the squares of those numbers.",
+          "starterCode": "var tokens = Console.In.ReadToEnd().Split((char[])null!, StringSplitOptions.RemoveEmptyEntries);\nint n = int.Parse(tokens[0]);\nvar values = tokens.Skip(1).Take(n).Select(long.Parse).ToList();\n// TODO: print the sum of the squares\n",
+          "xpReward": 30,
+          "testCases": [
+            {
+              "input": "3\n1 2 3\n",
+              "expectedOutput": "14\n"
+            },
+            {
+              "input": "2\n-2 4\n",
+              "expectedOutput": "20\n"
+            },
+            {
+              "input": "1\n5\n",
+              "hidden": true
+            }
+          ],
+          "hints": [
+            "Square each value before adding it",
+            "A fold or a reduce accumulates a single number",
+            "Pick a type wide enough: squares outgrow 32 bits quickly"
+          ],
+          "referenceSolution": "var tokens = Console.In.ReadToEnd().Split((char[])null!, StringSplitOptions.RemoveEmptyEntries);\nint n = int.Parse(tokens[0]);\nvar values = tokens.Skip(1).Take(n).Select(long.Parse).ToList();\nConsole.WriteLine(values.Select(v => v * v).Sum());\n"
+        }
+      ],
+      "theory": [
+        {
+          "id": "csharp-24-t1",
+          "prompt": "What does a generic type parameter buy a function or a class?",
+          "choices": [
+            "One implementation that works for many types, checked by the compiler",
+            "A version of the function for every call, generated at runtime",
+            "The ability to change a variable's type while the program runs",
+            "Automatic conversion between unrelated types"
+          ],
+          "correctIndex": 0,
+          "explanation": "The compiler checks each use against the type that was passed in, so one body serves many types.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-24-t2",
+          "prompt": "What is type inference?",
+          "choices": [
+            "The runtime changing a variable's type as needed",
+            "The compiler deduces the type of a variable from the value assigned to it",
+            "A cast inserted wherever the type is unclear",
+            "A warning that appears when types do not match"
+          ],
+          "correctIndex": 1,
+          "explanation": "The type is fixed at that point; the annotation is simply written for you.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-24-t3",
+          "prompt": "What is a lambda?",
+          "choices": [
+            "A function that can only be called once",
+            "A function stored in a file of its own",
+            "A function without a name, written where it is used",
+            "A function with no parameters at all"
+          ],
+          "correctIndex": 2,
+          "explanation": "Lambdas exist to be passed to another function, so they read best right at the call site.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-24-t4",
+          "prompt": "What is a closure?",
+          "choices": [
+            "A lambda that returns another lambda",
+            "A function that closes over nothing",
+            "A class with a single method",
+            "A lambda that also captures values from the surrounding scope"
+          ],
+          "correctIndex": 3,
+          "explanation": "The captured variables travel with the function, which is why later calls still see them.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-24-t5",
+          "prompt": "What makes a function higher-order?",
+          "choices": [
+            "It takes another function as an argument or returns one",
+            "It is written above the entry point",
+            "It calls itself",
+            "It has more than three parameters"
+          ],
+          "correctIndex": 0,
+          "explanation": "Higher-order functions let behaviour be passed in instead of hard-coded.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-24-t6",
+          "prompt": "What does map apply to every element of a collection?",
+          "choices": [
+            "A filter, keeping only the elements that pass",
+            "A function, producing a new collection of the results",
+            "A sum, reducing the collection to one number",
+            "A sort, ordering the elements"
+          ],
+          "correctIndex": 1,
+          "explanation": "The length never changes under map: every input element becomes one output element.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-24-t7",
+          "prompt": "What does filter keep?",
+          "choices": [
+            "The first element that fails the predicate",
+            "Every element, transformed",
+            "The elements for which the given predicate is true",
+            "A single combined value"
+          ],
+          "correctIndex": 2,
+          "explanation": "Filter shrinks or keeps the collection; it never invents new elements.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-24-t8",
+          "prompt": "What does a fold or a reduce produce?",
+          "choices": [
+            "A collection of the same length",
+            "A collection of the passing elements",
+            "A sorted copy of the collection",
+            "One value, accumulated from the whole collection"
+          ],
+          "correctIndex": 3,
+          "explanation": "Each step combines the accumulator with the next element, so the result is a single value.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-24-t9",
+          "prompt": "Why are iterators often called lazy?",
+          "choices": [
+            "Each element is computed only when it is asked for",
+            "They run on a background thread",
+            "They refuse to work on empty collections",
+            "They sort elements before yielding them"
+          ],
+          "correctIndex": 0,
+          "explanation": "Laziness lets a pipeline stop early and never builds the whole intermediate list.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-24-t10",
+          "prompt": "What is a method reference or a function pointer used for?",
+          "choices": [
+            "Creating a copy of a function",
+            "Passing an existing function where a lambda would only wrap it",
+            "Marking a function as private",
+            "Calling a function without its arguments"
+          ],
+          "correctIndex": 1,
+          "explanation": "Where the body just forwards to a named function, the reference is shorter than the lambda.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-24-t11",
+          "prompt": "What does an optional or nullable type express?",
+          "choices": [
+            "A value that can be of any type",
+            "A value that is never null",
+            "A value that may be absent, checked by the compiler",
+            "A value stored on the heap"
+          ],
+          "correctIndex": 2,
+          "explanation": "The point is that absence becomes part of the type, not a surprise at runtime.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-24-t12",
+          "prompt": "What does a null-coalescing default provide?",
+          "choices": [
+            "A way to ignore nulls in comparisons",
+            "A cast from null to a number",
+            "A faster null check",
+            "A value to use when the optional turns out to be empty"
+          ],
+          "correctIndex": 3,
+          "explanation": "One expression covers both branches: use the value if present, the default otherwise.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-24-t13",
+          "prompt": "What is pattern matching?",
+          "choices": [
+            "Testing a value against several shapes and binding what matches",
+            "Comparing two strings for equality",
+            "Sorting values by a pattern",
+            "Repeating an action a fixed number of times"
+          ],
+          "correctIndex": 0,
+          "explanation": "Each arm names the shape it handles, so the compiler can prove the cases were covered.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-24-t14",
+          "prompt": "What does destructuring a tuple or a record do?",
+          "choices": [
+            "Copies the record into a new file",
+            "Pulls the parts out into named variables in one step",
+            "Removes the fields that are zero",
+            "Sorts the fields alphabetically"
+          ],
+          "correctIndex": 1,
+          "explanation": "Instead of indexing part by part, the whole shape is unpacked at once.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-24-t15",
+          "prompt": "What does immutability buy a program?",
+          "choices": [
+            "Faster arithmetic on every value",
+            "Smaller memory use by default",
+            "Values that cannot change cannot cause surprise later",
+            "Automatic parallel execution"
+          ],
+          "correctIndex": 2,
+          "explanation": "When nothing mutates, reading a value never has to worry about who else is writing it.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-24-t16",
+          "prompt": "What does RAII, using, or try-with-resources guarantee?",
+          "choices": [
+            "A resource is shared between threads",
+            "A resource is released as soon as it is created",
+            "A resource is locked while the program runs",
+            "A resource is released when its scope ends, even on an error path"
+          ],
+          "correctIndex": 3,
+          "explanation": "Cleanup is tied to scope, so an early return or an exception cannot leak it.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-24-t17",
+          "prompt": "What is an extension method or a trait?",
+          "choices": [
+            "New behaviour added to an existing type without changing it",
+            "A subclass that replaces the original type",
+            "A method that can only be called once",
+            "A field added to every record"
+          ],
+          "correctIndex": 0,
+          "explanation": "The type stays as it is; the behaviour is attached from the outside.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-24-t18",
+          "prompt": "What is an expression-bodied member?",
+          "choices": [
+            "A member that returns nothing",
+            "A method or a property written as a single expression instead of a block",
+            "A member defined inside a lambda",
+            "A member with no parameters"
+          ],
+          "correctIndex": 1,
+          "explanation": "Short definitions read as a formula, which suits tiny transforms.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-24-t19",
+          "prompt": "What is the risk of a shared mutable variable in concurrent code?",
+          "choices": [
+            "The variable uses twice the memory",
+            "The compiler refuses to compile it",
+            "Two writers can interleave and lose each other's updates",
+            "Readers always see partial values"
+          ],
+          "correctIndex": 2,
+          "explanation": "Interleaving depends on timing, so the bug tends to appear only sometimes.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-24-t20",
+          "prompt": "What does a pure function promise?",
+          "choices": [
+            "It never calls another function",
+            "It always runs in constant time",
+            "It only works on numbers",
+            "The same input always gives the same output, with no side effects"
+          ],
+          "correctIndex": 3,
+          "explanation": "Purity is what makes a function safe to reuse, to cache, and to run in parallel.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-24-t21",
+          "prompt": "What does composing pipelines mean?",
+          "choices": [
+            "Chaining small transformations so data flows through them",
+            "Merging two collections into one",
+            "Sorting a collection in place",
+            "Splitting a collection by a predicate"
+          ],
+          "correctIndex": 0,
+          "explanation": "Each stage takes what the previous one produced, so the whole reads as one sentence.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-24-t22",
+          "prompt": "What does string interpolation replace?",
+          "choices": [
+            "Comparing strings for equality",
+            "Building text by concatenation or by format placeholders",
+            "Converting strings to numbers",
+            "Trimming whitespace from strings"
+          ],
+          "correctIndex": 1,
+          "explanation": "The values sit inside the literal, so the text and its pieces stay together.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-24-t23",
+          "prompt": "What do named or optional parameters give a caller?",
+          "choices": [
+            "A way to reorder the parameters arbitrarily",
+            "A way to skip type checking",
+            "The ability to pass only the arguments that matter, by name",
+            "A way to make parameters mutable"
+          ],
+          "correctIndex": 2,
+          "explanation": "The call reads like the definition, which removes a whole class of silent mistakes.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-24-t24",
+          "prompt": "What does yield or an iterator protocol provide?",
+          "choices": [
+            "A way to run two loops at once",
+            "A way to exit a loop early",
+            "A way to store all values in memory",
+            "A way to produce a sequence one value at a time"
+          ],
+          "correctIndex": 3,
+          "explanation": "The producer pauses after each value, so the consumer never needs the whole list.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-24-t25",
+          "prompt": "What does enumerating with an index add to a loop?",
+          "choices": [
+            "The position of each element next to the element itself",
+            "A counter of the matching elements",
+            "The length of the collection",
+            "A sorted order for the elements"
+          ],
+          "correctIndex": 0,
+          "explanation": "Index-aware code prints ranks, compares neighbours, and skips every other element.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-24-t26",
+          "prompt": "What does sorting with a key or a comparator do?",
+          "choices": [
+            "Removes the elements that compare equal",
+            "Orders elements by a value derived from each element",
+            "Reverses the collection twice",
+            "Sorts a copy and leaves the original untouched by accident"
+          ],
+          "correctIndex": 1,
+          "explanation": "The key function says what before means, instead of relying on the natural order.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-24-t27",
+          "prompt": "When is a plain loop better than a stream pipeline?",
+          "choices": [
+            "Whenever the collection has more than ten elements",
+            "Whenever the code must also compile on an older version",
+            "When the body is long or has side effects the pipeline would hide",
+            "Never; a pipeline is always clearer"
+          ],
+          "correctIndex": 2,
+          "explanation": "Readability is the tie-breaker: a pipeline that hides what happens loses to a loop that shows it.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-24-t28",
+          "prompt": "What is a record or a data class?",
+          "choices": [
+            "A type that stores rows from a database",
+            "A type with no fields at all",
+            "A type that cannot be compared",
+            "A type whose purpose is holding named values"
+          ],
+          "correctIndex": 3,
+          "explanation": "Records trade behaviour for shape: the fields say what it is.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-24-t29",
+          "prompt": "What does avoiding null with a default empty collection buy?",
+          "choices": [
+            "Callers never have to check for absence before looping",
+            "A collection that cannot be modified",
+            "A collection stored on the stack",
+            "A collection that sorts itself"
+          ],
+          "correctIndex": 0,
+          "explanation": "An empty collection behaves like any other, so the special case simply disappears.",
+          "xpReward": 15
+        },
+        {
+          "id": "csharp-24-t30",
+          "prompt": "What is the common thread of modern language idioms?",
+          "choices": [
+            "Use the lowest-level construct available",
+            "Say what should happen, not the steps of how to do it",
+            "Avoid functions shorter than five lines",
+            "Prefer mutation over copying"
+          ],
+          "correctIndex": 1,
+          "explanation": "The machine still takes the same steps; the source simply stops spelling them out.",
+          "xpReward": 15
+        }
+      ]
     }
   ]
 }

@@ -803,48 +803,48 @@
         }
       ],
       "project": {
-        "title": "Projeto guiado — relatório de vendas",
-        "summary": "Oito consultas que constroem, passo a passo, um relatório de vendas sobre o dataset sintético: totais por cliente, filtro por cidade, comparação com a média, contagem por estado, clientes inativos, receita por categoria, recorte por data e produtos sem saída. Cada passo corre contra a base e tem saída verificável.",
+        "title": "Guided project — sales report",
+        "summary": "Eight queries that build, step by step, a sales report over the synthetic dataset: totals per customer, filter by city, comparison with the average, count per status, inactive customers, revenue per category, a slice in time and products never sold. Each step runs against the database and has a checkable output.",
         "steps": [
           {
             "problemId": "fw-pg-1",
-            "title": "Totais por cliente",
-            "goal": "Agregar os pedidos por cliente: a base do relatório."
+            "title": "Totals per customer",
+            "goal": "Aggregate the orders per customer: the base of the report."
           },
           {
             "problemId": "fw-pg-2",
-            "title": "Filtrar por cidade",
-            "goal": "Restringir o relatório a uma cidade com WHERE."
+            "title": "Filter by city",
+            "goal": "Restrict the report to one city with WHERE."
           },
           {
             "problemId": "fw-pg-3",
-            "title": "Comparar com a média",
-            "goal": "Usar uma subconsulta para separar o que está acima do normal."
+            "title": "Compare with the average",
+            "goal": "Use a subquery to separate what is above normal."
           },
           {
             "problemId": "fw-pg-4",
-            "title": "Contar por estado",
-            "goal": "Agrupar por uma coluna de estado e contar linhas."
+            "title": "Count by status",
+            "goal": "Group by a status column and count rows."
           },
           {
             "problemId": "fw-pg-5",
-            "title": "Encontrar quem não comprou",
-            "goal": "Um LEFT JOIN que encontra a ausência: o caso que o relatório esquece."
+            "title": "Find who never bought",
+            "goal": "A LEFT JOIN that finds the absence: the case the report forgets."
           },
           {
             "problemId": "fw-pg-6",
-            "title": "Receita por categoria",
-            "goal": "Ligar categorias, produtos e itens: a receita real em vez do valor dos pedidos."
+            "title": "Revenue per category",
+            "goal": "Link categories, products and items: the real revenue instead of the order value."
           },
           {
             "problemId": "fw-pg-7",
-            "title": "Pedidos de um período",
-            "goal": "Recortar o relatório no tempo: a data chega pelo :input do caso."
+            "title": "Orders in a period",
+            "goal": "Slice the report in time: the date arrives through the case :input."
           },
           {
             "problemId": "fw-pg-8",
-            "title": "Produtos nunca encomendados",
-            "goal": "Fechar o relatório pelo outro lado: o que nunca saiu do stock."
+            "title": "Products never ordered",
+            "goal": "Close the report from the other side: what never left the stock."
           }
         ]
       }

@@ -25,6 +25,12 @@
     <None Update="Content\frameworks.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
+    <None Update="Content\frameworks.pt.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Content\pt.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
     <None Update="Content\framework-exercises.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>

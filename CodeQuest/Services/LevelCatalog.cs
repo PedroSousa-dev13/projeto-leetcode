@@ -1,13 +1,16 @@
 using System.IO;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using CodeQuest.Localization;
 using CodeQuest.Models;
 
 namespace CodeQuest.Services;
 
 /// <summary>
 /// Loads the bundled level/problem definitions from Content/levels/{language}.json.
-/// All content is local, so the app works fully offline.
+/// All content is local, so the app works fully offline. The Portuguese text comes
+/// from the shared translation overlay (Content/pt.json), so the JSON stays the
+/// single English source.
 /// </summary>
 public class LevelCatalog : ILevelCatalog
 {
@@ -17,24 +20,38 @@ public class LevelCatalog : ILevelCatalog
         Converters = { new JsonStringEnumConverter() }
     };
 
-    private readonly Lazy<IReadOnlyDictionary<CodingLanguage, LanguageCatalog>> _catalogs;
-
-    public LevelCatalog()
-    {
-        _catalogs = new Lazy<IReadOnlyDictionary<CodingLanguage, LanguageCatalog>>(LoadAll);
-    }
+    private readonly object _gate = new();
+    private readonly Dictionary<AppLanguage, IReadOnlyDictionary<CodingLanguage, LanguageCatalog>> _cache = [];
 
     public IReadOnlyList<LanguageCatalog> GetAll() =>
         Enum.GetValues<CodingLanguage>()
             .Select(Get)
             .ToList();
 
-    public LanguageCatalog Get(CodingLanguage language) =>
-        _catalogs.Value.TryGetValue(language, out var catalog)
+    public LanguageCatalog Get(CodingLanguage language)
+    {
+        var catalogs = Catalogs();
+        return catalogs.TryGetValue(language, out var catalog)
             ? catalog
             : throw new InvalidOperationException($"Não foi encontrado conteúdo de níveis para {language}.");
+    }
 
-    private IReadOnlyDictionary<CodingLanguage, LanguageCatalog> LoadAll()
+    private IReadOnlyDictionary<CodingLanguage, LanguageCatalog> Catalogs()
+    {
+        lock (_gate)
+        {
+            var language = LocalizationService.Language;
+            if (!_cache.TryGetValue(language, out var catalogs))
+            {
+                catalogs = LoadAll();
+                _cache[language] = catalogs;
+            }
+
+            return catalogs;
+        }
+    }
+
+    private static IReadOnlyDictionary<CodingLanguage, LanguageCatalog> LoadAll()
     {
         var result = new Dictionary<CodingLanguage, LanguageCatalog>();
         var dir = Path.Combine(AppContext.BaseDirectory, "Content", "levels");
@@ -45,7 +62,7 @@ public class LevelCatalog : ILevelCatalog
             if (!File.Exists(path))
                 continue;
 
-            var dto = JsonSerializer.Deserialize<CatalogDto>(File.ReadAllText(path), JsonOptions)
+            var dto = JsonSerializer.Deserialize<CatalogDto>(ContentTranslator.ReadJson(path), JsonOptions)
                       ?? throw new InvalidOperationException($"Could not parse {path}.");
 
             result[language] = new LanguageCatalog(

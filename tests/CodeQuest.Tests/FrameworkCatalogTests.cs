@@ -1,3 +1,4 @@
+using System.IO;
 using CodeQuest.Models;
 using CodeQuest.Services;
 using Xunit;
@@ -12,7 +13,21 @@ namespace CodeQuest.Tests;
 /// </summary>
 public class FrameworkCatalogTests
 {
-    private static FrameworkCatalog Catalog() => new();
+    /// <summary>
+    /// O catálogo sem caminho segue o idioma da UI; os testes fixam o ficheiro para
+    /// não dependerem da instância global (as asserções abaixo são sobre o texto inglês).
+    /// </summary>
+    private static FrameworkCatalog Catalog() => new(ContentPath("frameworks.json"));
+
+    private static string ContentPath(string file)
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null && !Directory.Exists(Path.Combine(dir.FullName, "CodeQuest", "Content")))
+            dir = dir.Parent;
+
+        Assert.NotNull(dir);
+        return Path.Combine(dir!.FullName, "CodeQuest", "Content", file);
+    }
 
     [Fact]
     public void All_tracks_carry_five_or_six_modules_of_twenty_questions()
@@ -158,5 +173,41 @@ public class FrameworkCatalogTests
 
         Assert.Empty(catalog.GetAll());
         Assert.Null(catalog.Find("django"));
+    }
+
+    /// <summary>
+    /// O ficheiro PT é um espelho do EN: mesmos tracks, módulos e perguntas pela mesma
+    /// ordem (os ids são a chave do progresso). Um track traduzido não pode mudar a
+    /// estrutura, só o texto. Enquanto a migração não chega a um track, a cópia
+    /// inglesa tem de continuar válida, por isso a contagem de perguntas é igual.
+    /// </summary>
+    [Fact]
+    public void The_portuguese_catalogue_mirrors_the_english_structure()
+    {
+        var english = new FrameworkCatalog(ContentPath("frameworks.json")).GetAll();
+        var portuguese = new FrameworkCatalog(ContentPath("frameworks.pt.json")).GetAll();
+
+        Assert.Equal(english.Select(f => f.Id), portuguese.Select(f => f.Id));
+        Assert.Equal(
+            english.SelectMany(f => f.AllQuestions).Select(q => q.Id),
+            portuguese.SelectMany(f => f.AllQuestions).Select(q => q.Id));
+
+        Assert.All(portuguese, framework =>
+            Assert.Equal(framework.Modules.Count * 20, framework.AllQuestions.Count()));
+    }
+
+    [Fact]
+    public void The_django_track_is_translated_and_its_derived_questions_follow_the_lesson()
+    {
+        var english = new FrameworkCatalog(ContentPath("frameworks.json")).GetAll().Single(f => f.Id == "django");
+        var django = new FrameworkCatalog(ContentPath("frameworks.pt.json")).GetAll().Single(f => f.Id == "django");
+
+        Assert.Equal("Do pedido à resposta", django.Modules[0].Title);
+        Assert.Contains("URLconf", django.Modules[0].Reading[1]);
+
+        // As 12 derivadas nascem do texto PT: nenhuma pergunta pode continuar em inglês.
+        var englishById = english.Modules.SelectMany(m => m.Questions).ToDictionary(q => q.Id);
+        Assert.All(django.Modules.SelectMany(m => m.Questions), question =>
+            Assert.NotEqual(englishById[question.Id].Prompt, question.Prompt));
     }
 }

@@ -159,6 +159,8 @@ public static class StringsEn
             ["ProblemInputLabel"] = "Input:",
             ["ProblemExpectedLabel"] = "Expected:",
             ["ProblemYourOutputLabel"] = "Your output:",
+            ["ProblemTestCasesLabel"] = "// test cases",
+            ["ProblemOutputLabel"] = "// output",
             ["ProblemHiddenNoExpectation"] = "This case's expected output is not shown.",
 
             ["ProblemStatusRuntimeErrorDetail"] = "Runtime error:",

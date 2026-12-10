@@ -159,6 +159,8 @@ public static class StringsPt
             ["ProblemInputLabel"] = "Entrada:",
             ["ProblemExpectedLabel"] = "Esperado:",
             ["ProblemYourOutputLabel"] = "A tua saída:",
+            ["ProblemTestCasesLabel"] = "// casos de teste",
+            ["ProblemOutputLabel"] = "// saída",
             ["ProblemHiddenNoExpectation"] = "A saída esperada deste caso não é mostrada.",
 
             ["ProblemStatusRuntimeErrorDetail"] = "Erro de execução:",

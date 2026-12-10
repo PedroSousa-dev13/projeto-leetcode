@@ -41,8 +41,14 @@ com o progresso anterior — nenhum id de nível, problema ou questão de lingua
 - O conteúdo é gerado por `tools/build-framework-modules.py` a partir de
   `tools/framework_content/<track>.py`; o gerador valida o formato e recusa-se a
   escrever com um módulo incompleto, tal como o `build-dsa-levels.py`.
-- `FrameworkCatalogTests` passou a exigir 5–6 módulos por track, os seis blocos, quatro
+-   `FrameworkCatalogTests` passou a exigir 5–6 módulos por track, os seis blocos, quatro
   opções distintas por pergunta, as posições 0–3 todas usadas e ids únicos.
+- **Camada de tradução do conteúdo**: `Content/pt.json` guarda o dicionário frase a
+  frase (inglês → pt-PT), aplicado pelo `ContentTranslator` ao carregar os JSON, em vez
+  de duplicar os ficheiros por idioma. Começou pelo nível 1 dos cinco idiomas (completo)
+  e pelas lições; os `frameworks.pt.json` e `lessons.pt.json` seguem o mesmo princípio.
+  O que ainda não tem tradução aparece em inglês, e `tools/build-translations.py` mede a
+  cobertura.
 
 ### Interface
 

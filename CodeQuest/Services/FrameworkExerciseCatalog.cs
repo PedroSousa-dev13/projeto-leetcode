@@ -1,5 +1,6 @@
 using System.IO;
 using System.Text.Json;
+using CodeQuest.Localization;
 using CodeQuest.Models;
 
 namespace CodeQuest.Services;
@@ -25,30 +26,43 @@ public class FrameworkExerciseCatalog : IFrameworkExerciseCatalog
         Converters = { new System.Text.Json.Serialization.JsonStringEnumConverter() }
     };
 
-    private readonly Lazy<IReadOnlyList<FrameworkExerciseTrack>> _tracks;
+    private readonly object _gate = new();
+    private readonly Dictionary<AppLanguage, IReadOnlyList<FrameworkExerciseTrack>> _cache = [];
+    private readonly string? _fixedPath;
 
     public FrameworkExerciseCatalog()
         : this(Path.Combine(AppContext.BaseDirectory, "Content", "framework-exercises.json"))
     {
     }
 
-    public FrameworkExerciseCatalog(string path)
-    {
-        _tracks = new Lazy<IReadOnlyList<FrameworkExerciseTrack>>(() => Load(path));
-    }
+    public FrameworkExerciseCatalog(string path) => _fixedPath = path;
 
-    public IReadOnlyList<FrameworkExerciseTrack> GetAll() => _tracks.Value;
+    public IReadOnlyList<FrameworkExerciseTrack> GetAll() => For(LocalizationService.Language);
 
     public FrameworkExerciseTrack? Find(string frameworkId) =>
-        _tracks.Value.FirstOrDefault(t =>
+        GetAll().FirstOrDefault(t =>
             string.Equals(t.FrameworkId, frameworkId, StringComparison.OrdinalIgnoreCase));
+
+    private IReadOnlyList<FrameworkExerciseTrack> For(AppLanguage language)
+    {
+        lock (_gate)
+        {
+            if (!_cache.TryGetValue(language, out var tracks))
+            {
+                tracks = Load(_fixedPath!);
+                _cache[language] = tracks;
+            }
+
+            return tracks;
+        }
+    }
 
     private static IReadOnlyList<FrameworkExerciseTrack> Load(string path)
     {
         if (!File.Exists(path))
             return [];
 
-        var dto = JsonSerializer.Deserialize<CatalogDto>(File.ReadAllText(path), JsonOptions)
+        var dto = JsonSerializer.Deserialize<CatalogDto>(ContentTranslator.ReadJson(path), JsonOptions)
                   ?? throw new InvalidOperationException($"Could not parse {path}.");
 
         return dto.Tracks.Select(t => new FrameworkExerciseTrack(

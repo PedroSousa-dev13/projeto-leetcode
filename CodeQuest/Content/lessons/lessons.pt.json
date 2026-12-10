@@ -1,0 +1,1240 @@
+{
+  "lessons": [
+    {
+      "levelId": 1,
+      "title": "First Output",
+      "tagline": "Your first program: write text to the screen and read what the user types.",
+      "intro": "A program is a list of instructions that the computer runs in order. The first thing you learn is to make it write text to the screen and then read what the user types.",
+      "whyItMatters": "Every interaction with the user goes through here: showing results, asking for data and confirming actions. It is also the first place where you see whether the program does what you think - printing values is the oldest and most used debugging technique.",
+      "useCases": [
+        {
+          "title": "Command-line tools",
+          "text": "Programs that show reports and warnings, and ask for confirmation before they continue."
+        },
+        {
+          "title": "Quick debugging",
+          "text": "Print a variable in the middle of the code to see the real value it holds - without a debugger."
+        },
+        {
+          "title": "Output of processed data",
+          "text": "Turn results (sums, counts, changed text) into something readable for the person using the program."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Write one line",
+          "text": "The output statement takes text (a string, in quotes) and shows it on the screen. Each language has its own form: in Python it is a function, in C# and Java a method, in C++ a stream operator.",
+          "examples": {
+            "python": {
+              "code": "print(\"Hello, world!\")",
+              "output": "Hello, world!"
+            },
+            "csharp": {
+              "code": "Console.WriteLine(\"Hello, world!\");",
+              "output": "Hello, world!"
+            },
+            "java": {
+              "code": "System.out.println(\"Hello, world!\");",
+              "output": "Hello, world!"
+            },
+            "cpp": {
+              "code": "#include <iostream>\n\nint main() {\n    std::cout << \"Hello, world!\" << std::endl;\n    return 0;\n}",
+              "output": "Hello, world!"
+            },
+            "rust": {
+              "code": "fn main() {\n    println!(\"Hello, world!\");\n}",
+              "output": "Hello, world!"
+            }
+          }
+        },
+        {
+          "title": "Read and answer",
+          "text": "To answer the user, the program reads a line from the keyboard (input), stores it in a variable and joins it to other text. Python has f-strings and C# has interpolation ($\"...\"); in Java and C++ you join with + or <<.",
+          "examples": {
+            "python": {
+              "code": "name = input()\nprint(f\"Hello, {name}!\")",
+              "output": "input: Ada\nHello, Ada!"
+            },
+            "csharp": {
+              "code": "var name = Console.ReadLine();\nConsole.WriteLine($\"Hello, {name}!\");",
+              "output": "input: Ada\nHello, Ada!"
+            },
+            "java": {
+              "code": "var name = new java.util.Scanner(System.in).nextLine();\nSystem.out.println(\"Hello, \" + name + \"!\");",
+              "output": "input: Ada\nHello, Ada!"
+            },
+            "cpp": {
+              "code": "#include <iostream>\n#include <string>\n\nint main() {\n    std::string name;\n    std::getline(std::cin, name);\n    std::cout << \"Hello, \" << name << \"!\" << std::endl;\n    return 0;\n}",
+              "output": "input: Ada\nHello, Ada!"
+            },
+            "rust": {
+              "code": "use std::io;\n\nfn main() {\n    let mut name = String::new();\n    io::stdin().read_line(&mut name).unwrap();\n    println!(\"Hello, {}!\", name.trim());\n}",
+              "output": "input: Ada\nHello, Ada!"
+            }
+          }
+        },
+        {
+          "title": "Going deeper: input, processing, output",
+          "text": "Every program, however complicated, fits this cycle: it takes data (input), changes it (processing) and shows the result (output). This module covers both ends. Before you solve an exercise, always name the three parts: what arrives, what I must do, what I must print. In the next modules the processing grows (loops, lists, functions), but the structure stays. A practical tip: print intermediate values when the result is wrong - seeing what the variable really holds saves hours of guessing.",
+          "examples": {}
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Forgetting the quotes around text: print(Hello)",
+          "why": "Without quotes, Hello is read as the name of a variable - one that does not exist.",
+          "fix": "Put the text in quotes: print(\"Hello\")."
+        },
+        {
+          "mistake": "Printing the label instead of the value: print(\"sum\")",
+          "why": "Quotes around a name print the text, not the contents of the variable.",
+          "fix": "Remove the quotes when you want the value: print(sum)."
+        }
+      ],
+      "challenge": {
+        "title": "Introduction",
+        "statement": "Read the user's name and age (one per line) and print: Hello, <name>! You are <age> years old.",
+        "hint": "Read with input() twice and join everything in an f-string (or with + in Java/C++).",
+        "expected": "input: Ada / 36\nHello, Ada! You are 36 years old."
+      },
+      "keyPoints": [
+        "Instructions run from top to bottom, one at a time.",
+        "Text goes in quotes - that is what tells it apart from variable names.",
+        "Each language has its own output statement, but the result is the same."
+      ]
+    },
+    {
+      "levelId": 2,
+      "title": "Numbers & Math",
+      "tagline": "Whole numbers, decimals and the rules of arithmetic - including the division that drops places.",
+      "intro": "Numbers are mostly whole numbers (int) and decimals (float/double). The difference decides the result of the arithmetic - and a division between whole numbers gives no decimal places.",
+      "whyItMatters": "Almost everything you see on a screen is a processed number: prices, averages, coordinates, counters. And half of the odd bugs come from types - an int where a double belongs, or a division that should have decimals and ran on whole numbers.",
+      "useCases": [
+        {
+          "title": "Everyday calculations",
+          "text": "Shopping totals, grade averages, unit conversions and VAT."
+        },
+        {
+          "title": "Game and app metrics",
+          "text": "XP, progress percentages, scores and streak counters."
+        },
+        {
+          "title": "Science and engineering",
+          "text": "Areas, speeds and probabilities - where decimal precision matters."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Operators and whole-number division",
+          "text": "Adding, subtracting and multiplying work as in maths. Division depends on the type: 7 / 2 gives 3 between whole numbers and 3.5 between decimals. The remainder comes from %.",
+          "examples": {
+            "python": {
+              "code": "a, b = 7, 2\nprint(a / b)   # divisão real\nprint(a // b)  # divisão inteira\nprint(a % b)   # resto",
+              "output": "3.5\n3\n1"
+            },
+            "csharp": {
+              "code": "int a = 7, b = 2;\nConsole.WriteLine((double)a / b);\nConsole.WriteLine(a / b);\nConsole.WriteLine(a % b);",
+              "output": "3.5\n3\n1"
+            },
+            "java": {
+              "code": "int a = 7, b = 2;\nSystem.out.println((double) a / b);\nSystem.out.println(a / b);\nSystem.out.println(a % b);",
+              "output": "3.5\n3\n1"
+            },
+            "cpp": {
+              "code": "int a = 7, b = 2;\nstd::cout << (double)a / b << std::endl;\nstd::cout << a / b << std::endl;\nstd::cout << a % b << std::endl;",
+              "output": "3.5\n3\n1"
+            },
+            "rust": {
+              "code": "fn main() {\n    let (a, b) = (7, 2);\n    println!(\"{}\", a as f64 / b as f64); // real division\n    println!(\"{}\", a / b);              // integer division\n    println!(\"{}\", a % b);              // remainder\n}",
+              "output": "3.5\n3\n1"
+            }
+          }
+        },
+        {
+          "title": "Read numbers from the keyboard",
+          "text": "What arrives from the keyboard is always text. Before doing arithmetic you must convert: int(), int.Parse, Integer.parseInt or std::cin into an int.",
+          "examples": {
+            "python": {
+              "code": "n = int(input())\nprint(n * 2)",
+              "output": "input: 21\n42"
+            },
+            "csharp": {
+              "code": "var n = int.Parse(Console.ReadLine()!);\nConsole.WriteLine(n * 2);",
+              "output": "input: 21\n42"
+            },
+            "java": {
+              "code": "var n = Integer.parseInt(new java.util.Scanner(System.in).nextLine());\nSystem.out.println(n * 2);",
+              "output": "input: 21\n42"
+            },
+            "cpp": {
+              "code": "int n;\nstd::cin >> n;\nstd::cout << n * 2 << std::endl;",
+              "output": "input: 21\n42"
+            },
+            "rust": {
+              "code": "use std::io;\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().read_line(&mut line).unwrap();\n    let n: i32 = line.trim().parse().unwrap();\n    println!(\"{}\", n * 2);\n}",
+              "output": "input: 21\n42"
+            }
+          }
+        },
+        {
+          "title": "Going deeper: whole numbers vs decimals in practice",
+          "text": "The practical rule: use int when you count things (players, items, lines) and double when you measure (averages, percentages, distances). C# and Java also have decimal/BigDecimal for money, because double does not represent 0.10 exactly. In Python, / always returns a float and // forces whole-number division. Be careful when comparing floats: 0.1 + 0.2 != 0.3 - compare with a tolerance (abs(a - b) < 0.0001) instead of ==.",
+          "examples": {}
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Dividing two ints and expecting decimals: 7 / 2 → 3",
+          "why": "When both are whole numbers the division is whole and drops the decimal places.",
+          "fix": "Convert first: (double) a / b, 7 / 2.0 in Python or a / (double) b in C++."
+        },
+        {
+          "mistake": "Reading the number as text and trying to add it",
+          "why": "\"5\" + \"3\" joins the text (53) instead of adding.",
+          "fix": "Convert first: int(input()), int.Parse, Integer.parseInt or cin >> n."
+        }
+      ],
+      "challenge": {
+        "title": "Average of three grades",
+        "statement": "Read three whole grades and print the average with one decimal place.",
+        "hint": "Add them and divide by 3.0 to get a decimal result.",
+        "expected": "input: 10 15 17\n14.0"
+      },
+      "keyPoints": [
+        "int stores whole numbers; double/float stores decimals.",
+        "Division between whole numbers truncates the decimal places.",
+        "Convert the text to a number before you calculate."
+      ]
+    },
+    {
+      "levelId": 3,
+      "title": "Decisions",
+      "tagline": "if, else and else if: choosing which path the program takes.",
+      "intro": "A program decides with conditions: it compares values and chooses which block to run. The base structure is if / else if / else.",
+      "whyItMatters": "A program that always runs the same instructions is of no real use. Decisions are what let you react to different data - validate, choose, classify and stop errors before they happen.",
+      "useCases": [
+        {
+          "title": "Data validation",
+          "text": "Reject negative ages, emails without @ or grades above 20."
+        },
+        {
+          "title": "Business rules",
+          "text": "Discounts per customer, free shipping above an amount, credit approval."
+        },
+        {
+          "title": "Games",
+          "text": "Player health, collisions, whether a level is unlocked."
+        }
+      ],
+      "sections": [
+        {
+          "title": "if / else",
+          "text": "Comparisons produce true or false: ==, !=, <, >, <=, >=. The if block runs only when the condition is true; otherwise the else runs.",
+          "examples": {
+            "python": {
+              "code": "n = int(input())\nif n % 2 == 0:\n    print(\"Even\")\nelse:\n    print(\"Odd\")",
+              "output": "input: 7\nÍmpar"
+            },
+            "csharp": {
+              "code": "var n = int.Parse(Console.ReadLine()!);\nif (n % 2 == 0)\n    Console.WriteLine(\"Even\");\nelse\n    Console.WriteLine(\"Odd\");",
+              "output": "input: 7\nÍmpar"
+            },
+            "java": {
+              "code": "int n = Integer.parseInt(new java.util.Scanner(System.in).nextLine());\nif (n % 2 == 0)\n    System.out.println(\"Even\");\nelse\n    System.out.println(\"Odd\");",
+              "output": "input: 7\nÍmpar"
+            },
+            "cpp": {
+              "code": "int n;\nstd::cin >> n;\nif (n % 2 == 0)\n    std::cout << \"Even\" << std::endl;\nelse\n    std::cout << \"Odd\" << std::endl;",
+              "output": "input: 7\nÍmpar"
+            },
+            "rust": {
+              "code": "use std::io;\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().read_line(&mut line).unwrap();\n    let n: i32 = line.trim().parse().unwrap();\n\n    if n % 2 == 0 {\n        println!(\"Even\");\n    } else {\n        println!(\"Odd\");\n    }\n}",
+              "output": "input: 7\nÍmpar"
+            }
+          }
+        },
+        {
+          "title": "Several chained decisions",
+          "text": "With else if (elif in Python) you chain cases. The first true condition wins and the next ones are ignored - so order matters. Watch out for = (assignment) vs == (comparison).",
+          "examples": {
+            "python": {
+              "code": "score = int(input())\nif score >= 90:\n    print(\"A\")\nelif score >= 75:\n    print(\"B\")\nelse:\n    print(\"C\")",
+              "output": "input: 80\nB"
+            },
+            "csharp": {
+              "code": "var score = int.Parse(Console.ReadLine()!);\nif (score >= 90) Console.WriteLine(\"A\");\nelse if (score >= 75) Console.WriteLine(\"B\");\nelse Console.WriteLine(\"C\");",
+              "output": "input: 80\nB"
+            },
+            "java": {
+              "code": "int score = Integer.parseInt(new java.util.Scanner(System.in).nextLine());\nif (score >= 90) System.out.println(\"A\");\nelse if (score >= 75) System.out.println(\"B\");\nelse System.out.println(\"C\");",
+              "output": "input: 80\nB"
+            },
+            "cpp": {
+              "code": "int score;\nstd::cin >> score;\nif (score >= 90) std::cout << \"A\" << std::endl;\nelse if (score >= 75) std::cout << \"B\" << std::endl;\nelse std::cout << \"C\" << std::endl;",
+              "output": "input: 80\nB"
+            },
+            "rust": {
+              "code": "let score = 80;\n\nif score >= 90 {\n    println!(\"A\");\n} else if score >= 75 {\n    println!(\"B\");\n} else {\n    println!(\"C\");\n}",
+              "output": "B"
+            }
+          }
+        },
+        {
+          "title": "Going deeper: combined conditions and short-circuit",
+          "text": "Combine conditions with AND (and/&&), OR (or/||) and NOT (not/!). Note the short-circuit: in a > 0 && 10 / a > 2 the second part does not even run when a is 0 - that is what avoids the division by zero. Read the conditions as sentences before you write them: \"if the user is signed in and is an admin\". If you need more than three chained conditions, a rule that deserves a name (a function) or a table is usually hidden there.",
+          "examples": {}
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "if (x = 5) instead of x == 5",
+          "why": "= assigns and returns the assigned value - in C# it is a compile error, in C/C++ it is always true (5 is not 0).",
+          "fix": "Use == to compare."
+        },
+        {
+          "mistake": "elif in the wrong order: testing >= 75 before >= 90",
+          "why": "The first true condition wins - a 95 would fall into the 75 case.",
+          "fix": "Order the cases from the strictest to the most general."
+        }
+      ],
+      "challenge": {
+        "title": "Classify a triangle",
+        "statement": "Read three whole lengths and print equilateral, isosceles, scalene or invalid (if any side is 0 or the two shortest do not add up to more than the longest).",
+        "hint": "Validate first; only then compare the sides.",
+        "expected": "input: 3 3 5\nisosceles"
+      },
+      "keyPoints": [
+        "== compares; = assigns.",
+        "The order of the cases matters: the first true one wins.",
+        "AND/OR combine conditions: and/or in Python, &&/|| in C#, Java and C++."
+      ]
+    },
+    {
+      "levelId": 4,
+      "title": "Loops",
+      "tagline": "for and while: repeat work without copying code.",
+      "intro": "Loops repeat work. Use for when you know how many times to repeat, and while while a condition stays true.",
+      "whyItMatters": "Everything that is \"for each\" in computing is a loop: each line of a file, each item in a cart, each enemy in a game. Without loops a program only handles a fixed amount of data - with loops it handles 10 or 10 million.",
+      "useCases": [
+        {
+          "title": "Process collections of data",
+          "text": "Read every line of a file or every number of an input."
+        },
+        {
+          "title": "Repeat until steady",
+          "text": "Compute the greatest common divisor, check a password until it is right."
+        },
+        {
+          "title": "Generate patterns",
+          "text": "Multiplication tables, triangles of stars, paging."
+        }
+      ],
+      "sections": [
+        {
+          "title": "for: repeat n times",
+          "text": "The for walks a sequence. In Python range(n) gives 0..n-1; in C#, Java and C++ the classic for has a start, a condition and an increment.",
+          "examples": {
+            "python": {
+              "code": "n = int(input())\nfor i in range(1, n + 1):\n    print(i)",
+              "output": "input: 3\n1\n2\n3"
+            },
+            "csharp": {
+              "code": "var n = int.Parse(Console.ReadLine()!);\nfor (int i = 1; i <= n; i++)\n    Console.WriteLine(i);",
+              "output": "input: 3\n1\n2\n3"
+            },
+            "java": {
+              "code": "int n = Integer.parseInt(new java.util.Scanner(System.in).nextLine());\nfor (int i = 1; i <= n; i++)\n    System.out.println(i);",
+              "output": "input: 3\n1\n2\n3"
+            },
+            "cpp": {
+              "code": "int n;\nstd::cin >> n;\nfor (int i = 1; i <= n; i++)\n    std::cout << i << std::endl;",
+              "output": "input: 3\n1\n2\n3"
+            },
+            "rust": {
+              "code": "let n = 3;\n\nfor i in 1..=n {\n    println!(\"{}\", i);\n}",
+              "output": "1\n2\n3"
+            }
+          }
+        },
+        {
+          "title": "Accumulate inside the loop",
+          "text": "A common pattern is to start with an accumulator variable and update it on each turn. The same loop counts, adds or joins text.",
+          "examples": {
+            "python": {
+              "code": "n = int(input())\ntotal = 0\nfor i in range(1, n + 1):\n    total += i\nprint(total)",
+              "output": "input: 5\n15"
+            },
+            "csharp": {
+              "code": "var n = int.Parse(Console.ReadLine()!);\nvar total = 0;\nfor (int i = 1; i <= n; i++) total += i;\nConsole.WriteLine(total);",
+              "output": "input: 5\n15"
+            },
+            "java": {
+              "code": "int n = Integer.parseInt(new java.util.Scanner(System.in).nextLine());\nint total = 0;\nfor (int i = 1; i <= n; i++) total += i;\nSystem.out.println(total);",
+              "output": "input: 5\n15"
+            },
+            "cpp": {
+              "code": "int n;\nstd::cin >> n;\nint total = 0;\nfor (int i = 1; i <= n; i++) total += i;\nstd::cout << total << std::endl;",
+              "output": "input: 5\n15"
+            },
+            "rust": {
+              "code": "let n = 5;\nlet mut total = 0;\n\nfor i in 1..=n {\n    total += i;\n}\n\nprintln!(\"{}\", total);",
+              "output": "15"
+            }
+          }
+        },
+        {
+          "title": "Going deeper: choosing the right loop",
+          "text": "Use for when the number of turns is known (walking n items) and while when it depends on a condition (\"while the user has not guessed\"). Inside the loop you can stop it (break) or skip one turn (continue) - but each extra break makes the flow harder to follow. The classic error is to forget the update of the control variable: while i < n: print(i) without i += 1 runs forever. In nested loops use different counters (i, j, k) and keep the cost in mind: if both walk the same collection the total is O(n²).",
+          "examples": {}
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Infinite loop: forgetting the increment",
+          "why": "The condition never turns false and the program hangs (the exercise times out).",
+          "fix": "Make sure something changes on each turn: i += 1 / i++."
+        },
+        {
+          "mistake": "Resetting the accumulator inside the loop",
+          "why": "total = 0 on each turn wipes the earlier work - only the last value stays.",
+          "fix": "Initialise before the loop and update inside it."
+        }
+      ],
+      "challenge": {
+        "title": "Count digits",
+        "statement": "Read a positive whole number and print how many digits it has, without turning it into text.",
+        "hint": "Repeat while n > 0, dividing n by 10 and counting the turns.",
+        "expected": "input: 94213\n5"
+      },
+      "keyPoints": [
+        "for for counted repeats; while to repeat until something changes.",
+        "Initialise the accumulators before the loop.",
+        "An infinite loop happens when the condition never turns false."
+      ]
+    },
+    {
+      "levelId": 5,
+      "title": "Strings",
+      "tagline": "Text as a sequence: length, indexes, upper case and splitting.",
+      "intro": "A string is a sequence of characters. You have the length, access to each letter, conversion to upper case and splitting text into parts.",
+      "whyItMatters": "Text is the universal format of communication: almost everything that enters (names, commands, JSON, CSV) and leaves a program is a string. Mastering text handling is mastering half of real programs.",
+      "useCases": [
+        {
+          "title": "Form validation",
+          "text": "Emails, postal codes, passwords - the right length and characters."
+        },
+        {
+          "title": "Text processing",
+          "text": "Count words, clean up CSV data, search inside notes."
+        },
+        {
+          "title": "Command parsing",
+          "text": "Split a line like 'add 3 5' into the command and the arguments."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Length and indexes",
+          "text": "Positions start at 0. len/length returns the number of characters; reading an index out of range is an error.",
+          "examples": {
+            "python": {
+              "code": "word = input()\nprint(len(word))\nprint(word[0])",
+              "output": "input: CodeQuest\n9\nC"
+            },
+            "csharp": {
+              "code": "var word = Console.ReadLine()!;\nConsole.WriteLine(word.Length);\nConsole.WriteLine(word[0]);",
+              "output": "input: CodeQuest\n9\nC"
+            },
+            "java": {
+              "code": "String word = new java.util.Scanner(System.in).nextLine();\nSystem.out.println(word.length());\nSystem.out.println(word.charAt(0));",
+              "output": "input: CodeQuest\n9\nC"
+            },
+            "cpp": {
+              "code": "std::string word;\nstd::getline(std::cin, word);\nstd::cout << word.size() << std::endl;\nstd::cout << word[0] << std::endl;",
+              "output": "input: CodeQuest\n9\nC"
+            },
+            "rust": {
+              "code": "let word = String::from(\"CodeQuest\");\n\nprintln!(\"{}\", word.chars().count()); // 9 characters\nprintln!(\"{}\", &word[0..1]);              // first letter",
+              "output": "9\nC"
+            }
+          }
+        },
+        {
+          "title": "Change text",
+          "text": "String libraries give ready methods: convert to upper case, search, split on spaces. In Python split() returns a list; in C# it is string.Split(' ').",
+          "examples": {
+            "python": {
+              "code": "line = input()\nprint(len(line.split()))\nprint(line.upper())",
+              "output": "input: hello world\n2\nHELLO WORLD"
+            },
+            "csharp": {
+              "code": "var line = Console.ReadLine()!;\nConsole.WriteLine(line.Split(' ').Length);\nConsole.WriteLine(line.ToUpper());",
+              "output": "input: hello world\n2\nHELLO WORLD"
+            },
+            "java": {
+              "code": "String line = new java.util.Scanner(System.in).nextLine();\nSystem.out.println(line.split(\" \").length);\nSystem.out.println(line.toUpperCase());",
+              "output": "input: hello world\n2\nHELLO WORLD"
+            },
+            "cpp": {
+              "code": "std::string line;\nstd::getline(std::cin, line);\nint words = 0;\nfor (char c : line) if (c == ' ') words++;\nstd::cout << words + 1 << std::endl;\nstd::transform(line.begin(), line.end(), line.begin(), ::toupper);\nstd::cout << line << std::endl;",
+              "output": "input: hello world\n2\nHELLO WORLD"
+            },
+            "rust": {
+              "code": "let line = String::from(\"hello world\");\n\nprintln!(\"{}\", line.split_whitespace().count());\nprintln!(\"{}\", line.to_uppercase());",
+              "output": "2\nHELLO WORLD"
+            }
+          }
+        },
+        {
+          "title": "Going deeper: negative indexes and substrings",
+          "text": "In Python you can index from the end: word[-1] is the last letter. In other languages use length - 1. To take a piece there are slices: word[0..3] in C#, substring(0, 3) in Java, substr(0, 3) in C++ and word[0:3] in Python. In Java, == compares references, not contents - always use equals() to compare strings; in C++ use std::string (with ==) instead of char*. Checking the index before you use it avoids IndexOutOfRangeException.",
+          "examples": {}
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Reading word[word.Length] (using the length as an index)",
+          "why": "The last valid index is length - 1 - you are asking for one character too many.",
+          "fix": "Use length - 1 (or the negative index in Python)."
+        },
+        {
+          "mistake": "Comparing strings with == in Java",
+          "why": "It compares references, not contents - it can fail even with the same text.",
+          "fix": "Use equals() (or equalsIgnoreCase when case does not matter)."
+        }
+      ],
+      "challenge": {
+        "title": "Count the words in a sentence",
+        "statement": "Read a line and print how many words it has (separated by one or more spaces).",
+        "hint": "Split on spaces and count only the parts that are not empty.",
+        "expected": "input:  Hello  big   world\n4"
+      },
+      "keyPoints": [
+        "Indexes start at 0 and go up to length - 1.",
+        "In many languages strings are immutable: changing one returns a new one.",
+        "split breaks text into parts; join or concatenation puts it back."
+      ]
+    },
+    {
+      "levelId": 6,
+      "title": "Lists & Arrays",
+      "tagline": "Store many values in one variable and walk them.",
+      "intro": "Lists and arrays store several values in one variable, read by index. Lists can grow; classic arrays have a fixed size.",
+      "whyItMatters": "A variable holds one value; a list holds a set. Almost every interesting algorithm (add, sort, search, group) starts with a collection - lists are how programs scale.",
+      "useCases": [
+        {
+          "title": "Store input readings",
+          "text": "Read every number before you process it (for example to sort)."
+        },
+        {
+          "title": "History and queues",
+          "text": "The user's last actions, a task queue, the items in a cart."
+        },
+        {
+          "title": "Group results",
+          "text": "Several problems in a level, several grades in a module."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Create, add and walk",
+          "text": "In Python and C# you use dynamic lists (list, List<T>), in Java ArrayList and in C++ std::vector. All of them grow with append/Add/push_back.",
+          "examples": {
+            "python": {
+              "code": "nums = []\nfor _ in range(3):\n    nums.append(int(input()))\nprint(*nums)",
+              "output": "input: 4, 8, 2 (one per line)\n4 8 2"
+            },
+            "csharp": {
+              "code": "var nums = new List<int>();\nfor (int i = 0; i < 3; i++)\n    nums.Add(int.Parse(Console.ReadLine()!));\nConsole.WriteLine(string.Join(\" \", nums));",
+              "output": "input: 4, 8, 2 (one per line)\n4 8 2"
+            },
+            "java": {
+              "code": "var nums = new java.util.ArrayList<Integer>();\nvar sc = new java.util.Scanner(System.in);\nfor (int i = 0; i < 3; i++) nums.add(sc.nextInt());\nfor (int n : nums) System.out.print(n + \" \");",
+              "output": "input: 4, 8, 2 (one per line)\n4 8 2"
+            },
+            "cpp": {
+              "code": "std::vector<int> nums;\nfor (int i = 0; i < 3; i++) {\n    int x;\n    std::cin >> x;\n    nums.push_back(x);\n}\nfor (int n : nums) std::cout << n << \" \";",
+              "output": "input: 4, 8, 2 (one per line)\n4 8 2"
+            },
+            "rust": {
+              "code": "use std::io;\n\nfn main() {\n    let mut nums: Vec<i32> = Vec::new();\n\n    for _ in 0..3 {\n        let mut line = String::new();\n        io::stdin().read_line(&mut line).unwrap();\n        nums.push(line.trim().parse().unwrap());\n    }\n\n    let text: Vec<String> = nums.iter().map(|n| n.to_string()).collect();\n    println!(\"{}\", text.join(\" \"));\n}",
+              "output": "input: 4, 8, 2 (one per line)\n4 8 2"
+            }
+          }
+        },
+        {
+          "title": "Add and find the largest",
+          "text": "Walking the list with an accumulator solves sums, counts and maximums. Python has sum() and max() ready; in C# LINQ gives Sum()/Max(); in Java and C++ it is a short loop.",
+          "examples": {
+            "python": {
+              "code": "print(sum(nums))\nprint(max(nums))",
+              "output": "14\n8"
+            },
+            "csharp": {
+              "code": "Console.WriteLine(nums.Sum());\nConsole.WriteLine(nums.Max());",
+              "output": "14\n8"
+            },
+            "java": {
+              "code": "int total = 0;\nfor (int n : nums) total += n;\nSystem.out.println(total);\nSystem.out.println(java.util.Collections.max(nums));",
+              "output": "14\n8"
+            },
+            "cpp": {
+              "code": "int total = 0, biggest = nums[0];\nfor (int n : nums) {\n    total += n;\n    if (n > biggest) biggest = n;\n}\nstd::cout << total << std::endl << biggest << std::endl;",
+              "output": "14\n8"
+            },
+            "rust": {
+              "code": "let nums = vec![4, 8, 2];\n\nprintln!(\"{}\", nums.iter().sum::<i32>());\nprintln!(\"{}\", nums.iter().max().unwrap());",
+              "output": "14\n8"
+            }
+          }
+        },
+        {
+          "title": "Going deeper: fixed vs dynamic size",
+          "text": "In C#, Java and C++ there are two families: the classic array (fixed size, fast access) and dynamic lists (List<T>, ArrayList, std::vector). Use the array when you know the size in advance and rarely change it; use the list when it grows with the input. Python only has list (and tuple, immutable). Watch the cost: removing from the middle shifts the rest (O(n)); searching for a value walks the whole list (O(n)) - do that inside another loop and you get O(n²).",
+          "examples": {}
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "An empty list and then nums[0] for the first element",
+          "why": "There is no index 0 in an empty list - it raises an error.",
+          "fix": "Check that the list has elements before you read it."
+        },
+        {
+          "mistake": "Changing the list while you walk it",
+          "why": "Removing items during the loop skips elements or throws.",
+          "fix": "Walk a copy or build a new list with the items that stay."
+        }
+      ],
+      "challenge": {
+        "title": "Second largest",
+        "statement": "Read a line of whole numbers and print the second largest distinct value (or 'none').",
+        "hint": "Sort and look for the first value different from the maximum - or make one pass keeping the two largest.",
+        "expected": "input: 4 9 2 9 1\n4"
+      },
+      "keyPoints": [
+        "Valid indexes: 0 to n-1. Reading index n raises an error (out of range).",
+        "A list/vector grows; a classic array has a fixed size.",
+        "Use for-each when you do not need the index."
+      ]
+    },
+    {
+      "levelId": 7,
+      "title": "Functions & Scope",
+      "tagline": "Give names to blocks of code, take parameters and return results.",
+      "intro": "Functions give a name to a block of code, take parameters and return a result. They help you avoid repeated code and test in parts.",
+      "whyItMatters": "Functions let you put a name on an idea. A program with functions reads like a text (\"check input, compute, print\") instead of a wall of lines - and each piece can be tested on its own.",
+      "useCases": [
+        {
+          "title": "Avoid repetition",
+          "text": "The same check used in several places of the program."
+        },
+        {
+          "title": "Test in parts",
+          "text": "Test area(3, 4) == 12 without opening the whole app."
+        },
+        {
+          "title": "Organise the code",
+          "text": "Each screen or service with its own small, focused functions."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Define and call",
+          "text": "return ends the function and hands the value to the caller. Without return (or with an empty return) the function gives back nothing/void.",
+          "examples": {
+            "python": {
+              "code": "def area(w, h):\n    return w * h\n\nprint(area(3, 4))",
+              "output": "12"
+            },
+            "csharp": {
+              "code": "static int Area(int w, int h) => w * h;\nConsole.WriteLine(Area(3, 4));",
+              "output": "12"
+            },
+            "java": {
+              "code": "static int area(int w, int h) { return w * h; }\nSystem.out.println(area(3, 4));",
+              "output": "12"
+            },
+            "cpp": {
+              "code": "int area(int w, int h) { return w * h; }\nstd::cout << area(3, 4) << std::endl;",
+              "output": "12"
+            },
+            "rust": {
+              "code": "fn area(w: i32, h: i32) -> i32 {\n    w * h\n}\n\nfn main() {\n    println!(\"{}\", area(3, 4));\n}",
+              "output": "12"
+            }
+          }
+        },
+        {
+          "title": "Scope",
+          "text": "Variables created inside the function only exist there. To change something outside, pass it as a parameter and return the new value - avoid depending on global variables.",
+          "examples": {
+            "python": {
+              "code": "def add_one(n):\n    n = n + 1   # só muda a cópia local\n    return n\n\nx = 5\nprint(add_one(x))\nprint(x)",
+              "output": "6\n5"
+            },
+            "csharp": {
+              "code": "static int AddOne(int n) { n = n + 1; return n; }\nint x = 5;\nConsole.WriteLine(AddOne(x));\nConsole.WriteLine(x);",
+              "output": "6\n5"
+            },
+            "java": {
+              "code": "static int addOne(int n) { n = n + 1; return n; }\nint x = 5;\nSystem.out.println(addOne(x));\nSystem.out.println(x);",
+              "output": "6\n5"
+            },
+            "cpp": {
+              "code": "int addOne(int n) { n = n + 1; return n; }\nint x = 5;\nstd::cout << addOne(x) << std::endl;\nstd::cout << x << std::endl;",
+              "output": "6\n5"
+            },
+            "rust": {
+              "code": "fn add_one(n: i32) -> i32 {\n    n + 1 // only changes the received copy\n}\n\nfn main() {\n    let x = 5;\n    println!(\"{}\", add_one(x));\n    println!(\"{}\", x);\n}",
+              "output": "6\n5"
+            }
+          }
+        },
+        {
+          "title": "Going deeper: good function design",
+          "text": "A function should do one thing and its name should say it: calculate_average, not doStuff. Parameters are the input; the returned value is the output - avoid functions that change global variables as a side effect. If a function has more than 20 lines or needs a comment to be understood, it probably hides two functions. C# also has local functions and expressions (=>), Java has static methods, C++ has free functions and lambdas, Python has def and lambda.",
+          "examples": {}
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Forgetting the return",
+          "why": "The function returns None/nothing and the calculation is lost.",
+          "fix": "Return the result explicitly on every path."
+        },
+        {
+          "mistake": "Reusing a parameter name as a global variable",
+          "why": "The parameter hides the outer variable and the confusion causes subtle bugs.",
+          "fix": "Use distinct names and pass everything you need as a parameter."
+        }
+      ],
+      "challenge": {
+        "title": "Statistics function",
+        "statement": "Write a function that takes a list of whole numbers and returns (minimum, maximum, average) - without the ready min/max/avg.",
+        "hint": "One pass over the list with three accumulators.",
+        "expected": "input: 4 9 2 → (2, 9, 5.0)"
+      },
+      "keyPoints": [
+        "A function should do one thing and return the result.",
+        "Parameters are passed by value - or by reference, for objects.",
+        "Avoid global variables: they hide dependencies."
+      ]
+    },
+    {
+      "levelId": 8,
+      "title": "Maps & Sets",
+      "tagline": "Key → value to count, and sets to keep values unique.",
+      "intro": "Maps (dictionaries) link a key to a value; sets keep unique values. They are the answer for counting occurrences and removing duplicates.",
+      "whyItMatters": "Searching inside a list is O(n); in a map it is almost O(1). That difference turns a slow program into an instant one - and it is the base of counters, caches and deduplication.",
+      "useCases": [
+        {
+          "title": "Count occurrences",
+          "text": "Words in a text, votes, errors per type."
+        },
+        {
+          "title": "Finding duplicates",
+          "text": "Know whether an id was already processed without walking everything."
+        },
+        {
+          "title": "Indexes and lookups",
+          "text": "Link an id to the matching object instead of searching the list."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Count with a map",
+          "text": "An existing key adds; a new key creates. get/GetValueOrDefault/merge avoid missing-key errors.",
+          "examples": {
+            "python": {
+              "code": "counts = {}\nfor word in input().split():\n    counts[word] = counts.get(word, 0) + 1\nprint(counts)",
+              "output": "input: a b a\n{'a': 2, 'b': 1}"
+            },
+            "csharp": {
+              "code": "var counts = new Dictionary<string, int>();\nforeach (var word in Console.ReadLine()!.Split(' '))\n    counts[word] = counts.GetValueOrDefault(word) + 1;\nforeach (var pair in counts)\n    Console.WriteLine($\"{pair.Key}: {pair.Value}\");",
+              "output": "input: a b a\na: 2\nb: 1"
+            },
+            "java": {
+              "code": "var counts = new java.util.HashMap<String, Integer>();\nfor (String word : new java.util.Scanner(System.in).nextLine().split(\" \"))\n    counts.merge(word, 1, Integer::sum);\nSystem.out.println(counts);",
+              "output": "input: a b a\n{a=2, b=1}"
+            },
+            "cpp": {
+              "code": "std::map<std::string, int> counts;\nstd::string word;\nwhile (std::cin >> word) counts[word]++;\nfor (auto& [k, v] : counts) std::cout << k << \": \" << v << std::endl;",
+              "output": "input: a b a\na: 2\nb: 1"
+            },
+            "rust": {
+              "code": "use std::collections::HashMap;\n\nfn main() {\n    let mut counts: HashMap<&str, i32> = HashMap::new();\n\n    for word in \"a b a\".split_whitespace() {\n        *counts.entry(word).or_insert(0) += 1;\n    }\n\n    let mut pairs: Vec<_> = counts.into_iter().collect();\n    pairs.sort();\n    println!(\"{:?}\", pairs);\n}",
+              "output": "[(\"a\", 2), (\"b\", 1)]"
+            }
+          }
+        },
+        {
+          "title": "Sets: unique values",
+          "text": "A set ignores repeats. It is useful to know whether a value already appeared or to count distinct ones.",
+          "examples": {
+            "python": {
+              "code": "nums = list(map(int, input().split()))\nseen = set()\nfor n in nums:\n    if n in seen:\n        print(\"repetido:\", n)\n        break\n    seen.add(n)",
+              "output": "input: 4 8 4\nrepeated: 4"
+            },
+            "csharp": {
+              "code": "var seen = new HashSet<int>();\nforeach (var n in Console.ReadLine()!.Split(' ').Select(int.Parse))\n    if (!seen.Add(n)) { Console.WriteLine($\"repeated: {n}\"); break; }",
+              "output": "input: 4 8 4\nrepeated: 4"
+            },
+            "java": {
+              "code": "var seen = new java.util.HashSet<Integer>();\nfor (String part : new java.util.Scanner(System.in).nextLine().split(\" \")) {\n    int n = Integer.parseInt(part);\n    if (!seen.add(n)) { System.out.println(\"repeated: \" + n); break; }\n}",
+              "output": "input: 4 8 4\nrepeated: 4"
+            },
+            "cpp": {
+              "code": "std::unordered_set<int> seen;\nint n;\nwhile (std::cin >> n)\n    if (!seen.insert(n).second) { std::cout << \"repeated: \" << n << std::endl; break; }",
+              "output": "input: 4 8 4\nrepeated: 4"
+            },
+            "rust": {
+              "code": "use std::collections::HashSet;\n\nfn main() {\n    let mut seen = HashSet::new();\n\n    for n in [4, 8, 4] {\n        if !seen.insert(n) {\n            println!(\"repeated: {}\", n);\n            break;\n        }\n    }\n}",
+              "output": "repeated: 4"
+            }
+          }
+        },
+        {
+          "title": "Going deeper: keys, equality and order",
+          "text": "A map looks up by key: in C#, Java and C++ the comparison uses Equals/GetHashCode or operator<. Strings and whole numbers work well; your own objects need equality implemented correctly, or you never find the key you inserted. Order also varies: Dictionary/HashMap do not keep order, TreeMap/SortedDictionary/std::map sort, and Python keeps insertion order since version 3.7. Use a set when you only need to know \"does it exist?\" and a map when you need to attach information.",
+          "examples": {}
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "counts[word] += 1 the first time the word appears",
+          "why": "The key does not exist yet - it raises KeyError (in C++ it creates the key with 0).",
+          "fix": "Use counts.get(word, 0) + 1, GetValueOrDefault, merge or check ContainsKey."
+        },
+        {
+          "mistake": "Using a list instead of a set to check for duplicates",
+          "why": "Each contains walks the whole list - O(n²) overall.",
+          "fix": "Switch to HashSet/set: O(1) per check."
+        }
+      ],
+      "challenge": {
+        "title": "Most frequent word",
+        "statement": "Read a line of words and print the one that appears most (on a tie, the first that appeared).",
+        "hint": "Count in a map and keep the best as you count.",
+        "expected": "input: a b a c b a\na"
+      },
+      "keyPoints": [
+        "Map = key → value; set = only unique keys.",
+        "Searching a map/set is fast (O(1) on average), unlike a list.",
+        "Use a set for repeats and a map for counts."
+      ]
+    },
+    {
+      "levelId": 9,
+      "title": "Recursion",
+      "tagline": "A function that calls itself - always with a base case.",
+      "intro": "Recursion is a function that calls itself. It always needs a base case that stops the chain - otherwise the stack overflows.",
+      "whyItMatters": "Some problems are naturally defined in terms of themselves: trees, files inside folders, n! and Fibonacci. Recursion lets you write the solution exactly as you define it.",
+      "useCases": [
+        {
+          "title": "Hierarchical structures",
+          "text": "Walk trees, folders or comments with replies."
+        },
+        {
+          "title": "Divide and conquer",
+          "text": "Merge sort, recursive binary search, towers of Hanoi."
+        },
+        {
+          "title": "Mathematical definitions",
+          "text": "Factorial, combinations, powers."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Base case and recursive case",
+          "text": "In the factorial: 0! = 1 is the base case, n! = n × (n-1)! is the recursive case. Each call solves a smaller problem until it reaches the base.",
+          "examples": {
+            "python": {
+              "code": "def fact(n):\n    if n <= 1:\n        return 1\n    return n * fact(n - 1)\n\nprint(fact(5))",
+              "output": "120"
+            },
+            "csharp": {
+              "code": "static int Fact(int n) => n <= 1 ? 1 : n * Fact(n - 1);\nConsole.WriteLine(Fact(5));",
+              "output": "120"
+            },
+            "java": {
+              "code": "static int fact(int n) { return n <= 1 ? 1 : n * fact(n - 1); }\nSystem.out.println(fact(5));",
+              "output": "120"
+            },
+            "cpp": {
+              "code": "int fact(int n) { return n <= 1 ? 1 : n * fact(n - 1); }\nstd::cout << fact(5) << std::endl;",
+              "output": "120"
+            },
+            "rust": {
+              "code": "fn fact(n: u64) -> u64 {\n    if n <= 1 {\n        return 1;\n    }\n    n * fact(n - 1)\n}\n\nfn main() {\n    println!(\"{}\", fact(5));\n}",
+              "output": "120"
+            }
+          }
+        },
+        {
+          "title": "When not to use it",
+          "text": "Naive Fibonacci repeats work exponentially. Memoising (storing results) or using a loop fixes it. A loop is often simpler and faster.",
+          "examples": {
+            "python": {
+              "code": "from functools import lru_cache\n\ndef fib(n):\n    return n if n < 2 else fib(n - 1) + fib(n - 2)\n\n@lru_cache\ndef fast(n):\n    return n if n < 2 else fast(n - 1) + fast(n - 2)\n\nprint(fib(10))\nprint(fast(40))",
+              "output": "55\n102334155"
+            },
+            "csharp": {
+              "code": "static int Fib(int n)\n{\n    int a = 0, b = 1;\n    for (int i = 0; i < n; i++) (a, b) = (b, a + b);\n    return a;\n}\nConsole.WriteLine(Fib(10));",
+              "output": "55\n(iterative: O(n) instead of exponential)"
+            },
+            "java": {
+              "code": "static int fib(int n) { return n < 2 ? n : fib(n - 1) + fib(n - 2); }\nSystem.out.println(fib(10));\n// for large n, use a loop or memoisation",
+              "output": "55"
+            },
+            "cpp": {
+              "code": "int fib(int n) { return n < 2 ? n : fib(n - 1) + fib(n - 2); }\nint fibIter(int n) {\n    int a = 0, b = 1;\n    for (int i = 0; i < n; i++) { int t = a + b; a = b; b = t; }\n    return a;\n}\nstd::cout << fib(10) << std::endl << fibIter(40) << std::endl;",
+              "output": "55\n102334155"
+            },
+            "rust": {
+              "code": "use std::collections::HashMap;\n\nfn fib(n: u64, memo: &mut HashMap<u64, u64>) -> u64 {\n    if n < 2 {\n        return n;\n    }\n    if let Some(&v) = memo.get(&n) {\n        return v;\n    }\n    let v = fib(n - 1, memo) + fib(n - 2, memo);\n    memo.insert(n, v);\n    v\n}\n\nfn main() {\n    let mut memo = HashMap::new();\n    println!(\"{}\", fib(10, &mut memo));\n    println!(\"{}\", fib(40, &mut memo));\n}",
+              "output": "55\n102334155"
+            }
+          }
+        },
+        {
+          "title": "Going deeper: how to design a recursion",
+          "text": "Ask three questions: (1) What is the smallest case I answer directly? - that is the base. (2) If I have the answer for n-1, how do I build the answer for n? - that is the recursive step. (3) Does each call move towards the base? Python has a depth limit (~1000 calls) - for large data, iterate. In C#/Java/C++ a recursion without a base ends in a StackOverflow, an exception (or crash) that is hard to recover from.",
+          "examples": {}
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "The base case is missing (or the base is never reached)",
+          "why": "Calls pile up forever → stack overflow.",
+          "fix": "Guarantee a condition that stops and that each call moves towards it."
+        },
+        {
+          "mistake": "Recomputing the same value many times (recursive fib)",
+          "why": "Each call repeats subproblems - exponential time.",
+          "fix": "Memoise the results or turn it into a loop."
+        }
+      ],
+      "challenge": {
+        "title": "Sum of digits (recursive)",
+        "statement": "Write a recursive function that returns the sum of the digits of a number.",
+        "hint": "sum(n) = n % 10 + sum(n / 10); base: n == 0 → 0.",
+        "expected": "input: 9342\n18"
+      },
+      "keyPoints": [
+        "Every recursion needs a base case.",
+        "Each call creates a new scope on the stack.",
+        "Memoisation trades memory for speed."
+      ]
+    },
+    {
+      "levelId": 10,
+      "title": "Sorting & Searching",
+      "tagline": "Sort data and search in it efficiently.",
+      "intro": "Sorting and searching are among the most used algorithms in practice. The library already brings sort; understanding binary search is what sets you apart.",
+      "whyItMatters": "Sorting is the preprocessing that solves half of the problems: once sorted, finding the maximum, counting duplicates or searching becomes trivial. Binary search is the classic example of how the right algorithm beats brute force.",
+      "useCases": [
+        {
+          "title": "Rankings and reports",
+          "text": "Top players, sorted grades, statement by date."
+        },
+        {
+          "title": "Deduplicate and group",
+          "text": "Once sorted, equal items stay together."
+        },
+        {
+          "title": "Autocomplete",
+          "text": "Binary search in the sorted list of suggestions."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Sort",
+          "text": "Sorting puts the elements in order. Each library's sort is efficient (O(n log n)) - afterwards, access by index is predictable.",
+          "examples": {
+            "python": {
+              "code": "nums = list(map(int, input().split()))\nnums.sort()\nprint(*nums)",
+              "output": "input: 9 2 5\n2 5 9"
+            },
+            "csharp": {
+              "code": "var nums = Console.ReadLine()!.Split(' ').Select(int.Parse).ToList();\nnums.Sort();\nConsole.WriteLine(string.Join(\" \", nums));",
+              "output": "input: 9 2 5\n2 5 9"
+            },
+            "java": {
+              "code": "var nums = java.util.Arrays.stream(new java.util.Scanner(System.in).nextLine().split(\" \"))\n    .map(Integer::parseInt).sorted().toList();\nSystem.out.println(nums);",
+              "output": "input: 9 2 5\n[2, 5, 9]"
+            },
+            "cpp": {
+              "code": "std::vector<int> nums;\nint x;\nwhile (std::cin >> x) nums.push_back(x);\nstd::sort(nums.begin(), nums.end());\nfor (int n : nums) std::cout << n << \" \";",
+              "output": "input: 9 2 5\n2 5 9"
+            },
+            "rust": {
+              "code": "let mut nums = vec![9, 2, 5];\nnums.sort();\n\nprintln!(\"{:?}\", nums);",
+              "output": "[2, 5, 9]"
+            }
+          }
+        },
+        {
+          "title": "Binary search",
+          "text": "With the list sorted, binary search throws away half at each step: it compares with the middle and picks a side. O(log n) instead of O(n).",
+          "examples": {
+            "python": {
+              "code": "nums.sort()\ntarget = int(input())\nlo, hi, answer = 0, len(nums) - 1, -1\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    if nums[mid] == target:\n        answer = mid\n        break\n    if nums[mid] < target:\n        lo = mid + 1\n    else:\n        hi = mid - 1\nprint(answer)",
+              "output": "input: 2 5 9 then 5\n1"
+            },
+            "csharp": {
+              "code": "nums.Sort();\nvar target = int.Parse(Console.ReadLine()!);\nint lo = 0, hi = nums.Count - 1, answer = -1;\nwhile (lo <= hi)\n{\n    int mid = (lo + hi) / 2;\n    if (nums[mid] == target) { answer = mid; break; }\n    if (nums[mid] < target) lo = mid + 1;\n    else hi = mid - 1;\n}\nConsole.WriteLine(answer);",
+              "output": "input: 2 5 9 then 5\n1"
+            },
+            "java": {
+              "code": "int target = Integer.parseInt(sc.nextLine());\nint lo = 0, hi = nums.size() - 1, answer = -1;\nwhile (lo <= hi) {\n    int mid = (lo + hi) / 2;\n    if (nums.get(mid) == target) { answer = mid; break; }\n    if (nums.get(mid) < target) lo = mid + 1;\n    else hi = mid - 1;\n}\nSystem.out.println(answer);",
+              "output": "input: 2 5 9 then 5\n1"
+            },
+            "cpp": {
+              "code": "std::string line;\nstd::getline(std::cin, line);\nstd::istringstream in(line);\nstd::vector<int> nums;\nint v;\nwhile (in >> v) nums.push_back(v);\nstd::sort(nums.begin(), nums.end());\nint target;\nstd::cin >> target;\nint lo = 0, hi = (int)nums.size() - 1, answer = -1;\nwhile (lo <= hi) {\n    int mid = (lo + hi) / 2;\n    if (nums[mid] == target) { answer = mid; break; }\n    if (nums[mid] < target) lo = mid + 1;\n    else hi = mid - 1;\n}\nstd::cout << answer << std::endl;",
+              "output": "input: 2 5 9 then 5\n1"
+            },
+            "rust": {
+              "code": "let nums = [2, 5, 9];\nlet target = 5;\n\nmatch nums.binary_search(&target) {\n    Ok(i) => println!(\"{}\", i),\n    Err(_) => println!(\"-1\"),\n}",
+              "output": "1"
+            }
+          }
+        },
+        {
+          "title": "Going deeper: comparators and stability",
+          "text": "Sorting objects requires stating the rule: in C# List<T>.Sort((a, b) => a.Score.CompareTo(b.Score)); in Python key=lambda x: x.score; in Java Comparator.comparingInt; in C++ a lambda in std::sort. Library sorts are stable in Python and in Java for objects (C++ std::sort is not), so tied elements keep their original order - on a tie you may want a second criterion. And do not rewrite sort: the library one is optimised and tested; your value lies in knowing when to sort and what to look for afterwards.",
+          "examples": {}
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Binary search on an unsorted list",
+          "why": "Throwing away half assumes the values are in order - without order you throw away the answer.",
+          "fix": "Sort first (sort is O(n log n); binary search is O(log n))."
+        },
+        {
+          "mistake": "while lo < hi instead of lo <= hi (or the wrong mid)",
+          "why": "The last element is left unchecked - the classic off-by-one.",
+          "fix": "Use lo <= hi with hi = mid - 1 / lo = mid + 1 and test lists of 0, 1 and 2 elements."
+        }
+      ],
+      "challenge": {
+        "title": "Find the pair",
+        "statement": "Read a line of whole numbers and a target; say whether two distinct numbers add up to the target.",
+        "hint": "Sort and use two pointers (one at the start, one at the end) - O(n log n) overall.",
+        "expected": "input: 2 7 11 15 / 9\nyes (2+7)"
+      },
+      "keyPoints": [
+        "Sort before you use binary search.",
+        "Binary is O(log n); linear is O(n).",
+        "Library sort is O(n log n) - you do not need to rewrite it."
+      ]
+    },
+    {
+      "levelId": 11,
+      "title": "Classes & Objects",
+      "tagline": "Join data and behaviour: the mold (class) and the instances (objects).",
+      "intro": "A class joins data (fields) and behaviour (methods). An object is an instance created with new - or by calling the class, in Python.",
+      "whyItMatters": "As a program grows, groups of variables always travel together (name + grade, width + height). A class joins that data with the rules that keep it consistent - and it is the block that large applications are built from.",
+      "useCases": [
+        {
+          "title": "Model the domain",
+          "text": "A Problem has a title, XP and tests; a UserProgress has XP and a streak."
+        },
+        {
+          "title": "Encapsulate rules",
+          "text": "A Counter that only grows through increment() prevents negative values by accident."
+        },
+        {
+          "title": "Reuse through interfaces",
+          "text": "Every service follows the same interface (IProgressStore, ICodeRunner)."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Fields, constructor and methods",
+          "text": "The constructor sets up the object; methods read and change its fields. this/self tells the field apart from the parameter.",
+          "examples": {
+            "python": {
+              "code": "class Rectangle:\n    def __init__(self, w, h):\n        self.w = w\n        self.h = h\n\n    def area(self):\n        return self.w * self.h\n\nr = Rectangle(3, 4)\nprint(r.area())",
+              "output": "12"
+            },
+            "csharp": {
+              "code": "class Rectangle\n{\n    public int W { get; }\n    public int H { get; }\n    public Rectangle(int w, int h) { W = w; H = h; }\n    public int Area() => W * H;\n}\n\nConsole.WriteLine(new Rectangle(3, 4).Area());",
+              "output": "12"
+            },
+            "java": {
+              "code": "class Rectangle {\n    private final int w, h;\n    Rectangle(int w, int h) { this.w = w; this.h = h; }\n    int area() { return w * h; }\n}\n\nSystem.out.println(new Rectangle(3, 4).area());",
+              "output": "12"
+            },
+            "cpp": {
+              "code": "class Rectangle {\npublic:\n    Rectangle(int w, int h) : w_(w), h_(h) {}\n    int area() const { return w_ * h_; }\nprivate:\n    int w_, h_;\n};\n\nstd::cout << Rectangle(3, 4).area() << std::endl;",
+              "output": "12"
+            },
+            "rust": {
+              "code": "struct Rectangle {\n    w: i32,\n    h: i32,\n}\n\nimpl Rectangle {\n    fn new(w: i32, h: i32) -> Self {\n        Self { w, h }\n    }\n\n    fn area(&self) -> i32 {\n        self.w * self.h\n    }\n}\n\nfn main() {\n    let r = Rectangle::new(3, 4);\n    println!(\"{}\", r.area());\n}",
+              "output": "12"
+            }
+          }
+        },
+        {
+          "title": "Changing state",
+          "text": "Objects keep state between calls - a counter, for example. Each instance has its own values.",
+          "examples": {
+            "python": {
+              "code": "class Counter:\n    def __init__(self):\n        self.value = 0\n\n    def increment(self):\n        self.value += 1\n\nc = Counter()\nc.increment()\nc.increment()\nprint(c.value)",
+              "output": "2"
+            },
+            "csharp": {
+              "code": "class Counter\n{\n    public int Value { get; private set; }\n    public void Increment() => Value++;\n}\n\nvar c = new Counter();\nc.Increment();\nc.Increment();\nConsole.WriteLine(c.Value);",
+              "output": "2"
+            },
+            "java": {
+              "code": "class Counter {\n    private int value = 0;\n    void increment() { value++; }\n    int getValue() { return value; }\n}\n\nvar c = new Counter();\nc.increment();\nc.increment();\nSystem.out.println(c.getValue());",
+              "output": "2"
+            },
+            "cpp": {
+              "code": "class Counter {\npublic:\n    void increment() { ++value_; }\n    int value() const { return value_; }\nprivate:\n    int value_ = 0;\n};\n\nCounter c;\nc.increment();\nc.increment();\nstd::cout << c.value() << std::endl;",
+              "output": "2"
+            },
+            "rust": {
+              "code": "struct Counter {\n    value: i32,\n}\n\nimpl Counter {\n    fn new() -> Self {\n        Self { value: 0 }\n    }\n\n    fn increment(&mut self) {\n        self.value += 1;\n    }\n}\n\nfn main() {\n    let mut c = Counter::new();\n    c.increment();\n    c.increment();\n    println!(\"{}\", c.value);\n}",
+              "output": "2"
+            }
+          }
+        },
+        {
+          "title": "Going deeper: encapsulation and immutability",
+          "text": "Fields should be private and changed by methods that respect the object's rules - never by an outside set. If an object does not change after it is created, make the fields readonly/final and use read-only properties: it is much easier to reason about (nothing changes under your feet). Records in C# and data classes in Python/Java give value equality for free. Inheritance is for \"is a\" (a Car is a Vehicle); composition for \"has a\" (a Car has an Engine) - prefer composition when the relation is not obvious.",
+          "examples": {}
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "Forgetting this/self and creating a local variable",
+          "why": "w = w in the constructor stores nothing in the object.",
+          "fix": "this.w = w (C#/Java/C++), self.w = w (Python)."
+        },
+        {
+          "mistake": "Exposing mutable public fields",
+          "why": "Any part of the program can break the state without going through the rules.",
+          "fix": "Private field + read-only property, or a method that validates."
+        }
+      ],
+      "challenge": {
+        "title": "Bank account",
+        "statement": "Create an Account class with a balance, deposit(amount) and withdraw(amount) - withdraw refuses when there is no balance. Test it with three operations.",
+        "hint": "Keep the balance in a private field and validate inside withdraw.",
+        "expected": "deposit 100, withdraw 30, withdraw 200 → balance 70, 'insufficient funds'"
+      },
+      "keyPoints": [
+        "Class = mold; object = instance created from it.",
+        "Encapsulate: state changes through methods, not from outside.",
+        "Each instance has its own fields."
+      ]
+    },
+    {
+      "levelId": 12,
+      "title": "Errors & Exceptions",
+      "tagline": "What to do when something goes wrong: catch, handle and validate.",
+      "intro": "Errors happen: invalid input, division by zero, files that do not exist. An exception interrupts the normal flow until someone handles it.",
+      "whyItMatters": "Real programs receive real data: missing files, networks that drop, users who type text where a number was expected. Handling errors is what separates a toy from a program people trust.",
+      "useCases": [
+        {
+          "title": "Read user input",
+          "text": "Ask again until it is a valid number."
+        },
+        {
+          "title": "External resources",
+          "text": "Files, network, database - they can fail at any moment."
+        },
+        {
+          "title": "Business rules",
+          "text": "Insufficient balance, item sold out - expected cases that must be reported."
+        }
+      ],
+      "sections": [
+        {
+          "title": "try / catch",
+          "text": "The risky code goes inside try; the handling in catch/except. If nothing catches it, the program ends with the error message.",
+          "examples": {
+            "python": {
+              "code": "try:\n    a, b = map(int, input().split())\n    print(a // b)\nexcept ZeroDivisionError:\n    print(\"division by zero\")\nexcept ValueError:\n    print(\"invalid numbers\")",
+              "output": "input: 8 0\ndivision by zero"
+            },
+            "csharp": {
+              "code": "try\n{\n    var parts = Console.ReadLine()!.Split(' ');\n    int a = int.Parse(parts[0]), b = int.Parse(parts[1]);\n    Console.WriteLine(a / b);\n}\ncatch (DivideByZeroException) { Console.WriteLine(\"division by zero\"); }\ncatch (FormatException) { Console.WriteLine(\"invalid numbers\"); }",
+              "output": "input: 8 0\ndivision by zero"
+            },
+            "java": {
+              "code": "try {\n    String[] parts = new java.util.Scanner(System.in).nextLine().split(\" \");\n    int a = Integer.parseInt(parts[0]), b = Integer.parseInt(parts[1]);\n    System.out.println(a / b);\n} catch (ArithmeticException e) {\n    System.out.println(\"division by zero\");\n} catch (NumberFormatException e) {\n    System.out.println(\"invalid numbers\");\n}",
+              "output": "input: 8 0\ndivision by zero"
+            },
+            "cpp": {
+              "code": "try {\n    int a, b;\n    std::cin >> a >> b;\n    if (b == 0) throw std::runtime_error(\"division by zero\");\n    std::cout << a / b << std::endl;\n} catch (const std::exception& e) {\n    std::cout << e.what() << std::endl;\n}",
+              "output": "input: 8 0\ndivision by zero"
+            },
+            "rust": {
+              "code": "use std::io;\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().read_line(&mut line).unwrap();\n    let parts: Vec<&str> = line.split_whitespace().collect();\n\n    match (parts[0].parse::<i32>(), parts[1].parse::<i32>()) {\n        (Ok(a), Ok(b)) if b != 0 => println!(\"{}\", a / b),\n        (Ok(_), Ok(_)) => println!(\"division by zero\"),\n        _ => println!(\"invalid numbers\"),\n    }\n}",
+              "output": "input: 8 0\ndivision by zero"
+            }
+          }
+        },
+        {
+          "title": "Validate instead of crashing",
+          "text": "Not everything needs an exception: validate first when the error is expected. int.TryParse in C#, for example, returns false instead of throwing.",
+          "examples": {
+            "python": {
+              "code": "text = input()\nif text.lstrip(\"-\").isdigit():\n    print(int(text) * 2)\nelse:\n    print(\"not a number\")",
+              "output": "input: abc\nnot a number"
+            },
+            "csharp": {
+              "code": "var text = Console.ReadLine()!;\nif (int.TryParse(text, out var n))\n    Console.WriteLine(n * 2);\nelse\n    Console.WriteLine(\"not a number\");",
+              "output": "input: abc\nnot a number"
+            },
+            "java": {
+              "code": "String text = new java.util.Scanner(System.in).nextLine();\ntry {\n    System.out.println(Integer.parseInt(text) * 2);\n} catch (NumberFormatException e) {\n    System.out.println(\"not a number\");\n}",
+              "output": "input: abc\nnot a number"
+            },
+            "cpp": {
+              "code": "std::string text;\nstd::getline(std::cin, text);\ntry {\n    size_t pos;\n    int n = std::stoi(text, &pos);\n    if (pos != text.size()) throw std::invalid_argument(\"extra\");\n    std::cout << n * 2 << std::endl;\n} catch (...) {\n    std::cout << \"not a number\" << std::endl;\n}",
+              "output": "input: abc\nnot a number"
+            },
+            "rust": {
+              "code": "let text = String::from(\"abc\");\n\nmatch text.trim().parse::<i32>() {\n    Ok(n) => println!(\"{}\", n * 2),\n    Err(_) => println!(\"not a number\"),\n}",
+              "output": "input: abc\nnot a number"
+            }
+          }
+        },
+        {
+          "title": "Going deeper: exception types and when to throw",
+          "text": "Each exception says what failed: ValueError/FormatException/NumberFormatException for invalid text, ZeroDivisionError/DivideByZeroException/ArithmeticException for impossible arithmetic, FileNotFoundException for files. Catch the ones you know how to handle - a blind catch (Exception) hides bugs. Throw your own exceptions when a function receives something invalid: throw new ArgumentException(\"negative age\"). Error messages should say what was wrong and what was expected. In production, logging the error matters as much as catching it.",
+          "examples": {}
+        }
+      ],
+      "commonMistakes": [
+        {
+          "mistake": "An empty try/catch (swallowing the error)",
+          "why": "The program goes on as if nothing happened - the problem stays hidden and shows up further away.",
+          "fix": "Handle it, show it to the user or log it - never ignore it in silence."
+        },
+        {
+          "mistake": "Using exceptions for normal flow control",
+          "why": "A try/catch on each turn of a loop is slow and confusing to read.",
+          "fix": "Validate first (if/parse/try_parse) and keep exceptions for exceptional cases."
+        }
+      ],
+      "challenge": {
+        "title": "Robust reader",
+        "statement": "Read numbers until the user types 'end' or an invalid line; print the sum of the valid ones and a message at the end.",
+        "hint": "An infinite loop + try/catch or validation per line; keep the total.",
+        "expected": "input: 4 / abc\n4\n(stopped at 'abc')"
+      },
+      "keyPoints": [
+        "Catch specific exceptions, not all of them blindly.",
+        "Validate user input - never trust it.",
+        "Throw exceptions only for exceptional cases, not for normal control."
+      ]
+    }
+  ]
+}

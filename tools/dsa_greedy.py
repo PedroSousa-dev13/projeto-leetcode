@@ -809,7 +809,7 @@ PROBLEMS = [
                 "    let mut base: u64 = a % m;\n"
                 "    let mut exp: u64 = b;\n"
                 "    while exp > 0 {\n"
-                "        if exp % 2 == 1 result = (result * base) % m;\n"
+                "        if exp % 2 == 1 { result = (result * base) % m; }\n"
                 "        base = (base * base) % m;\n"
                 "        exp /= 2;\n"
                 "    }\n"

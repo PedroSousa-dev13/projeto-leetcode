@@ -15,11 +15,14 @@ Como a expectativa e calculada:
 * Rust    -> compila a referencia Rust com rustc (12 tarefas, custo baixo).
 * Java/C#/C++ -> reaproveitam a expectativa da tarefa homonima em Python (os
   titulos sao os mesmos nas quatro linguagens; o `--verify` prova a concordancia).
+* PHP -> corre a referencia PHP (php.exe no PATH, em XAMPP/Laragon ou no winget).
 
-Excepcoes, por desenho e nao por esquecimento:
+* Excepcoes, por desenho e nao por esquecimento:
 * Tarefas sem entrada (saida fixa) ficam com 1 caso: nao ha fronteira a variar.
 * Nivel 9 (recursao) nao leva caso de escala: n=1000 rebenta o limite de recursao
-  e valores negativos entram em recursao infinita.
+  e valores negativos entram em recursao infinita. Leva casos-limite visiveis
+  como qualquer outra tarefa — a expectativa e derivada correndo a referencia, e
+  uma variante que rebente (recursao infinita, estouro de pilha) e descartada.
 
 Uso:
     python tools/build-scale-cases.py --dry-run
@@ -31,6 +34,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -38,7 +42,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "CodeQuest" / "Content"
-LANGS = ["python", "java", "csharp", "cpp", "rust"]
+LANGS = ["python", "java", "csharp", "cpp", "rust", "php"]
 
 TARGET_CASES = 6
 SCALE_N = 1000
@@ -73,7 +77,41 @@ def run_rust(code: str, stdin: str) -> str | None:
         return _run([str(exe)], stdin, cwd=tmp)
 
 
-DERIVE = {"python": run_python, "rust": run_rust}
+def run_php(code: str, stdin: str) -> str | None:
+    php = shutil.which("php") or shutil.which("php.exe")
+    if php is None:
+        # locais de instalacao usuais (XAMPP/Laragon), como o RuntimeDetector da app
+        import os
+        for root in (r"C:\laragon\bin\php", r"C:\xampp\php", r"C:\tools\php", r"C:\php"):
+            base = Path(root)
+            if base.is_dir():
+                for cand in sorted(base.glob("**/php.exe")):
+                    php = str(cand)
+                    break
+            if php:
+                break
+    if php is None:
+        # winget: Packages\PHP.PHP.8.x_*\php.exe
+        winget = Path.home() / "AppData" / "Local" / "Microsoft" / "WinGet" / "Packages"
+        if winget.is_dir():
+            for cand in sorted(winget.glob("PHP.PHP*/php.exe")):
+                php = str(cand)
+                break
+    if php is None:
+        return None
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "main.php"
+        path.write_text(code, encoding="utf-8")
+        try:
+            proc = subprocess.run(
+                [php, "-d", "display_errors=0", "-d", "error_reporting=0", str(path)],
+                input=stdin.encode("utf-8"), capture_output=True, timeout=20)
+        except subprocess.TimeoutExpired:
+            return None  # recursao infinita ou lento demais: o caso e descartado
+    return proc.stdout.decode("utf-8") if proc.returncode == 0 else None
+
+
+DERIVE = {"python": run_python, "rust": run_rust, "php": run_php}
 
 
 # --------------------------------------------------------------------- formas
@@ -111,7 +149,7 @@ def edge_inputs(shape: str, arity: int) -> list[str]:
         return []
     if shape == "ints_fixed":
         if arity == 1:
-            return ["0\n", "1\n", "-1\n", "100\n", "7\n"]
+            return ["0\n", "1\n", "-1\n", "2\n", "3\n", "7\n", "100\n"]
         return [" ".join(["0"] * arity) + "\n",
                 " ".join(["-1"] * arity) + "\n",
                 " ".join(["1000"] * arity) + "\n"]
@@ -196,7 +234,7 @@ def planned_edges(problem: dict, log: list[str]) -> list[tuple[str, str]]:
     existing = {c["input"] for c in problem["testCases"]}
     out: list[tuple[str, str]] = []
 
-    if shape == "none" or level_of(problem) == 9:
+    if shape == "none":
         return out
 
     derive = DERIVE.get(problem.get("_lang", ""))
@@ -261,7 +299,7 @@ def main() -> None:
     edges_by_key: dict[tuple[str, int], list[tuple[str, str]]] = {}
     edges_by_id: dict[str, list[tuple[str, str]]] = {}
 
-    for lang in ("python", "rust"):
+    for lang in ("python", "rust", "php"):
         for level in data[lang]["levels"]:
             for problem in level["problems"]:
                 problem["_lang"] = lang

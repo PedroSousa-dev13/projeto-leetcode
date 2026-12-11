@@ -13399,7 +13399,7 @@
             "Square the result of the smaller power, then multiply by the base if the exponent was odd",
             "Apply the modulus at every step to keep the numbers small"
           ],
-          "referenceSolution": "var tokens = Console.In.ReadToEnd().Split(\" \\n\".ToCharArray(), StringSplitOptions.RemoveEmptyEntries);\nlong a = long.Parse(tokens[0]);\nlong b = long.Parse(tokens[1]);\nlong m = long.Parse(tokens[2]);\nlong result = 1 % m;\nlong base = a % m;\nlong exp = b;\nwhile (exp > 0)\n{\n    if (exp % 2 == 1) result = (result * base) % m;\n    base = (base * base) % m;\n    exp /= 2;\n}\nConsole.WriteLine(result);\n",
+          "referenceSolution": "var tokens = Console.In.ReadToEnd().Split(\" \\n\".ToCharArray(), StringSplitOptions.RemoveEmptyEntries);\nlong a = long.Parse(tokens[0]);\nlong b = long.Parse(tokens[1]);\nlong m = long.Parse(tokens[2]);\nlong result = 1 % m;\nlong factor = a % m;\nlong exp = b;\nwhile (exp > 0)\n{\n    if (exp % 2 == 1) result = (result * factor) % m;\n    factor = (factor * factor) % m;\n    exp /= 2;\n}\nConsole.WriteLine(result);\n",
           "difficulty": 1
         }
       ],

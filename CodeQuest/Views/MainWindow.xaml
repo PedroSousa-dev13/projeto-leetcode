@@ -9,7 +9,7 @@
         PreviewKeyDown="Window_OnPreviewKeyDown"
         Background="Transparent"
         UseLayoutRounding="True" SnapsToDevicePixels="True"
-        TextOptions.TextFormattingMode="Display" TextOptions.TextRenderingMode="ClearType"
+        TextOptions.TextFormattingMode="Display" TextOptions.TextRenderingMode="Grayscale"
              xmlns:loc="clr-namespace:CodeQuest.Localization">
 
     <Window.Resources>
@@ -312,7 +312,7 @@
                     Background="{StaticResource ElevatedBrush}" BorderBrush="{StaticResource AccentBrush}"
                     BorderThickness="1" CornerRadius="12" Padding="44,28"
                     UseLayoutRounding="True" SnapsToDevicePixels="True"
-                    TextOptions.TextFormattingMode="Display" TextOptions.TextRenderingMode="ClearType"
+                    TextOptions.TextFormattingMode="Display" TextOptions.TextRenderingMode="Grayscale"
                     RenderTransformOrigin="0.5,0.5">
                 <Border.RenderTransform>
                     <ScaleTransform ScaleX="1" ScaleY="1" />

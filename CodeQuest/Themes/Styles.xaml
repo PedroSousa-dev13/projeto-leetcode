@@ -66,10 +66,15 @@
     </Style>
 
     <!-- Escala: 32 / 24 / 18 / 15 / 13 / 11 -->
+    <!-- Titulos grandes: Ideal (sub-pixel), nao Display. A 125% o Display ganha
+         muito nos 11-13px (o texto que estava desfocado) e quase nada nos 32px,
+         onde o Ideal mantem o traco suave. O Display vem da raiz da janela
+         (MainWindow.xaml); estes dois estilos repoem Ideal explicitamente. -->
     <Style x:Key="HeroTitle" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
         <Setter Property="FontSize" Value="32" />
         <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="TextOptions.TextFormattingMode" Value="Ideal" />
         <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
         <Setter Property="Margin" Value="0,0,0,6" />
     </Style>
@@ -78,6 +83,7 @@
         <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
         <Setter Property="FontSize" Value="24" />
         <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="TextOptions.TextFormattingMode" Value="Ideal" />
         <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
         <Setter Property="Margin" Value="0,0,0,6" />
     </Style>

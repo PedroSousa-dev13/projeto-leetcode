@@ -8,6 +8,8 @@
         WindowStartupLocation="CenterScreen"
         PreviewKeyDown="Window_OnPreviewKeyDown"
         Background="Transparent"
+        UseLayoutRounding="True" SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Display" TextOptions.TextRenderingMode="ClearType"
              xmlns:loc="clr-namespace:CodeQuest.Localization">
 
     <Window.Resources>
@@ -305,9 +307,12 @@
         <!-- Celebração de subida de nível (Popup = janela própria, fica por cima de tudo, inclusive do WebView2) -->
         <Popup IsOpen="{Binding LevelUpVisible}" StaysOpen="True" AllowsTransparency="True"
                Placement="Center" PlacementTarget="{Binding ElementName=Root}" IsHitTestVisible="False">
+            <!-- Popup: janela propria, nao herda as opcoes de nitidez da janela mae -->
             <Border DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=Popup}}"
                     Background="{StaticResource ElevatedBrush}" BorderBrush="{StaticResource AccentBrush}"
                     BorderThickness="1" CornerRadius="12" Padding="44,28"
+                    UseLayoutRounding="True" SnapsToDevicePixels="True"
+                    TextOptions.TextFormattingMode="Display" TextOptions.TextRenderingMode="ClearType"
                     RenderTransformOrigin="0.5,0.5">
                 <Border.RenderTransform>
                     <ScaleTransform ScaleX="1" ScaleY="1" />

@@ -15,6 +15,19 @@ namespace CodeQuest.Localization;
 /// </summary>
 public static class ContentTranslator
 {
+    /// <summary>
+    /// Chaves que nunca podem ser traduzidas: dados do judge (casos de teste) e
+    /// código. A tradução substitui a primeira linha quando ela é frase do
+    /// dicionário — numa expectativa como "empty\n9\n" isso corrompia o valor
+    /// ("empty" -> "vazio") e o caso deixava de poder passar, para a referência
+    /// e para o jogador. Só o conteúdo de leitura (títulos, enunciados, dicas,
+    /// perguntas) passa pelo dicionário.
+    /// </summary>
+    private static readonly HashSet<string> UntranslatableKeys = new(StringComparer.Ordinal)
+    {
+        "testCases", "input", "expectedOutput", "starterCode", "referenceSolution",
+    };
+
     private static readonly object Gate = new();
     private static Dictionary<string, string> _table = [];
     private static AppLanguage _loaded;
@@ -102,6 +115,9 @@ public static class ContentTranslator
             case JsonObject obj:
                 foreach (var key in obj.Select(pair => pair.Key).ToList())
                 {
+                    if (UntranslatableKeys.Contains(key))
+                        continue; // dados do judge ou código: ficam no original
+
                     var child = obj[key];
                     if (child is JsonValue value && value.TryGetValue<string>(out var text))
                     {

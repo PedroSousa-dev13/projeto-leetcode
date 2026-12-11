@@ -30,6 +30,32 @@ Regras práticas:
 
 _Sem entradas — a próxima versão começa aqui._
 
+## [1.4.1] — 2026-12-11
+
+Só correções. A 1.4.0 saiu com três defeitos que deixavam o CI vermelho e, pior,
+impossibilitavam o jogador de passar certos casos.
+
+### Correções
+
+- **A tradução deixou de traduzir os dados do judge.** O `ContentTranslator`
+  reconstruía a primeira linha de qualquer string que existisse no dicionário, e o
+  `pt.json` tem entradas de uma palavra (`"empty"` → `"vazio"`). A expectativa
+  `"empty\n9\n"` do problema *-15-1 era reescrita para `"vazio\n9\n"` ao carregar o
+  catálogo, e o caso passava a ser impossível de acertar — para a solução de
+  referência, para a derivação dos casos ocultos e para quem joga. As chaves
+  `testCases`, `input`, `expectedOutput`, `starterCode` e `referenceSolution`
+  ficam fora da tradução; só o conteúdo de leitura (títulos, enunciados, dicas,
+  perguntas) passa pelo dicionário.
+- **Referência C# do *Power Modulo* (`csharp-27-3`)**: `long base = a % m;` —
+  `base` é palavra reservada em C# e a solução não compilava, pelo que o caso
+  oculto nunca era derivado. A variável passa a `factor` (Java e C++ mantêm
+  `base`, que lá não é reservado).
+- **Referência Rust do *Power Modulo* (`ps-27-3`)**: faltavam as chaves no `if`
+  (`if exp % 2 == 1 result = ...`), a solução não compilava e o caso oculto
+  `7 0 13` nunca era derivado — era o que fazia falhar o teste lento
+  `Reference_solutions_pass_their_own_tests`. Corrigido no `dsa_greedy.py` e no
+  `rust.json`.
+
 ## [1.4.0] — 2026-12-10
 
 A sexta linguagem (**PHP**) e duas frameworks (**Laravel** e **Symfony**) entram no

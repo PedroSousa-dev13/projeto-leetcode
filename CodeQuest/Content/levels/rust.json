@@ -13403,7 +13403,7 @@
             "Square the result of the smaller power, then multiply by the base if the exponent was odd",
             "Apply the modulus at every step to keep the numbers small"
           ],
-          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let a: u64 = it.next().unwrap().parse().unwrap();\n    let b: u64 = it.next().unwrap().parse().unwrap();\n    let m: u64 = it.next().unwrap().parse().unwrap();\n    let mut result: u64 = 1 % m;\n    let mut base: u64 = a % m;\n    let mut exp: u64 = b;\n    while exp > 0 {\n        if exp % 2 == 1 result = (result * base) % m;\n        base = (base * base) % m;\n        exp /= 2;\n    }\n    println!(\"{}\", result);\n}\n",
+          "referenceSolution": "use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let mut it = input.split_whitespace();\n    let a: u64 = it.next().unwrap().parse().unwrap();\n    let b: u64 = it.next().unwrap().parse().unwrap();\n    let m: u64 = it.next().unwrap().parse().unwrap();\n    let mut result: u64 = 1 % m;\n    let mut base: u64 = a % m;\n    let mut exp: u64 = b;\n    while exp > 0 {\n        if exp % 2 == 1 { result = (result * base) % m; }\n        base = (base * base) % m;\n        exp /= 2;\n    }\n    println!(\"{}\", result);\n}\n",
           "difficulty": 1
         }
       ],

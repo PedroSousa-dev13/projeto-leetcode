@@ -6,8 +6,13 @@ on:
   pull_request:
   workflow_dispatch:
 
+# A suite tem um teste lento que corre a solução de referência dos 485 problemas
+# (ReferenceSolutionTests, marcado "Slow"). Tudo num só job levava 12-13 minutos;
+# agora os testes rápidos e o lento correm em paralelo, cada um no seu job, e o
+# lento além disso paraleliza as linguagens internamente. Todos os testes
+# continuam a correr — só o palco mudou.
 jobs:
-  build-and-test:
+  tests-rapidos:
     # the app targets net8.0-windows, so the job must run on Windows
     runs-on: windows-latest
     timeout-minutes: 25
@@ -31,8 +36,34 @@ jobs:
       - name: Build app
         run: dotnet build CodeQuest/CodeQuest.csproj -c Release --no-restore
 
-      - name: Run tests
-        run: dotnet test tests/CodeQuest.Tests/CodeQuest.Tests.csproj -c Release --logger "console;verbosity=normal"
+      - name: Run tests (tudo exceto o lento)
+        run: dotnet test tests/CodeQuest.Tests/CodeQuest.Tests.csproj -c Release --filter "FullyQualifiedName!~ReferenceSolutionTests" --logger "console;verbosity=normal"
 
       - name: Headless selftest
         run: dotnet run --project CodeQuest/CodeQuest.csproj -c Release --no-build -- --selftest
+
+  testes-lento-refsolucoes:
+    runs-on: windows-latest
+    timeout-minutes: 25
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Set up Python (the judge tests execute Python)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Restore
+        run: dotnet restore CodeQuest/CodeQuest.csproj
+
+      - name: Build app
+        run: dotnet build CodeQuest/CodeQuest.csproj -c Release --no-restore
+
+      - name: Run tests (o lento — soluções de referência)
+        run: dotnet test tests/CodeQuest.Tests/CodeQuest.Tests.csproj -c Release --filter "FullyQualifiedName~ReferenceSolutionTests" --logger "console;verbosity=normal"

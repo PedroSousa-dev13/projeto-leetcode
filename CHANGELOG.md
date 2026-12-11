@@ -26,7 +26,7 @@ Regras práticas:
 - **Uma tag publicada não se move.** Se sair algo errado, publica-se `1.0.1`; não se
   reescreve `v1.0.0` (quem já descarregou ficaria com outra coisa).
 
-## [Unreleased]
+## [1.5.0] — 2026-12-11
 
 ### Conteúdo
 
@@ -42,6 +42,17 @@ Regras práticas:
 
 ### Ferramentas
 
+- **Tradução integral do conteúdo (100%)**: as 28 128 frases únicas de
+  `levels/*.json` e `framework-exercises.json` passam a ter tradução pt-PT
+  (10 442 entradas em `pt.json`, contra 8 926 antes). Fecha a migração por blocos
+  que estava em 90,8%: PHP e Rust, os dois blocos mais atrasados, ficam completos.
+- **Casos-limite derivados pela referência de cada linguagem**: a 2.ª volta de
+  casos (que emprestava expectativas do Python a homónimos de Java/C#/C++) foi
+  revertida e regenerada com `build-scale-cases.py` a correr a referência própria
+  de cada linguagem (incluindo PHP com validação de avisos, Java, C++, C# e Rust).
+  Nenhum id nem caso existente mudou; 36–38 tarefas por linguagem ganharam casos
+  limítrofes passáveis pela sua própria solução de referência. Isto fechou o
+  `Reference_solutions_pass_their_own_tests` que deixava o CI vermelho.
 - **Suite completa mais rápida**: o teste lento (`ReferenceSolutionTests`, que
   corre a solução de referência dos 485 problemas) deixou de correr as seis
   linguagens em série — a paralelização é agora ao nível do problema, com grau
@@ -51,6 +62,14 @@ Regras práticas:
   paralelo. Todos os testes continuam a correr. Medido localmente: 12,7 min →
   6,9 min com cache fria (no CI, 2–4 núcleos, o ganho é menor mas o wall clock
   passa a ser o do job lento sozinho).
+
+### Correções
+
+- **Mapeamentos identidade deixaram de bloquear a tradução**: o `ContentTranslator`
+  aplicava a tradução do cabeçalho antes da regra da última linha, pelo que uma
+  entrada identidade como `void inc(int& n)` impedia a pergunta final de um
+  enunciado com código (`What is x afterwards?`) de aparecer em pt-PT. As entradas
+  iguais ao original passam a ser ignoradas nessas duas regras.
 
 ## [1.4.1] — 2026-12-11
 

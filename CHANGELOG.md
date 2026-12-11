@@ -34,6 +34,11 @@ Regras práticas:
   `difficulty` (1–3), espelhando o problema equivalente das outras linguagens
   (25 fáceis, 31 médios, 25 difíceis, como o Python). A ordenação em Exercícios
   reflecte agora o esforço real.
+- **Odd One Out deixa de ser piloto**: o formato "qual destas não é…" ganha um
+  segundo módulo — *Odd One Out, Round Two*, 30 perguntas novas em cada uma das
+  **seis** linguagens (nível 29, ids novos, estritamente aditivo). O gerador
+  (`build-quiz-pilot.py`) passou a trabalhar com uma lista de módulos e a
+  incluir o PHP, que tinha ficado de fora da lista de línguas.
 
 ### Ferramentas
 

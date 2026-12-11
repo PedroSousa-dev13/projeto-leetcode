@@ -18,7 +18,9 @@ public class FrameworkExerciseTests
     {
         var tracks = Catalog().GetAll();
 
-        Assert.Equal(11, tracks.Count);
+        // 13 tracks: os 5 originais, o postgresql e os 7 frameworks novos
+        // (flask, blazor, quarkus, actix, qt, laravel, symfony).
+        Assert.Equal(13, tracks.Count);
         Assert.All(tracks, track =>
         {
             Assert.NotEmpty(track.Problems);

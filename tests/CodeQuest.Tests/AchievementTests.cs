@@ -93,11 +93,12 @@ public class AchievementTests
     {
         var stats = AchievementCatalog.Summarize(UserProgress.Empty, Catalogs);
 
-        Assert.Equal(404, stats.ProblemsTotal);
-        Assert.Equal(4200, stats.TheoryTotal);
-        Assert.Equal(140, stats.ModulesTotal);
+        // 6 linguagens: 485 problemas, 5040 perguntas de teoria e 168 modulos.
+        Assert.Equal(485, stats.ProblemsTotal);
+        Assert.Equal(5040, stats.TheoryTotal);
+        Assert.Equal(168, stats.ModulesTotal);
         Assert.Equal(0, stats.ProblemsSolved);
         Assert.Equal(1, stats.PlayerLevel);
-        Assert.Equal("0 / 404", stats.ProblemsText);
+        Assert.Equal("0 / 485", stats.ProblemsText);
     }
 }

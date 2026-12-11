@@ -23,10 +23,8 @@ public class LevelCatalogTests
         foreach (var language in Enum.GetValues<CodingLanguage>())
         {
             var content = catalog.Get(language);
-            // O PHP e um track em construcao (13 niveis por agora); nao aplica
-            // os totais dos tracks completos, por isso salta as contagens abaixo.
-            if (language != CodingLanguage.Php)
-            {
+            // O PHP tem hoje o track completo, por isso entra nas contagens como
+            // as outras 5 linguagens (28 niveis, 81 problemas, 840 de teoria).
             if (language == CodingLanguage.Rust)
             {
                 // 4 originais + 8 modulos base (5-12) + Big-O (13) + 7 de Estruturas de Dados + piloto do formato (21) + I/O (22) + depuracao (23) + idiomas modernos (24) + concorrencia (25) + entrevista (26) + greedy (27) + memoria (28)
@@ -43,8 +41,6 @@ public class LevelCatalogTests
                 var expectedProblems = language == CodingLanguage.Cpp ? 80 : 81;
                 Assert.Equal(expectedProblems, content.Levels.Sum(l => l.Problems.Count));
                 Assert.Equal(840, content.Levels.Sum(l => l.TheoryQuestions.Count));
-            }
-
             }
 
             // Toda a linguagem tem pratica de depuracao; sem ela o credito parcial nao existe.

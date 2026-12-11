@@ -1082,26 +1082,26 @@
           "testCases": [
             {
               "input": "3\narticles/<int:pk>/\narticles/new/\nabout/\narticles/42/",
-              "expectedOutput": "404\n"
+              "expectedOutput": "articles/<int:pk>/ pk=42\n"
             },
             {
               "input": "2\nusers/<int:id>/\nusers/me/\nusers/me/",
-              "expectedOutput": "404\n"
+              "expectedOutput": "users/me/\n"
             },
             {
               "input": "1\nsearch/<str:q>\nsearch/hello world",
-              "expectedOutput": "\nWarning: preg_match(): Unknown modifier ']' in C:\\Users\\pedri\\AppData\\Local\\Temp\\tmpj2qofja5\\main.php on line 38\n404\n"
+              "expectedOutput": "search/<str:q> q=hello world\n"
             },
             {
               "input": "2\nfiles/<str:name>\nfiles/a/b\n",
-              "expectedOutput": "\nWarning: preg_match(): Unknown modifier ']' in C:\\Users\\pedri\\AppData\\Local\\Temp\\tmpbxo7c27b\\main.php on line 38\n404\n"
+              "expectedOutput": "404\n"
             }
           ],
           "hints": [
             "Turn each pattern into a regular expression, keeping the converters in order.",
             "Compare the patterns in the order they were given - the first match wins."
           ],
-          "referenceSolution": "<?php\nfunction compile_pattern($p) {\n    $parts = [];\n    $names = [];\n    $i = 0;\n    $len = strlen($p);\n    while ($i < $len) {\n        if ($p[$i] === '<') {\n            $j = strpos($p, '>', $i);\n            list($conv, $name) = explode(':', substr($p, $i + 1, $j - $i - 1));\n            $names[] = [$name, $conv];\n            $parts[] = ($conv === 'int') ? '(\\d+)' : '([^/]+)';\n            $i = $j + 1;\n        } else {\n            $j = strpos($p, '<', $i);\n            if ($j === false) $j = $len;\n            $parts[] = preg_quote(substr($p, $i, $j - $i), '/');\n            $i = $j;\n        }\n    }\n    return ['/^' . implode('', $parts) . '$/', $names];\n}\n\n$raw = file_get_contents('php://stdin');\n$lines = explode(\"\\n\", $raw);\n$n = (int) trim($lines[0]);\n$raw_patterns = array_slice($lines, 1, $n);\n$path = trim($lines[1 + $n]);\n\n$compiled = [];\nforeach ($raw_patterns as $p) {\n    $compiled[] = compile_pattern($p);\n}\n\n$matched = false;\nforeach (array_values($raw_patterns) as $idx => $raw) {\n    list($rx, $names) = $compiled[$idx];\n    if (preg_match($rx, $path, $m)) {\n        $out = [$raw];\n        foreach ($names as $k => $pair) {\n            list($name, $conv) = $pair;\n            $value = $m[$k + 1];\n            $out[] = $name . '=' . ($conv === 'int' ? (int) $value : $value);\n        }\n        echo implode(' ', $out) . \"\\n\";\n        $matched = true;\n        break;\n    }\n}\nif (!$matched) echo \"404\\n\";\n"
+          "referenceSolution": "<?php\nfunction compile_pattern($p) {\n    $parts = [];\n    $names = [];\n    $i = 0;\n    $len = strlen($p);\n    while ($i < $len) {\n        if ($p[$i] === '<') {\n            $j = strpos($p, '>', $i);\n            list($conv, $name) = explode(':', substr($p, $i + 1, $j - $i - 1));\n            $names[] = [$name, $conv];\n            // '/' delimitador da regex tambem escapa dentro da classe de caracteres,\n            // senao o PHP ve ']' como modificador e emite \"Unknown modifier ']'\".\n            $parts[] = ($conv === 'int') ? '(\\d+)' : '([^\\/]+)';\n            $i = $j + 1;\n        } else {\n            $j = strpos($p, '<', $i);\n            if ($j === false) $j = $len;\n            $parts[] = preg_quote(substr($p, $i, $j - $i), '/');\n            $i = $j;\n        }\n    }\n    return ['/^' . implode('', $parts) . '$/', $names];\n}\n\n$raw = file_get_contents('php://stdin');\n$lines = explode(\"\\n\", $raw);\n$n = (int) trim($lines[0]);\n$raw_patterns = array_slice($lines, 1, $n);\n$path = trim($lines[1 + $n]);\n\n$compiled = [];\nforeach ($raw_patterns as $p) {\n    $compiled[] = compile_pattern($p);\n}\n\n$matched = false;\nforeach (array_values($raw_patterns) as $idx => $raw) {\n    list($rx, $names) = $compiled[$idx];\n    if (preg_match($rx, $path, $m)) {\n        $out = [$raw];\n        foreach ($names as $k => $pair) {\n            list($name, $conv) = $pair;\n            $value = $m[$k + 1];\n            $out[] = $name . '=' . ($conv === 'int' ? (int) $value : $value);\n        }\n        echo implode(' ', $out) . \"\\n\";\n        $matched = true;\n        break;\n    }\n}\nif (!$matched) echo \"404\\n\";\n"
         },
         {
           "id": "fw-laravel-2",
@@ -1112,7 +1112,7 @@
           "testCases": [
             {
               "input": "Hello {{ name }}, you are {{ age }}!\nname=Ada\nage=36",
-              "expectedOutput": "Hello Ada\n, you are 36!\n"
+              "expectedOutput": "Hello Ada, you are 36!\n"
             },
             {
               "input": "Total: {{ total }} {{ currency }}\ntotal=42",
@@ -1124,7 +1124,7 @@
             },
             {
               "input": "{{ a }}{{ b }}\na=1\nb=2",
-              "expectedOutput": "1\n2\n"
+              "expectedOutput": "12\n"
             }
           ],
           "hints": [
@@ -1238,7 +1238,7 @@
           "testCases": [
             {
               "input": "Hello {{ name }}, you are {{ age }}!\nname=Ada\nage=36",
-              "expectedOutput": "Hello Ada\n, you are 36!\n"
+              "expectedOutput": "Hello Ada, you are 36!\n"
             },
             {
               "input": "Total: {{ total }} {{ currency }}\ntotal=42",
@@ -1250,7 +1250,7 @@
             },
             {
               "input": "{{ a }}{{ b }}\na=1\nb=2",
-              "expectedOutput": "1\n2\n"
+              "expectedOutput": "12\n"
             }
           ],
           "hints": [

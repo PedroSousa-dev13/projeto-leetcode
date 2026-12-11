@@ -20824,7 +20824,7 @@
                 "Um código não-zero como Command::FAILURE"
               ],
               "correctIndex": 3,
-              "explanation": "Não-zero sinaliza falha ao cron e ao CI.",
+              "explanation": "Um código não-zero diz ao cron e ao CI que o comando falhou.",
               "xpReward": 15
             },
             {

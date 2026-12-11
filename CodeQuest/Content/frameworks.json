@@ -20824,7 +20824,7 @@
                 "A non-zero code such as Command::FAILURE"
               ],
               "correctIndex": 3,
-              "explanation": "Non-zero signals failure to cron and CI.",
+              "explanation": "A non-zero exit code tells cron and CI that the command failed.",
               "xpReward": 15
             },
             {

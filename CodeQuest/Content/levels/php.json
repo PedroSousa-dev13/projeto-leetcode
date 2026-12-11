@@ -22,7 +22,8 @@
             "Use your language's print/output statement.",
             "Text goes inside quotes."
           ],
-          "referenceSolution": "<?php\necho \"Hello, Coder!\\n\";\n"
+          "referenceSolution": "<?php\necho \"Hello, Coder!\\n\";\n",
+          "difficulty": 2
         },
         {
           "id": "php-1-2",
@@ -64,7 +65,8 @@
             "Read a whole line, then build the greeting string.",
             "Concatenate or interpolate your strings."
           ],
-          "referenceSolution": "<?php\n$name = trim(fgets(STDIN));\necho \"Hello, $name!\\n\";\n"
+          "referenceSolution": "<?php\n$name = trim(fgets(STDIN));\necho \"Hello, $name!\\n\";\n",
+          "difficulty": 3
         },
         {
           "id": "php-1-3",
@@ -81,7 +83,8 @@
           "hints": [
             "One echo per line."
           ],
-          "referenceSolution": "<?php\necho \"Hello!\\n\";\necho \"How are you?\\n\";\n"
+          "referenceSolution": "<?php\necho \"Hello!\\n\";\necho \"How are you?\\n\";\n",
+          "difficulty": 1
         },
         {
           "id": "php-1-4",
@@ -122,7 +125,8 @@
           "hints": [
             "Read the line once, then use it twice."
           ],
-          "referenceSolution": "<?php\n$word = trim(fgets(STDIN));\necho $word . \"\\n\" . $word . \"\\n\";\n"
+          "referenceSolution": "<?php\n$word = trim(fgets(STDIN));\necho $word . \"\\n\" . $word . \"\\n\";\n",
+          "difficulty": 2
         }
       ],
       "theory": [
@@ -564,7 +568,8 @@
             "explode() or preg_split() turns one line into pieces.",
             "(int) converts text into a whole number."
           ],
-          "referenceSolution": "<?php\n$parts = preg_split('/\\s+/', trim(fgets(STDIN)));\n$a = (int)$parts[0];\n$b = (int)$parts[1];\necho ($a + $b) . \"\\n\";\n"
+          "referenceSolution": "<?php\n$parts = preg_split('/\\s+/', trim(fgets(STDIN)));\n$a = (int)$parts[0];\n$b = (int)$parts[1];\necho ($a + $b) . \"\\n\";\n",
+          "difficulty": 3
         },
         {
           "id": "php-2-2",
@@ -605,7 +610,8 @@
           "hints": [
             "Multiplication uses the * operator."
           ],
-          "referenceSolution": "<?php\n$n = (int)trim(fgets(STDIN));\necho ($n * 2) . \"\\n\";\n"
+          "referenceSolution": "<?php\n$n = (int)trim(fgets(STDIN));\necho ($n * 2) . \"\\n\";\n",
+          "difficulty": 1
         },
         {
           "id": "php-2-3",
@@ -647,7 +653,8 @@
             "n * n is the square of n.",
             "A negative times a negative is positive."
           ],
-          "referenceSolution": "<?php\n$n = (int)trim(fgets(STDIN));\necho ($n * $n) . \"\\n\";\n"
+          "referenceSolution": "<?php\n$n = (int)trim(fgets(STDIN));\necho ($n * $n) . \"\\n\";\n",
+          "difficulty": 2
         },
         {
           "id": "php-2-4",
@@ -688,7 +695,8 @@
           "hints": [
             "Subtraction uses the - operator, and the order matters."
           ],
-          "referenceSolution": "<?php\n$parts = preg_split('/\\s+/', trim(fgets(STDIN)));\n$a = (int)$parts[0];\n$b = (int)$parts[1];\necho ($a - $b) . \"\\n\";\n"
+          "referenceSolution": "<?php\n$parts = preg_split('/\\s+/', trim(fgets(STDIN)));\n$a = (int)$parts[0];\n$b = (int)$parts[1];\necho ($a - $b) . \"\\n\";\n",
+          "difficulty": 2
         }
       ],
       "theory": [
@@ -1130,7 +1138,8 @@
             "The % operator gives the remainder of a division.",
             "An even number has a remainder of 0 when divided by 2."
           ],
-          "referenceSolution": "<?php\n$n = (int)trim(fgets(STDIN));\necho ($n % 2 === 0 ? \"Even\" : \"Odd\") . \"\\n\";\n"
+          "referenceSolution": "<?php\n$n = (int)trim(fgets(STDIN));\necho ($n % 2 === 0 ? \"Even\" : \"Odd\") . \"\\n\";\n",
+          "difficulty": 1
         },
         {
           "id": "php-3-2",
@@ -1171,7 +1180,8 @@
           "hints": [
             "A built-in or if/else comparisons both work."
           ],
-          "referenceSolution": "<?php\n$p = preg_split('/\\s+/', trim(fgets(STDIN)));\n$a = (int)$p[0];\n$b = (int)$p[1];\n$c = (int)$p[2];\necho max($a, $b, $c) . \"\\n\";\n"
+          "referenceSolution": "<?php\n$p = preg_split('/\\s+/', trim(fgets(STDIN)));\n$a = (int)$p[0];\n$b = (int)$p[1];\n$c = (int)$p[2];\necho max($a, $b, $c) . \"\\n\";\n",
+          "difficulty": 2
         },
         {
           "id": "php-3-3",
@@ -1212,7 +1222,8 @@
           "hints": [
             "You need three branches, not two."
           ],
-          "referenceSolution": "<?php\n$n = (int)trim(fgets(STDIN));\necho ($n > 0 ? \"Positive\" : ($n < 0 ? \"Negative\" : \"Zero\")) . \"\\n\";\n"
+          "referenceSolution": "<?php\n$n = (int)trim(fgets(STDIN));\necho ($n > 0 ? \"Positive\" : ($n < 0 ? \"Negative\" : \"Zero\")) . \"\\n\";\n",
+          "difficulty": 2
         },
         {
           "id": "php-3-4",
@@ -1253,7 +1264,8 @@
           "hints": [
             "60 passes, 59 does not: check >= 60, not > 60."
           ],
-          "referenceSolution": "<?php\n$score = (int)trim(fgets(STDIN));\necho ($score >= 60 ? \"Pass\" : \"Fail\") . \"\\n\";\n"
+          "referenceSolution": "<?php\n$score = (int)trim(fgets(STDIN));\necho ($score >= 60 ? \"Pass\" : \"Fail\") . \"\\n\";\n",
+          "difficulty": 2
         },
         {
           "id": "php-3-1-fix",
@@ -1296,7 +1308,8 @@
             "Check the remainder that an even number leaves."
           ],
           "referenceSolution": "<?php\n$n = (int)trim(fgets(STDIN));\necho ($n % 2 === 0 ? \"Even\" : \"Odd\") . \"\\n\";\n",
-          "kind": "fix"
+          "kind": "fix",
+          "difficulty": 3
         }
       ],
       "theory": [
@@ -1738,7 +1751,8 @@
             "A loop repeats an action; a for loop counts.",
             "Start at 1 and stop after n."
           ],
-          "referenceSolution": "<?php\n$n = (int)trim(fgets(STDIN));\nfor ($i = 1; $i <= $n; $i++) {\n    echo $i . \"\\n\";\n}\n"
+          "referenceSolution": "<?php\n$n = (int)trim(fgets(STDIN));\nfor ($i = 1; $i <= $n; $i++) {\n    echo $i . \"\\n\";\n}\n",
+          "difficulty": 2
         },
         {
           "id": "php-4-2",
@@ -1779,7 +1793,8 @@
           "hints": [
             "Keep a running total while the loop runs."
           ],
-          "referenceSolution": "<?php\n$n = (int)trim(fgets(STDIN));\n$total = 0;\nfor ($i = 1; $i <= $n; $i++) {\n    $total += $i;\n}\necho $total . \"\\n\";\n"
+          "referenceSolution": "<?php\n$n = (int)trim(fgets(STDIN));\n$total = 0;\nfor ($i = 1; $i <= $n; $i++) {\n    $total += $i;\n}\necho $total . \"\\n\";\n",
+          "difficulty": 1
         },
         {
           "id": "php-4-3",
@@ -1821,7 +1836,8 @@
             "The loop runs five times, for k = 1 to 5.",
             "Build each line by joining the pieces."
           ],
-          "referenceSolution": "<?php\n$n = (int)trim(fgets(STDIN));\nfor ($k = 1; $k <= 5; $k++) {\n    echo $n . \" x \" . $k . \" = \" . ($n * $k) . \"\\n\";\n}\n"
+          "referenceSolution": "<?php\n$n = (int)trim(fgets(STDIN));\nfor ($k = 1; $k <= 5; $k++) {\n    echo $n . \" x \" . $k . \" = \" . ($n * $k) . \"\\n\";\n}\n",
+          "difficulty": 2
         },
         {
           "id": "php-4-1-fix",
@@ -1864,7 +1880,8 @@
             "The condition decides whether n itself is printed."
           ],
           "referenceSolution": "<?php\n$n = (int)trim(fgets(STDIN));\nfor ($i = 1; $i <= $n; $i++) {\n    echo $i . \"\\n\";\n}\n",
-          "kind": "fix"
+          "kind": "fix",
+          "difficulty": 3
         }
       ],
       "theory": [
@@ -2305,7 +2322,8 @@
           "hints": [
             "Every language has a way to ask a string for its length."
           ],
-          "referenceSolution": "<?php\n$s = trim(fgets(STDIN));\necho strlen($s) . \"\\n\";\n"
+          "referenceSolution": "<?php\n$s = trim(fgets(STDIN));\necho strlen($s) . \"\\n\";\n",
+          "difficulty": 3
         },
         {
           "id": "php-5-2",
@@ -2346,7 +2364,8 @@
           "hints": [
             "There is a built-in way to change case in every language."
           ],
-          "referenceSolution": "<?php\n$word = trim(fgets(STDIN));\necho strtoupper($word) . \"\\n\";\n"
+          "referenceSolution": "<?php\n$word = trim(fgets(STDIN));\necho strtoupper($word) . \"\\n\";\n",
+          "difficulty": 1
         },
         {
           "id": "php-5-3",
@@ -2388,7 +2407,8 @@
             "Positions in a string start at zero.",
             "Index 0 is the first character."
           ],
-          "referenceSolution": "<?php\n$word = trim(fgets(STDIN));\necho $word[0] . \"\\n\";\n"
+          "referenceSolution": "<?php\n$word = trim(fgets(STDIN));\necho $word[0] . \"\\n\";\n",
+          "difficulty": 2
         }
       ],
       "theory": [
@@ -2829,7 +2849,8 @@
           "hints": [
             "Read until the input ends, keeping a running total."
           ],
-          "referenceSolution": "<?php\n$nums = array_map('intval', preg_split('/\\s+/', trim(fgets(STDIN))));\necho array_sum($nums) . \"\\n\";\n"
+          "referenceSolution": "<?php\n$nums = array_map('intval', preg_split('/\\s+/', trim(fgets(STDIN))));\necho array_sum($nums) . \"\\n\";\n",
+          "difficulty": 2
         },
         {
           "id": "php-6-2",
@@ -2866,7 +2887,8 @@
           "hints": [
             "Keep the biggest number seen so far as you go."
           ],
-          "referenceSolution": "<?php\n$nums = array_map('intval', preg_split('/\\s+/', trim(fgets(STDIN))));\necho max($nums) . \"\\n\";\n"
+          "referenceSolution": "<?php\n$nums = array_map('intval', preg_split('/\\s+/', trim(fgets(STDIN))));\necho max($nums) . \"\\n\";\n",
+          "difficulty": 1
         },
         {
           "id": "php-6-3",
@@ -2908,7 +2930,8 @@
             "Count only the numbers that pass the test.",
             "Greater than 10, not 10 itself."
           ],
-          "referenceSolution": "<?php\n$nums = array_map('intval', preg_split('/\\s+/', trim(fgets(STDIN))));\n$count = 0;\nforeach ($nums as $n) {\n    if ($n > 10) {\n        $count++;\n    }\n}\necho $count . \"\\n\";\n"
+          "referenceSolution": "<?php\n$nums = array_map('intval', preg_split('/\\s+/', trim(fgets(STDIN))));\n$count = 0;\nforeach ($nums as $n) {\n    if ($n > 10) {\n        $count++;\n    }\n}\necho $count . \"\\n\";\n",
+          "difficulty": 2
         },
         {
           "id": "php-6-1-fix",
@@ -2951,7 +2974,8 @@
             "A slice starting at 1 drops one element."
           ],
           "referenceSolution": "<?php\n$values = preg_split('/\\s+/', trim(fgets(STDIN)));\necho array_sum(array_map('intval', $values)) . \"\\n\";\n",
-          "kind": "fix"
+          "kind": "fix",
+          "difficulty": 3
         }
       ],
       "theory": [
@@ -3393,7 +3417,8 @@
             "A function can return an expression directly.",
             "Call the function with the two values you read."
           ],
-          "referenceSolution": "<?php\nfunction area($w, $h) {\n    return $w * $h;\n}\n\n$p = preg_split('/\\s+/', trim(fgets(STDIN)));\n$w = (int)$p[0];\n$h = (int)$p[1];\necho area($w, $h) . \"\\n\";\n"
+          "referenceSolution": "<?php\nfunction area($w, $h) {\n    return $w * $h;\n}\n\n$p = preg_split('/\\s+/', trim(fgets(STDIN)));\n$w = (int)$p[0];\n$h = (int)$p[1];\necho area($w, $h) . \"\\n\";\n",
+          "difficulty": 3
         },
         {
           "id": "php-7-2",
@@ -3435,7 +3460,8 @@
             "Return the text, do not print inside the function.",
             "The caller prints the returned value."
           ],
-          "referenceSolution": "<?php\nfunction greet($name) {\n    return \"Hello, $name!\";\n}\n\necho greet(trim(fgets(STDIN))) . \"\\n\";\n"
+          "referenceSolution": "<?php\nfunction greet($name) {\n    return \"Hello, $name!\";\n}\n\necho greet(trim(fgets(STDIN))) . \"\\n\";\n",
+          "difficulty": 1
         },
         {
           "id": "php-7-3",
@@ -3477,7 +3503,8 @@
             "Compare the two parameters inside the function.",
             "When they are equal, either value is fine."
           ],
-          "referenceSolution": "<?php\nfunction maxOf($a, $b) {\n    return $a > $b ? $a : $b;\n}\n\n$p = preg_split('/\\s+/', trim(fgets(STDIN)));\necho maxOf((int)$p[0], (int)$p[1]) . \"\\n\";\n"
+          "referenceSolution": "<?php\nfunction maxOf($a, $b) {\n    return $a > $b ? $a : $b;\n}\n\n$p = preg_split('/\\s+/', trim(fgets(STDIN)));\necho maxOf((int)$p[0], (int)$p[1]) . \"\\n\";\n",
+          "difficulty": 2
         }
       ],
       "theory": [
@@ -3919,7 +3946,8 @@
             "A set drops duplicates automatically.",
             "Split the line into words first."
           ],
-          "referenceSolution": "<?php\n$words = preg_split('/\\s+/', trim(fgets(STDIN)));\necho count(array_unique($words)) . \"\\n\";\n"
+          "referenceSolution": "<?php\n$words = preg_split('/\\s+/', trim(fgets(STDIN)));\necho count(array_unique($words)) . \"\\n\";\n",
+          "difficulty": 1
         },
         {
           "id": "php-8-2",
@@ -3961,7 +3989,8 @@
             "Walk the values once, remembering what you have seen.",
             "A set answers 'have I seen this?' instantly."
           ],
-          "referenceSolution": "<?php\n$nums = array_map('intval', preg_split('/\\s+/', trim(fgets(STDIN))));\n$seen = [];\n$found = false;\nforeach ($nums as $n) {\n    if (isset($seen[$n])) {\n        echo $n . \"\\n\";\n        $found = true;\n        break;\n    }\n    $seen[$n] = true;\n}\nif (!$found) {\n    echo \"none\\n\";\n}\n"
+          "referenceSolution": "<?php\n$nums = array_map('intval', preg_split('/\\s+/', trim(fgets(STDIN))));\n$seen = [];\n$found = false;\nforeach ($nums as $n) {\n    if (isset($seen[$n])) {\n        echo $n . \"\\n\";\n        $found = true;\n        break;\n    }\n    $seen[$n] = true;\n}\nif (!$found) {\n    echo \"none\\n\";\n}\n",
+          "difficulty": 3
         },
         {
           "id": "php-8-3",
@@ -4003,7 +4032,8 @@
             "Count each value once while you read the line.",
             "A missing key should count as zero."
           ],
-          "referenceSolution": "<?php\n$nums = array_map('intval', preg_split('/\\s+/', trim(fgets(STDIN))));\n$query = (int)trim(fgets(STDIN));\n$counts = [];\nforeach ($nums as $n) {\n    $counts[$n] = ($counts[$n] ?? 0) + 1;\n}\necho ($counts[$query] ?? 0) . \"\\n\";\n"
+          "referenceSolution": "<?php\n$nums = array_map('intval', preg_split('/\\s+/', trim(fgets(STDIN))));\n$query = (int)trim(fgets(STDIN));\n$counts = [];\nforeach ($nums as $n) {\n    $counts[$n] = ($counts[$n] ?? 0) + 1;\n}\necho ($counts[$query] ?? 0) . \"\\n\";\n",
+          "difficulty": 2
         }
       ],
       "theory": [
@@ -4429,7 +4459,8 @@
             "factorial(0) is 1 - that is your base case.",
             "Otherwise n! = n * (n-1)!."
           ],
-          "referenceSolution": "<?php\nfunction fact($n) {\n    if ($n <= 1) {\n        return 1;\n    }\n    return $n * fact($n - 1);\n}\n\necho fact((int)trim(fgets(STDIN))) . \"\\n\";\n"
+          "referenceSolution": "<?php\nfunction fact($n) {\n    if ($n <= 1) {\n        return 1;\n    }\n    return $n * fact($n - 1);\n}\n\necho fact((int)trim(fgets(STDIN))) . \"\\n\";\n",
+          "difficulty": 2
         },
         {
           "id": "php-9-2",
@@ -4455,7 +4486,8 @@
             "The sum of nothing is 0.",
             "sum(n) = n + sum(n - 1)."
           ],
-          "referenceSolution": "<?php\nfunction total($n) {\n    if ($n <= 0) {\n        return 0;\n    }\n    return $n + total($n - 1);\n}\n\necho total((int)trim(fgets(STDIN))) . \"\\n\";\n"
+          "referenceSolution": "<?php\nfunction total($n) {\n    if ($n <= 0) {\n        return 0;\n    }\n    return $n + total($n - 1);\n}\n\necho total((int)trim(fgets(STDIN))) . \"\\n\";\n",
+          "difficulty": 1
         },
         {
           "id": "php-9-3",
@@ -4485,7 +4517,8 @@
             "Two base cases: 0 and 1.",
             "fib(n) = fib(n-1) + fib(n-2)."
           ],
-          "referenceSolution": "<?php\nfunction fib($n) {\n    if ($n <= 1) {\n        return $n;\n    }\n    return fib($n - 1) + fib($n - 2);\n}\n\necho fib((int)trim(fgets(STDIN))) . \"\\n\";\n"
+          "referenceSolution": "<?php\nfunction fib($n) {\n    if ($n <= 1) {\n        return $n;\n    }\n    return fib($n - 1) + fib($n - 2);\n}\n\necho fib((int)trim(fgets(STDIN))) . \"\\n\";\n",
+          "difficulty": 3
         }
       ],
       "theory": [
@@ -4927,7 +4960,8 @@
             "Every language has a built-in sort - use it.",
             "Join the sorted values with a single space."
           ],
-          "referenceSolution": "<?php\n$nums = array_map('intval', preg_split('/\\s+/', trim(fgets(STDIN))));\nsort($nums);\necho implode(' ', $nums) . \"\\n\";\n"
+          "referenceSolution": "<?php\n$nums = array_map('intval', preg_split('/\\s+/', trim(fgets(STDIN))));\nsort($nums);\necho implode(' ', $nums) . \"\\n\";\n",
+          "difficulty": 1
         },
         {
           "id": "php-10-2",
@@ -4969,7 +5003,8 @@
             "Keep a low and a high index and look at the middle.",
             "Halve the range each step: that is why it is fast."
           ],
-          "referenceSolution": "<?php\n$nums = array_map('intval', preg_split('/\\s+/', trim(fgets(STDIN))));\n$target = (int)trim(fgets(STDIN));\n$lo = 0;\n$hi = count($nums) - 1;\n$answer = -1;\nwhile ($lo <= $hi) {\n    $mid = intdiv($lo + $hi, 2);\n    if ($nums[$mid] == $target) {\n        $answer = $mid;\n        break;\n    } elseif ($nums[$mid] < $target) {\n        $lo = $mid + 1;\n    } else {\n        $hi = $mid - 1;\n    }\n}\necho $answer . \"\\n\";\n"
+          "referenceSolution": "<?php\n$nums = array_map('intval', preg_split('/\\s+/', trim(fgets(STDIN))));\n$target = (int)trim(fgets(STDIN));\n$lo = 0;\n$hi = count($nums) - 1;\n$answer = -1;\nwhile ($lo <= $hi) {\n    $mid = intdiv($lo + $hi, 2);\n    if ($nums[$mid] == $target) {\n        $answer = $mid;\n        break;\n    } elseif ($nums[$mid] < $target) {\n        $lo = $mid + 1;\n    } else {\n        $hi = $mid - 1;\n    }\n}\necho $answer . \"\\n\";\n",
+          "difficulty": 3
         },
         {
           "id": "php-10-3",
@@ -5011,7 +5046,8 @@
             "Duplicates do not count as a second value.",
             "Sorting and removing duplicates makes it easy."
           ],
-          "referenceSolution": "<?php\n$nums = array_map('intval', preg_split('/\\s+/', trim(fgets(STDIN))));\n$unique = array_values(array_unique($nums));\nsort($unique);\n$n = count($unique);\necho ($n >= 2 ? $unique[$n - 2] : 'none') . \"\\n\";\n"
+          "referenceSolution": "<?php\n$nums = array_map('intval', preg_split('/\\s+/', trim(fgets(STDIN))));\n$unique = array_values(array_unique($nums));\nsort($unique);\n$n = count($unique);\necho ($n >= 2 ? $unique[$n - 2] : 'none') . \"\\n\";\n",
+          "difficulty": 2
         }
       ],
       "theory": [
@@ -5453,7 +5489,8 @@
             "The constructor stores the two values in properties.",
             "The method multiplies the properties."
           ],
-          "referenceSolution": "<?php\nclass Rectangle {\n    public $w;\n    public $h;\n\n    public function __construct($w, $h) {\n        $this->w = $w;\n        $this->h = $h;\n    }\n\n    public function area() {\n        return $this->w * $this->h;\n    }\n}\n\n$p = preg_split('/\\s+/', trim(fgets(STDIN)));\n$r = new Rectangle((int)$p[0], (int)$p[1]);\necho $r->area() . \"\\n\";\n"
+          "referenceSolution": "<?php\nclass Rectangle {\n    public $w;\n    public $h;\n\n    public function __construct($w, $h) {\n        $this->w = $w;\n        $this->h = $h;\n    }\n\n    public function area() {\n        return $this->w * $this->h;\n    }\n}\n\n$p = preg_split('/\\s+/', trim(fgets(STDIN)));\n$r = new Rectangle((int)$p[0], (int)$p[1]);\necho $r->area() . \"\\n\";\n",
+          "difficulty": 2
         },
         {
           "id": "php-11-2",
@@ -5495,7 +5532,8 @@
             "The counter starts at zero.",
             "increment() adds one to a property."
           ],
-          "referenceSolution": "<?php\nclass Counter {\n    public $value = 0;\n\n    public function increment() {\n        $this->value++;\n    }\n}\n\n$n = (int)trim(fgets(STDIN));\n$c = new Counter();\nfor ($i = 0; $i < $n; $i++) {\n    $c->increment();\n}\necho $c->value . \"\\n\";\n"
+          "referenceSolution": "<?php\nclass Counter {\n    public $value = 0;\n\n    public function increment() {\n        $this->value++;\n    }\n}\n\n$n = (int)trim(fgets(STDIN));\n$c = new Counter();\nfor ($i = 0; $i < $n; $i++) {\n    $c->increment();\n}\necho $c->value . \"\\n\";\n",
+          "difficulty": 1
         },
         {
           "id": "php-11-3",
@@ -5533,7 +5571,8 @@
             "Create one object per line and keep the best so far.",
             "Compare scores as you read."
           ],
-          "referenceSolution": "<?php\nclass Student {\n    public $name;\n    public $score;\n\n    public function __construct($name, $score) {\n        $this->name = $name;\n        $this->score = $score;\n    }\n}\n\n$n = (int)trim(fgets(STDIN));\n$best = null;\nfor ($i = 0; $i < $n; $i++) {\n    $parts = preg_split('/\\s+/', trim(fgets(STDIN)));\n    $s = new Student($parts[0], (int)$parts[1]);\n    if ($best === null || $s->score > $best->score) {\n        $best = $s;\n    }\n}\necho ($best !== null ? $best->name : 'none') . \"\\n\";\n"
+          "referenceSolution": "<?php\nclass Student {\n    public $name;\n    public $score;\n\n    public function __construct($name, $score) {\n        $this->name = $name;\n        $this->score = $score;\n    }\n}\n\n$n = (int)trim(fgets(STDIN));\n$best = null;\nfor ($i = 0; $i < $n; $i++) {\n    $parts = preg_split('/\\s+/', trim(fgets(STDIN)));\n    $s = new Student($parts[0], (int)$parts[1]);\n    if ($best === null || $s->score > $best->score) {\n        $best = $s;\n    }\n}\necho ($best !== null ? $best->name : 'none') . \"\\n\";\n",
+          "difficulty": 3
         }
       ],
       "theory": [
@@ -5975,7 +6014,8 @@
             "Catch DivisionByZeroError or check the divisor first.",
             "PHP 8 throws on intdiv by zero, so try and catch work here."
           ],
-          "referenceSolution": "<?php\n$p = preg_split('/\\s+/', trim(fgets(STDIN)));\n$a = (int)$p[0];\n$b = (int)$p[1];\ntry {\n    echo intdiv($a, $b) . \"\\n\";\n} catch (DivisionByZeroError $e) {\n    echo \"error\\n\";\n}\n"
+          "referenceSolution": "<?php\n$p = preg_split('/\\s+/', trim(fgets(STDIN)));\n$a = (int)$p[0];\n$b = (int)$p[1];\ntry {\n    echo intdiv($a, $b) . \"\\n\";\n} catch (DivisionByZeroError $e) {\n    echo \"error\\n\";\n}\n",
+          "difficulty": 2
         },
         {
           "id": "php-12-2",
@@ -6017,7 +6057,8 @@
             "Parsing can fail on bad text.",
             "filter_var with FILTER_VALIDATE_INT gives the number or false, with no exception."
           ],
-          "referenceSolution": "<?php\n$text = trim(fgets(STDIN));\n$value = filter_var($text, FILTER_VALIDATE_INT);\nif ($value === false) {\n    echo \"invalid\\n\";\n} else {\n    echo $value . \"\\n\";\n}\n"
+          "referenceSolution": "<?php\n$text = trim(fgets(STDIN));\n$value = filter_var($text, FILTER_VALIDATE_INT);\nif ($value === false) {\n    echo \"invalid\\n\";\n} else {\n    echo $value . \"\\n\";\n}\n",
+          "difficulty": 1
         },
         {
           "id": "php-12-3",
@@ -6059,7 +6100,8 @@
             "A negative or too-large index is invalid.",
             "Prefer checking the bounds to catching the exception."
           ],
-          "referenceSolution": "<?php\n$nums = array_map('intval', preg_split('/\\s+/', trim(fgets(STDIN))));\n$i = (int)trim(fgets(STDIN));\nif ($i >= 0 && $i < count($nums)) {\n    echo $nums[$i] . \"\\n\";\n} else {\n    echo \"out of range\\n\";\n}\n"
+          "referenceSolution": "<?php\n$nums = array_map('intval', preg_split('/\\s+/', trim(fgets(STDIN))));\n$i = (int)trim(fgets(STDIN));\nif ($i >= 0 && $i < count($nums)) {\n    echo $nums[$i] . \"\\n\";\n} else {\n    echo \"out of range\\n\";\n}\n",
+          "difficulty": 3
         }
       ],
       "theory": [
@@ -6493,7 +6535,8 @@
             "Count before or after halving, but be consistent.",
             "n = 1 needs one step; n = 0 needs none."
           ],
-          "referenceSolution": "<?php\n$n = (int)trim(fgets(STDIN));\n$steps = 0;\nwhile ($n > 0) {\n    $n = intdiv($n, 2);\n    $steps++;\n}\necho $steps . \"\\n\";\n"
+          "referenceSolution": "<?php\n$n = (int)trim(fgets(STDIN));\n$steps = 0;\nwhile ($n > 0) {\n    $n = intdiv($n, 2);\n    $steps++;\n}\necho $steps . \"\\n\";\n",
+          "difficulty": 3
         },
         {
           "id": "php-13-2",
@@ -6523,7 +6566,8 @@
             "Each pair is chosen once, so divide the ordered count by two.",
             "With n = 3 there are three pairs."
           ],
-          "referenceSolution": "<?php\n$n = (int)trim(fgets(STDIN));\necho intdiv($n * ($n - 1), 2) . \"\\n\";\n"
+          "referenceSolution": "<?php\n$n = (int)trim(fgets(STDIN));\necho intdiv($n * ($n - 1), 2) . \"\\n\";\n",
+          "difficulty": 1
         },
         {
           "id": "php-13-3",
@@ -6557,7 +6601,8 @@
             "The closed form is n(n + 1)(2n + 1) / 6.",
             "Use a 64-bit integer: n = 1000 gives a result above a billion."
           ],
-          "referenceSolution": "<?php\n$n = (int)trim(fgets(STDIN));\necho intdiv($n * ($n + 1) * (2 * $n + 1), 6) . \"\\n\";\n"
+          "referenceSolution": "<?php\n$n = (int)trim(fgets(STDIN));\necho intdiv($n * ($n + 1) * (2 * $n + 1), 6) . \"\\n\";\n",
+          "difficulty": 2
         }
       ],
       "theory": [
@@ -6991,7 +7036,8 @@
             "Push every opening bracket; a closing bracket must match the element on top.",
             "The string is balanced only if the stack is empty at the end as well."
           ],
-          "referenceSolution": "<?php\n$raw = stream_get_contents(STDIN);\n$tokens = preg_split('/\\s+/', trim($raw));\n$s = $tokens[0] ?? '';\n$stack = [];\n$pairs = [')' => '(', ']' => '[', '}' => '{'];\n$ok = true;\nfor ($i = 0; $i < strlen($s); $i++) {\n    $ch = $s[$i];\n    if ($ch === '(' || $ch === '[' || $ch === '{') {\n        $stack[] = $ch;\n    } elseif (isset($pairs[$ch])) {\n        if (empty($stack) || array_pop($stack) !== $pairs[$ch]) {\n            $ok = false;\n            break;\n        }\n    } else {\n        $ok = false;\n        break;\n    }\n}\nif (!empty($stack)) {\n    $ok = false;\n}\necho ($ok ? \"yes\" : \"no\") . \"\\n\";\n"
+          "referenceSolution": "<?php\n$raw = stream_get_contents(STDIN);\n$tokens = preg_split('/\\s+/', trim($raw));\n$s = $tokens[0] ?? '';\n$stack = [];\n$pairs = [')' => '(', ']' => '[', '}' => '{'];\n$ok = true;\nfor ($i = 0; $i < strlen($s); $i++) {\n    $ch = $s[$i];\n    if ($ch === '(' || $ch === '[' || $ch === '{') {\n        $stack[] = $ch;\n    } elseif (isset($pairs[$ch])) {\n        if (empty($stack) || array_pop($stack) !== $pairs[$ch]) {\n            $ok = false;\n            break;\n        }\n    } else {\n        $ok = false;\n        break;\n    }\n}\nif (!empty($stack)) {\n    $ok = false;\n}\necho ($ok ? \"yes\" : \"no\") . \"\\n\";\n",
+          "difficulty": 2
         },
         {
           "id": "php-14-2",
@@ -7025,7 +7071,8 @@
             "Keep the positions that are still waiting for a greater value, in decreasing value order.",
             "When the current value is greater than the top, it answers that position; pop and repeat."
           ],
-          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$n = (int)$data[0];\n$values = array_map('intval', array_slice($data, 1, $n));\n$result = array_fill(0, $n, -1);\n$stack = [];\nfor ($i = 0; $i < $n; $i++) {\n    while (count($stack) > 0 && $values[$stack[count($stack) - 1]] < $values[$i]) {\n        $idx = array_pop($stack);\n        $result[$idx] = $values[$i];\n    }\n    $stack[] = $i;\n}\necho implode(' ', $result) . \"\\n\";\n"
+          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$n = (int)$data[0];\n$values = array_map('intval', array_slice($data, 1, $n));\n$result = array_fill(0, $n, -1);\n$stack = [];\nfor ($i = 0; $i < $n; $i++) {\n    while (count($stack) > 0 && $values[$stack[count($stack) - 1]] < $values[$i]) {\n        $idx = array_pop($stack);\n        $result[$idx] = $values[$i];\n    }\n    $stack[] = $i;\n}\necho implode(' ', $result) . \"\\n\";\n",
+          "difficulty": 3
         },
         {
           "id": "php-14-3",
@@ -7059,7 +7106,8 @@
             "Numbers are pushed; an operator pops two values, computes, and pushes the result back.",
             "The second value popped is the left operand: order matters for subtraction."
           ],
-          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$n = (int)$data[0];\n$tokens = array_slice($data, 1, $n);\n$stack = [];\nforeach ($tokens as $token) {\n    if ($token === '+' || $token === '-' || $token === '*') {\n        $b = array_pop($stack);\n        $a = array_pop($stack);\n        if ($token === '+') {\n            $stack[] = $a + $b;\n        } elseif ($token === '-') {\n            $stack[] = $a - $b;\n        } else {\n            $stack[] = $a * $b;\n        }\n    } else {\n        $stack[] = (int)$token;\n    }\n}\necho $stack[count($stack) - 1] . \"\\n\";\n"
+          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$n = (int)$data[0];\n$tokens = array_slice($data, 1, $n);\n$stack = [];\nforeach ($tokens as $token) {\n    if ($token === '+' || $token === '-' || $token === '*') {\n        $b = array_pop($stack);\n        $a = array_pop($stack);\n        if ($token === '+') {\n            $stack[] = $a + $b;\n        } elseif ($token === '-') {\n            $stack[] = $a - $b;\n        } else {\n            $stack[] = $a * $b;\n        }\n    } else {\n        $stack[] = (int)$token;\n    }\n}\necho $stack[count($stack) - 1] . \"\\n\";\n",
+          "difficulty": 1
         }
       ],
       "theory": [
@@ -7493,7 +7541,8 @@
             "A pop with no elements must print empty instead of failing.",
             "push is followed by its value, so the reader must consume two tokens."
           ],
-          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$n = (int)$data[0];\n$queue = [];\n$out = [];\n$i = 1;\nfor ($q = 0; $q < $n; $q++) {\n    $op = $data[$i];\n    $i++;\n    if ($op === 'push') {\n        $queue[] = (int)$data[$i];\n        $i++;\n    } else {\n        if (count($queue) === 0) {\n            $out[] = 'empty';\n        } else {\n            $out[] = (string)array_shift($queue);\n        }\n    }\n}\necho implode(\"\\n\", $out) . \"\\n\";\n"
+          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$n = (int)$data[0];\n$queue = [];\n$out = [];\n$i = 1;\nfor ($q = 0; $q < $n; $q++) {\n    $op = $data[$i];\n    $i++;\n    if ($op === 'push') {\n        $queue[] = (int)$data[$i];\n        $i++;\n    } else {\n        if (count($queue) === 0) {\n            $out[] = 'empty';\n        } else {\n            $out[] = (string)array_shift($queue);\n        }\n    }\n}\necho implode(\"\\n\", $out) . \"\\n\";\n",
+          "difficulty": 2
         },
         {
           "id": "php-15-2",
@@ -7527,7 +7576,8 @@
             "Rotating k-1 times and then removing the front gives the same elimination order as counting.",
             "Stop when a single name is left; that name is the answer."
           ],
-          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$n = (int)$data[0];\n$k = (int)$data[1];\n$names = array_slice($data, 2, $n);\n$queue = $names;\nwhile (count($queue) > 1) {\n    for ($r = 0; $r < $k - 1; $r++) {\n        $queue[] = array_shift($queue);\n    }\n    array_shift($queue);\n}\necho $queue[0] . \"\\n\";\n"
+          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$n = (int)$data[0];\n$k = (int)$data[1];\n$names = array_slice($data, 2, $n);\n$queue = $names;\nwhile (count($queue) > 1) {\n    for ($r = 0; $r < $k - 1; $r++) {\n        $queue[] = array_shift($queue);\n    }\n    array_shift($queue);\n}\necho $queue[0] . \"\\n\";\n",
+          "difficulty": 3
         },
         {
           "id": "php-15-3",
@@ -7561,7 +7611,8 @@
             "Two passes are enough: count, then look for the first character with a count of one.",
             "When nothing is unique, the answer is a single dash."
           ],
-          "referenceSolution": "<?php\n$tokens = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$word = $tokens[0] ?? '';\n$counts = array_count_values(str_split($word));\n$answer = '-';\nfor ($i = 0; $i < strlen($word); $i++) {\n    $ch = $word[$i];\n    if ($counts[$ch] === 1) {\n        $answer = $ch;\n        break;\n    }\n}\necho $answer . \"\\n\";\n"
+          "referenceSolution": "<?php\n$tokens = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$word = $tokens[0] ?? '';\n$counts = array_count_values(str_split($word));\n$answer = '-';\nfor ($i = 0; $i < strlen($word); $i++) {\n    $ch = $word[$i];\n    if ($counts[$ch] === 1) {\n        $answer = $ch;\n        break;\n    }\n}\necho $answer . \"\\n\";\n",
+          "difficulty": 1
         }
       ],
       "theory": [
@@ -7995,7 +8046,8 @@
             "Children of index i live at 2i + 1 and 2i + 2.",
             "A missing node or an out-of-range index gives height 0."
           ],
-          "referenceSolution": "<?php\n$data = array_map('intval', preg_split('/\\s+/', trim(stream_get_contents(STDIN))));\n$n = $data[0];\n$values = array_slice($data, 1, $n);\nfunction height($values, $i) {\n    if ($i >= count($values) || $values[$i] === -1) {\n        return 0;\n    }\n    return 1 + max(height($values, 2 * $i + 1), height($values, 2 * $i + 2));\n}\necho height($values, 0) . \"\\n\";\n"
+          "referenceSolution": "<?php\n$data = array_map('intval', preg_split('/\\s+/', trim(stream_get_contents(STDIN))));\n$n = $data[0];\n$values = array_slice($data, 1, $n);\nfunction height($values, $i) {\n    if ($i >= count($values) || $values[$i] === -1) {\n        return 0;\n    }\n    return 1 + max(height($values, 2 * $i + 1), height($values, 2 * $i + 2));\n}\necho height($values, 0) . \"\\n\";\n",
+          "difficulty": 2
         },
         {
           "id": "php-16-2",
@@ -8029,7 +8081,8 @@
             "A node is a leaf when both child slots are missing or out of range.",
             "An empty tree has zero leaves."
           ],
-          "referenceSolution": "<?php\n$data = array_map('intval', preg_split('/\\s+/', trim(stream_get_contents(STDIN))));\n$n = $data[0];\n$values = array_slice($data, 1, $n);\nfunction countLeaves($values, $i) {\n    if ($i >= count($values) || $values[$i] === -1) {\n        return 0;\n    }\n    $left = 2 * $i + 1;\n    $right = 2 * $i + 2;\n    $hasLeft = $left < count($values) && $values[$left] !== -1;\n    $hasRight = $right < count($values) && $values[$right] !== -1;\n    if (!$hasLeft && !$hasRight) {\n        return 1;\n    }\n    return countLeaves($values, $left) + countLeaves($values, $right);\n}\necho countLeaves($values, 0) . \"\\n\";\n"
+          "referenceSolution": "<?php\n$data = array_map('intval', preg_split('/\\s+/', trim(stream_get_contents(STDIN))));\n$n = $data[0];\n$values = array_slice($data, 1, $n);\nfunction countLeaves($values, $i) {\n    if ($i >= count($values) || $values[$i] === -1) {\n        return 0;\n    }\n    $left = 2 * $i + 1;\n    $right = 2 * $i + 2;\n    $hasLeft = $left < count($values) && $values[$left] !== -1;\n    $hasRight = $right < count($values) && $values[$right] !== -1;\n    if (!$hasLeft && !$hasRight) {\n        return 1;\n    }\n    return countLeaves($values, $left) + countLeaves($values, $right);\n}\necho countLeaves($values, 0) . \"\\n\";\n",
+          "difficulty": 1
         },
         {
           "id": "php-16-3",
@@ -8063,7 +8116,8 @@
             "Push left children while they exist, then pop and visit.",
             "After visiting, move to the right child."
           ],
-          "referenceSolution": "<?php\n$data = array_map('intval', preg_split('/\\s+/', trim(stream_get_contents(STDIN))));\n$n = $data[0];\n$values = array_slice($data, 1, $n);\nif ($n === 0) { echo \"\n\"; return; }\n$left = array_fill(0, $n, -1);\n$right = array_fill(0, $n, -1);\n$count = 1;\n$queue = [0];\n$qi = 0;\n$i = 1;\nwhile ($qi < count($queue) && $i < $n) {\n    $node = $queue[$qi];\n    $qi++;\n    if ($i < $n) {\n        if ($values[$i] !== -1) {\n            $left[$node] = $count;\n            $queue[] = $count;\n            $count++;\n        }\n        $i++;\n    }\n    if ($i < $n) {\n        if ($values[$i] !== -1) {\n            $right[$node] = $count;\n            $queue[] = $count;\n            $count++;\n        }\n        $i++;\n    }\n}\n$result = [];\n$stack = [];\n$current = 0;\nwhile (!empty($stack) || $current !== -1) {\n    while ($current !== -1) {\n        $stack[] = $current;\n        $current = $left[$current];\n    }\n    $current = array_pop($stack);\n    $result[] = $values[$current];\n    $current = $right[$current];\n}\necho implode(' ', $result) . \"\\n\";"
+          "referenceSolution": "<?php\n$data = array_map('intval', preg_split('/\\s+/', trim(stream_get_contents(STDIN))));\n$n = $data[0];\n$values = array_slice($data, 1, $n);\nif ($n === 0) { echo \"\n\"; return; }\n$left = array_fill(0, $n, -1);\n$right = array_fill(0, $n, -1);\n$count = 1;\n$queue = [0];\n$qi = 0;\n$i = 1;\nwhile ($qi < count($queue) && $i < $n) {\n    $node = $queue[$qi];\n    $qi++;\n    if ($i < $n) {\n        if ($values[$i] !== -1) {\n            $left[$node] = $count;\n            $queue[] = $count;\n            $count++;\n        }\n        $i++;\n    }\n    if ($i < $n) {\n        if ($values[$i] !== -1) {\n            $right[$node] = $count;\n            $queue[] = $count;\n            $count++;\n        }\n        $i++;\n    }\n}\n$result = [];\n$stack = [];\n$current = 0;\nwhile (!empty($stack) || $current !== -1) {\n    while ($current !== -1) {\n        $stack[] = $current;\n        $current = $left[$current];\n    }\n    $current = array_pop($stack);\n    $result[] = $values[$current];\n    $current = $right[$current];\n}\necho implode(' ', $result) . \"\\n\";",
+          "difficulty": 3
         }
       ],
       "theory": [
@@ -8497,7 +8551,8 @@
             "Each edge adds one to the degree of both endpoints.",
             "Start with an array of zeros."
           ],
-          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$n = (int)$data[0];\n$m = (int)$data[1];\n$degrees = array_fill(0, $n + 1, 0);\n$i = 2;\nfor ($q = 0; $q < $m; $q++) {\n    $a = (int)$data[$i]; $b = (int)$data[$i + 1]; $i += 2;\n    $degrees[$a]++;\n    $degrees[$b]++;\n}\n$out = [];\nfor ($v = 1; $v <= $n; $v++) $out[] = $degrees[$v];\necho implode(' ', $out) . \"\\n\";\n"
+          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$n = (int)$data[0];\n$m = (int)$data[1];\n$degrees = array_fill(0, $n + 1, 0);\n$i = 2;\nfor ($q = 0; $q < $m; $q++) {\n    $a = (int)$data[$i]; $b = (int)$data[$i + 1]; $i += 2;\n    $degrees[$a]++;\n    $degrees[$b]++;\n}\n$out = [];\nfor ($v = 1; $v <= $n; $v++) $out[] = $degrees[$v];\necho implode(' ', $out) . \"\\n\";\n",
+          "difficulty": 2
         },
         {
           "id": "php-17-2",
@@ -8531,7 +8586,8 @@
             "Union-find (disjoint sets) counts components: start with n and merge.",
             "Two vertices are connected when their sets merge."
           ],
-          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$n = (int)$data[0];\n$m = (int)$data[1];\n$parent = range(0, $n + 1);\nfunction find($x) {\n    global $parent;\n    while ($parent[$x] != $x) {\n        $parent[$x] = $parent[$parent[$x]];\n        $x = $parent[$x];\n    }\n    return $x;\n}\n$components = $n;\n$i = 2;\nfor ($q = 0; $q < $m; $q++) {\n    $a = find((int)$data[$i]); $b = find((int)$data[$i + 1]); $i += 2;\n    if ($a != $b) {\n        $parent[$a] = $b;\n        $components--;\n    }\n}\necho $components . \"\\n\";\n"
+          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$n = (int)$data[0];\n$m = (int)$data[1];\n$parent = range(0, $n + 1);\nfunction find($x) {\n    global $parent;\n    while ($parent[$x] != $x) {\n        $parent[$x] = $parent[$parent[$x]];\n        $x = $parent[$x];\n    }\n    return $x;\n}\n$components = $n;\n$i = 2;\nfor ($q = 0; $q < $m; $q++) {\n    $a = find((int)$data[$i]); $b = find((int)$data[$i + 1]); $i += 2;\n    if ($a != $b) {\n        $parent[$a] = $b;\n        $components--;\n    }\n}\necho $components . \"\\n\";\n",
+          "difficulty": 3
         },
         {
           "id": "php-17-3",
@@ -8565,7 +8621,8 @@
             "An edge whose endpoints are already in the same set creates a cycle.",
             "Union-find detects it in one pass."
           ],
-          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$n = (int)$data[0];\n$m = (int)$data[1];\n$parent = range(0, $n + 1);\nfunction find($x) {\n    global $parent;\n    while ($parent[$x] != $x) {\n        $parent[$x] = $parent[$parent[$x]];\n        $x = $parent[$x];\n    }\n    return $x;\n}\n$cycle = false;\n$i = 2;\nfor ($q = 0; $q < $m; $q++) {\n    $a = find((int)$data[$i]); $b = find((int)$data[$i + 1]); $i += 2;\n    if ($a == $b) {\n        $cycle = true;\n    } else {\n        $parent[$a] = $b;\n    }\n}\necho ($cycle ? \"yes\" : \"no\") . \"\\n\";\n"
+          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$n = (int)$data[0];\n$m = (int)$data[1];\n$parent = range(0, $n + 1);\nfunction find($x) {\n    global $parent;\n    while ($parent[$x] != $x) {\n        $parent[$x] = $parent[$parent[$x]];\n        $x = $parent[$x];\n    }\n    return $x;\n}\n$cycle = false;\n$i = 2;\nfor ($q = 0; $q < $m; $q++) {\n    $a = find((int)$data[$i]); $b = find((int)$data[$i + 1]); $i += 2;\n    if ($a == $b) {\n        $cycle = true;\n    } else {\n        $parent[$a] = $b;\n    }\n}\necho ($cycle ? \"yes\" : \"no\") . \"\\n\";\n",
+          "difficulty": 1
         }
       ],
       "theory": [
@@ -8999,7 +9056,8 @@
             "Keep only the k largest values seen so far.",
             "The smallest of those k is the answer."
           ],
-          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$n = (int)$data[0];\n$k = (int)$data[1];\n$values = array_map('intval', array_slice($data, 2, $n));\nif ($n === 0) { echo \"0\n\"; return; }\n$heap = new SplMinHeap();\nforeach ($values as $v) {\n    $heap->insert($v);\n    if ($heap->count() > $k) {\n        $heap->extract();\n    }\n}\necho $heap->top() . \"\\n\";\n"
+          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$n = (int)$data[0];\n$k = (int)$data[1];\n$values = array_map('intval', array_slice($data, 2, $n));\nif ($n === 0) { echo \"0\n\"; return; }\n$heap = new SplMinHeap();\nforeach ($values as $v) {\n    $heap->insert($v);\n    if ($heap->count() > $k) {\n        $heap->extract();\n    }\n}\necho $heap->top() . \"\\n\";\n",
+          "difficulty": 2
         },
         {
           "id": "php-18-2",
@@ -9033,7 +9091,8 @@
             "Children of index i live at 2i + 1 and 2i + 2.",
             "Check every parent against both children."
           ],
-          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$n = (int)$data[0];\n$values = array_map('intval', array_slice($data, 1, $n));\n$ok = true;\nfor ($i = 0; $i < $n; $i++) {\n    $left = 2 * $i + 1;\n    $right = 2 * $i + 2;\n    if ($left < $n && $values[$left] < $values[$i]) { $ok = false; break; }\n    if ($right < $n && $values[$right] < $values[$i]) { $ok = false; break; }\n}\necho ($ok ? \"yes\" : \"no\") . \"\\n\";\n"
+          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$n = (int)$data[0];\n$values = array_map('intval', array_slice($data, 1, $n));\n$ok = true;\nfor ($i = 0; $i < $n; $i++) {\n    $left = 2 * $i + 1;\n    $right = 2 * $i + 2;\n    if ($left < $n && $values[$left] < $values[$i]) { $ok = false; break; }\n    if ($right < $n && $values[$right] < $values[$i]) { $ok = false; break; }\n}\necho ($ok ? \"yes\" : \"no\") . \"\\n\";\n",
+          "difficulty": 1
         },
         {
           "id": "php-18-3",
@@ -9067,7 +9126,8 @@
             "Build a max-heap, then repeatedly move the largest element to the end.",
             "The sift-down step keeps the heap property after each removal."
           ],
-          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$n = (int)$data[0];\n$values = array_map('intval', array_slice($data, 1, $n));\nfunction sift(&$values, $start, $end) {\n    $root = $start;\n    while (2 * $root + 1 <= $end) {\n        $child = 2 * $root + 1;\n        if ($child + 1 <= $end && $values[$child] < $values[$child + 1]) {\n            $child++;\n        }\n        if ($values[$root] < $values[$child]) {\n            $tmp = $values[$root]; $values[$root] = $values[$child]; $values[$child] = $tmp;\n            $root = $child;\n        } else {\n            return;\n        }\n    }\n}\nfor ($start = intdiv($n - 2, 2); $start >= 0; $start--) {\n    sift($values, $start, $n - 1);\n}\nfor ($end = $n - 1; $end > 0; $end--) {\n    $tmp = $values[0]; $values[0] = $values[$end]; $values[$end] = $tmp;\n    sift($values, 0, $end - 1);\n}\necho implode(' ', $values) . \"\\n\";\n"
+          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$n = (int)$data[0];\n$values = array_map('intval', array_slice($data, 1, $n));\nfunction sift(&$values, $start, $end) {\n    $root = $start;\n    while (2 * $root + 1 <= $end) {\n        $child = 2 * $root + 1;\n        if ($child + 1 <= $end && $values[$child] < $values[$child + 1]) {\n            $child++;\n        }\n        if ($values[$root] < $values[$child]) {\n            $tmp = $values[$root]; $values[$root] = $values[$child]; $values[$child] = $tmp;\n            $root = $child;\n        } else {\n            return;\n        }\n    }\n}\nfor ($start = intdiv($n - 2, 2); $start >= 0; $start--) {\n    sift($values, $start, $n - 1);\n}\nfor ($end = $n - 1; $end > 0; $end--) {\n    $tmp = $values[0]; $values[0] = $values[$end]; $values[$end] = $tmp;\n    sift($values, 0, $end - 1);\n}\necho implode(' ', $values) . \"\\n\";\n",
+          "difficulty": 3
         }
       ],
       "theory": [
@@ -9501,7 +9561,8 @@
             "BFS explores level by level, so the first time you reach the target is the shortest path.",
             "Start and target must both be free cells."
           ],
-          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$rows = (int)$data[0]; $cols = (int)$data[1];\n$grid = array_map('intval', array_slice($data, 2, $rows * $cols));\n$at = 2 + $rows * $cols;\n$sr = (int)$data[$at]; $sc = (int)$data[$at + 1]; $tr = (int)$data[$at + 2]; $tc = (int)$data[$at + 3];\n$distance = [];\nfor ($r = 0; $r < $rows; $r++) { $distance[$r] = array_fill(0, $cols, -1); }\nif ($grid[$sr * $cols + $sc] === 0) {\n    $distance[$sr][$sc] = 0;\n    $queue = [[$sr, $sc]];\n    $qi = 0;\n    while ($qi < count($queue)) {\n        list($r, $c) = $queue[$qi]; $qi++;\n        foreach ([[1,0],[-1,0],[0,1],[0,-1]] as $d) {\n            $nr = $r + $d[0]; $nc = $c + $d[1];\n            if ($nr >= 0 && $nr < $rows && $nc >= 0 && $nc < $cols && $grid[$nr * $cols + $nc] === 0 && $distance[$nr][$nc] === -1) {\n                $distance[$nr][$nc] = $distance[$r][$c] + 1;\n                $queue[] = [$nr, $nc];\n            }\n        }\n    }\n}\necho $distance[$tr][$tc] . \"\\n\";\n"
+          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$rows = (int)$data[0]; $cols = (int)$data[1];\n$grid = array_map('intval', array_slice($data, 2, $rows * $cols));\n$at = 2 + $rows * $cols;\n$sr = (int)$data[$at]; $sc = (int)$data[$at + 1]; $tr = (int)$data[$at + 2]; $tc = (int)$data[$at + 3];\n$distance = [];\nfor ($r = 0; $r < $rows; $r++) { $distance[$r] = array_fill(0, $cols, -1); }\nif ($grid[$sr * $cols + $sc] === 0) {\n    $distance[$sr][$sc] = 0;\n    $queue = [[$sr, $sc]];\n    $qi = 0;\n    while ($qi < count($queue)) {\n        list($r, $c) = $queue[$qi]; $qi++;\n        foreach ([[1,0],[-1,0],[0,1],[0,-1]] as $d) {\n            $nr = $r + $d[0]; $nc = $c + $d[1];\n            if ($nr >= 0 && $nr < $rows && $nc >= 0 && $nc < $cols && $grid[$nr * $cols + $nc] === 0 && $distance[$nr][$nc] === -1) {\n                $distance[$nr][$nc] = $distance[$r][$c] + 1;\n                $queue[] = [$nr, $nc];\n            }\n        }\n    }\n}\necho $distance[$tr][$tc] . \"\\n\";\n",
+          "difficulty": 3
         },
         {
           "id": "php-19-2",
@@ -9535,7 +9596,8 @@
             "Walk every cell; start a new BFS/DFS whenever you find an unvisited 1.",
             "Mark cells as visited as you go."
           ],
-          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$rows = (int)$data[0]; $cols = (int)$data[1];\n$grid = array_map('intval', array_slice($data, 2, $rows * $cols));\n$seen = array_fill(0, $rows * $cols, false);\n$islands = 0;\nfor ($start = 0; $start < $rows * $cols; $start++) {\n    if ($grid[$start] !== 1 || $seen[$start]) continue;\n    $islands++;\n    $seen[$start] = true;\n    $queue = [$start];\n    $qi = 0;\n    while ($qi < count($queue)) {\n        $cell = $queue[$qi]; $qi++;\n        $r = intdiv($cell, $cols); $c = $cell % $cols;\n        foreach ([[1,0],[-1,0],[0,1],[0,-1]] as $d) {\n            $nr = $r + $d[0]; $nc = $c + $d[1];\n            if ($nr >= 0 && $nr < $rows && $nc >= 0 && $nc < $cols) {\n                $nxt = $nr * $cols + $nc;\n                if ($grid[$nxt] === 1 && !$seen[$nxt]) {\n                    $seen[$nxt] = true;\n                    $queue[] = $nxt;\n                }\n            }\n        }\n    }\n}\necho $islands . \"\\n\";\n"
+          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$rows = (int)$data[0]; $cols = (int)$data[1];\n$grid = array_map('intval', array_slice($data, 2, $rows * $cols));\n$seen = array_fill(0, $rows * $cols, false);\n$islands = 0;\nfor ($start = 0; $start < $rows * $cols; $start++) {\n    if ($grid[$start] !== 1 || $seen[$start]) continue;\n    $islands++;\n    $seen[$start] = true;\n    $queue = [$start];\n    $qi = 0;\n    while ($qi < count($queue)) {\n        $cell = $queue[$qi]; $qi++;\n        $r = intdiv($cell, $cols); $c = $cell % $cols;\n        foreach ([[1,0],[-1,0],[0,1],[0,-1]] as $d) {\n            $nr = $r + $d[0]; $nc = $c + $d[1];\n            if ($nr >= 0 && $nr < $rows && $nc >= 0 && $nc < $cols) {\n                $nxt = $nr * $cols + $nc;\n                if ($grid[$nxt] === 1 && !$seen[$nxt]) {\n                    $seen[$nxt] = true;\n                    $queue[] = $nxt;\n                }\n            }\n        }\n    }\n}\necho $islands . \"\\n\";\n",
+          "difficulty": 1
         },
         {
           "id": "php-19-3",
@@ -9569,7 +9631,8 @@
             "Push neighbours in reverse order so the smallest is popped first.",
             "Skip a vertex if it was already visited."
           ],
-          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$n = (int)$data[0]; $m = (int)$data[1];\n$adj = [];\nfor ($i = 0; $i <= $n; $i++) $adj[$i] = [];\n$idx = 2;\nfor ($q = 0; $q < $m; $q++) {\n    $a = (int)$data[$idx]; $b = (int)$data[$idx + 1]; $idx += 2;\n    $adj[$a][] = $b;\n}\n$start = (int)$data[$idx];\nfor ($i = 0; $i <= $n; $i++) sort($adj[$i]);\n$seen = array_fill(0, $n + 1, false);\n$order = [];\n$stack = [$start];\nwhile (count($stack) > 0) {\n    $node = array_pop($stack);\n    if ($seen[$node]) continue;\n    $seen[$node] = true;\n    $order[] = $node;\n    $neigh = $adj[$node];\n    for ($i = count($neigh) - 1; $i >= 0; $i--) {\n        if (!$seen[$neigh[$i]]) $stack[] = $neigh[$i];\n    }\n}\necho implode(' ', $order) . \"\\n\";\n"
+          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$n = (int)$data[0]; $m = (int)$data[1];\n$adj = [];\nfor ($i = 0; $i <= $n; $i++) $adj[$i] = [];\n$idx = 2;\nfor ($q = 0; $q < $m; $q++) {\n    $a = (int)$data[$idx]; $b = (int)$data[$idx + 1]; $idx += 2;\n    $adj[$a][] = $b;\n}\n$start = (int)$data[$idx];\nfor ($i = 0; $i <= $n; $i++) sort($adj[$i]);\n$seen = array_fill(0, $n + 1, false);\n$order = [];\n$stack = [$start];\nwhile (count($stack) > 0) {\n    $node = array_pop($stack);\n    if ($seen[$node]) continue;\n    $seen[$node] = true;\n    $order[] = $node;\n    $neigh = $adj[$node];\n    for ($i = count($neigh) - 1; $i >= 0; $i--) {\n        if (!$seen[$neigh[$i]]) $stack[] = $neigh[$i];\n    }\n}\necho implode(' ', $order) . \"\\n\";\n",
+          "difficulty": 2
         }
       ],
       "theory": [
@@ -10003,7 +10066,8 @@
             "ways(n) = ways(n-1) + ways(n-2).",
             "ways(1) = 1 and ways(2) = 2."
           ],
-          "referenceSolution": "<?php\n$n = (int)trim(fgets(STDIN));\nif ($n <= 2) {\n    echo $n . \"\\n\";\n    return;\n}\n$previous = 1; $current = 2;\nfor ($i = 3; $i <= $n; $i++) {\n    $next = $previous + $current;\n    $previous = $current;\n    $current = $next;\n}\necho $current . \"\\n\";\n"
+          "referenceSolution": "<?php\n$n = (int)trim(fgets(STDIN));\nif ($n <= 2) {\n    echo $n . \"\\n\";\n    return;\n}\n$previous = 1; $current = 2;\nfor ($i = 3; $i <= $n; $i++) {\n    $next = $previous + $current;\n    $previous = $current;\n    $current = $next;\n}\necho $current . \"\\n\";\n",
+          "difficulty": 1
         },
         {
           "id": "php-20-2",
@@ -10037,7 +10101,8 @@
             "best[value] = min over coins of best[value - coin] + 1.",
             "Use amount + 1 as infinity."
           ],
-          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$amount = (int)$data[0];\n$k = (int)$data[1];\n$coins = array_map('intval', array_slice($data, 2, $k));\n$infinity = $amount + 1;\n$best = array_merge([0], array_fill(0, $amount, $infinity));\nfor ($value = 1; $value <= $amount; $value++) {\n    foreach ($coins as $coin) {\n        if ($coin <= $value && $best[$value - $coin] + 1 < $best[$value]) {\n            $best[$value] = $best[$value - $coin] + 1;\n        }\n    }\n}\necho ($best[$amount] === $infinity ? -1 : $best[$amount]) . \"\\n\";\n"
+          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$amount = (int)$data[0];\n$k = (int)$data[1];\n$coins = array_map('intval', array_slice($data, 2, $k));\n$infinity = $amount + 1;\n$best = array_merge([0], array_fill(0, $amount, $infinity));\nfor ($value = 1; $value <= $amount; $value++) {\n    foreach ($coins as $coin) {\n        if ($coin <= $value && $best[$value - $coin] + 1 < $best[$value]) {\n            $best[$value] = $best[$value - $coin] + 1;\n        }\n    }\n}\necho ($best[$amount] === $infinity ? -1 : $best[$amount]) . \"\\n\";\n",
+          "difficulty": 2
         },
         {
           "id": "php-20-3",
@@ -10071,7 +10136,8 @@
             "best[i] = 1 + max(best[j]) over j < i with values[j] < values[i].",
             "The answer is max(best)."
           ],
-          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$n = (int)$data[0];\n$values = array_map('intval', array_slice($data, 1, $n));\nif ($n === 0) { echo \"0\n\"; return; }\n$best = array_fill(0, $n, 1);\nfor ($i = 0; $i < $n; $i++) {\n    for ($j = 0; $j < $i; $j++) {\n        if ($values[$j] < $values[$i] && $best[$j] + 1 > $best[$i]) {\n            $best[$i] = $best[$j] + 1;\n        }\n    }\n}\necho max($best) . \"\\n\";\n"
+          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$n = (int)$data[0];\n$values = array_map('intval', array_slice($data, 1, $n));\nif ($n === 0) { echo \"0\n\"; return; }\n$best = array_fill(0, $n, 1);\nfor ($i = 0; $i < $n; $i++) {\n    for ($j = 0; $j < $i; $j++) {\n        if ($values[$j] < $values[$i] && $best[$j] + 1 > $best[$i]) {\n            $best[$i] = $best[$j] + 1;\n        }\n    }\n}\necho max($best) . \"\\n\";\n",
+          "difficulty": 3
         }
       ],
       "theory": [
@@ -10895,7 +10961,8 @@
           "hints": [
             "Read the whole line, split it, and add the numbers."
           ],
-          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$n = (int)$data[0];\n$total = 0;\nfor ($i = 1; $i <= $n; $i++) {\n    $total += (int)$data[$i];\n}\necho $total . \"\\n\";\n"
+          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$n = (int)$data[0];\n$total = 0;\nfor ($i = 1; $i <= $n; $i++) {\n    $total += (int)$data[$i];\n}\necho $total . \"\\n\";\n",
+          "difficulty": 2
         },
         {
           "id": "php-22-2",
@@ -10921,7 +10988,8 @@
             "Read until there is no more input.",
             "Split the whole input into tokens."
           ],
-          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$total = 0;\nforeach ($data as $token) {\n    if ($token === '') continue;\n    $total += (int)$token;\n}\necho $total . \"\\n\";\n"
+          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$total = 0;\nforeach ($data as $token) {\n    if ($token === '') continue;\n    $total += (int)$token;\n}\necho $total . \"\\n\";\n",
+          "difficulty": 1
         },
         {
           "id": "php-22-3",
@@ -10947,7 +11015,8 @@
             "Use a format string with width specifiers.",
             "Left-align with a minus, right-align by default."
           ],
-          "referenceSolution": "<?php\n$lines = explode(\"\\n\", trim(stream_get_contents(STDIN)));\n$n = (int)$lines[0];\nfor ($i = 1; $i <= $n; $i++) {\n    $parts = preg_split('/\\s+/', trim($lines[$i]));\n    $name = $parts[0];\n    $value = (int)$parts[1];\n    printf(\"%-10s|%5d\\n\", $name, $value);\n}\n"
+          "referenceSolution": "<?php\n$lines = explode(\"\\n\", trim(stream_get_contents(STDIN)));\n$n = (int)$lines[0];\nfor ($i = 1; $i <= $n; $i++) {\n    $parts = preg_split('/\\s+/', trim($lines[$i]));\n    $name = $parts[0];\n    $value = (int)$parts[1];\n    printf(\"%-10s|%5d\\n\", $name, $value);\n}\n",
+          "difficulty": 3
         }
       ],
       "theory": [
@@ -11390,7 +11459,8 @@
             "The condition decides whether n itself is printed."
           ],
           "referenceSolution": "<?php\n$n = (int)trim(fgets(STDIN));\nfor ($i = 1; $i <= $n; $i++) {\n    echo $i . \"\\n\";\n}\n",
-          "kind": "fix"
+          "kind": "fix",
+          "difficulty": 3
         },
         {
           "id": "php-23-2-fix",
@@ -11433,7 +11503,8 @@
             "Check the remainder that an even number leaves."
           ],
           "referenceSolution": "<?php\n$n = (int)trim(fgets(STDIN));\necho ($n % 2 === 0 ? \"Even\" : \"Odd\") . \"\\n\";\n",
-          "kind": "fix"
+          "kind": "fix",
+          "difficulty": 1
         },
         {
           "id": "php-23-3-fix",
@@ -11472,7 +11543,8 @@
             "Start from the first value instead of zero."
           ],
           "referenceSolution": "<?php\n$values = array_map('intval', preg_split('/\\s+/', trim(fgets(STDIN))));\necho max($values) . \"\\n\";\n",
-          "kind": "fix"
+          "kind": "fix",
+          "difficulty": 2
         }
       ],
       "theory": [
@@ -11898,7 +11970,8 @@
             "Map each value to twice itself.",
             "array_map applies a function to every element."
           ],
-          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$n = (int)$data[0];\n$values = array_map('intval', array_slice($data, 1, $n));\nforeach (array_map(fn($v) => $v * 2, $values) as $doubled) {\n    echo $doubled . \"\\n\";\n}\n"
+          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$n = (int)$data[0];\n$values = array_map('intval', array_slice($data, 1, $n));\nforeach (array_map(fn($v) => $v * 2, $values) as $doubled) {\n    echo $doubled . \"\\n\";\n}\n",
+          "difficulty": 2
         },
         {
           "id": "php-24-2",
@@ -11924,7 +11997,8 @@
             "Filter keeps the elements that pass the test.",
             "array_filter does not reindex; foreach still gives the values."
           ],
-          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$n = (int)$data[0];\n$threshold = (int)$data[1];\n$values = array_map('intval', array_slice($data, 2, $n));\nforeach (array_filter($values, fn($v) => $v >= $threshold) as $kept) {\n    echo $kept . \"\\n\";\n}\n"
+          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$n = (int)$data[0];\n$threshold = (int)$data[1];\n$values = array_map('intval', array_slice($data, 2, $n));\nforeach (array_filter($values, fn($v) => $v >= $threshold) as $kept) {\n    echo $kept . \"\\n\";\n}\n",
+          "difficulty": 3
         },
         {
           "id": "php-24-3",
@@ -11950,7 +12024,8 @@
             "Fold the list into a single number.",
             "array_reduce combines elements with a function."
           ],
-          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$n = (int)$data[0];\n$values = array_map('intval', array_slice($data, 1, $n));\necho array_reduce($values, fn($acc, $v) => $acc + $v * $v, 0) . \"\\n\";\n"
+          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$n = (int)$data[0];\n$values = array_map('intval', array_slice($data, 1, $n));\necho array_reduce($values, fn($acc, $v) => $acc + $v * $v, 0) . \"\\n\";\n",
+          "difficulty": 1
         }
       ],
       "theory": [
@@ -12775,7 +12850,8 @@
             "Start with one pointer at each end.",
             "Move the left pointer up when the sum is too small, the right pointer down when it is too large."
           ],
-          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$n = (int)$data[0];\n$values = array_map('intval', array_slice($data, 1, $n));\n$target = (int)$data[1 + $n];\n$left = 0; $right = $n - 1; $found = false;\nwhile ($left < $right) {\n    $total = $values[$left] + $values[$right];\n    if ($total === $target) {\n        echo $values[$left] . ' ' . $values[$right] . \"\\n\";\n        $found = true;\n        break;\n    }\n    if ($total < $target) {\n        $left++;\n    } else {\n        $right--;\n    }\n}\nif (!$found) {\n    echo \"none\\n\";\n}\n"
+          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$n = (int)$data[0];\n$values = array_map('intval', array_slice($data, 1, $n));\n$target = (int)$data[1 + $n];\n$left = 0; $right = $n - 1; $found = false;\nwhile ($left < $right) {\n    $total = $values[$left] + $values[$right];\n    if ($total === $target) {\n        echo $values[$left] . ' ' . $values[$right] . \"\\n\";\n        $found = true;\n        break;\n    }\n    if ($total < $target) {\n        $left++;\n    } else {\n        $right--;\n    }\n}\nif (!$found) {\n    echo \"none\\n\";\n}\n",
+          "difficulty": 3
         },
         {
           "id": "php-26-2",
@@ -12801,7 +12877,8 @@
             "Slide the window by adding the new value and removing the old one.",
             "Keep the best sum seen."
           ],
-          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$n = (int)$data[0];\n$k = (int)$data[1];\n$values = array_map('intval', array_slice($data, 2, $n));\nif ($k > $n) {\n    echo \"none\\n\";\n    return;\n}\n$window = array_sum(array_slice($values, 0, $k));\n$best = $window;\nfor ($i = $k; $i < $n; $i++) {\n    $window += $values[$i] - $values[$i - $k];\n    if ($window > $best) {\n        $best = $window;\n    }\n}\necho $best . \"\\n\";\n"
+          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$n = (int)$data[0];\n$k = (int)$data[1];\n$values = array_map('intval', array_slice($data, 2, $n));\nif ($k > $n) {\n    echo \"none\\n\";\n    return;\n}\n$window = array_sum(array_slice($values, 0, $k));\n$best = $window;\nfor ($i = $k; $i < $n; $i++) {\n    $window += $values[$i] - $values[$i - $k];\n    if ($window > $best) {\n        $best = $window;\n    }\n}\necho $best . \"\\n\";\n",
+          "difficulty": 2
         },
         {
           "id": "php-26-3",
@@ -12827,7 +12904,8 @@
             "Compare characters from both ends moving inward.",
             "Stop early when a mismatch is found."
           ],
-          "referenceSolution": "<?php\n$word = trim(fgets(STDIN));\n$left = 0; $right = strlen($word) - 1; $answer = \"yes\";\nwhile ($left < $right) {\n    if ($word[$left] !== $word[$right]) {\n        $answer = \"no\";\n        break;\n    }\n    $left++;\n    $right--;\n}\necho $answer . \"\\n\";\n"
+          "referenceSolution": "<?php\n$word = trim(fgets(STDIN));\n$left = 0; $right = strlen($word) - 1; $answer = \"yes\";\nwhile ($left < $right) {\n    if ($word[$left] !== $word[$right]) {\n        $answer = \"no\";\n        break;\n    }\n    $left++;\n    $right--;\n}\necho $answer . \"\\n\";\n",
+          "difficulty": 1
         }
       ],
       "theory": [
@@ -13253,7 +13331,8 @@
             "Sort by end time.",
             "Pick an activity when its start is at least the last chosen end."
           ],
-          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$n = (int)$data[0];\n$intervals = [];\nfor ($i = 0; $i < $n; $i++) {\n    $start = (int)$data[1 + 2 * $i];\n    $end = (int)$data[2 + 2 * $i];\n    $intervals[] = [$start, $end];\n}\nusort($intervals, fn($a, $b) => $a[1] <=> $b[1]);\n$count = 0;\n$lastEnd = null;\nforeach ($intervals as $iv) {\n    if ($lastEnd === null || $iv[0] >= $lastEnd) {\n        $count++;\n        $lastEnd = $iv[1];\n    }\n}\necho $count . \"\\n\";\n"
+          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$n = (int)$data[0];\n$intervals = [];\nfor ($i = 0; $i < $n; $i++) {\n    $start = (int)$data[1 + 2 * $i];\n    $end = (int)$data[2 + 2 * $i];\n    $intervals[] = [$start, $end];\n}\nusort($intervals, fn($a, $b) => $a[1] <=> $b[1]);\n$count = 0;\n$lastEnd = null;\nforeach ($intervals as $iv) {\n    if ($lastEnd === null || $iv[0] >= $lastEnd) {\n        $count++;\n        $lastEnd = $iv[1];\n    }\n}\necho $count . \"\\n\";\n",
+          "difficulty": 3
         },
         {
           "id": "php-27-2",
@@ -13279,7 +13358,8 @@
             "Sort arrivals and departures separately.",
             "Sweep through events, adding a platform on arrival and removing on departure."
           ],
-          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$n = (int)$data[0];\n$arrivals = array_map('intval', array_slice($data, 1, $n));\n$departures = array_map('intval', array_slice($data, 1 + $n, $n));\nsort($arrivals);\nsort($departures);\n$used = 0; $peak = 0; $i = 0; $j = 0;\nwhile ($i < $n) {\n    if ($j < $n && $departures[$j] < $arrivals[$i]) {\n        $used--;\n        $j++;\n    } else {\n        $used++;\n        $i++;\n        if ($used > $peak) $peak = $used;\n    }\n}\necho $peak . \"\\n\";\n"
+          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$n = (int)$data[0];\n$arrivals = array_map('intval', array_slice($data, 1, $n));\n$departures = array_map('intval', array_slice($data, 1 + $n, $n));\nsort($arrivals);\nsort($departures);\n$used = 0; $peak = 0; $i = 0; $j = 0;\nwhile ($i < $n) {\n    if ($j < $n && $departures[$j] < $arrivals[$i]) {\n        $used--;\n        $j++;\n    } else {\n        $used++;\n        $i++;\n        if ($used > $peak) $peak = $used;\n    }\n}\necho $peak . \"\\n\";\n",
+          "difficulty": 2
         },
         {
           "id": "php-27-3",
@@ -13305,7 +13385,8 @@
             "Square the base and halve the exponent each step.",
             "Multiply into the result when the exponent bit is 1."
           ],
-          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$a = (int)$data[0]; $b = (int)$data[1]; $m = (int)$data[2];\nif ($m === 0) { echo \"0\n\"; return; }\n$result = 1 % $m;\n$base = $a % $m;\n$exp = $b;\nwhile ($exp > 0) {\n    if ($exp % 2 === 1) {\n        $result = ($result * $base) % $m;\n    }\n    $base = ($base * $base) % $m;\n    $exp = intdiv($exp, 2);\n}\necho $result . \"\\n\";\n"
+          "referenceSolution": "<?php\n$data = preg_split('/\\s+/', trim(stream_get_contents(STDIN)));\n$a = (int)$data[0]; $b = (int)$data[1]; $m = (int)$data[2];\nif ($m === 0) { echo \"0\n\"; return; }\n$result = 1 % $m;\n$base = $a % $m;\n$exp = $b;\nwhile ($exp > 0) {\n    if ($exp % 2 === 1) {\n        $result = ($result * $base) % $m;\n    }\n    $base = ($base * $base) % $m;\n    $exp = intdiv($exp, 2);\n}\necho $result . \"\\n\";\n",
+          "difficulty": 1
         }
       ],
       "theory": [

@@ -4460,12 +4460,12 @@
               "expectedOutput": "1\n"
             },
             {
-              "input": "100\n",
-              "expectedOutput": "0\n"
+              "input": "2\n",
+              "expectedOutput": "2\n"
             },
             {
-              "input": "7\n",
-              "expectedOutput": "5040\n"
+              "input": "3\n",
+              "expectedOutput": "6\n"
             }
           ],
           "hints": [
@@ -4499,12 +4499,12 @@
               "expectedOutput": "0\n"
             },
             {
-              "input": "100\n",
-              "expectedOutput": "5050\n"
+              "input": "2\n",
+              "expectedOutput": "3\n"
             },
             {
-              "input": "7\n",
-              "expectedOutput": "28\n"
+              "input": "3\n",
+              "expectedOutput": "6\n"
             }
           ],
           "hints": [

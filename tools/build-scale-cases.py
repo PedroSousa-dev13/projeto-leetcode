@@ -10,12 +10,11 @@ Regras (ver "CodeQuest - Implementar - Maxima Prioridade", itens 4 e 7):
   A expectativa e derivada em execucao pela referencia, por isso o JSON nao incha
   nem revela a resposta.
 
-Como a expectativa e calculada:
-* Python -> corre a referencia Python.
-* Rust    -> compila a referencia Rust com rustc (12 tarefas, custo baixo).
-* Java/C#/C++ -> reaproveitam a expectativa da tarefa homonima em Python (os
-  titulos sao os mesmos nas quatro linguagens; o `--verify` prova a concordancia).
-* PHP -> corre a referencia PHP (php.exe no PATH, em XAMPP/Laragon ou no winget).
+Como a expectativa e calculada — cada linguagem corre a sua propria referencia:
+* Python -> `python`; PHP -> `php` (com validacao extra: a saida tem de bater
+  certo sem supressao de erros, senao um warning ia para o stdout e nem a
+  referencia passaria); Rust -> `rustc`; Java -> `javac`+`java`; C++ -> `g++`;
+  C# -> `dotnet build` de um projecto temporario.
 
 * Excepcoes, por desenho e nao por esquecimento:
 * Tarefas sem entrada (saida fixa) ficam com 1 caso: nao ha fronteira a variar.
@@ -33,6 +32,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -52,10 +52,15 @@ INT = re.compile(r"^-?\d+$")
 
 # ---------------------------------------------------------------- referencias
 
-def _run(cmd: list[str], stdin: str, cwd: str | None = None) -> str | None:
+def _run(cmd: list[str], stdin: str, cwd: str | None = None, extra_path: str | None = None) -> str | None:
+    env = None
+    if extra_path:
+        import os
+        env = dict(os.environ)
+        env["PATH"] = extra_path + os.pathsep + env.get("PATH", "")
     try:
         proc = subprocess.run(cmd, input=stdin, capture_output=True, text=True,
-                              timeout=20, cwd=cwd)
+                              timeout=20, cwd=cwd, env=env)
     except subprocess.TimeoutExpired:
         return None
     return proc.stdout if proc.returncode == 0 else None
@@ -81,7 +86,6 @@ def run_php(code: str, stdin: str) -> str | None:
     php = shutil.which("php") or shutil.which("php.exe")
     if php is None:
         # locais de instalacao usuais (XAMPP/Laragon), como o RuntimeDetector da app
-        import os
         for root in (r"C:\laragon\bin\php", r"C:\xampp\php", r"C:\tools\php", r"C:\php"):
             base = Path(root)
             if base.is_dir():
@@ -102,16 +106,98 @@ def run_php(code: str, stdin: str) -> str | None:
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "main.php"
         path.write_text(code, encoding="utf-8")
-        try:
-            proc = subprocess.run(
-                [php, "-d", "display_errors=0", "-d", "error_reporting=0", str(path)],
-                input=stdin.encode("utf-8"), capture_output=True, timeout=20)
-        except subprocess.TimeoutExpired:
-            return None  # recursao infinita ou lento demais: o caso e descartado
-    return proc.stdout.decode("utf-8") if proc.returncode == 0 else None
+
+        def _run(extra: list[str]) -> subprocess.CompletedProcess | None:
+            try:
+                return subprocess.run([php, *extra, str(path)],
+                                      input=stdin.encode("utf-8"),
+                                      capture_output=True, timeout=20)
+            except subprocess.TimeoutExpired:
+                return None  # recursao infinita ou lento demais: caso descartado
+
+        # 1. expectativa limpa: erros do PHP fora do stdout
+        quiet = _run(["-d", "display_errors=0", "-d", "error_reporting=0"])
+        if quiet is None or quiet.returncode != 0:
+            return None
+        expected = quiet.stdout.decode("utf-8")
+        # 2. validacao como o juiz corre (sem supressao): um warning do PHP
+        # (Undefined array key nas fronteiras, por exemplo) ia para o stdout e
+        # nenhum jogador passaria o caso — a expectativa limpa nao serve.
+        loud = _run([])
+        if loud is None or loud.returncode != 0:
+            return None
+        if loud.stdout.decode("utf-8") != expected:
+            return None
+    return expected
 
 
-DERIVE = {"python": run_python, "rust": run_rust, "php": run_php}
+def run_java(code: str, stdin: str) -> str | None:
+    javac = shutil.which("javac")
+    java = shutil.which("java")
+    if javac is None or java is None:
+        return None
+    with tempfile.TemporaryDirectory() as tmp:
+        src = Path(tmp) / "Main.java"
+        src.write_text(code, encoding="utf-8")
+        build = subprocess.run([javac, str(src)], capture_output=True, timeout=60, cwd=tmp)
+        if build.returncode != 0:
+            return None
+        return _run([java, "-cp", tmp, "Main"], stdin, cwd=tmp)
+
+
+def run_csharp(code: str, stdin: str) -> str | None:
+    dotnet = shutil.which("dotnet")
+    if dotnet is None:
+        return None
+    # ignore_cleanup_errors: o node de MSBuild (node reuse) pode demorar a largar
+    # o lock do bin\ — sem isto, o cleanup do TemporaryDirectory rebenta com
+    # PermissionError e mata a ferramenta inteira. MSBUILDDISABLENODEREUSE=1
+    # evita que o node fique vivo de todo.
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+        (Path(tmp) / "Program.cs").write_text(code, encoding="utf-8")
+        (Path(tmp) / "App.csproj").write_text(
+            '<Project Sdk="Microsoft.NET.Sdk">\n'
+            '  <PropertyGroup>\n'
+            '    <OutputType>Exe</OutputType>\n'
+            '    <TargetFramework>net8.0</TargetFramework>\n'
+            '    <ImplicitUsings>enable</ImplicitUsings>\n'
+            '    <AssemblyName>App</AssemblyName>\n'
+            '  </PropertyGroup>\n'
+            '</Project>\n', encoding="utf-8")
+        build = subprocess.run(
+            [dotnet, "build", "App.csproj", "-c", "Debug", "--nologo", "-v", "q"],
+            capture_output=True, timeout=120, cwd=tmp,
+            env={**os.environ, "MSBUILDDISABLENODEREUSE": "1"})
+        if build.returncode != 0:
+            return None
+        dll = str(Path(tmp) / "bin" / "Debug" / "net8.0" / "App.dll")
+        return _run([dotnet, "exec", dll], stdin, cwd=tmp)
+
+
+def run_cpp(code: str, stdin: str) -> str | None:
+    gpp = shutil.which("g++") or shutil.which("g++.exe")
+    if gpp is None:
+        return None
+    # o exe do MinGW precisa das DLLs que vivem ao lado do compilador
+    env_path = str(Path(gpp).parent)
+    with tempfile.TemporaryDirectory() as tmp:
+        src = Path(tmp) / "main.cpp"
+        src.write_text(code, encoding="utf-8")
+        exe = str(Path(tmp) / "main.exe")
+        build = subprocess.run([gpp, str(src), "-o", exe], capture_output=True, timeout=120, cwd=tmp)
+        if build.returncode != 0:
+            return None
+        return _run([exe], stdin, cwd=tmp, extra_path=env_path)
+
+
+DERIVE = {
+    "python": run_python,
+    "rust": run_rust,
+    "php": run_php,
+    "java": run_java,
+    "csharp": run_csharp,
+    "cpp": run_cpp,
+}
 
 
 # --------------------------------------------------------------------- formas
@@ -230,6 +316,10 @@ def mutated_variants(input_text: str) -> list[str]:
 
 def planned_edges(problem: dict, log: list[str]) -> list[tuple[str, str]]:
     """Todos os casos-limite validos (sem limite de quantidade), com expectativa derivada."""
+    # Problema ja satisfeito (6+ casos e caso oculto): nao gasta compilacoes.
+    if len(problem["testCases"]) >= TARGET_CASES and any(c.get("hidden") for c in problem["testCases"]):
+        return []
+
     shape, arity = classify(problem)
     existing = {c["input"] for c in problem["testCases"]}
     out: list[tuple[str, str]] = []
@@ -293,28 +383,19 @@ def main() -> None:
     data = {lang: json.loads((CONTENT / "levels" / f"{lang}.json").read_text(encoding="utf-8"))
             for lang in LANGS}
 
-    # 1. Python e Rust derivam a sua propria expectativa.
-    # A chave e (titulo, nivel): "Sum to N" existe no nivel 4 (iterativo) e no 9
-    # (recursivo), e so o primeiro pode receber casos.
-    edges_by_key: dict[tuple[str, int], list[tuple[str, str]]] = {}
+    # 1. Cada linguagem deriva a sua propria expectativa, correndo a sua propria
+    # referencia. Ja houve uma versao que emprestava as expectativas do Python
+    # as tarefas homonimas de Java/C#/C++: as fronteiras novas mostraram que os
+    # homonimos nem sempre leem a mesma forma de entrada, e o judge chumbava a
+    # referencia com NoSuchElementException. Derivar local e a unica forma de o
+    # caso ser sempre passavel pela propria referencia.
     edges_by_id: dict[str, list[tuple[str, str]]] = {}
 
-    for lang in ("python", "rust", "php"):
+    for lang in LANGS:
         for level in data[lang]["levels"]:
             for problem in level["problems"]:
                 problem["_lang"] = lang
-                edges = planned_edges(problem, log)
-                edges_by_id[problem["id"]] = edges
-                if lang == "python":
-                    edges_by_key[(problem["title"], level["id"])] = edges
-
-    # 2. Java/C#/C++ reaproveitam a expectativa da tarefa homonima em Python.
-    for lang in ("java", "csharp", "cpp"):
-        for level in data[lang]["levels"]:
-            for problem in level["problems"]:
-                key = (problem["title"], level["id"])
-                if key in edges_by_key:
-                    edges_by_id[problem["id"]] = edges_by_key[key]
+                edges_by_id[problem["id"]] = planned_edges(problem, log)
 
     # 3. Aplicar.
     for lang in LANGS:

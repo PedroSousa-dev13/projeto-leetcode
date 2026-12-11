@@ -161,7 +161,10 @@ public static class ContentTranslator
     /// </summary>
     private static string? TranslateText(string text, Dictionary<string, string> table)
     {
-        if (table.TryGetValue(text, out var translated))
+        // Um mapeamento identidade nao traduz nada: nao pode bloquear a regra
+        // da ultima linha (o cabecalho de um enunciado com codigo costuma ser
+        // um identificador que fica igual nas duas linguas).
+        if (table.TryGetValue(text, out var translated) && translated != text)
             return translated;
 
         var newline = text.IndexOf('\n');
@@ -169,7 +172,7 @@ public static class ContentTranslator
             return null;
 
         var header = text[..newline];
-        if (table.TryGetValue(header, out var headerPt))
+        if (table.TryGetValue(header, out var headerPt) && headerPt != header)
             return headerPt + text[newline..];
 
         // Enunciados que abrem com código e fecham com a pergunta em prosa.

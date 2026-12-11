@@ -34,13 +34,14 @@ public class FrameworkCatalogTests
     {
         var all = Catalog().GetAll();
 
-        Assert.Equal(11, all.Count);
+        Assert.Equal(13, all.Count);
         Assert.All(all, framework =>
         {
             Assert.InRange(framework.Modules.Count, 5, 6);
             Assert.Equal(framework.Modules.Count * 20, framework.AllQuestions.Count());
         });
-        Assert.InRange(all.Sum(f => f.AllQuestions.Count()), 1100, 1320);
+        // 13 tracks x 100 perguntas = 1300; a gama apanha de 12 a 14 tracks.
+        Assert.InRange(all.Sum(f => f.AllQuestions.Count()), 1200, 1400);
     }
 
     [Fact]

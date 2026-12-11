@@ -307,7 +307,7 @@ MODULES = [
             ("Why avoid work in the constructor?", "It runs even when only help is requested", ["Because PHP is slow", "Because of caching", "Because of templates"], "Constructors should stay cheap and side-effect free.", 3),
             ("What does SymfonyStyle provide?", "Formatted output such as tables and progress bars", ["Database access", "Routing", "Templating"], "It wraps the input/output streams with helpers.", 1),
             ("How is a command invoked?", "bin/console app:command-name", ["php command.php", "composer run", "symfony serve"], "The console entry point discovers registered commands.", 2),
-            ("What exit code indicates failure?", "A non-zero code such as Command::FAILURE", ["0", "1 only for syntax errors", "null"], "Non-zero signals failure to cron and CI.", 3),
+            ("What exit code indicates failure?", "A non-zero code such as Command::FAILURE", ["0", "1 only for syntax errors", "null"], "A non-zero exit code tells cron and CI that the command failed.", 3),
             ("Why use commands for imports?", "They are scriptable and return exit codes", ["Because controllers cannot read files", "Because of caching", "Because of routing"], "CLI tasks need structure and reliable exit codes.", 0),
         ],
     },

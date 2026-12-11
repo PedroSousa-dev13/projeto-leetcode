@@ -572,6 +572,15 @@ TRACKS = [
 ]
 
 
+# NOTA de newlines (regressao do conteudo PHP): em Windows o modo de texto do
+# subprocess traduzia o LF do stdin do filho e o CR de volta para LF na leitura,
+# injectando newlines espurios no meio das saidas esperadas. Por isso o run_php
+# escreve o stdin em bytes, como o LocalCodeRunner da app (o judge da app tambem
+# compara por linhas normalizadas). Os outros runners mantem o modo de texto: as
+# suas solucoes toleram CR (trim/strip) e a leitura normaliza, pelo que as saidas
+# continuam com LF como sempre.
+
+
 def run_python(code: str, stdin: str) -> str:
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "main.py"
@@ -619,7 +628,7 @@ def run_rust(code: str, stdin: str) -> str:
         src.write_text(code, encoding="utf-8")
         exe = Path(tmp) / "main.exe"
         build = subprocess.run(["rustc", "--edition", "2021", "-O", str(src), "-o", str(exe)],
-                               capture_output=True, text=True, timeout=300)
+                              capture_output=True, text=True, timeout=300)
         if build.returncode != 0:
             raise SystemExit(f"rustc falhou:\n{build.stderr}")
         proc = subprocess.run([str(exe)], input=stdin, capture_output=True, text=True, timeout=20, encoding="utf-8")
@@ -642,11 +651,15 @@ def run_php(code: str, stdin: str) -> str:
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "main.php"
         path.write_text(code, encoding="utf-8")
-        proc = subprocess.run([php, str(path)], input=stdin,
-                              capture_output=True, text=True, timeout=20, encoding="utf-8")
+        # stdin em bytes (sem traducao de newlines) e stdout limpo: os warnings
+        # do PHP iriam para o stdout e nunca deixariam o caso reproduzivel,
+        # ainda por cima com o caminho temporario dentro da mensagem.
+        proc = subprocess.run([php, "-d", "display_errors=0", "-d", "error_reporting=0",
+                                str(path)], input=stdin.encode("utf-8"),
+                              capture_output=True, timeout=20)
     if proc.returncode != 0:
-        raise SystemExit(f"php falhou:\n{proc.stderr}")
-    return proc.stdout
+        raise SystemExit(f"php falhou:\n{proc.stderr.decode('utf-8', 'replace')}")
+    return proc.stdout.decode("utf-8")
 
 
 RUNNERS = {

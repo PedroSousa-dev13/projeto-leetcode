@@ -9,7 +9,9 @@ function compile_pattern($p) {
             $j = strpos($p, '>', $i);
             list($conv, $name) = explode(':', substr($p, $i + 1, $j - $i - 1));
             $names[] = [$name, $conv];
-            $parts[] = ($conv === 'int') ? '(\d+)' : '([^/]+)';
+            // '/' delimitador da regex tambem escapa dentro da classe de caracteres,
+            // senao o PHP ve ']' como modificador e emite "Unknown modifier ']'".
+            $parts[] = ($conv === 'int') ? '(\d+)' : '([^\/]+)';
             $i = $j + 1;
         } else {
             $j = strpos($p, '<', $i);

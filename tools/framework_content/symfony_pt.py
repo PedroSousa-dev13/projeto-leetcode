@@ -313,7 +313,7 @@ MODULES = [
             ("Porque evitar trabalho no construtor?", "Corre mesmo quando só se pede ajuda", ["Porque o PHP é lento", "Por causa da cache", "Por causa dos templates"], "Os construtores devem ser baratos e sem efeitos secundários.", 3),
             ("O que fornece o SymfonyStyle?", "Saída formatada como tabelas e barras de progresso", ["Acesso à base de dados", "Routing", "Templating"], "Envolve os streams de entrada/saída com auxiliares.", 1),
             ("Como se invoca um comando?", "bin/console app:command-name", ["php command.php", "composer run", "symfony serve"], "O ponto de entrada da consola descobre os comandos registados.", 2),
-            ("Que código de saída indica falha?", "Um código não-zero como Command::FAILURE", ["0", "1 só para erros de sintaxe", "null"], "Não-zero sinaliza falha ao cron e ao CI.", 3),
+            ("Que código de saída indica falha?", "Um código não-zero como Command::FAILURE", ["0", "1 só para erros de sintaxe", "null"], "Um código não-zero diz ao cron e ao CI que o comando falhou.", 3),
             ("Porque usar comandos para importações?", "São scriptáveis e devolvem códigos de saída", ["Porque os controllers não podem ler ficheiros", "Por causa da cache", "Por causa do routing"], "As tarefas CLI precisam de estrutura e códigos de saída fiáveis.", 0),
         ],
     },

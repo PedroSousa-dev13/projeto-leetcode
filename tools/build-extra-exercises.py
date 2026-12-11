@@ -616,20 +616,33 @@ NEW_TRACKS = [
 ]
 
 def run_cpp(code: str, stdin: str) -> str:
+    import os
+    import shutil
     import subprocess
     import tempfile
+
+    # O exe do MinGW precisa das DLLs (libstdc++ & c.) que vivem ao lado do
+    # compilador: a pasta do g++ entra no PATH do run, como no LocalCodeRunner.
+    gpp = shutil.which("g++") or shutil.which("g++.exe")
+    if not gpp:
+        raise SystemExit("g++ nao encontrado")
+    env = dict(os.environ)
+    env["PATH"] = str(Path(gpp).parent) + os.pathsep + env.get("PATH", "")
 
     with tempfile.TemporaryDirectory() as tmp:
         src = Path(tmp) / "main.cpp"
         src.write_text(code, encoding="utf-8")
         exe = Path(tmp) / "main.exe"
-        build = subprocess.run(["g++", str(src), "-o", str(exe)], capture_output=True, text=True, timeout=120)
+        build = subprocess.run([gpp, str(src), "-o", str(exe)], capture_output=True, timeout=120)
         if build.returncode != 0:
-            raise SystemExit(f"g++ falhou://n{build.stderr}")
-        proc = subprocess.run([str(exe)], input=stdin, capture_output=True, text=True,
-                              timeout=20, encoding="utf-8")
+            raise SystemExit(f"g++ falhou:\n{build.stderr.decode('utf-8', 'replace')}")
+        # stdin/text-mode como os restantes runs historicos: a leitura normaliza
+        # o carriage-return+newline que o endl do C++ escreve, sem alterar as
+        # saidas ja validadas.
+        proc = subprocess.run([str(exe)], input=stdin,
+                              capture_output=True, text=True, timeout=20, encoding="utf-8", env=env)
     if proc.returncode != 0:
-        raise SystemExit(f"cpp falhou://n{proc.stderr}")
+        raise SystemExit(f"cpp falhou:\n{proc.stderr}")
     return proc.stdout
 
 

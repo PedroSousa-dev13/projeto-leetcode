@@ -14198,6 +14198,405 @@
           "xpReward": 15
         }
       ]
+    },
+    {
+      "id": 29,
+      "title": "Odd One Out, Round Two",
+      "description": "Segundo modulo do formato \"qual destas nao e...\": mais trinta perguntas em que tres opcoes pertencem ao mesmo grupo e uma nao. A intrusa e sempre a resposta.",
+      "xpReward": 140,
+      "problems": [],
+      "theory": [
+        {
+          "id": "ps-29-t1",
+          "prompt": "Which of these is not a sorting algorithm?",
+          "choices": [
+            "A cache",
+            "Bubble sort",
+            "Merge sort",
+            "Quick sort"
+          ],
+          "correctIndex": 0,
+          "explanation": "A cache stores results so work is skipped; the other three reorder elements into sorted order.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-29-t2",
+          "prompt": "Which of these is not a primitive data type in most languages?",
+          "choices": [
+            "An integer",
+            "An array",
+            "A boolean",
+            "A character"
+          ],
+          "correctIndex": 1,
+          "explanation": "An array is composite: it holds many values under one name, while the other three each hold a single value.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-29-t3",
+          "prompt": "Which of these is not an HTTP method?",
+          "choices": [
+            "GET",
+            "POST",
+            "SQL",
+            "DELETE"
+          ],
+          "correctIndex": 2,
+          "explanation": "SQL is a query language for databases; the other three are request methods defined by HTTP.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-29-t4",
+          "prompt": "Which of these is not a principle of object-oriented programming?",
+          "choices": [
+            "Encapsulation",
+            "Inheritance",
+            "Polymorphism",
+            "Loop unrolling"
+          ],
+          "correctIndex": 3,
+          "explanation": "Loop unrolling is a compiler optimisation; the other three describe how objects expose behaviour and state.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-29-t5",
+          "prompt": "Which of these is not a valid variable name in most languages?",
+          "choices": [
+            "2total",
+            "total",
+            "_total",
+            "total2"
+          ],
+          "correctIndex": 0,
+          "explanation": "A name cannot start with a digit: the leading 2 turns this one into an expression, not an identifier.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-29-t6",
+          "prompt": "Which of these is not a relational database?",
+          "choices": [
+            "PostgreSQL",
+            "Redis",
+            "SQLite",
+            "MySQL"
+          ],
+          "correctIndex": 1,
+          "explanation": "Redis is an in-memory key-value store; the other three keep tables and answer SQL.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-29-t7",
+          "prompt": "Which of these is not a Big-O complexity?",
+          "choices": [
+            "O(1)",
+            "O(n)",
+            "O(and)",
+            "O(n log n)"
+          ],
+          "correctIndex": 2,
+          "explanation": "'O(and)' names no growth behaviour; the other three describe constant, linear and near-linear growth.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-29-t8",
+          "prompt": "Which of these is not a loop?",
+          "choices": [
+            "for",
+            "while",
+            "do-while",
+            "yield"
+          ],
+          "correctIndex": 3,
+          "explanation": "yield hands a value back to the caller; the other three repeat a block until a condition changes.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-29-t9",
+          "prompt": "Which of these is not a version control concept?",
+          "choices": [
+            "A table",
+            "A commit",
+            "A branch",
+            "A merge"
+          ],
+          "correctIndex": 0,
+          "explanation": "A table stores rows in a database; the other three are how version control tracks and combines history.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-29-t10",
+          "prompt": "Which of these is not immutable in Python?",
+          "choices": [
+            "A tuple",
+            "A list",
+            "A string",
+            "A frozenset"
+          ],
+          "correctIndex": 1,
+          "explanation": "A list can change in place; the other three only produce new values when they are 'modified'.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-29-t11",
+          "prompt": "Which of these is not a git command?",
+          "choices": [
+            "clone",
+            "fetch",
+            "compile",
+            "rebase"
+          ],
+          "correctIndex": 2,
+          "explanation": "compile builds a program; the other three move history between or within repositories.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-29-t12",
+          "prompt": "Which of these is not a Boolean operator?",
+          "choices": [
+            "and",
+            "or",
+            "not",
+            "sqrt"
+          ],
+          "correctIndex": 3,
+          "explanation": "sqrt computes a square root; the other three combine truth values into one.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-29-t13",
+          "prompt": "Which of these is not a type of software testing?",
+          "choices": [
+            "A loop",
+            "Unit",
+            "Integration",
+            "Regression"
+          ],
+          "correctIndex": 0,
+          "explanation": "A loop repeats a block; the other three name what a test targets and when it runs.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-29-t14",
+          "prompt": "Which of these is not a design pattern?",
+          "choices": [
+            "Singleton",
+            "sort()",
+            "Observer",
+            "Factory"
+          ],
+          "correctIndex": 1,
+          "explanation": "sort() is a library call; the other three are named solutions to recurring design problems.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-29-t15",
+          "prompt": "Which of these is not a string method in most languages?",
+          "choices": [
+            "upper()",
+            "split()",
+            "index() on a set",
+            "trim()"
+          ],
+          "correctIndex": 2,
+          "explanation": "A set has no order, so it has no index to read; the other three transform or cut strings.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-29-t16",
+          "prompt": "Which of these is not a numeric type?",
+          "choices": [
+            "An integer",
+            "A float",
+            "A decimal",
+            "A character"
+          ],
+          "correctIndex": 3,
+          "explanation": "A character holds a symbol, not a quantity; the other three hold numbers that can be added.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-29-t17",
+          "prompt": "Which of these is not a way to handle errors?",
+          "choices": [
+            "A loop",
+            "An exception",
+            "A return code",
+            "A result type"
+          ],
+          "correctIndex": 0,
+          "explanation": "A loop repeats work; the other three signal and carry a failure to whoever can handle it.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-29-t18",
+          "prompt": "Which of these is not a programming paradigm?",
+          "choices": [
+            "Imperative",
+            "A queue",
+            "Functional",
+            "Logic"
+          ],
+          "correctIndex": 1,
+          "explanation": "A queue is a data structure; the other three are styles of structuring a whole program.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-29-t19",
+          "prompt": "Which of these is not a data structure operation?",
+          "choices": [
+            "push",
+            "peek",
+            "A prompt",
+            "poll"
+          ],
+          "correctIndex": 2,
+          "explanation": "A prompt asks the user something; the other three add or read elements in stacks and queues.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-29-t20",
+          "prompt": "Which of these is not a memory area in a process?",
+          "choices": [
+            "The stack",
+            "The heap",
+            "The static segment",
+            "The browser"
+          ],
+          "correctIndex": 3,
+          "explanation": "The browser is a program; the other three are regions where one process keeps its data.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-29-t21",
+          "prompt": "Which of these is not a property of a sort?",
+          "choices": [
+            "A hash table",
+            "Stable",
+            "In-place",
+            "Adaptive"
+          ],
+          "correctIndex": 0,
+          "explanation": "A hash table stores values by key; the other three describe how a sort behaves on its input.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-29-t22",
+          "prompt": "Which of these is not a keyword that opens a function?",
+          "choices": [
+            "def",
+            "func_table",
+            "fn",
+            "function"
+          ],
+          "correctIndex": 1,
+          "explanation": "func_table is a name choice, not a keyword; the other three introduce a function definition.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-29-t23",
+          "prompt": "Which of these is not a cloud service model?",
+          "choices": [
+            "IaaS",
+            "PaaS",
+            "A stack trace",
+            "SaaS"
+          ],
+          "correctIndex": 2,
+          "explanation": "A stack trace is a debugging aid; the other three describe what a provider operates for you.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-29-t24",
+          "prompt": "Which of these is not a prefix for a numeric literal?",
+          "choices": [
+            "0x",
+            "0b",
+            "0o",
+            "A quote mark"
+          ],
+          "correctIndex": 3,
+          "explanation": "A quote delimits text; the other three introduce hexadecimal, binary and octal literals.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-29-t25",
+          "prompt": "Which of these is not a scheduling policy?",
+          "choices": [
+            "A merge sort",
+            "Round-robin",
+            "First-come",
+            "Priority"
+          ],
+          "correctIndex": 0,
+          "explanation": "Merge sort orders data; the other three choose which task gets the machine next.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-29-t26",
+          "prompt": "Which of these is not a kind of primary key?",
+          "choices": [
+            "Surrogate",
+            "A loop index",
+            "Natural",
+            "Composite"
+          ],
+          "correctIndex": 1,
+          "explanation": "A loop index exists only while the program runs; the other three identify rows in a table.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-29-t27",
+          "prompt": "Which of these is not a JSON value type?",
+          "choices": [
+            "A string",
+            "An array",
+            "A function",
+            "null"
+          ],
+          "correctIndex": 2,
+          "explanation": "JSON carries data, not code; the other three are values any JSON document can hold.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-29-t28",
+          "prompt": "Which of these is not a way to repeat code?",
+          "choices": [
+            "Recursion",
+            "A for loop",
+            "A while loop",
+            "A comment"
+          ],
+          "correctIndex": 3,
+          "explanation": "A comment explains code; the other three make it run again with new values.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-29-t29",
+          "prompt": "Which of these is not a common cause of a null value?",
+          "choices": [
+            "A sorted list",
+            "An uninitialised variable",
+            "A missing key",
+            "An empty lookup"
+          ],
+          "correctIndex": 0,
+          "explanation": "Sorting a list keeps its values; the other three are where 'no value' usually comes from.",
+          "xpReward": 15
+        },
+        {
+          "id": "ps-29-t30",
+          "prompt": "Which of these is not part of the HTTP request line?",
+          "choices": [
+            "A method",
+            "A cookie jar",
+            "A path",
+            "A version"
+          ],
+          "correctIndex": 1,
+          "explanation": "A cookie jar keeps cookies between requests; the other three form the request line itself.",
+          "xpReward": 15
+        }
+      ]
     }
   ]
 }

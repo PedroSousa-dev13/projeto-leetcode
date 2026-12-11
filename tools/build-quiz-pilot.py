@@ -23,12 +23,23 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "CodeQuest" / "Content"
-LANGS = ["python", "java", "csharp", "cpp", "rust"]
-PREFIX = {"python": "python", "java": "java", "csharp": "csharp", "cpp": "cpp", "rust": "ps"}
+LANGS = ["python", "java", "csharp", "cpp", "rust", "php"]
+PREFIX = {
+    "python": "python",
+    "java": "java",
+    "csharp": "csharp",
+    "cpp": "cpp",
+    "rust": "ps",
+    "php": "php",
+}
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from quiz_pilot import MODULE  # noqa: E402
+from quiz_pilot import MODULE, MODULE_2  # noqa: E402
+
+# A expansão do formato é uma lista: cada entrada é um módulo completo de 30
+# perguntas. Acrescentar um módulo novo é acrescentar uma entrada aqui.
+MODULES = [MODULE, MODULE_2]
 
 QUESTIONS = 30
 XP_LEVEL = 140
@@ -42,9 +53,9 @@ NEGATION = re.compile(r"^\s*(no|not|never|nope)\b", re.IGNORECASE)
 AFFIRMATION = re.compile(r"^\s*(yes|always|yep)\b", re.IGNORECASE)
 
 
-def check() -> list[str]:
+def check(module: dict) -> list[str]:
     problems: list[str] = []
-    theory = MODULE["theory"]
+    theory = module["theory"]
 
     if len(theory) != QUESTIONS:
         problems.append(f"{len(theory)} questoes (esperado {QUESTIONS})")
@@ -89,9 +100,9 @@ def check() -> list[str]:
     return problems
 
 
-def build_theory(prefix: str, level_id: int) -> list[dict]:
+def build_theory(module: dict, prefix: str, level_id: int) -> list[dict]:
     out = []
-    for i, (prompt, correct, distractors, explanation) in enumerate(MODULE["theory"]):
+    for i, (prompt, correct, distractors, explanation) in enumerate(module["theory"]):
         position = i % 4  # as quatro posicoes tem de ser usadas
         choices = list(distractors)
         choices.insert(position, correct)
@@ -111,30 +122,36 @@ def main() -> None:
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
-    issues = check()
-    if issues:
-        for issue in issues:
-            print(f"ERRO  {issue}")
-        raise SystemExit(f"{len(issues)} problema(s) de conteudo; nada foi escrito")
+    for module in MODULES:
+        issues = check(module)
+        if issues:
+            for issue in issues:
+                print(f"ERRO  [{module['key']}] {issue}")
+            raise SystemExit(f"{len(issues)} problema(s) de conteudo em "
+                              f"{module['key']}; nada foi escrito")
 
     for lang in LANGS:
         path = CONTENT / "levels" / f"{lang}.json"
         data = json.loads(path.read_text(encoding="utf-8"))
         titles = {level["title"] for level in data["levels"]}
-        if MODULE["title"] in titles:
-            print(f"SKIP  {lang}: '{MODULE['title']}' ja existe")
-            continue
 
-        level_id = max(level["id"] for level in data["levels"]) + 1
-        data["levels"].append({
-            "id": level_id,
-            "title": MODULE["title"],
-            "description": MODULE["description"],
-            "xpReward": XP_LEVEL,
-            "problems": [],
-            "theory": build_theory(PREFIX[lang], level_id),
-        })
-        print(f"OK    {lang}: nivel {level_id} '{MODULE['title']}' com {len(MODULE['theory'])} questoes")
+        for module in MODULES:
+            if module["title"] in titles:
+                print(f"SKIP  {lang}: '{module['title']}' ja existe")
+                continue
+
+            level_id = max(level["id"] for level in data["levels"]) + 1
+            data["levels"].append({
+                "id": level_id,
+                "title": module["title"],
+                "description": module["description"],
+                "xpReward": XP_LEVEL,
+                "problems": [],
+                "theory": build_theory(module, PREFIX[lang], level_id),
+            })
+            titles.add(module["title"])
+            print(f"OK    {lang}: nivel {level_id} '{module['title']}' com "
+                  f"{len(module['theory'])} questoes")
 
         if not args.dry_run:
             path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

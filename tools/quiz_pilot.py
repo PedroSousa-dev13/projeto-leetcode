@@ -169,3 +169,164 @@ MODULE = {
          "Constant work ignores the input size, so growth is not automatic."),
     ],
 }
+
+
+MODULE_2 = {
+    "key": "oddone2",
+    "title": "Odd One Out, Round Two",
+    "description": (
+        "Segundo modulo do formato \"qual destas nao e...\": mais trinta perguntas em que "
+        "tres opcoes pertencem ao mesmo grupo e uma nao. A intrusa e sempre a resposta."
+    ),
+    "theory": [
+        ("Which of these is not a sorting algorithm?",
+         "A cache",
+         ["Bubble sort", "Merge sort", "Quick sort"],
+         "A cache stores results so work is skipped; the other three reorder elements into sorted order."),
+
+        ("Which of these is not a primitive data type in most languages?",
+         "An array",
+         ["An integer", "A boolean", "A character"],
+         "An array is composite: it holds many values under one name, while the other three each hold a single value."),
+
+        ("Which of these is not an HTTP method?",
+         "SQL",
+         ["GET", "POST", "DELETE"],
+         "SQL is a query language for databases; the other three are request methods defined by HTTP."),
+
+        ("Which of these is not a principle of object-oriented programming?",
+         "Loop unrolling",
+         ["Encapsulation", "Inheritance", "Polymorphism"],
+         "Loop unrolling is a compiler optimisation; the other three describe how objects expose behaviour and state."),
+
+        ("Which of these is not a valid variable name in most languages?",
+         "2total",
+         ["total", "_total", "total2"],
+         "A name cannot start with a digit: the leading 2 turns this one into an expression, not an identifier."),
+
+        ("Which of these is not a relational database?",
+         "Redis",
+         ["PostgreSQL", "SQLite", "MySQL"],
+         "Redis is an in-memory key-value store; the other three keep tables and answer SQL."),
+
+        ("Which of these is not a Big-O complexity?",
+         "O(and)",
+         ["O(1)", "O(n)", "O(n log n)"],
+         "'O(and)' names no growth behaviour; the other three describe constant, linear and near-linear growth."),
+
+        ("Which of these is not a loop?",
+         "yield",
+         ["for", "while", "do-while"],
+         "yield hands a value back to the caller; the other three repeat a block until a condition changes."),
+
+        ("Which of these is not a version control concept?",
+         "A table",
+         ["A commit", "A branch", "A merge"],
+         "A table stores rows in a database; the other three are how version control tracks and combines history."),
+
+        ("Which of these is not immutable in Python?",
+         "A list",
+         ["A tuple", "A string", "A frozenset"],
+         "A list can change in place; the other three only produce new values when they are 'modified'."),
+
+        ("Which of these is not a git command?",
+         "compile",
+         ["clone", "fetch", "rebase"],
+         "compile builds a program; the other three move history between or within repositories."),
+
+        ("Which of these is not a Boolean operator?",
+         "sqrt",
+         ["and", "or", "not"],
+         "sqrt computes a square root; the other three combine truth values into one."),
+
+        ("Which of these is not a type of software testing?",
+         "A loop",
+         ["Unit", "Integration", "Regression"],
+         "A loop repeats a block; the other three name what a test targets and when it runs."),
+
+        ("Which of these is not a design pattern?",
+         "sort()",
+         ["Singleton", "Observer", "Factory"],
+         "sort() is a library call; the other three are named solutions to recurring design problems."),
+
+        ("Which of these is not a string method in most languages?",
+         "index() on a set",
+         ["upper()", "split()", "trim()"],
+         "A set has no order, so it has no index to read; the other three transform or cut strings."),
+
+        ("Which of these is not a numeric type?",
+         "A character",
+         ["An integer", "A float", "A decimal"],
+         "A character holds a symbol, not a quantity; the other three hold numbers that can be added."),
+
+        ("Which of these is not a way to handle errors?",
+         "A loop",
+         ["An exception", "A return code", "A result type"],
+         "A loop repeats work; the other three signal and carry a failure to whoever can handle it."),
+
+        ("Which of these is not a programming paradigm?",
+         "A queue",
+         ["Imperative", "Functional", "Logic"],
+         "A queue is a data structure; the other three are styles of structuring a whole program."),
+
+        ("Which of these is not a data structure operation?",
+         "A prompt",
+         ["push", "peek", "poll"],
+         "A prompt asks the user something; the other three add or read elements in stacks and queues."),
+
+        ("Which of these is not a memory area in a process?",
+         "The browser",
+         ["The stack", "The heap", "The static segment"],
+         "The browser is a program; the other three are regions where one process keeps its data."),
+
+        ("Which of these is not a property of a sort?",
+         "A hash table",
+         ["Stable", "In-place", "Adaptive"],
+         "A hash table stores values by key; the other three describe how a sort behaves on its input."),
+
+        ("Which of these is not a keyword that opens a function?",
+         "func_table",
+         ["def", "fn", "function"],
+         "func_table is a name choice, not a keyword; the other three introduce a function definition."),
+
+        ("Which of these is not a cloud service model?",
+         "A stack trace",
+         ["IaaS", "PaaS", "SaaS"],
+         "A stack trace is a debugging aid; the other three describe what a provider operates for you."),
+
+        ("Which of these is not a prefix for a numeric literal?",
+         "A quote mark",
+         ["0x", "0b", "0o"],
+         "A quote delimits text; the other three introduce hexadecimal, binary and octal literals."),
+
+        ("Which of these is not a scheduling policy?",
+         "A merge sort",
+         ["Round-robin", "First-come", "Priority"],
+         "Merge sort orders data; the other three choose which task gets the machine next."),
+
+        ("Which of these is not a kind of primary key?",
+         "A loop index",
+         ["Surrogate", "Natural", "Composite"],
+         "A loop index exists only while the program runs; the other three identify rows in a table."),
+
+        ("Which of these is not a JSON value type?",
+         "A function",
+         ["A string", "An array", "null"],
+         "JSON carries data, not code; the other three are values any JSON document can hold."),
+
+        ("Which of these is not a way to repeat code?",
+         "A comment",
+         ["Recursion", "A for loop", "A while loop"],
+         "A comment explains code; the other three make it run again with new values."),
+
+        ("Which of these is not a common cause of a null value?",
+         "A sorted list",
+         ["An uninitialised variable", "A missing key", "An empty lookup"],
+         "Sorting a list keeps its values; the other three are where 'no value' usually comes from."),
+
+        ("Which of these is not part of the HTTP request line?",
+         "A cookie jar",
+         ["A method", "A path", "A version"],
+         "A cookie jar keeps cookies between requests; the other three form the request line itself."),
+    ],
+}

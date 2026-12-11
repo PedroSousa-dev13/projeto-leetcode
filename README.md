@@ -53,6 +53,11 @@ Tens uma barra lateral com cinco páginas:
 
 No topo podes trocar entre **Linguagens** e **Frameworks** (atalho: `Alt+M`).
 
+## Contribuidores
+
+- **Pedro Sousa** — autor e mantenedor do CodeQuest.
+- **[Codebuff (@codebuff-team)](https://github.com/codebuff-team)** — contribuiu para a construção do projeto.
+
 ---
 
 Feito com carinho para quem está a começar. Se encontrares algum problema ou tiveres uma ideia, abre uma **Issue** aqui no GitHub.

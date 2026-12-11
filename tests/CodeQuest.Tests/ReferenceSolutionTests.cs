@@ -35,9 +35,10 @@ public class ReferenceSolutionTests
         // problema, não da linguagem — senão o caminho crítico seria a linguagem
         // mais lenta (o C#, cujo build de projecto temporário domina). Cada run
         // usa a sua própria pasta temporária e resolver e cache são thread-safe.
-        // Grau adaptativo: metade dos núcleos, mínimo 2 (o CI tem 2 núcleos).
-        // Mais do que isso e os arranques da JVM e do compilador disputam a
-        // máquina e o judge de 10 s por caso começa a cortar soluções legítimas.
+        // Grau adaptativo: metade dos núcleos em máquinas com folga; 1 (em série)
+        // em máquinas pequenas — nos 2 núcleos do CI a disputa fazia derivações
+        // falharem por timeout e o teste lento ficava intermitente, que é pior
+        // do que lento.
         var work = new List<(CodingLanguage Language, Problem Problem)>();
         foreach (var language in Enum.GetValues<CodingLanguage>())
         {
@@ -53,7 +54,8 @@ public class ReferenceSolutionTests
 
         var options = new ParallelOptions
         {
-            MaxDegreeOfParallelism = Math.Max(2, Environment.ProcessorCount / 2),
+            MaxDegreeOfParallelism =
+            Environment.ProcessorCount >= 8 ? Environment.ProcessorCount / 2 : 1,
         };
 
         await Parallel.ForEachAsync(work, options, async (item, ct) =>

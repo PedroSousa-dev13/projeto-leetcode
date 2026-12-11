@@ -4454,6 +4454,18 @@
             {
               "input": "1\n",
               "expectedOutput": "1\n"
+            },
+            {
+              "input": "-1\n",
+              "expectedOutput": "1\n"
+            },
+            {
+              "input": "100\n",
+              "expectedOutput": "93326215443944152681699238856266700490715968264381621468592963895217599993229915608941463976156518286253697920827223758251185210916864000000000000000000000000\n"
+            },
+            {
+              "input": "7\n",
+              "expectedOutput": "5040\n"
             }
           ],
           "hints": [
@@ -4481,6 +4493,18 @@
             {
               "input": "0\n",
               "expectedOutput": "0\n"
+            },
+            {
+              "input": "-1\n",
+              "expectedOutput": "0\n"
+            },
+            {
+              "input": "100\n",
+              "expectedOutput": "5050\n"
+            },
+            {
+              "input": "7\n",
+              "expectedOutput": "28\n"
             }
           ],
           "hints": [
@@ -4511,6 +4535,14 @@
             },
             {
               "input": "1\n",
+              "expectedOutput": "1\n"
+            },
+            {
+              "input": "-1\n",
+              "expectedOutput": "-1\n"
+            },
+            {
+              "input": "2\n",
               "expectedOutput": "1\n"
             }
           ],
@@ -6530,6 +6562,10 @@
             {
               "input": "1000\n",
               "hidden": true
+            },
+            {
+              "input": "-1\n",
+              "expectedOutput": "0\n"
             }
           ],
           "hints": [
@@ -6561,6 +6597,14 @@
             {
               "input": "1000\n",
               "hidden": true
+            },
+            {
+              "input": "0\n",
+              "expectedOutput": "0\n"
+            },
+            {
+              "input": "-1\n",
+              "expectedOutput": "1\n"
             }
           ],
           "hints": [
@@ -6596,6 +6640,10 @@
             {
               "input": "1000\n",
               "hidden": true
+            },
+            {
+              "input": "-1\n",
+              "expectedOutput": "0\n"
             }
           ],
           "hints": [
@@ -7031,6 +7079,10 @@
             {
               "input": "())(()\n",
               "hidden": true
+            },
+            {
+              "input": "z\n",
+              "expectedOutput": "no\n"
             }
           ],
           "hints": [
@@ -7066,6 +7118,10 @@
             {
               "input": "6\n5 4 3 2 1 6\n",
               "hidden": true
+            },
+            {
+              "input": "1\n1\n",
+              "expectedOutput": "-1\n"
             }
           ],
           "hints": [
@@ -7101,6 +7157,10 @@
             {
               "input": "7\n9 3 4 * 2 - +\n",
               "hidden": true
+            },
+            {
+              "input": "1\n1 1 +\n",
+              "expectedOutput": "1\n"
             }
           ],
           "hints": [
@@ -7536,6 +7596,10 @@
             {
               "input": "7\npush 10\npush 20\npop\npush 30\npop\npop\npop\n",
               "hidden": true
+            },
+            {
+              "input": "1\nA 10\n",
+              "expectedOutput": "empty\n"
             }
           ],
           "hints": [
@@ -7571,6 +7635,10 @@
             {
               "input": "4 2\nw x y z\n",
               "hidden": true
+            },
+            {
+              "input": "1 1\nana bruno carla\n",
+              "expectedOutput": "ana\n"
             }
           ],
           "hints": [
@@ -7606,6 +7674,10 @@
             {
               "input": "aabbccddeeffg\n",
               "hidden": true
+            },
+            {
+              "input": "z\n",
+              "expectedOutput": "z\n"
             }
           ],
           "hints": [
@@ -8041,6 +8113,10 @@
             {
               "input": "7\n4 2 6 1 3 5 7\n",
               "hidden": true
+            },
+            {
+              "input": "1\n1\n",
+              "expectedOutput": "1\n"
             }
           ],
           "hints": [
@@ -8076,6 +8152,10 @@
             {
               "input": "7\n4 2 6 1 3 5 7\n",
               "hidden": true
+            },
+            {
+              "input": "1\n1\n",
+              "expectedOutput": "1\n"
             }
           ],
           "hints": [
@@ -8111,6 +8191,10 @@
             {
               "input": "7\n4 2 6 1 3 5 7\n",
               "hidden": true
+            },
+            {
+              "input": "1\n1\n",
+              "expectedOutput": "1\n"
             }
           ],
           "hints": [
@@ -8546,6 +8630,10 @@
             {
               "input": "6 5\n1 2\n2 3\n3 1\n4 5\n5 6\n",
               "hidden": true
+            },
+            {
+              "input": "0 0\n0 0\n0 0\n",
+              "expectedOutput": "\n"
             }
           ],
           "hints": [
@@ -8581,6 +8669,10 @@
             {
               "input": "6 5\n1 2\n2 3\n3 1\n4 5\n5 6\n",
               "hidden": true
+            },
+            {
+              "input": "0 0\n0 0\n0 0\n",
+              "expectedOutput": "0\n"
             }
           ],
           "hints": [
@@ -8616,6 +8708,10 @@
             {
               "input": "6 5\n1 2\n2 3\n3 1\n4 5\n5 6\n",
               "hidden": true
+            },
+            {
+              "input": "0 0\n0 0\n0 0\n",
+              "expectedOutput": "no\n"
             }
           ],
           "hints": [
@@ -9086,6 +9182,10 @@
             {
               "input": "5\n1 2 3 4 5\n",
               "hidden": true
+            },
+            {
+              "input": "1\n1\n",
+              "expectedOutput": "yes\n"
             }
           ],
           "hints": [
@@ -9121,6 +9221,10 @@
             {
               "input": "5\n1 2 3 4 5\n",
               "hidden": true
+            },
+            {
+              "input": "1\n1\n",
+              "expectedOutput": "1\n"
             }
           ],
           "hints": [
@@ -9591,6 +9695,10 @@
             {
               "input": "3 4\n1 0 1 0\n0 1 0 1\n1 0 1 0\n",
               "hidden": true
+            },
+            {
+              "input": "0 0\n0 0 0\n0 0 0\n0 0 0\n",
+              "expectedOutput": "0\n"
             }
           ],
           "hints": [
@@ -9626,6 +9734,10 @@
             {
               "input": "5 4\n2 3\n2 4\n3 5\n1 2\n1\n",
               "hidden": true
+            },
+            {
+              "input": "0 0\n0 0\n0 0\n0 0\n0 0\n0\n",
+              "expectedOutput": "0\n"
             }
           ],
           "hints": [
@@ -10061,6 +10173,10 @@
             {
               "input": "10\n",
               "hidden": true
+            },
+            {
+              "input": "0\n",
+              "expectedOutput": "0\n"
             }
           ],
           "hints": [
@@ -10096,6 +10212,10 @@
             {
               "input": "27 3\n1 5 10\n",
               "hidden": true
+            },
+            {
+              "input": "5\n5\n",
+              "expectedOutput": "-1\n"
             }
           ],
           "hints": [
@@ -10131,6 +10251,10 @@
             {
               "input": "8\n1 2 3 4 5 6 7 8\n",
               "hidden": true
+            },
+            {
+              "input": "1\n1\n",
+              "expectedOutput": "1\n"
             }
           ],
           "hints": [
@@ -10957,6 +11081,18 @@
             {
               "input": "4\n100 200 300 -50\n",
               "hidden": true
+            },
+            {
+              "input": "5\n5\n",
+              "expectedOutput": "5\n"
+            },
+            {
+              "input": "1\n1\n",
+              "expectedOutput": "1\n"
+            },
+            {
+              "input": "0\n0\n",
+              "expectedOutput": "0\n"
             }
           ],
           "hints": [
@@ -10985,6 +11121,18 @@
             {
               "input": "-5\n5\n0\n",
               "hidden": true
+            },
+            {
+              "input": "0\n0\n0\n",
+              "expectedOutput": "0\n"
+            },
+            {
+              "input": "1\n1\n1\n",
+              "expectedOutput": "3\n"
+            },
+            {
+              "input": "-1\n-1\n-1\n",
+              "expectedOutput": "-3\n"
             }
           ],
           "hints": [
@@ -11013,6 +11161,14 @@
             {
               "input": "3\nAnn 100\nJo 4\nK 65\n",
               "hidden": true
+            },
+            {
+              "input": "1\nA 10\n",
+              "expectedOutput": "A         |   10\n"
+            },
+            {
+              "input": "2\nA 5\nB 9\n",
+              "expectedOutput": "A         |    5\nB         |    9\n"
             }
           ],
           "hints": [
@@ -11969,6 +12125,18 @@
             {
               "input": "2\n100 -50\n",
               "hidden": true
+            },
+            {
+              "input": "5\n5\n",
+              "expectedOutput": "10\n"
+            },
+            {
+              "input": "1\n1\n",
+              "expectedOutput": "2\n"
+            },
+            {
+              "input": "0\n0\n",
+              "expectedOutput": ""
             }
           ],
           "hints": [
@@ -11997,6 +12165,18 @@
             {
               "input": "2\n-1\n-3 -1\n",
               "hidden": true
+            },
+            {
+              "input": "0\n0\n0 0 0\n",
+              "expectedOutput": ""
+            },
+            {
+              "input": "1\n1\n1 1 1\n",
+              "expectedOutput": "1\n"
+            },
+            {
+              "input": "-1\n-1\n-1 -1 -1\n",
+              "expectedOutput": ""
             }
           ],
           "hints": [
@@ -12025,6 +12205,18 @@
             {
               "input": "1\n5\n",
               "hidden": true
+            },
+            {
+              "input": "5\n5\n",
+              "expectedOutput": "25\n"
+            },
+            {
+              "input": "1\n1\n",
+              "expectedOutput": "1\n"
+            },
+            {
+              "input": "0\n0\n",
+              "expectedOutput": "0\n"
             }
           ],
           "hints": [
@@ -12852,6 +13044,18 @@
             {
               "input": "3\n1 2 3\n100\n",
               "hidden": true
+            },
+            {
+              "input": "0\n0 0 0 0\n0\n",
+              "expectedOutput": "none\n"
+            },
+            {
+              "input": "1\n1 1 1 1\n1\n",
+              "expectedOutput": "none\n"
+            },
+            {
+              "input": "-1\n-1 -1 -1 -1\n-1\n",
+              "expectedOutput": "none\n"
             }
           ],
           "hints": [
@@ -12880,6 +13084,18 @@
             {
               "input": "3\n5\n1 2 3\n",
               "hidden": true
+            },
+            {
+              "input": "0\n0\n0 0 0 0 0\n",
+              "expectedOutput": "0\n"
+            },
+            {
+              "input": "1\n1\n1 1 1 1 1\n",
+              "expectedOutput": "1\n"
+            },
+            {
+              "input": "-1\n-1\n-1 -1 -1 -1 -1\n",
+              "expectedOutput": "0\n"
             }
           ],
           "hints": [
@@ -12908,6 +13124,18 @@
             {
               "input": "a\n",
               "hidden": true
+            },
+            {
+              "input": "z\n",
+              "expectedOutput": "yes\n"
+            },
+            {
+              "input": "ab\n",
+              "expectedOutput": "no\n"
+            },
+            {
+              "input": "A\n",
+              "expectedOutput": "yes\n"
             }
           ],
           "hints": [
@@ -13364,6 +13592,18 @@
             {
               "input": "4\n0900 0940 0950 1100\n0910 1200 1120 1130\n",
               "hidden": true
+            },
+            {
+              "input": "0\n0 0 0\n0 0 0\n",
+              "expectedOutput": "0\n"
+            },
+            {
+              "input": "1\n1 1 1\n1 1 1\n",
+              "expectedOutput": "1\n"
+            },
+            {
+              "input": "-1\n-1 -1 -1\n-1 -1 -1\n",
+              "expectedOutput": "0\n"
             }
           ],
           "hints": [
@@ -13392,6 +13632,14 @@
             {
               "input": "7 0 13\n",
               "hidden": true
+            },
+            {
+              "input": "-1 -1 -1\n",
+              "expectedOutput": "0\n"
+            },
+            {
+              "input": "1000 1000 1000\n",
+              "expectedOutput": "0\n"
             }
           ],
           "hints": [

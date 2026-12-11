@@ -94,6 +94,17 @@ public sealed class DerivedExpectationCache
         return resolved;
     }
 
+    /// <summary>
+    /// Persiste o que ficou por escrever (o Save por derivacao ja cobre o
+    /// normal; existe para uma corrida em paralelo poder forçar o flush no
+    /// fim sem depender da ultima derivacao ter sido a que escreveu).
+    /// </summary>
+    public void Flush()
+    {
+        lock (_gate)
+            Save();
+    }
+
     /// <summary>Folds the cached expectations back into the problem's own cases.</summary>
     private static IReadOnlyList<TestCase> Merge(
         IReadOnlyList<TestCase> cases, List<TestCase> hidden, string[] cached)

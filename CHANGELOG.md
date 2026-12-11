@@ -28,7 +28,24 @@ Regras práticas:
 
 ## [Unreleased]
 
-_Sem entradas — a próxima versão começa aqui._
+### Conteúdo
+
+- **Dificuldade nos problemas PHP**: os 81 problemas de `php.json` passam a ter
+  `difficulty` (1–3), espelhando o problema equivalente das outras linguagens
+  (25 fáceis, 31 médios, 25 difíceis, como o Python). A ordenação em Exercícios
+  reflecte agora o esforço real.
+
+### Ferramentas
+
+- **Suite completa mais rápida**: o teste lento (`ReferenceSolutionTests`, que
+  corre a solução de referência dos 485 problemas) deixou de correr as seis
+  linguagens em série — a paralelização é agora ao nível do problema, com grau
+  adaptativo (metade dos núcleos, mínimo 2), e o `TestCaseResolver` passou a
+  guardar o seu cache num dicionário concorrente. O CI passou a correr os
+  testes num único job sharded: rápidos + selftest num job, o lento noutro, em
+  paralelo. Todos os testes continuam a correr. Medido localmente: 12,7 min →
+  6,9 min com cache fria (no CI, 2–4 núcleos, o ganho é menor mas o wall clock
+  passa a ser o do job lento sozinho).
 
 ## [1.4.1] — 2026-12-11
 

@@ -9,7 +9,7 @@ namespace CodeQuest.Tests;
 /// the same check the "--verify" mode performs, now available inside the suite.
 /// Languages without a local runtime are skipped (reported, not failed).
 ///
-/// É o teste que domina a duração da suite: 316 problemas x 5 linguagens. As
+/// É o teste que domina a duração da suite: 485 problemas x 6 linguagens. As
 /// expectativas dos casos ocultos passam por <see cref="DerivedExpectationCache"/>:
 /// a derivacao (que corria a referencia uma segunda vez) fica em ficheiro e só
 /// volta a correr quando o conteudo muda. Fica marcado como "Slow" para o ciclo
@@ -27,9 +27,18 @@ public class ReferenceSolutionTests
         var resolver = new DerivedExpectationCache(new TestCaseResolver(runner));
         var catalog = new LevelCatalog();
 
-        int passed = 0, skipped = 0;
         var failures = new List<string>();
+        var gate = new object();
+        int passed = 0, skipped = 0;
 
+        // Um item de trabalho por problema: a paralelização é ao nível do
+        // problema, não da linguagem — senão o caminho crítico seria a linguagem
+        // mais lenta (o C#, cujo build de projecto temporário domina). Cada run
+        // usa a sua própria pasta temporária e resolver e cache são thread-safe.
+        // Grau adaptativo: metade dos núcleos, mínimo 2 (o CI tem 2 núcleos).
+        // Mais do que isso e os arranques da JVM e do compilador disputam a
+        // máquina e o judge de 10 s por caso começa a cortar soluções legítimas.
+        var work = new List<(CodingLanguage Language, Problem Problem)>();
         foreach (var language in Enum.GetValues<CodingLanguage>())
         {
             if (!detector.IsAvailable(language))
@@ -39,22 +48,35 @@ public class ReferenceSolutionTests
             }
 
             foreach (var problem in catalog.Get(language).Levels.SelectMany(l => l.Problems))
-            {
-                Assert.False(string.IsNullOrWhiteSpace(problem.ReferenceSolution),
-                    $"{problem.Id} has no reference solution");
-
-                // Hidden cases carry no expectation: derive it from the reference first.
-                var cases = await resolver.ResolveAsync(language, problem);
-                Assert.DoesNotContain(cases, c => c.NeedsDerivation);
-
-                var result = await runner.RunAsync(language, problem.ReferenceSolution!, cases);
-                if (result.AllPassed) { passed++; }
-                else
-                {
-                    failures.Add($"{problem.Id} [{language.Slug()}] status={result.Status} :: {result.ErrorOutput}");
-                }
-            }
+                work.Add((language, problem));
         }
+
+        var options = new ParallelOptions
+        {
+            MaxDegreeOfParallelism = Math.Max(2, Environment.ProcessorCount / 2),
+        };
+
+        await Parallel.ForEachAsync(work, options, async (item, ct) =>
+        {
+            var (language, problem) = item;
+
+            Assert.False(string.IsNullOrWhiteSpace(problem.ReferenceSolution),
+                $"{problem.Id} has no reference solution");
+
+            // Hidden cases carry no expectation: derive it from the reference first.
+            var cases = await resolver.ResolveAsync(language, problem, ct);
+            Assert.DoesNotContain(cases, c => c.NeedsDerivation);
+
+            var result = await runner.RunAsync(language, problem.ReferenceSolution!, cases, ct);
+            if (result.AllPassed) Interlocked.Increment(ref passed);
+            else
+            {
+                lock (gate)
+                    failures.Add($"{problem.Id} [{language.Slug()}] status={result.Status} :: {result.ErrorOutput}");
+            }
+        });
+
+        resolver.Flush();
 
         Assert.True(failures.Count == 0,
             $"{failures.Count} reference solution(s) failed:{Environment.NewLine}{string.Join(Environment.NewLine, failures)}");

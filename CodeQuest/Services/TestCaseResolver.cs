@@ -1,11 +1,12 @@
+using System.Collections.Concurrent;
 using CodeQuest.Models;
 
 namespace CodeQuest.Services;
 
 /// <summary>
 /// Fills in the expectation of hidden test cases by running the problem's own reference
-/// solution. The expectation never travels in the content JSON, so a player cannot read the
-/// answer out of the file, and a big case costs one line of input instead of a page of output.
+/// solution. The expectation never travels in the content JSON, so a player cannot read
+/// the answer out of the file, and a big case costs one line of input instead of a page of output.
 /// </summary>
 public interface ITestCaseResolver
 {
@@ -18,7 +19,9 @@ public interface ITestCaseResolver
 
 public sealed class TestCaseResolver(ICodeRunner runner) : ITestCaseResolver
 {
-    private readonly Dictionary<string, IReadOnlyList<TestCase>> _cache = [];
+    // Concorrente: um resolver partilhado serve corridas em paralelo por linguagem
+    // (o teste lento corre as seis linguagens ao mesmo tempo).
+    private readonly ConcurrentDictionary<string, IReadOnlyList<TestCase>> _cache = new();
 
     public async Task<IReadOnlyList<TestCase>> ResolveAsync(
         CodingLanguage language, Problem problem, CancellationToken ct = default)

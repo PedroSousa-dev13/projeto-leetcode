@@ -43,8 +43,15 @@ jobs:
           "version=$version" >> $env:GITHUB_OUTPUT
           Write-Host "Versão: $version"
 
-      - name: Testes
-        run: dotnet test tests/CodeQuest.Tests/CodeQuest.Tests.csproj -c Release --logger "console;verbosity=minimal"
+      # A tag sobe depois de o CI (dois jobs, shardado) estar verde no mesmo
+      # commit: o teste lento das referencias ja foi validado la. Repetir aqui
+      # os 168 testes num unico job de 2 nucleos deixa a release exposta a
+      # timeouts intermitentes do judge (php-1-1, ps-1-1) sem ganhar cobertura.
+      - name: Testes rápidos
+        run: dotnet test tests/CodeQuest.Tests/CodeQuest.Tests.csproj -c Release --filter "FullyQualifiedName!~ReferenceSolutionTests" --logger "console;verbosity=minimal"
+
+      - name: Headless selftest
+        run: dotnet run --project CodeQuest/CodeQuest.csproj -c Release -- --selftest
 
       - name: Publicar (self-contained win-x64)
         run: >
@@ -67,12 +74,16 @@ jobs:
           if-no-files-found: error
 
       - name: Publicar na release
-        if: startsWith(github.ref, 'refs/tags/')
+        if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
         shell: pwsh
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          $tag = $env:GITHUB_REF -replace '^refs/tags/', ''
+          $tag = if ($env:GITHUB_REF -like 'refs/tags/*') {
+            $env:GITHUB_REF -replace '^refs/tags/', ''
+          } else {
+            'v${{ steps.ver.outputs.version }}'
+          }
           $setup = Get-ChildItem installer/Output/*.exe | Select-Object -First 1
           gh release create $tag $setup.FullName `
             --title "CodeQuest ${{ steps.ver.outputs.version }}" `

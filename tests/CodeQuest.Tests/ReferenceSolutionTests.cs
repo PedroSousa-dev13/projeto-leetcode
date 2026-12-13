@@ -72,7 +72,13 @@ public class ReferenceSolutionTests
             else
             {
                 lock (gate)
-                    failures.Add($"{problem.Id} [{language.Slug()}] status={result.Status} :: {result.ErrorOutput}");
+                {
+                    var detail = string.Join(" | ", result.Results.Where(r => !r.Passed)
+                        .Select(r => $"input={r.TestCase.Input.Replace("\n", "\\n")} " +
+                                     $"expected={r.TestCase.ExpectedOutput?.Replace("\n", "\\n")} " +
+                                     $"actual={r.ActualOutput.Replace("\n", "\\n")}"));
+                    failures.Add($"{problem.Id} [{language.Slug()}] status={result.Status} :: {result.ErrorOutput} :: {detail}");
+                }
             }
         });
 

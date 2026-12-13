@@ -641,7 +641,7 @@ def run_php(code: str, stdin: str) -> str:
     import shutil
     php = shutil.which("php") or shutil.which("php.exe")
     if not php:
-        root = Path(r"C:\Users\pedri\AppData\Local\Microsoft\WinGet\Packages")
+        root = Path.home() / "AppData" / "Local" / "Microsoft" / "WinGet" / "Packages"
         if root.exists():
             for p in root.glob("PHP.PHP.*/php.exe"):
                 php = str(p)

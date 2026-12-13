@@ -233,6 +233,13 @@ def classify(problem: dict) -> tuple[str, int]:
 def edge_inputs(shape: str, arity: int) -> list[str]:
     if shape == "none":
         return []
+    # "ints_plus_int" so identifica duas linhas de inteiros; nao sabe quantos
+    # numeros a primeira linha anuncia nem quantos vem depois. Gerar "5\n5\n"
+    # produz entradas malformadas cuja expectativa so "passa" por comportamento
+    # indefinido no compilador local (o CI, com outro compilador, discorda).
+    # Estas tarefas ficam sem casos-limite gerados, por decisao.
+    if shape == "ints_plus_int":
+        return []
     if shape == "ints_fixed":
         if arity == 1:
             return ["0\n", "1\n", "-1\n", "2\n", "3\n", "7\n", "100\n"]

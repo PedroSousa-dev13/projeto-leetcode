@@ -56,7 +56,6 @@ No topo podes trocar entre **Linguagens** e **Frameworks** (atalho: `Alt+M`).
 ## Contribuidores
 
 - **Pedro Sousa** — autor e mantenedor do CodeQuest.
-- **[Codebuff (@codebuff-team)](https://github.com/codebuff-team)** — contribuiu para a construção do projeto.
 
 ---
 

@@ -1,5 +1,6 @@
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using CodeQuest.Models;
 using CodeQuest.Services;
 using Xunit;
@@ -132,6 +133,40 @@ public class AppearanceTests : IDisposable
         Assert.True(restored.Light);
         Assert.Equal("#D9603B", restored.AccentHex);
     }
+
+    /// <summary>
+    /// O tema claro substitui Styles+Coding+Theory por Light.xaml. Uma chave que
+    /// só exista no escuro rebenta a vista (foi o crash de Aprender: SecondaryButton).
+    /// </summary>
+    [Fact]
+    public void Light_theme_defines_every_key_the_dark_dictionaries_define()
+    {
+        var themes = ThemesDirectory();
+        var dark = Keys(themes, "Styles.xaml")
+            .Concat(Keys(themes, "Coding.xaml"))
+            .Concat(Keys(themes, "Theory.xaml"));
+        var light = Keys(themes, "Light.xaml").ToHashSet();
+        var missing = dark.Where(k => !light.Contains(k)).Distinct().OrderBy(k => k).ToArray();
+        Assert.True(missing.Length == 0, "faltam no tema claro: " + string.Join(", ", missing));
+    }
+
+    private static string ThemesDirectory()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null)
+        {
+            var candidate = Path.Combine(dir.FullName, "CodeQuest", "Themes");
+            if (File.Exists(Path.Combine(candidate, "Light.xaml")))
+                return candidate;
+            dir = dir.Parent;
+        }
+
+        throw new DirectoryNotFoundException("CodeQuest/Themes");
+    }
+
+    private static IEnumerable<string> Keys(string themes, string file) =>
+        Regex.Matches(File.ReadAllText(Path.Combine(themes, file)), "x:Key=\"([^\"]+)\"")
+            .Select(m => m.Groups[1].Value);
 
     private static double Lum(string hex)
     {

@@ -26,6 +26,15 @@ Regras práticas:
 - **Uma tag publicada não se move.** Se sair algo errado, publica-se `1.0.1`; não se
   reescreve `v1.0.0` (quem já descarregou ficaria com outra coisa).
 
+## [Unreleased]
+
+### Correções
+
+- **Tema claro: Aprender deixou de rebentar.** `SecondaryButton` (e, no mesmo
+  sítio, `LevelHeaderButton` e `TechnologyIcon`) existiam só em `Styles.xaml`.
+  Com o tema claro, o `ThemeService` troca esse dicionário por `Light.xaml`, e
+  abrir Aprender nas linguagens lançava `XamlParseException`.
+
 ## [1.5.0] — 2026-12-11
 
 ### Conteúdo

@@ -17,7 +17,7 @@
 #define MyAppName "CodeQuest"
 #define MyAppExeName "CodeQuest.exe"
 #define MyAppPublisher "PedroSousa-dev13"
-#define MyAppUrl "https://github.com/PedroSousa-dev13/projeto-leetcode"
+#define MyAppUrl "https://gitlab.com/pedrosousa-dev13/pessoal/projeto-leetcode"
 
 #ifndef MyAppVersion
   #define MyAppVersion "1.0.0"

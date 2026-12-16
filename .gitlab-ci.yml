@@ -1,0 +1,33 @@
+image: python:3.12-alpine
+
+stages:
+  - validate
+
+validate-content:
+  stage: validate
+  script:
+    - |
+      python3 - <<'PY'
+      import json
+      from pathlib import Path
+
+      root = Path('.')
+      errors = []
+      count = 0
+
+      for path in root.joinpath('CodeQuest', 'Content').rglob('*.json'):
+          count += 1
+          try:
+              json.loads(path.read_text(encoding='utf-8-sig'))
+          except Exception as exc:
+              errors.append(f'{path}: {exc}')
+
+      if count == 0:
+          raise SystemExit('Nenhum ficheiro de conteudo encontrado em CodeQuest/Content')
+      if errors:
+          raise SystemExit('JSON invalido:\n' + '\n'.join(errors))
+
+      print(f'{count} ficheiros de conteudo validados com JSON valido')
+      PY
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

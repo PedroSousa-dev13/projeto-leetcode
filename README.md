@@ -53,6 +53,42 @@ Tens uma barra lateral com cinco páginas:
 
 No topo podes trocar entre **Linguagens** e **Frameworks** (atalho: `Alt+M`).
 
+## Capturas de ecrã
+
+Capturas da aplicação Windows em português europeu, com dados de progresso de exemplo.
+
+**Início** — painel com nível, XP, sequência de dias, primeiros passos e próxima conquista:
+
+![Início do CodeQuest](docs/screenshots/inicio.png)
+
+**Aprender** — escolha da linguagem (Python, Java, C#, C++, Rust) e progresso dos módulos:
+
+![Lista de linguagens em Aprender](docs/screenshots/aprender.png)
+
+**Lição** — teoria de um módulo com secções, exemplos e ligações para praticar ou fazer o quiz:
+
+![Detalhe de uma lição](docs/screenshots/licao.png)
+
+**Exercícios** — desafios de código por nível, com XP, estado bloqueado e progresso:
+
+![Lista de exercícios de Python](docs/screenshots/exercicios.png)
+
+**Quizzes** — quizzes por módulo e linguagem, com explicações e desbloqueio do nível seguinte:
+
+![Lista de quizzes](docs/screenshots/quizzes.png)
+
+**Estatísticas** — progresso global, troféus e tema/acento:
+
+![Estatísticas e aparência](docs/screenshots/estatisticas.png)
+
+**Frameworks** — percursos de Django, FastAPI, ASP.NET Core, Spring Boot, Axum e PostgreSQL:
+
+![Modo Frameworks](docs/screenshots/frameworks.png)
+
+**Módulo de framework** — pontos de leitura e prática de um módulo:
+
+![Detalhe de um módulo de framework](docs/screenshots/framework-modulo.png)
+
 ## Contribuidores
 
 - **Pedro Sousa** — autor e mantenedor do CodeQuest.
